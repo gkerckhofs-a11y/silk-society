@@ -26,6 +26,10 @@ with sync_playwright() as pw:
         page.locator('#access button').click()
         if first:
             page.locator('#first').fill('Élodie')
+            click('Inès')
+            click('Silhouette')
+            click('Pulpeuse')
+            click('Nuit noire')
             click('Coiffure')
             click('Chignon')
             click('Yeux')

@@ -1,5 +1,5 @@
-const features=['Visage','Teint','Coiffure','Maquillage','Couleur','Yeux','Détails']
-const styles=[['Victoria','Iris','Adèle'],['Porcelaine','Sable','Ambre','Ébène','Miel','Acajou'],['Boucles','Tresses','Ondulations','Chignon','Afro','Carré'],['Naturel','Rose','Carmin','Prune'],shades,['Origine','Noisette','Jade','Océan','Gris perle'],['Sans ajout','Éphélides','Grain de beauté','Constellation']]
+const features=['Visage','Teint','Coiffure','Maquillage','Couleur','Yeux','Détails','Silhouette']
+const styles=[['Victoria','Iris','Adèle','Diane','Alma','Inès'],['Porcelaine','Sable','Ambre','Ébène','Miel','Acajou'],['Boucles','Tresses','Ondulations','Chignon','Afro','Carré'],['Naturel','Rose','Carmin','Prune'],shades,['Origine','Noisette','Jade','Océan','Gris perle'],['Sans ajout','Éphélides','Grain de beauté','Constellation'],['Classique','Élancée','Athlétique','Sablier','Pulpeuse']]
 const tones=['#f1c6a9','#d59972','#ab6441','#63362a','#c58055','#88472e'], pigments=['#bc836f','#ce7188','#ae1d38','#682646']
 let personal=save.personal||[0,2,0,0],draft=personal.slice(),portrait=false,section=0,original=false
 if(personal.length===4){personal.push(nativeDye[personal[2]]);draft=personal.slice()}
@@ -49,7 +49,7 @@ const areas=[
 function signatureDetails(ctx,[face,,hair,,,eye,skin]){
  ctx.save()
  // Iris centres follow the eye line of each illustrated face.
- const pair=face===2?[[196.5,120.4],[234.7,117.3]]:face===1?[[196,118],[232,115.5]]:[[194,120.3],[233.5,116.6]]
+ const pair=face>=3?[[[194,116.3],[232,111.7]],[[194.5,116.2],[232.5,112.6]],[[195.5,115.5],[234.5,112.2]]][face-3]:face===2?[[196.5,120.4],[234.7,117.3]]:face===1?[[196,118],[232,115.5]]:[[194,120.3],[233.5,116.6]]
  if(eye)for(const [x,y] of pair){
   ctx.save();ctx.translate(x,y);ctx.rotate(-.08)
   ctx.beginPath();ctx.ellipse(0,0,3.35,face===1?1.87:2.13,0,0,Math.PI*2);ctx.clip()
@@ -101,6 +101,7 @@ function complexion(ctx,d,tone,hair){
 function cosmetics(ctx,f,m){
  if(!m)return
  let mouths=['M199 156Q207 146 215 147Q221 145 232 152Q219 165 199 156','M202 156Q209 146 216 147Q221 145 232 154Q218 164 202 156','M201 156Q214 148 219 151Q226 153 236 154Q219 169 201 156']
+ mouths.push('M198 154Q211 141 234 150Q217 161 198 154','M198 151Q214 135 235 149Q216 164 198 151','M201 155Q215 136 233 153Q215 162 201 155')
  ctx.save()
  ctx.globalCompositeOperation='multiply'
  blush(ctx,192,134,14,9,pigments[m],.32)
@@ -126,9 +127,44 @@ function ornament(ctx,img,mask){
  }
  layer.putImageData(p,0,0);ctx.drawImage(layer.canvas,0,0,418,180)
 }
+// Horizontal ease in logical pixels at shoulder, bust, waist, hip and skirt.
+// Deform the finished layers together so jewellery, gloves and lace stay registered.
+const fittings=[
+ null,[-13,-14,-10,-15,-9],[16,10,3,-4,-1],[0,5,-4,20,10],[9,20,23,24,13]
+]
+function tailor(ctx,d,shape){
+ const fit=fittings[shape]
+ if(!fit)return
+ const [shoulder,bust,waist,hip,skirt]=fit
+ const empire=d!==2
+ const stops=[[192,0],[244,shoulder],[305,bust],[empire?355:408,waist],
+  [empire?495:529,hip*(empire?.82:1)],[660,skirt],[820,skirt*.65],[1030,0]]
+ const w=ctx.canvas.width,h=Math.min(ctx.canvas.height,2060)
+ const source=ctx.getImageData(0,0,w,h),dest=ctx.createImageData(w,h)
+ const src=source.data,out=dest.data
+ let seg=1
+ for(let row=0;row<h;row++){
+  const y=row/2
+  while(stops[seg][0]<y)seg++
+  const [a,u]=stops[seg-1],[b,v]=stops[seg]
+  const t=Math.max(0,(y-a)/(b-a)),ease=u+(v-u)*t*t*(3-2*t)
+  // Narrow empire seam, fitted lace bodice and wider bell sleeves.
+  const radius=(d===2?78:84)+Math.max(0,Math.min(1,(y-410)/150))*(d===2?22:14)
+  const center=219,outer=d===1?173:159
+  for(let col=0;col<w;col++){
+   const dx=col/2-center,x=Math.abs(dx)
+   const fall=Math.min(1,Math.max(0,(x-outer)/(dx<0?center-outer:418-center-outer-1)))
+   const shift=ease*Math.sign(dx)*Math.min(1,x/(radius+ease))*(1-fall)
+   const pos=Math.max(0,Math.min(w-1,col-2*shift))
+   const left=Math.floor(pos),fraction=pos-left,i=(row*w+left)*4,j=(row*w+col)*4
+   for(let c=0;c<4;c++)out[j+c]=fraction?src[i+c]*(1-fraction)+src[i+c+4]*fraction:src[i+c]
+  }
+ }
+ ctx.putImageData(dest,0,0)
+}
 async function compose(o,p,preview=false){
  const [f,t,h,m]=p,[d,coif,neck,hand]=o
- const [dress,face,hair,jewel,other,crown]=await Promise.all(['dress'+d,'model'+f,h?'model'+(h+2):null,neck?'look-'+d+2+neck:null,hand?'look-'+d+3+hand:null,coif?'look-'+d+1+coif:null].map(v=>v?loadPiece(v):null))
+ const [dress,face,hair,jewel,other,crown]=await Promise.all(['dress'+d,(f>=3?'face':'model')+f,h?'model'+(h+2):null,neck?'look-'+d+2+neck:null,hand?'look-'+d+3+hand:null,coif?'look-'+d+1+coif:null].map(v=>v?loadPiece(v):null))
  let ctx=surface(418,preview?310:1254)
  ctx.drawImage(dress,0,0)
  if(jewel)ctx.drawImage(jewel,0,0)
@@ -142,6 +178,7 @@ async function compose(o,p,preview=false){
  if(p.length>5)signatureDetails(ctx,p)
  if(crown){ctx.save();ctx.translate(0,[0,0,10,26,0,20][h]);ornament(ctx,crown,false);ctx.restore()}
  if(hand===2)ornament(ctx,other,true)
+ tailor(ctx,d,p[7])
  return ctx.canvas
 }
 async function renderLook(canvas,o,p){
