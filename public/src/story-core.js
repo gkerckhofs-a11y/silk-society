@@ -1,0 +1,53 @@
+const storyCore=(()=>{
+ function check(book){
+  const scenes=book.scenes
+  const visit=new Set(),stack=new Set()
+  const fail=msg=>{throw Error(msg)}
+  if(!/^[a-z][a-z0-9-]{1,39}$/.test(book.id)||!book.title||!Number.isInteger(book.reward)||book.reward<0||book.reward>3)fail('Identité du livre ou récompense incorrecte')
+  function walk(id){
+   if(stack.has(id))fail('Boucle vers '+id)
+   if(visit.has(id))return
+   if(!Object.hasOwn(scenes,id))fail('Destination absente · '+id)
+   const n=scenes[id]
+   if(!n.title||!n.text)fail('Texte manquant · '+id)
+   visit.add(id);stack.add(id)
+   if(!n.end){
+    if(!n.choices?.some(c=>!c.need&&!c.wear))fail('Prévoir un choix sans objet · '+id)
+    for(const c of n.choices){
+     if(!c.label)fail('Choix sans libellé · '+id)
+     if(c.skill!=null){
+      if(![0,1,2,3].includes(c.skill)||![1,2,3,4,5].includes(c.difficulty))fail('Jet incorrect · '+id)
+      walk(c.fail)
+     }
+     walk(c.to)
+    }
+   }
+   stack.delete(id)
+  }
+  walk(book.start)
+  for(const id of Object.keys(scenes))if(!visit.has(id))fail('Scène inaccessible · '+id)
+  return visit.size
+ }
+ const start=b=>({id:b.start,items:[],trail:[]})
+ const allowed=(c,p,outfit)=>(!c.need||p.items.includes(c.need))&&(!c.wear||outfit[c.wear[0]]===c.wear[1])
+ function choose(b,p,i,outfit,chance,draw){
+  if(p.roll)throw Error('Tirage en attente')
+  const c=b.scenes[p.id].choices[i]
+  if(!allowed(c,p,outfit))throw Error('Condition manquante')
+  if(c.skill!=null)p.roll={i,r:draw(),p:chance(c.skill,c.difficulty)}
+  else advance(b,p,i,true)
+ }
+ function advance(b,p,i,ok){
+  const c=b.scenes[p.id].choices[i]
+  p.trail.push({id:p.id,i,ok})
+  if(ok&&c.give&&!p.items.includes(c.give))p.items.push(c.give)
+  p.id=ok?c.to:c.fail
+  delete p.roll
+ }
+ function settleRoll(b,p){
+  const {i,r,p:threshold}=p.roll
+  advance(b,p,i,r<=threshold)
+ }
+ return {check,start,allowed,choose,settleRoll}
+})()
+if(typeof module!=='undefined')module.exports=storyCore

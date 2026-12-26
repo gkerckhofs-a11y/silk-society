@@ -1,4 +1,4 @@
-const gameFiles = ['src/storage.js', 'src/society.js', 'rpg.js', 'hair.js', 'portrait.js', 'dressing.js', 'tarot.js', 'stories/blackwood.js', 'src/engine.js', 'src/reader.js']
+const gameFiles = ['src/storage.js', 'src/society.js', 'rpg.js', 'hair.js', 'portrait.js', 'dressing.js', 'tarot.js', 'stories/blackwood.js', 'src/engine.js', 'src/story-core.js', 'src/books.js', 'src/salon.js', 'src/reader.js']
 const gate=document.getElementById('gate')
 const syncButton=document.getElementById('status')
 const localTest=['localhost','127.0.0.1'].includes(location.hostname)
