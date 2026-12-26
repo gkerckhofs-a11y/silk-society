@@ -199,6 +199,11 @@ async function renderLook(canvas,o,p){
 let version=0
 async function avatar(){
  let id=++version
+ if(typeof vActive==='function'&&vActive()){
+  const icon=$('.avatar')
+  if(icon){icon.style.objectPosition='top';icon.style.objectFit='cover';icon.src='victoria-art/d'+vState.gown+'.webp'}
+  return
+ }
  const src=await compose([...worn],personal,true)
  const thumb=surface(90,90)
  thumb.drawImage(src,201,4,450,450,0,0,90,90)

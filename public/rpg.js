@@ -6,7 +6,8 @@ gear[1].push([1,1],[0,2])
 gear[2].push([0,1],[2,2])
 gear[3].push([3,1],[2,1])
 const bonusLabel=(g,i)=>gear[g][i]?('+'+gear[g][i][1]+' '+traits[gear[g][i][0]]):'Aucun bonus'
-const buff=(o,k)=>o.reduce((sum,id,g)=>sum+(gear[g][id]?.[0]===k?gear[g][id][1]:0),0)
+const storyOutfit=()=>save.victoria?.active?[save.victoria.gown===3?2:0,0,0,0]:worn
+const buff=(o,k)=>save.victoria?.active?vBuff(k):o.reduce((sum,id,g)=>sum+(gear[g][id]?.[0]===k?gear[g][id][1]:0),0)
 const historyStats=save.lessons||([0,1,2].includes(save.choice)?{6:[2,1,3][save.choice]}:{})
 const gained=k=>Object.values(save.bookSkills||{}).filter(x=>x===k).length+Number(save.nightSkill===k)+Number(save.tarotTrait===k)+Object.values(historyStats).filter(x=>x===k).length
 const level=()=>17+Math.floor((Object.keys(save.bookSkills||{}).length+Object.keys(historyStats).length+Number(save.tarotTrait!=null)+Number(save.nightSkill!=null))/3)

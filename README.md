@@ -1,4 +1,4 @@
-# Silk Society · 0.7.0
+# Silk Society · 0.8.0
 
 Jeu narratif mobile. Un personnage permanent par compte, un boudoir et des aventures à choix.
 
@@ -91,3 +91,9 @@ Déployer firestore.rules avant le client. Sur le projet demo-silk-society, lanc
 - bal.html est la démonstration isolée. Depuis la bibliothèque, le bal enregistre la partie et les cœurs. Chaque invité rapporte une seule fois 60 perles et 15 de réputation. Le carnet réunit les conquêtes, fins et favoris privés.
 - npm test vérifie les règles du bal et les aventures. npm run test:boutique utilise Playwright Python avec Chromium sur un serveur local temporaire. Les tests de comptes exigent les émulateurs Firebase.
 - Les soldes sont calculés côté client pour le prototype. Aucun paiement réel. Une économie commerciale nécessitera une validation serveur.
+
+## 0.8 · Lady Victoria
+
+Dans le Boudoir ou l’Emporium d’un compte Lady, ouvrir la collection illustrée. Le choix reste réversible et ne change ni l’identité ni les achats classiques. Les bonus de la robe et des quatre objets remplacent l’équipement classique. La Lune accorde une relance après un échec, indépendamment des faveurs, une fois par partie du roman, de la nouvelle ou de la scène de tarot.
+
+Pour un essai sans compte, ouvrir victoria.html. Les 1 800 perles et les quatre objets de départ sont propres à cette démonstration. La session de l’onglet est indépendante du jeu connecté. Le bouton Réinitialiser efface uniquement cette démonstration.

@@ -39,14 +39,14 @@ function tarotStart(){
 }
 function paintTarot(){
  const r=trialRoll
- main.innerHTML='<div class="tarTop">'+btn('‹ &nbsp; Bibliothèque','go(0)','')+'<small>Les Nuits de Blackwood</small>'+btn('✦ &nbsp; Les cartes','guide()','')+'</div><div class="spreadTar"><aside class="setting"><div class="desk"><div><small>Blackwood &nbsp; · &nbsp; 23 h 47</small><h2>Le bureau du duc</h2></div></div><div class="folio"><div class="tag">Le tarot du destin</div><div class="arcRow">'+arcana.map((n,j)=>btn(cardImg(j)+'<span>'+n+'</span>','guide('+j+')','')).join('')+'</div></div></aside><article class="story" aria-live="polite">'+(sceneEnd?epilogue():r?drawView(r):opening())+'</article></div>'
+ main.innerHTML='<div class="tarTop">'+(vDemo?btn('‹ Boudoir','go(1)',''):btn('‹ &nbsp; Bibliothèque','go(0)',''))+'<small>Les Nuits de Blackwood</small>'+btn('✦ &nbsp; Les cartes','guide()','')+'</div><div class="spreadTar"><aside class="setting"><div class="desk"><div><small>Blackwood &nbsp; · &nbsp; 23 h 47</small><h2>Le bureau du duc</h2></div></div><div class="folio"><div class="tag">Le tarot du destin</div><div class="arcRow">'+arcana.map((n,j)=>btn(cardImg(j)+'<span>'+n+'</span>','guide('+j+')','')).join('')+'</div></div></aside><article class="story" aria-live="polite">'+(sceneEnd?epilogue():r?drawView(r):opening())+'</article></div>'
  scrollTo(0,0)
 }
 function opening(){
  return '<div class="tag">Chapitre I &nbsp; · &nbsp; Extrait jouable</div><h1>La lettre volée</h1><p>Le papier sent la violette. Vous avez à peine lu les premiers mots, <i>« Mon cher Ned »</i>, que la serrure tourne derrière vous.</p><p>— Lady ' + (save.name||'Victoria') + '. Dois-je comprendre que vous cherchez ma réponse ou que vous comptez l’écrire à ma place ?</p><div class="tarTop"><strong>Que faites-vous ?</strong>'+btn(save.base?'Ma fiche RPG':'Répartir mes 8 points','openSheet(-2)','')+'</div>'+
  actions.map(([k,d,label],i)=>btn('<span>'+label+'<small>'+traits[k]+' '+total(k)+' &nbsp; · &nbsp; Difficulté '+d+'</small></span><b>'+actionOdds(i)+' %</b>','prepare('+i+')','risk')).join('')+
  btn('Avouer votre curiosité <b>Sans jet</b>','freeAct(0)','risk')+
- '<button class="risk" '+(worn[2]===1?'':'disabled')+' onclick="freeAct(1)">Ouvrir la doublure du pli <b>'+(worn[2]===1?'Broche de saphir':'Broche requise')+'</b></button><div class="tarTop">'+btn('Changer ma tenue','dressForTarot()','')+btn('Roman complet ›','read()','')+'</div>'
+ '<button class="risk" '+(storyOutfit()[2]===1?'':'disabled')+' onclick="freeAct(1)">Ouvrir la doublure du pli <b>'+(storyOutfit()[2]===1?'Broche de saphir':'Broche requise')+'</b></button><div class="tarTop">'+btn('Changer ma tenue','dressForTarot()','')+btn('Roman complet ›','read()','')+'</div>'
 }
 function prepare(i){
  const [k,d,label]=actions[i]
@@ -59,13 +59,17 @@ function drawView(t){
  const visual=r?'<div class="flip">'+cardImg(j)+'</div>':'<button class="back" aria-label="Retourner la carte" onclick="reveal()"><span>✧</span><strong>SS</strong><span>✧</span></button>'
  return '<div class="draw"><div class="tag">'+traits[k]+' &nbsp; · &nbsp; '+p+' % de réussite</div><h2>'+badge+'</h2>'+visual+
  (r?'<strong class="verdict">'+outcomes[j]+' &nbsp; · &nbsp; Jet '+r+' / 100</strong><p>'+actions[i][4][j]+'</p>'+btn('Poursuivre le récit','finishRoll()','cta')+
- (j>=2&&favor?btn('Utiliser ma faveur · Relancer une fois','retryRoll()','link'):'')+
+ (j>=2&&vMoon(t)?btn('Relancer · Lune de Blackwood','vRetryTarot()','link'):'')+(j>=2&&favor?btn('Utiliser ma faveur · Relancer une fois','retryRoll()','link'):'')+
  '<div class="hint">'+(favor?'':'Faveur utilisée · ')+traits[k]+' '+score+' · Difficulté '+d+'</div>':
  '<h3>'+label+'</h3><p class="whisper">'+actions[i][3]+'</p><div class="math">'+(save.base?.[k]||0)+' (création) + '+gained(k)+' (récits) + '+buff(worn,k)+' (tenue)<br>'+traits[k]+' '+score+' · Difficulté '+d+' · Réussite de 1 à '+p+'</div>'+btn('Retourner la carte','reveal()','cta')+btn('Choisir une autre approche','trialRoll=null;paintTarot()','link'))+'</div>'
 }
 function reveal(){
  if(!trialRoll||trialRoll.r)return
  trialRoll.r=1+Math.floor(Math.random()*100);paintTarot()
+}
+function vRetryTarot(){
+ if(!trialRoll?.r||trialRoll.r<=trialRoll.p||!vMoon(trialRoll))return
+ trialRoll.moonUsed=true;trialRoll.r=0;reveal()
 }
 function retryRoll(){if(!favor||!trialRoll?.r||trialRoll.r<=trialRoll.p)return;favor=false;trialRoll.r=0;reveal()}
 function finishRoll(){
@@ -80,7 +84,7 @@ function finishRoll(){
  ][j])
 }
 function freeAct(i){
- if(i&&worn[2]!==1)return
+ if(i&&storyOutfit()[2]!==1)return
  conclude(i?1:2,i?'La pointe du saphir':'Une franchise désarmante',i?'Avec la pointe de votre broche, vous dégagez un fil de soie. Une miniature tombe de la doublure. Edward la retourne. « Cette femme est morte il y a six mois. Qui a peint ce portrait hier ? »':'« Je voulais savoir qui vous appelle Ned. » Le duc éclate de rire. « Ma tante. Mais elle déteste la violette. » Il vous invite à examiner la lettre avec lui.')
 }
 function conclude(k,title,body){
