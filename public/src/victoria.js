@@ -45,7 +45,7 @@ function vStoryButton(){
  const title=gentleman?'La septième loge':'Lot n° 17'
  const prior=save.books?.[vStory]
  const subtitle=prior&&!prior.edition?'Reprise · édition courte':prior?'Reprendre':'Lire le récit'
- return btn('<small>'+subtitle+' · 5 fins</small><span>'+title+' ›</span>','openVolume(vStory)','vStory')
+ return btn('<small>'+subtitle+' · Offert · 5 fins</small><span>'+title+' ›</span>','openVolume(vStory)','vStory')+serialCard()
 }
 let vPreview=0
 function victoriaNav(n){

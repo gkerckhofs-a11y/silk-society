@@ -58,3 +58,6 @@
 .loveBar,.reaction,.loveEnd,.memoryRow{background:#3a1e32;color:#f6d5bd;border:1px solid #ae846250;border-radius:14px;padding:12px 15px;margin:10px 0}
 .loveBar{font:15px/1.5 Georgia,serif;text-align:center}.story .reaction{font-style:italic}.loveEnd strong{font:23px Georgia,serif}
 .memoryRow{display:block;width:100%;text-align:left;line-height:1.55}.memo summary,.draw summary{cursor:pointer;color:#efc489;padding:12px 0}.memo p{line-height:1.55}.memo h3{margin-top:22px}
+.serial{border-radius:18px;background:linear-gradient(125deg,#432332,#211522);border:1px solid #aa775b77;padding:15px;margin:14px 0;color:#ffefdd;text-align:left}
+.serial h3{font:26px/1.1 Georgia,serif;margin:8px 0}.serial small{display:block;color:#deb587;line-height:1.55;margin-top:8px}
+.serial p,.story .serial p{font:17px/1.45 Georgia,serif;margin:9px 0}.serial .setting{position:static;float:right;width:30%;margin:0 0 8px 10px;border-radius:10px}.serial .cta{clear:both;width:100%}

@@ -14,7 +14,7 @@ def js(m):
     assert '</script' not in text
     return '<script>'+text+'</script>'
 assets={str(f.relative_to(root)):asset(str(f.relative_to(root))) for pattern in ('*-art/*.webp','arc?.webp','scenes/*.webp') for f in root.glob(pattern)}
-books={id:json.loads((root/'stories'/(id+'.json')).read_text()) for id in ['lot','loge']}
+books={id:json.loads((root/'stories'/(id+'.json')).read_text()) for id in ['lot','loge','maree','cygne']}
 page=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,page)
 page=page.replace('<script src="src/study-start.js">','<script>window.testArt='+json.dumps(assets)+';window.testStories='+json.dumps(books).replace('<','\\u003c')+'</script><script src="src/study-start.js">')
 page=re.sub(r'<script src="([^"]+)"></script>',js,page)

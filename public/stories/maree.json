@@ -1,0 +1,478 @@
+{
+  "id": "maree",
+  "title": "La marée des disparus",
+  "parent": "loge",
+  "love": "Iris",
+  "goal": "Retrouvez les disparus avant que le navire ne largue les amarres. Iris vous laissera-t-elle une place dans sa vie à Dublin ?",
+  "reward": 0,
+  "start": "a",
+  "edition": 3,
+  "scenes": {
+    "a": {
+      "art": 64,
+      "title": "Une place à la mer",
+      "act": "I",
+      "text": "Le garçon qui vient de vous vendre votre billet se noie sous vos yeux.\nIl avait une tache de rousseur sur la paupière gauche. Vous en êtes certain parce qu’il vous a fait un clin d’œil en vous rendant la monnaie. À présent il se débat dans l’eau noire entre le quai de Dublin et la coque de la Sirène. Quelqu’un vous retient quand vous enjambez le parapet.\n« Attendez le second couplet, monsieur. »\nSur le pont, une centaine de spectateurs applaudissent. Un rideau tombe devant la lune. Quand il se relève, le garçon a disparu. À sa place flotte un bouquet de violettes.\nVous vous retournez. L’homme qui vous a retenu porte les galons de capitaine et un parfum de femme, lourd et sucré.\n« Une idée de votre amie Iris. Chaque soir, on perd un marin. Chaque matin, le port nous le rend. »\nIl vous offre son bras pour franchir la passerelle. À mi-chemin, un bruit de griffes monte sous vos pieds. Trois petits coups. Une pause. Trois autres.\nVous connaissez ce bruit. Hugh et vous le faisiez, enfants, quand votre père vous enfermait à la cave.",
+      "choices": [
+        {
+          "to": "b",
+          "label": "M’agenouiller et répondre à Hugh par le même signal",
+          "give": "Le signal des frères",
+          "beat": "Deux coups très secs vous répondent. Dans votre enfance, cela voulait dire « moins fort »."
+        },
+        {
+          "to": "b",
+          "label": "Me pencher sous la passerelle sans être vu",
+          "skill": 1,
+          "difficulty": 4,
+          "fail": "b",
+          "winText": "Une main tire un panneau coulissant dans la coque.",
+          "miss": "Le capitaine vous rattrape par le col. « Vous aussi, vous voulez jouer ? »",
+          "give": "La trappe au ras de l’eau"
+        }
+      ]
+    },
+    "b": {
+      "art": 65,
+      "title": "Le gant salé",
+      "act": "I",
+      "text": "Un ouvreur vous conduit à la chaise réservée au critique du Dublin Evening Post. Sur le siège, un gant de cuir noir durci par le sel. La doublure renferme encore une dragée, devenue molle et grise. Hugh en cachait toujours une là pour vous.\nSur votre programme, au lieu de la distribution, quelqu’un a écrit au crayon le nom de sept hommes. Le septième est celui de votre frère. Le sixième, Finn Doyle, est suivi d’un petit dessin en forme d’œil.\n« Il cherche son fils depuis lundi », vous souffle l’ouvreuse en désignant le violoniste de l’orchestre. « Si vous lui donnez de l’espoir, tâchez que ce soit pour une bonne raison. »\nSur la proue, un marin dévisse la bouche de la sirène en bois pour y glisser un papier plié. Il attend que les musiciens attaquent la gigue pour revisser les lèvres peintes.\nAu programme, Iris entre à la fin de la danse. D’ici là, vous aurez tout juste le temps de faire une visite.",
+      "fact": "Hugh figure sur une liste avec six marins, dont Finn Doyle.",
+      "choices": [
+        {
+          "to": "c",
+          "label": "Porter au violoniste la liste des sept noms"
+        },
+        {
+          "to": "d",
+          "label": "Me glisser à la proue et faire parler la sirène"
+        }
+      ]
+    },
+    "c": {
+      "art": 66,
+      "title": "Une corde en moins",
+      "act": "I",
+      "text": "Le vieux Doyle vous entraîne derrière le comptoir de la buvette. Il manque à sa main gauche le bout d’un doigt. Pour jouer la gigue, il accorde son instrument autrement et se passe d’une corde. Finn, quand il était petit, croyait que tous les autres violonistes trichaient.\n« Un grain de beauté, là ? » demande-t-il en touchant sa paupière.\nVous lui dites que vous avez vu son fils ce soir. Il s’assied sur un fût de bière. La première chose qu’il fait est de sortir de sa poche un biscuit enveloppé de papier et de le casser en deux. Il range la plus grosse moitié.\n« Il me répétait qu’il avait trouvé une place pour nous deux en Amérique. Puis on m’a rapporté ses bottes. Personne ne traverse l’océan pieds nus, monsieur. »\nIl vous laisse regarder l’étiquette cousue dans la languette. Un numéro de couchette, surmonté d’une petite violette. Et le cachet du bureau de recrutement de la marine.\nSoudain le son de son violon monte du pont. Le vieil homme pâlit. Son instrument est posé entre vous.",
+      "choices": [
+        {
+          "to": "e",
+          "label": "Emporter la botte pour la montrer à Iris",
+          "give": "La botte numérotée",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Doyle vous confie aussi la moitié du biscuit."
+        },
+        {
+          "to": "e",
+          "label": "Lui demander de jouer trois notes que Finn reconnaîtra",
+          "give": "Le rappel de Doyle",
+          "beat": "Il choisit les premières mesures d’une berceuse. Une voix répond sous le plancher."
+        }
+      ]
+    },
+    "d": {
+      "art": 67,
+      "title": "La langue de bois",
+      "act": "I",
+      "text": "Deux clous maintiennent les lèvres de la figure de proue. Quand vous ôtez le second, la mâchoire vous tombe dans les bras et une voix de femme vous demande très distinctement de ne pas marcher sur sa robe.\nVous manquez de lâcher dix livres de chêne massif sur le crâne d’un douanier.\nLa voix, vous la reconnaîtriez entre mille. Iris répète une scène de jalousie. Vous plaquez votre oreille contre la bouche peinte. Une autre voix, plus basse, couvre la sienne.\n« Sept couchettes. Le recruteur paiera à la sortie du port. Pas un sou pour les morts. »\nVous tirez de la cavité le bout de papier déposé par le marin. Sept traits et une adresse. Au verso, le dessin d’une fleur à cinq pétales. Un mince tuyau de cuivre court dans le cou de la sirène.\nDes pas s’arrêtent derrière vous. L’ombre d’un tricorne grandit sur le beau visage rouge. Vous avez juste le temps de remettre la mâchoire en place.",
+      "choices": [
+        {
+          "to": "e",
+          "label": "Garder le bordereau et saluer le douanier",
+          "give": "Le bordereau des sept couchettes",
+          "beat": "Vous lui expliquez que vous avez toujours voulu embrasser une sirène. Il vous conseille de choisir une espèce moins échardeuse."
+        },
+        {
+          "to": "e",
+          "label": "Laisser le papier et suivre le tuyau dans les coulisses",
+          "give": "Le trajet du cuivre"
+        }
+      ]
+    },
+    "e": {
+      "art": 68,
+      "title": "L’habilleuse a congé",
+      "act": "I",
+      "text": "Iris a coincé une extrémité de son lacet dans la poignée de la porte. Quand vous entrez, vous défaites en un instant le travail de dix bonnes minutes.\n« Ah. Vous voilà fidèle à vous-même. »\nLe miroir est trop bas. Elle doit se pencher pour vous regarder tandis que vous renouez le dos de sa robe. Vous avez souvent pensé à cet instant pendant la traversée. Dans aucune de vos rêveries vous n’aviez les mains aussi froides.\nElle aperçoit le gant. Son sourire se retire.\n« Hugh devait être ici à six heures. Il a découvert que les noyés de notre pièce ne venaient jamais chercher leur salaire. Le capitaine Vane assure qu’ils embarquent aussitôt sur d’autres navires. Hier Hugh s’est fait engager sous un faux nom. »\nElle prend votre main, toujours posée entre ses omoplates.\n« J’ai fait venir la douane. Elle n’interviendra que sur plainte d’un homme retenu contre son gré. Et j’ai une question à vous poser avant que vous me demandiez de quitter ce bateau. En venant à Dublin, qu’espériez-vous trouver dans cette loge ? »",
+      "fact": "Hugh s’est engagé pour remonter la piste des figurants disparus. Il faut un témoignage pour faire agir la douane.",
+      "choices": [
+        {
+          "to": "f",
+          "label": "« Une femme qui me demanderait de rester après la représentation. »",
+          "affinity": [
+            0,
+            2
+          ],
+          "beat": "« Restez. » Le lacet vous échappe une seconde fois."
+        },
+        {
+          "to": "f",
+          "label": "« Une alliée. Dites-moi comment vous comptiez les faire sortir. »",
+          "affinity": [
+            2,
+            0
+          ],
+          "beat": "Elle vous remet la clef du bureau de Vane. « J’avais prévu de vous la voler dans sa poche. Vous m’épargnez un joli scandale. »"
+        },
+        {
+          "to": "f",
+          "label": "« Vous. Et j’ai bien peur de ne pas savoir ce que vous espérez, vous. »",
+          "affinity": [
+            1,
+            1
+          ],
+          "beat": "« Que vous finissiez ce nœud. Après, je serai en mesure de réfléchir. »"
+        }
+      ]
+    },
+    "f": {
+      "art": 69,
+      "title": "Le livre des avances",
+      "act": "II",
+      "text": "Iris soulève le panneau de toile qui sépare sa loge du bureau du capitaine. Un courant d’air fait remuer les pages du registre ouvert sur le pupitre. Il en tombe une violette sèche.\nDeux colonnes. À gauche, une avance de solde versée à chacun des sept hommes. À droite, exactement la même somme débitée pour frais de costume, de nourriture et de traversée. Tous ont signé d’une croix. Vous vous attardez sur celle de Hugh. Votre frère calligraphie jusqu’à ses listes de blanchisserie.\nUn feuillet dépasse de la reliure. Il porte l’en-tête d’un hospice de Dublin et une ordonnance pour sept doses de laudanum. Au bas de la feuille, une signature que vous avez copiée cent fois sur vos mauvais bulletins scolaires.\nVotre père.\nUne clef tourne dans la serrure. De l’autre côté du panneau, Iris vous fait signe. Vous avez les doigts tachés de l’encre encore fraîche des croix. Si vous refermez le livre maintenant, elles baveront toutes.",
+      "fact": "Sept engagements suspects et une ordonnance de laudanum portant la signature de votre père.",
+      "choices": [
+        {
+          "to": "g",
+          "label": "Détacher la feuille des soldes sans abîmer la couture",
+          "skill": 1,
+          "difficulty": 4,
+          "fail": "g",
+          "winText": "La page se détache sans bruit. Les sept fausses croix sont intactes.",
+          "miss": "Le fil casse. Vous laissez la page et vous vous faufilez derrière la toile.",
+          "give": "Le rôle des faux engagements"
+        },
+        {
+          "to": "g",
+          "label": "Prendre l’ordonnance et laisser le registre ouvert",
+          "give": "L’ordonnance aux sept doses"
+        },
+        {
+          "to": "g",
+          "label": "Presser mon mouchoir contre les croix encore humides",
+          "need": "La trappe au ras de l’eau",
+          "give": "Les sept empreintes",
+          "beat": "Vous cachez le linge dans la trappe repérée en arrivant."
+        }
+      ]
+    },
+    "g": {
+      "art": 70,
+      "title": "La valse du roulis",
+      "act": "II",
+      "text": "« Tournez. »\nIris vous pousse sur le pont au milieu des danseurs. Vous manquez une mesure, rattrapez la suivante. Elle vous explique en souriant que Vane vous regarde depuis la porte du bureau et que vous avez tout intérêt à paraître éperdument amoureux.\n« Je devrais y parvenir avec un peu de pratique. »\nLe bateau s’incline sous le poids des couples. Iris glisse contre vous. Sa bouche s’ouvre sur un petit rire qui vous fait perdre à nouveau la mesure. Elle essuie avec son pouce une tache d’encre au coin de vos lèvres. Puis son pouce revient au même endroit, avec une lenteur dont vous cherchez en vain l’utilité.\n« Il a cessé de nous regarder depuis combien de temps ? »\n« Un tour et demi. »\nAu-delà de son épaule, vous voyez un jeune marin roux sortir d’un panneau de cale. Il arrache le ruban violet de sa boutonnière et tente d’escalader le bastingage. Il n’a pas vu le canot des douaniers, juste au-dessous.",
+      "choices": [
+        {
+          "to": "h",
+          "label": "L’avertir à mi-voix et laisser Iris conduire la manœuvre",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Vous suivez le pas d’Iris. Ensemble vous dérobez le garçon aux regards."
+        },
+        {
+          "to": "h",
+          "label": "Voler un dernier tour à la valse pour le cacher sous la cape d’Iris",
+          "affinity": [
+            0,
+            1
+          ],
+          "beat": "« Si nous survivons à cette soirée, promettez-moi des cours de danse. »"
+        },
+        {
+          "to": "h",
+          "label": "Défaire discrètement le nœud du canot pour préparer une fuite",
+          "skill": 0,
+          "difficulty": 4,
+          "fail": "h",
+          "winText": "La corde coulisse. Le canot dérive vers la poupe.",
+          "miss": "Le nœud trempé résiste. Le marin vous attrape par la manche.",
+          "give": "Le canot libre"
+        }
+      ]
+    },
+    "h": {
+      "art": 71,
+      "title": "Celui qui sait nager",
+      "act": "II",
+      "text": "« Si vous cherchez Finn, il est en dessous. C’est moi qui aurais dû plonger ce soir. »\nLe garçon roux s’appelle Ned. Il a vingt-deux ans, une femme à Cork et un sérieux problème avec les profondeurs supérieures à celles d’une bassine. Finn a pris sa place. En échange, Ned devait jeter par-dessus bord la cruche de cordial qu’on offre aux figurants après le plongeon.\n« Je l’ai vidée dans le seau du chien. Il dort encore. »\nSix hommes manquent à l’appel. Cinq sont dans une ancienne soute à poudre. Le sixième est de garde au-dessus d’eux. Ned est le septième. Il a gardé la clef du cadenas mais il refuse de retourner là-dessous. Derrière la cloison, explique-t-il, il a entendu sa propre voix promettre de s’engager pour trois ans.\nIris lui demande de répéter les mots exacts de son engagement.\n« Je le veux de bon cœur et sans contrainte. »\nElle ferme les yeux. C’est la réplique que chacun doit prononcer pendant l’audition, face à la bouche de la sirène.",
+      "fact": "Le cordial endort les figurants. Vane détourne les auditions pour obtenir de faux consentements.",
+      "choices": [
+        {
+          "to": "i",
+          "label": "Demander à Ned de témoigner en lui promettant de rester près de lui",
+          "give": "La plainte de Ned",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Ned écrit son nom sur la doublure du gant et y ajoute son adresse à Cork."
+        },
+        {
+          "to": "i",
+          "label": "Le mettre à l’abri dans la loge et emprunter sa clef",
+          "give": "La clef de Ned",
+          "beat": "Il vous apprend à soulever l’anse du cadenas pour éviter qu’elle ne grince."
+        }
+      ]
+    },
+    "i": {
+      "art": 72,
+      "title": "Une voix à vendre",
+      "act": "II",
+      "text": "Sous le pont, on entend les souliers des danseurs comme une grosse pluie d’été. Vous avancez à quatre pattes le long d’une conduite de cuivre jusqu’à un réduit tendu de feutre. Un homme y tourne le dos à l’entrée. Il tient un entonnoir contre sa bouche.\n« Je le veux de bon cœur et sans contrainte. »\nC’est votre voix cette fois. Jusqu’à cette pointe d’accent que vous prenez lorsque vous cherchez à déplaire à votre père.\nL’homme se retourne. Hugh.\nIl vous fait signe de vous taire et désigne, au bout du tuyau, le bureau où le douanier recueille les engagements sans voir les visages. Le reste tient en quelques mots griffonnés sur sa manche. Vane l’a reconnu. Il menace de jeter Finn à la mer si Hugh, excellent imitateur depuis l’enfance, ne lui fournit pas les voix manquantes.\nSous le plancher du réduit, cinq hommes attendent. Hugh vous tend l’entonnoir.\n« À vous de choisir ce qu’ils entendront là-haut. »",
+      "fact": "Vane force Hugh à imiter les marins devant un conduit qui aboutit au bureau des engagements.",
+      "echoes": [
+        {
+          "requires": [
+            "Le trajet du cuivre"
+          ],
+          "text": "Vous tournez la seconde vanne. Toute la proue entendra aussi votre réponse."
+        },
+        {
+          "requires": [
+            "Le signal des frères"
+          ],
+          "text": "Hugh tapote deux fois votre manche. Cette fois, le geste veut dire merci."
+        }
+      ],
+      "choices": [
+        {
+          "to": "j",
+          "label": "Faire répéter à Ned sa plainte au douanier",
+          "need": "La plainte de Ned",
+          "give": "Le refus entendu",
+          "beat": "Vous appelez Ned. Le douanier lui demande de rester à bord jusqu’à sa déposition."
+        },
+        {
+          "to": "j",
+          "label": "Imiter Vane ordonnant de droguer les hommes",
+          "skill": 3,
+          "difficulty": 4,
+          "fail": "j",
+          "winText": "Un juron jaillit du pavillon. Le douanier veut inspecter la soute.",
+          "miss": "Votre voix déraille. Hugh vous arrache le pavillon et imite une quinte de toux.",
+          "give": "Le contre-ordre"
+        },
+        {
+          "to": "j",
+          "label": "Dire mon nom, mon titre et l’endroit où trouver les hommes",
+          "give": "La déclaration de Julian",
+          "beat": "Au bout du tuyau, un gratte-plume demande comment s’écrit votre nom. Hugh épelle avec délectation."
+        }
+      ]
+    },
+    "j": {
+      "art": 73,
+      "title": "À l’abri des voiles",
+      "act": "II",
+      "text": "Vous laissez Hugh auprès des prisonniers. Iris vous attend dans la voilerie où elle a caché une barre de fer pour forcer le cadenas. Une lanterne approche. Vous vous enfoncez entre deux plis de toile à voile. La même étoffe vous enveloppe des épaules aux genoux.\nVous sentez une épingle vous piquer le menton. Iris l’ôte, et les boucles qui échappent à son peigne vous frôlent la joue.\n« Il faudra que je rentre demain », dites-vous.\nElle ferme les yeux. « Voilà. C’est cette phrase que j’avais peur d’entendre. »\nVous lui expliquez l’ordonnance, la signature, le risque que votre père ait vendu d’autres hommes. Elle vous écoute avec cette attention terrible qu’elle réserve d’ordinaire aux partenaires qui ont oublié leur texte.\n« Julian, j’ai une chambre au-dessus d’une boulangerie. Une seule chaise, une fenêtre qui ferme mal et, à quatre heures du matin, une odeur de pain chaud à en devenir folle. Je voudrais bien que quelqu’un comprenne combien j’y suis heureuse. Pourriez-vous venir chez moi sans chercher à m’en sortir ? »",
+      "choices": [
+        {
+          "to": "k",
+          "label": "« Je viendrai avec une deuxième chaise. » Lui demander si je peux l’embrasser.",
+          "affinity": [
+            1,
+            1
+          ],
+          "beat": "« Demain, la chaise. » Elle vous prend par le col. Votre premier baiser a le goût du sel. Le second dure jusqu’à ce que la lanterne ait disparu."
+        },
+        {
+          "to": "k",
+          "label": "« Je saurai attendre votre invitation. » Lui rendre son épingle.",
+          "affinity": [
+            2,
+            0
+          ],
+          "beat": "Elle vous donne l’adresse et l’heure du premier pain."
+        },
+        {
+          "to": "k",
+          "label": "« Je vous désire. Mais je serais malheureux de vous promettre une vie ici. »",
+          "stop": true,
+          "beat": "« Alors gardons cette danse. » Elle lisse votre col et s’écarte."
+        }
+      ]
+    },
+    "k": {
+      "art": 74,
+      "title": "La cloche de brume",
+      "act": "III",
+      "text": "Un seul coup de cloche. Vous le sentez traverser le fer de la barre jusque dans les os de votre main. Le pont commence à vibrer. Les amarres tombent dans l’eau.\nVous et Iris descendez sous la scène. Hugh vous aide à soulever la grille. Les cinq hommes remontent un à un. Le dernier a la paupière tachée de roux. Il s’appuie sur votre épaule pour chercher ses chaussures, ne trouve que ses pieds nus et se met à rire sans pouvoir s’arrêter.\nDe l’eau vous arrive aux chevilles. La trappe par laquelle Finn est entré ce soir vient de s’ouvrir de nouveau. Au-delà du rectangle noir, une barque longe la coque. On y charge une caisse après l’autre. Chacune porte la même violette que les contrats.\n« Les originaux », dit Hugh. « Les vrais noms, les adresses des familles, les sommes qu’on leur a volées. Si cette barque s’en va, demain ils ouvrent boutique ailleurs. »\nSur le pont, une voix réclame le dernier salut.",
+      "echoes": [
+        {
+          "requires": [
+            "La clef de Ned"
+          ],
+          "text": "La clef a épargné de précieuses minutes. Hugh en profite pour mettre deux hommes à l’abri de la montée des eaux."
+        },
+        {
+          "requires": [
+            "La botte numérotée"
+          ],
+          "text": "Vous rendez sa botte à Finn. Le biscuit l’émeut bien davantage."
+        }
+      ],
+      "choices": [
+        {
+          "label": "Libérer le canot avec un nœud de marin · Spécialité",
+          "to": "l",
+          "path": 0,
+          "give": "La caisse aux adresses",
+          "beat": "Vous vous servez du canot pour intercepter la barque et remontez une caisse."
+        },
+        {
+          "label": "Convaincre Ned de témoigner devant la salle · Spécialité",
+          "to": "l",
+          "path": 1,
+          "give": "Le refus entendu",
+          "beat": "Ned se penche au-dessus de la grille et répète son refus à pleins poumons. Le douanier lève son chapeau."
+        },
+        {
+          "to": "l",
+          "label": "Rattraper la barque avec le canot",
+          "need": "Le canot libre",
+          "give": "La caisse aux adresses"
+        },
+        {
+          "to": "l",
+          "label": "Ouvrir la grille en grand et guider les hommes vers la scène",
+          "give": "Les sept témoins",
+          "affinity": [
+            1,
+            0
+          ]
+        },
+        {
+          "to": "l",
+          "label": "Sauter dans la barque et dérober une caisse",
+          "skill": 0,
+          "difficulty": 4,
+          "fail": "l",
+          "winText": "Vous remontez trempé, une caisse entre les bras.",
+          "miss": "La barque file. Finn vous repêche par la ceinture.",
+          "give": "La caisse aux adresses"
+        }
+      ]
+    },
+    "l": {
+      "art": 75,
+      "title": "Le prix du silence",
+      "act": "III",
+      "text": "Vane vous attend au pied de l’escalier. Son pistolet vise avec une remarquable précision le milieu de votre gilet. Il fait signe à Iris de remonter sans vous. Elle s’assied sur la marche.\n« Voilà qui complique les choses », soupire-t-il.\nIl vous lance une petite boîte. À l’intérieur repose un tampon de caoutchouc monté sur bois, taillé à l’image de la signature de votre père. Une petite erreur dans le J vous saute aux yeux. Vous la faisiez à douze ans.\nHugh baisse la tête. Vous comprenez enfin pourquoi il a choisi ce navire pour mener sa petite enquête. Il y a trois mois, pour payer ses dettes, il a vendu à Vane votre vieux cahier d’écolier.\n« Laissez-moi brûler le cahier que je garde dans ma cabine et je laisse descendre tout le monde au prochain quai. Sinon, votre frère répondra de chacun de ces faux. »\nLa crosse du pistolet tremble. Au-dessus de vous, les musiciens entament le final. Iris vous regarde et commence à battre la mesure du talon.",
+      "fact": "Le tampon de Vane reproduit une fausse signature tracée par Julian enfant. Hugh lui a vendu le modèle.",
+      "choices": [
+        {
+          "to": "m",
+          "label": "Confier à Iris le soin de donner le signal",
+          "give": "Le signal d’Iris",
+          "affinity": [
+            1,
+            1
+          ],
+          "beat": "Vous sentez son talon contre le vôtre. À la quatrième mesure elle frappe la vanne du porte-voix. Vane lève les yeux et Hugh lui arrache le pistolet."
+        },
+        {
+          "to": "m",
+          "label": "Offrir mon témoignage contre Hugh pour retenir Vane",
+          "give": "Le marché de Vane",
+          "beat": "Vane tend la main pour sceller le marché. Hugh lui fait lâcher son arme. Votre frère vous a entendu."
+        }
+      ]
+    },
+    "m": {
+      "art": 76,
+      "title": "Sept hommes au salut",
+      "act": "III",
+      "text": "Iris entre en scène par la trappe du souffleur. Elle a perdu une chaussure. Elle retire l’autre, la pose à l’avant du plateau et attend que les rires s’éteignent.\n« Mesdames et messieurs, je vous dois des excuses. Depuis sept soirs vous payez pour assister à un tour de magie. Je n’ai jamais appris à faire revenir les disparus. Ce soir nous allons essayer ensemble. »\nElle appelle Finn. Le violoniste s’arrête au milieu d’une note. Son fils monte sur scène et le vieil homme, pour une fois, ne sait plus quoi faire de ses mains.\nUn à un les autres apparaissent. Le douanier fend la foule. Il lui faut un responsable, des pièces à saisir et une déclaration signée avant que la Sirène ne franchisse la limite du port. Hugh vous tend la plume.\nDehors la barque des recruteurs gagne le large. Sur les maisons du quai, les premières fenêtres s’allument. Vous pouvez encore faire porter la nouvelle à terre avant que Vane et ses employeurs aient le temps de se mettre d’accord.",
+      "echoes": [
+        {
+          "requires": [
+            "Le rappel de Doyle"
+          ],
+          "text": "Le père et le fils achèvent ensemble la berceuse."
+        },
+        {
+          "requires": [
+            "Le bordereau des sept couchettes"
+          ],
+          "text": "Le douanier reconnaît l’adresse du recruteur et dépêche deux agents à terre."
+        },
+        {
+          "requires": [
+            "Le marché de Vane"
+          ],
+          "text": "« Ce que vous avez dit en bas, Julian, le pensiez-vous ? » Hugh ne vous laisse pas le temps de répondre."
+        }
+      ],
+      "choices": [
+        {
+          "to": "o",
+          "label": "Produire les fausses croix et témoigner avec Hugh",
+          "need": "Le rôle des faux engagements"
+        },
+        {
+          "to": "o",
+          "label": "Faire saisir les adresses pour retrouver les familles",
+          "need": "La caisse aux adresses"
+        },
+        {
+          "to": "o",
+          "label": "Invoquer le refus de Ned entendu par le douanier",
+          "need": "Le refus entendu"
+        },
+        {
+          "to": "n",
+          "label": "Faire débarquer les sept hommes sous ma responsabilité"
+        },
+        {
+          "to": "p",
+          "label": "Livrer le tampon, taire le nom de Hugh et suivre la barque"
+        }
+      ]
+    },
+    "n": {
+      "art": 77,
+      "title": "Sept petits déjeuners",
+      "act": "III",
+      "text": "Vous engagez votre fortune en garantie. Le douanier signe, puis vous demande très poliment si vous possédez réellement une fortune. Vous l’invitez à venir en discuter avec votre père.\nÀ six heures, les sept hommes déjeunent dans la première taverne ouverte du port. Vous devez emprunter de quoi régler la note. Vane a profité de la cohue pour disparaître.\nQuand vous videz votre poche, vous trouvez deux dragées. Hugh a dû les y glisser pendant les embrassades.",
+      "end": true,
+      "together": "Iris vous entraîne au-dessus de la boulangerie. Vous découvrez qu’à deux on tient fort bien sur une seule chaise. Au premier coup de pelle du boulanger, elle vous embrasse pour vous empêcher de rire.",
+      "apart": "Iris lève sa tasse à votre santé depuis l’autre bout de la table. Quand vous cherchez votre manteau, elle est déjà partie répéter."
+    },
+    "o": {
+      "art": 78,
+      "title": "Le témoin à charge",
+      "act": "III",
+      "text": "Le juge tient audience à neuf heures. Vane tente de récuser Hugh. Le douanier demande au capitaine de bien vouloir répéter, de sa propre voix cette fois, ce qu’il vient de dire. La salle s’écroule de rire.\nL’enquête s’étend à trois ports. Hugh reconnaît la vente du cahier et accepte de témoigner à Londres. À la sortie, il reprend votre bras d’un geste un peu raide. Il vous demande de lui apprendre à imiter le juge.",
+      "end": true,
+      "together": "Sous la pluie, Iris prend votre visage dans ses mains. « Combien de temps avant Londres ? » Vous lui dites huit jours. Elle referme votre col. « Alors nous avons le temps de faire les choses très lentement. »",
+      "apart": "Iris a fait déposer deux places pour sa prochaine pièce au tribunal. Sur la seconde enveloppe, elle a écrit le nom de Hugh."
+    },
+    "p": {
+      "art": 79,
+      "title": "La barque sans nom",
+      "act": "III",
+      "text": "Vous taisez le nom de votre frère. Vane, qui le connaît, le gardera comme monnaie d’échange. Vous avez gagné une nuit. Hugh la passe à vos côtés dans une barque de pêche en suivant le sillage des recruteurs.\nÀ l’aube, ils mettent le feu à leur embarcation et gagnent la rive. Dans les roseaux vous repêchez une boîte de fer fermée par deux serrures. Sous le couvercle, quelque chose gratte.",
+      "end": true,
+      "together": "Au débarcadère, Iris attend, deux pains chauds dans les mains. Vous l’embrassez si maladroitement qu’un pain tombe à l’eau. « Nous partagerons », dit-elle contre votre bouche.",
+      "apart": "Vous regardez le soleil se lever sur les toits de Dublin en vous demandant derrière quelle cheminée se trouve la fenêtre qui ferme mal."
+    }
+  },
+  "hook": "Le lendemain, une annonce paraît à Londres. On engage un homme capable d’imiter votre voix. L’audition aura lieu chez votre père.",
+  "past": {
+    "light": "Après l’arrestation de votre père, vous aviez juré de laisser les affaires de famille à votre avocat. Cela a duré six semaines.",
+    "dublin": "Vous avez fait la traversée avec Iris. Au débarquement, une répétition urgente vous a séparés.",
+    "ring": "Iris a repris le théâtre avec sa mère. Dublin est sa première tournée depuis la levée du rideau.",
+    "trial": "Hugh a passé six mois derrière les barreaux à cause de vous. Vous avez traversé la mer pour lui demander pardon.",
+    "mother": "Votre père a échappé au magistrat. Depuis la réunion d’Iris et de sa mère, Hugh est sur ses traces."
+  },
+  "reunion": [
+    "À votre dernière rencontre, vous vous êtes quittés en amis, ou du moins vous en avez fait semblant.",
+    "Vous reconnaissez ce sourire que vous aviez cru réservé aux matins où vous vous éveilliez ensemble."
+  ]
+}

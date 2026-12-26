@@ -29,7 +29,7 @@ const storyCore=(()=>{
   return visit.size
  }
  const start=b=>({id:b.start,items:[],trail:[],...(b.love?{romance:true}:{}),...(b.edition?{edition:b.edition}:{})})
- const visible=(c,p)=>(c.requires||[]).every(k=>p.items.includes(k))&&(!c.unless||!p.items.includes(c.unless))
+ const visible=(c,p)=>(c.path==null||p.path===c.path)&&(c.requires||[]).every(k=>p.items.includes(k))&&(!c.unless||!p.items.includes(c.unless))
  const prose=(scene,p)=>[scene.text,...(scene.echoes||[]).filter(e=>visible(e,p)).map(e=>e.text)].join('\n')
  const allowed=(c,p,outfit,slots=[])=>visible(c,p)&&(c.relic==null||slots.includes(c.relic))&&(!c.need||p.items.includes(c.need))&&(!c.wear||outfit[c.wear[0]]===c.wear[1])
  function choose(b,p,i,outfit,chance,draw,slots=[]){
@@ -51,7 +51,7 @@ const storyCore=(()=>{
   advance(b,p,i,r<=threshold)
  }
  function relation(b,p){
-  let trust=0,spark=0,stop=false
+  let trust=0,spark=p.history?.won?1:0,stop=false
   for(const t of p.trail){
    if(!t.ok)continue
    const c=b.scenes[t.id].choices[t.i]
@@ -59,7 +59,7 @@ const storyCore=(()=>{
    if(c.stop)stop=true
   }
   const betrayal=['trial','ice'].includes(p.id)
-  const won=!!b.scenes[p.id].end&&!betrayal&&!stop&&trust>=2&&spark>=2
+  const won=!!b.scenes[p.id].end&&!betrayal&&!stop&&trust>=(b.parent?3:2)&&spark>=(b.parent?3:2)
   return {trust,spark,won,stop,betrayal}
  }
  return {relation,check,start,visible,prose,allowed,choose,settleRoll}

@@ -3,6 +3,10 @@ function escapeHtml(v){return String(v).replaceAll('&','&amp;').replaceAll('<','
 const startingPearls=()=>window.studyMode?150:typeof vDemo!=='undefined'&&vDemo?1800:500
 const pearls=()=>startingPearls()+(typeof pearlShop==="undefined"?0:pearlShop.credit())+dance.stats(save).reward+(save.blackwoodEndings?.length||0)*150+Object.values(save.collections||{}).reduce((n,a)=>n+a.length,0)*120-(save.spent||0)
 async function openVolume(id,replay=false){
+ if(['maree','cygne'].includes(id)){
+  if(id!==serialId)return
+  if(!hasSerial())return previewSerial()
+ }
  dlg.close()
  try{
   const classic=!replay&&['lot','loge'].includes(id)&&save.books?.[id]&&!save.books[id].edition
@@ -10,11 +14,17 @@ async function openVolume(id,replay=false){
   storyCore.check(book)
   if(book.id!==id)throw Error()
   window.readingShop=null
-  if(replay&&save.books?.[id]?.trail.length)archiveRun(id,volume)
+  if(replay&&volume?.id===id&&save.books?.[id]?.trail.length)archiveRun(id,volume)
   volume=book
   save.books??={}
   if(!save.books[id]||replay){save.books[id]=storyCore.start(book);if(replay)persist()}
   reading=save.books[id]
+  if(book.parent&&!reading.history){
+   const prior=save.books[book.parent]
+   reading.history=book.past[prior?.id]?{id:prior.id,won:!!prior.won}:save.lastEpisode?.[book.parent]||{}
+   if(save.paths?.[id]!=null)reading.path=save.paths[id]
+   persist()
+  }
   if(book.origin&&!reading.trail.length&&!reading.roll){
    if(reading.origin==null)reading.origin=save.origins?.[id]??null
    reading.romance=true
@@ -27,6 +37,7 @@ function newEdition(){
  box('Édition longue',volume.title,'<p>Recommencer au premier chapitre remplacera la lecture en cours. Vos fins, vos achats et vos récompenses seront conservés.</p>',btn('Commencer la version longue','openVolume(volume.id,true)','cta')+btn('Continuer ma lecture','dlg.close()'))
 }
 function actBook(i){
+ if(volume.parent&&reading.id==='i'&&reading.path==null)return
  storyCore.choose(volume,reading,i,storyOutfit(),(k,d)=>odds(total(k),d),()=>1+Math.floor(Math.random()*100),vActive()?vState.slots:[])
  if(reading.roll)snapshotDraw()
  saveBook()
@@ -45,6 +56,11 @@ function saveBook(){
    reading.won=storyCore.relation(volume,reading).won
    if(reading.won)(save.conquests??={})[volume.id]=volume.love
   }
+  if(volume.id===vStory)(save.lastEpisode??={})[volume.id]={id:reading.id,won:!!reading.won}
+  if(volume.parent&&!save.collections?.[volume.id]?.length){
+   ;(save.completionTimes??={})[volume.id]=reading.seconds||0
+   pearlShop.log('suite_fin')
+  }
   save.collections??={}
   const ends=save.collections[volume.id]??=[]
   reading.fresh=!ends.includes(reading.id)
@@ -62,7 +78,7 @@ function renderBook(){
  const count=save.collections?.[volume.id]?.length||0
  const copy=s=>escapeHtml(s.replaceAll('{name}',save.name||'Victoria'))
  const trophy=reading.fresh?'Nouvelle fin · +10 de réputation · +120 perles'+(count===1?' · +1 en '+traits[volume.reward]:''):'Fin déjà découverte'
- const back=volume.id===vStory?btn('‹ Boudoir','go(1)','pill'):btn('‹ Bibliothèque','go(0)','pill')
+ const back=volume.parent||volume.id===vStory?btn('‹ Boudoir','go(1)','pill'):btn('‹ Bibliothèque','go(0)','pill')
  const old=volume.id===vStory&&!volume.edition
  let html=(old?btn('Version courte · Découvrir la version longue','newEdition()','pill'):'')+'<div class="tag">'+escapeHtml(volume.title)+(n.act?' · Acte '+n.act:'')+'</div><h1>'+escapeHtml(n.title)+'</h1>'
  const opening=volume.origin&&reading.origin==null&&!reading.trail.length&&!roll
@@ -70,8 +86,13 @@ function renderBook(){
   const o=volume.origin
   html='<div class="tag">'+o.name+' · Prologue</div><h1>'+o.title+'</h1>'+originStory(o)+o.options.map(([label],i)=>btn(label,'pickOrigin('+i+')','risk')).join('')
  }else if(volume.love){
-   if(reading.id===volume.origin.echo&&reading.origin!=null&&!roll)html+='<p>'+volume.origin.options[reading.origin][2]+'</p>'
+   if(reading.id===volume.origin?.echo&&reading.origin!=null&&!roll)html+='<p>'+volume.origin.options[reading.origin][2]+'</p>'
    if(!reading.trail.length)html+='<p><em>'+volume.goal+'</em></p>'
+   if(volume.parent){
+    if(reading.id==='a'&&volume.past[reading.history.id])html+='<p class="reaction">'+volume.past[reading.history.id]+(reading.history.won?'<br>♥ Votre histoire continue · +1 en attirance':'')+'</p>'
+    if(reading.id==='e'&&reading.history.id)html+='<p class="reaction">'+volume.reunion[Number(reading.history.won)]+'</p>'
+    if(reading.id==='i'&&reading.path!=null)html+=serialProgress()
+   }
    if(previous?.beat&&last.ok)html+='<p class="reaction">'+previous.beat+'</p>'
    if(!n.end)html+=relationship(volume,reading)
  }
@@ -83,12 +104,16 @@ function renderBook(){
    if(previous&&!last.ok&&previous.miss)html+='<p><i>'+copy(previous.miss)+'</i></p>'
    html+=copy(storyCore.prose(n,reading)).split('\n').map(s=>'<p>'+s+'</p>').join('')
    if(n.end&&volume.love)html+=conclusion(n)
-   html+=n.end?'<div class="points">'+trophy+'</div>'+btn(volume.love&&!reading.won?'Retenter la séduction':'Relire cette nouvelle','openVolume(volume.id,true)','cta'):n.choices.map((c,i)=>{
+   if(volume.parent&&reading.id==='i'&&reading.path==null)html+=serialProgress()
+   if(n.end&&volume.parent)html+=serialProgress()+'<p class="reaction"><b>À suivre…</b><br>'+volume.hook+'</p>'
+   if(n.end&&volume.id===vStory&&volume.edition)html+=serialCard()
+   if(!(volume.parent&&reading.id==='i'&&reading.path==null))html+=n.end?'<div class="points">'+trophy+'</div>'+btn(volume.love&&!reading.won?'Retenter la séduction':'Relire cette nouvelle','openVolume(volume.id,true)','cta'):n.choices.map((c,i)=>{
     if(!storyCore.visible(c,reading))return ''
     const info=[c.need,c.relic!=null&&jewelsV[c.relic][0],c.wear&&options[c.wear[0]][c.wear[1]],c.skill!=null&&traits[c.skill]+' · '+odds(total(c.skill),c.difficulty)+' %'].filter(Boolean).join(' · ')
     const ok=storyCore.allowed(c,reading,storyOutfit(),vActive()?vState.slots:[])
     return '<button class="risk" '+(ok?'':'disabled')+' onclick="actBook('+i+')"><span>'+copy(c.label)+'<small>'+(ok?'':'Verrouillé · ')+(escapeHtml(info)||'Choix libre')+'</small></span>›</button>'
    }).join('')
+
  }
  main.className='nightPage'
  main.innerHTML='<div data-reading class="tarTop">'+back+btn('Carnet · '+count+' / '+(volume.id===vStory?5:3),'bookJournal()','pill')+'</div><div class="spreadTar"><aside class="setting">'+(opening?scenePicture(volume.origin):n.art!=null?scenePicture(n):'<div class="nightImage" style="'+(volume.id===vStory?'background:url(' +vAsset('d',vState.gown)+') center 12% / cover':bg(volume.id==="adrian"?8:volume.id==="ashford"?7:1))+'"></div>')+'</aside><article class="story">'+html+'</article></div>'
@@ -131,10 +156,10 @@ function relationship(b,p){
 function conclusion(n){
  if(!reading.romance)return '<p>Partie commencée avant la nouvelle édition. Rejouez pour découvrir le dénouement amoureux.</p>'
  const r=storyCore.relation(volume,reading)
- const hint=r.betrayal?(volume.id==='loge'?'Accuser Hugh a brisé la confiance d’Iris.':'Vous avez livré Gabriel à Vale.') :r.stop?'Vous avez choisi de mettre fin à cette relation.':r.trust<2?'La confiance a manqué. Essayez de dire une vérité difficile avant de vous déclarer.':'Votre complicité est restée amicale. Osez exprimer votre attirance avant le dernier acte.'
- return '<div class="loveEnd"><strong>'+(r.won?'♥ Séduction réussie':'Séduction manquée')+' · '+volume.love+'</strong><p>'+escapeHtml(r.won?n.together:n.apart).replaceAll('\n','<br>')+'</p>'+relationship(volume,reading)+(r.won?'':'<p>'+hint+' Il faut au moins 2 en confiance et 2 en attirance, sans rupture ni trahison. Aucun achat requis.</p>')+'</div>'
+ const hint=r.betrayal?(volume.id==='loge'?'Accuser Hugh a brisé la confiance d’Iris.':'Vous avez livré Gabriel à Vale.') :r.stop?'Vous avez choisi de mettre fin à cette relation.':r.trust<(volume.parent?3:2)?'La confiance a manqué. Essayez de dire une vérité difficile avant de vous déclarer.':'Votre complicité est restée amicale. Osez exprimer votre attirance avant le dernier acte.'
+ return '<div class="loveEnd"><strong>'+(r.won?'♥ Séduction réussie':'Séduction manquée')+' · '+volume.love+'</strong><p>'+escapeHtml(r.won?n.together:n.apart).replaceAll('\n','<br>')+'</p>'+relationship(volume,reading)+(r.won?'':'<p>'+hint+' Il faut au moins '+(volume.parent?3:2)+' dans les deux domaines, sans rupture ni trahison. Aucun équipement requis.</p>')+'</div>'
 }
-const bookNames={lot:'Lot n° 17',loge:'La septième loge',roses:'Les Roses de Lady Whitmore',ashford:'Le dernier rappel de Lady Ashford',adrian:'Le portrait de Lord Adrian'}
+const bookNames={maree:'La marée des disparus',cygne:'Le cygne de porcelaine',lot:'Lot n° 17',loge:'La septième loge',roses:'Les Roses de Lady Whitmore',ashford:'Le dernier rappel de Lady Ashford',adrian:'Le portrait de Lord Adrian'}
 function adventureShelf(){
  const cards=Object.entries(bookNames).filter(([id])=>save.books?.[id]||save.collections?.[id]?.length).map(([id,title])=>{
   const p=save.books?.[id],ends=save.collections?.[id]||[]
@@ -196,4 +221,54 @@ function pickOrigin(i){
  reading.origin=i
  ;(save.origins??={})[volume.id]=i
  saveBook()
+}
+
+// An episode belongs to one protagonist. Story purchases never affect the pearl ledger.
+const serialId=vStory==='loge'?'maree':'cygne'
+const pathways=serialId==='maree'?[[0,'Pied marin','Intercepter une cargaison'],[3,'Voix de scène','Rallier un témoin']]:[[1,'Œil de graveuse','Déchiffrer un registre'],[3,'Art du bal','Détourner un gardien']]
+const hasSerial=()=>save.episodes?.[serialId]===299
+function serialCard(){
+ const owns=hasSerial(),id=serialId
+ const hook=id==='maree'?'Chaque soir, un marin se noie sous les applaudissements. Ce soir, Hugh est sur la liste.':'Une femme entre au bal sous votre nom. À onze heures, elle épousera Gabriel.'
+ const p=save.books?.[id]
+ return '<div class="serial"><div class="setting">'+scenePicture({art:id==='maree'?64:80,title:bookNames[id]})+'</div><small>Épisode II · '+(owns?'Dans ma collection':'Extrait gratuit · 2,99 € simulés')+'</small><h3>'+bookNames[id]+'</h3><p>'+hook+'</p>'+
+ btn(owns?(p?'Reprendre l’épisode II':'Lire l’épisode II'):'Lire l’extrait gratuit',owns?'openVolume(serialId)':'previewSerial()','cta')+
+ '<small>'+modelName+' · Niveau '+level()+(p?.path!=null?' · '+pathways[p.path][1]:'')+'</small></div>'
+}
+async function previewSerial(){
+ if(hasSerial())return openVolume(serialId)
+ try{
+  const b=window.testStories?.[serialId]||await (await fetch('stories/'+serialId+'.json')).json()
+  pearlShop.log('extrait')
+  box(modelName+' · Extrait offert',b.title,'<div class="setting">'+scenePicture(b.scenes.a)+'</div>'+b.scenes.a.text.split('\n').map(l=>'<p>'+escapeHtml(l)+'</p>').join('')+
+   '<p class="pNote">3 actes · 3 fins · 1 spécialité au choix<br>Vous pouvez jouer directement ou terminer l’épisode I pour retrouver vos décisions.</p>',
+   btn('Débloquer · 2,99 € simulés','offerSerial()','cta')+btn('Plus tard','declineSerial()'))
+ }catch{box('Extrait','Récit indisponible','<p>Vérifiez votre connexion.</p>')}
+}
+function declineSerial(){pearlShop.log('suite_refus');dlg.close()}
+function offerSerial(){
+ if(hasSerial())return
+ pearlShop.log('suite_offre')
+ box('Simulation · Aucun paiement',bookNames[serialId],'<p>Achat unique de l’épisode II pour '+modelName+'. Relectures comprises. Les perles restent disponibles pour la boutique.</p><p>Montant simulé <b>2,99 €</b><br>Débit réel <b>0,00 €</b></p>'+(vDemo||window.studyMode?'<p>Déblocage conservé dans cet onglet jusqu’à la fin du test.</p>':''),
+ btn('Confirmer la simulation','buySerial()','cta')+btn('Annuler','declineSerial()'))
+}
+function buySerial(){
+ if(hasSerial())return
+ ;(save.episodes??={})[serialId]=299
+ pearlShop.log('suite_achat')
+ persist()
+ openVolume(serialId)
+}
+function serialProgress(){
+ if(reading.path!=null){
+  const [k,name]=pathways[reading.path]
+  return '<div class="loveBar">Niveau '+level()+' · '+name+' · +1 en '+traits[k]+' permanent</div>'
+ }
+ return '<div class="serial"><strong>Choisissez votre spécialité</strong><p>Ce choix persiste à la relecture. Il donne un point de talent et ouvre une nouvelle action.</p>'+pathways.map(([k,name,effect],i)=>btn(name+' · +1 '+traits[k]+'<br>'+effect,'trainSerial('+i+')','memoryRow')).join('')+'</div>'
+}
+function trainSerial(i){
+ if(volume.id!==serialId||reading.id!=='i'||reading.path!=null||!pathways[i])return
+ ;(save.paths??={})[serialId]=reading.path=i
+ ;(save.bookSkills??={})[serialId+'-path']=pathways[i][0]
+ persist();renderBook()
 }

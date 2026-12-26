@@ -1,0 +1,479 @@
+{
+  "id": "cygne",
+  "title": "Le cygne de porcelaine",
+  "parent": "lot",
+  "love": "Gabriel",
+  "goal": "Découvrez à qui appartient votre visage. Décidez si vous pouvez encore courir le risque d’aimer Gabriel.",
+  "reward": 1,
+  "start": "a",
+  "edition": 3,
+  "scenes": {
+    "a": {
+      "art": 80,
+      "title": "Une femme de trop",
+      "act": "I",
+      "text": "La première fois que vous vous voyez de dos, vous trouvez que vous marchez comme votre tante.\nLa femme qui vient de descendre du fiacre porte votre manteau de voyage, celui que vous avez donné à repriser mardi. À sa boutonnière, une branche de houx. Elle présente votre invitation au maître des cérémonies, lui demande des nouvelles de sa goutte et disparaît sous les colonnes des bains de Bath.\nVous restez dans la neige avec une invitation parfaitement identique.\n« Vous pourriez au moins avoir la bonté de choisir une autre couleur », murmure le cocher.\nIl vous montre le carton glissé sous son siège. On l’a payé pour conduire Lady Victoria aux bains à huit heures et la reprendre à onze, avec un monsieur et deux malles. Destination Gretna Green. La petite ville écossaise où les amoureux pressés se marient sans attendre la permission de leur famille.\nLe nom du futur mari est tracé à l’encre violette. Gabriel.\nVous relisez le billet. Puis vous faites une chose dont vous vous seriez crue incapable. Vous retournez le carton pour vérifier le prix qu’il est disposé à payer pour vous enlever.",
+      "choices": [
+        {
+          "to": "b",
+          "label": "Acheter au cocher sa discrétion avec la promesse d’un meilleur pourboire",
+          "give": "La voiture attendra",
+          "beat": "Il vous accorde un quart d’heure de grâce. Il exige aussi une part du gâteau."
+        },
+        {
+          "to": "b",
+          "label": "Recopier le billet en imitant la main du commanditaire",
+          "skill": 1,
+          "difficulty": 4,
+          "fail": "b",
+          "winText": "Même le cocher confond les deux billets.",
+          "miss": "Une goutte de neige fait baver la boucle du G. Le cocher reprend son bien.",
+          "give": "Le faux ordre de départ"
+        }
+      ]
+    },
+    "b": {
+      "art": 81,
+      "title": "Le vestiaire des veuves",
+      "act": "I",
+      "text": "La préposée a l’habitude des dames qui arrivent seules et souhaitent repartir méconnaissables. Elle vous offre le choix entre une tête de louve et un demi-masque de porcelaine blanche. La louve sent le tabac. Vous prenez la porcelaine.\nUne fêlure soulignée à l’or vous traverse la pommette. Au revers, juste contre votre joue, des initiales gravées à la pointe d’une épingle. V. et C. Enfant, vous signiez ainsi vos dessins avant que votre tante ne prenne l’habitude de couper le papier en deux.\nQui était C. ?\nVous vous souvenez d’une chambre jaune, d’un lit étroit que vous partagiez avec quelqu’un qui avait les pieds glacés. La préposée vous rappelle à l’ordre. Vous lui devez six pence.\n« La dame qui me l’a laissé a dit que vous sauriez où la trouver. Là où le cygne chante, a-t-elle dit. »\nEn bas de l’escalier, les blanchisseuses reprennent une vieille chanson. Au-dessus, une boîte à musique attaque exactement le même air, avec un temps de retard.",
+      "fact": "Votre double a déposé un masque gravé des initiales V. et C. Elle vous attend là où chante le cygne.",
+      "choices": [
+        {
+          "to": "c",
+          "label": "Suivre les voix des blanchisseuses dans les caves"
+        },
+        {
+          "to": "d",
+          "label": "Remonter la mélodie jusqu’à la galerie des musiciens"
+        }
+      ]
+    },
+    "c": {
+      "art": 82,
+      "title": "Le bleu de lessive",
+      "act": "I",
+      "text": "Une petite femme aux bras rouges dirige la lessive du bal avec les manières d’un général en campagne. À votre entrée elle vous tend une extrémité de drap. Vous tordez chacune dans un sens. C’est seulement lorsque l’eau cesse de couler qu’elle vous demande si votre tante est enfin morte.\n« Pas à ma connaissance.\n— Dommage. Elle me doit toujours deux semaines de gages. »\nMartha était lingère dans la maison de votre enfance. Elle vous reconnaît à votre façon d’enrouler le linge autour du pouce. Elle veut savoir si votre cousine Clara a toujours les pieds froids.\nLe prénom vous revient avec une précision douloureuse. Clara dormait près du mur. Un matin, on vous avait dit qu’elle était partie pour le continent. Pendant des semaines vous aviez laissé tiédir une brique au bord du feu pour son retour.\nMartha sort du baquet un gant de femme. L’eau sous ses doigts vire au violet. « Elle m’a demandé si je pouvais faire disparaître ça avant onze heures. »",
+      "fact": "Clara, votre cousine, partageait votre chambre avant son départ précipité.",
+      "choices": [
+        {
+          "to": "e",
+          "label": "Emporter le gant encore humide",
+          "give": "Le gant de Clara",
+          "beat": "Dans la couture du pouce, vous sentez une petite clef."
+        },
+        {
+          "to": "e",
+          "label": "Demander à Martha de garder la sortie des domestiques",
+          "give": "La promesse de Martha",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "« Pour vous deux, je veux bien. Pour votre tante, qu’elle glisse sur le savon. »"
+        }
+      ]
+    },
+    "d": {
+      "art": 83,
+      "title": "Le treizième rouage",
+      "act": "I",
+      "text": "L’horloger travaille derrière l’orchestre, une loupe vissée dans l’œil. Il fait tourner une manivelle et vous demande à quelle mesure vous avez appris à compter.\n« À la quatrième, je suppose.\n— Les petites filles de bonne famille ont toutes le même défaut. Elles s’arrêtent quand il faut recommencer. »\nIl vous fait entendre la mélodie entière. À la treizième mesure, un ressort se détend. Un tiroir minuscule jaillit sous la boîte à musique. Vide.\nIl existe un second exemplaire de ce mécanisme, logé dans le ventre d’un cygne d’argent que votre oncle avait commandé pour ses deux filles de cœur. Il fallait quatre mains pour le remonter. Les vôtres et celles de sa fille Clara.\nClara. La chambre jaune vous revient, le broc ébréché, les batailles de polochons que vous perdiez exprès pour qu’elle cesse de pleurer sa mère.\n« Elle est venue me demander hier si on pouvait faire chanter l’oiseau une toute dernière fois. Le pauvre a avalé quelque chose de travers. »",
+      "fact": "Clara est la fille de votre oncle. Enfants, vous remontiez ensemble un cygne mécanique.",
+      "choices": [
+        {
+          "to": "e",
+          "label": "Apprendre à libérer le tiroir sans jouer la mélodie",
+          "give": "Le treizième rouage"
+        },
+        {
+          "to": "e",
+          "label": "Lui commander une reprise de la mélodie à onze heures",
+          "give": "La reprise commandée",
+          "beat": "Il fixe à son poignet une minuscule montre dont le cadran est à l’envers."
+        }
+      ]
+    },
+    "e": {
+      "art": 84,
+      "title": "La demande en mariage",
+      "act": "I",
+      "text": "Gabriel se tient devant une porte de verre dépoli. Il a ôté son masque. C’est une attention que vous appréciez. Vous voulez voir son visage quand vous le féliciterez pour son mariage.\n« Vous êtes en avance », dit-il.\nVous lui marchez sur le pied. Il ferme les yeux et laisse échapper un soupir de soulagement si sincère que vous en oubliez le petit discours préparé dans l’escalier.\n« Dieu merci. La première m’a appelé mon ange. »\nIl vous montre deux contrats. L’un promet trente mille livres au mari de Lady Victoria dès le lendemain des noces. L’autre cède cette somme à une société de Bath dont votre tante est la seule administratrice. Gabriel a reçu les papiers ce matin avec une invitation à signer devant témoins, au bal.\n« J’aurais pu vous prévenir. J’ai préféré venir voir de qui il s’agissait. Et maintenant j’ai le très désagréable sentiment de vous avoir déjà fait ce genre d’explication. »\nSa franchise vous désarme à moitié. Vous gardez le talon là où il est.",
+      "fact": "Un mariage libérerait trente mille livres aussitôt cédées à la société de votre tante.",
+      "choices": [
+        {
+          "to": "f",
+          "label": "« J’ai besoin d’un complice qui me dise tout. Même ce qui le rend ridicule. »",
+          "affinity": [
+            2,
+            0
+          ],
+          "beat": "Il sort de sa poche un troisième papier. Un poème de sa composition pour votre mariage. Vous le lui rendez sans le lire."
+        },
+        {
+          "to": "f",
+          "label": "« Mon ange ? Je peux certainement faire mieux. » Le lui murmurer.",
+          "affinity": [
+            0,
+            2
+          ],
+          "beat": "Il vous faut soutenir son regard jusqu’au bout de la phrase. Vous regrettez presque d’avoir choisi un masque qui laisse voir votre bouche."
+        },
+        {
+          "to": "f",
+          "label": "« La prochaine fois que vous songerez à m’épouser, invitez-moi. »",
+          "affinity": [
+            1,
+            1
+          ],
+          "beat": "« Seriez-vous venue ? » Vous lui rendez l’usage de son pied pour toute réponse."
+        }
+      ]
+    },
+    "f": {
+      "art": 85,
+      "title": "Deux petites filles en jaune",
+      "act": "II",
+      "text": "Un médaillon glisse de la liasse de papiers. Vous l’ouvrez avec l’ongle. Deux petites filles en robe jaune se tiennent par le petit doigt devant une balustrade de pierre. À l’arrière-plan, le peintre a pris la peine de représenter les pieds de l’une posés sur ceux de l’autre.\nVous vous revoyez le jour de la pose. Votre oncle avait promis une guinée à la première qui resterait immobile. Vous aviez partagé la pièce et acheté un perroquet qui insultait le curé.\nGabriel fait jouer le ressort du couvercle. Derrière le portrait, une bande de journal annonce le décès à Dieppe de mademoiselle Clara, fille unique du défunt propriétaire des bains. La date remonte à quinze ans. Le jour même où l’on a vidé votre chambre jaune.\n« À qui revenait la fortune de votre oncle si sa fille mourait ? »\nVous retournez la miniature. Au dos, dans l’écriture penchée de votre tante, votre nom de baptême suivi de la mention « à son mariage ».\nUn petit doigt ganté passe sous la porte vitrée. Il se recourbe deux fois pour vous faire signe.",
+      "fact": "Clara a été déclarée morte. La fortune de votre oncle vous revient à votre mariage.",
+      "choices": [
+        {
+          "to": "g",
+          "label": "Glisser mon petit doigt sous la porte à mon tour",
+          "give": "Le serment des cousines",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Une légère pression, puis le bruit de pieds nus qui s’éloignent."
+        },
+        {
+          "to": "g",
+          "label": "Décoller l’avis de décès pour retrouver le nom de l’imprimeur",
+          "skill": 1,
+          "difficulty": 4,
+          "fail": "g",
+          "winText": "Au verso, une réclame pour un marchand de Bath. Le prétendu journal français a été imprimé ici.",
+          "miss": "La colle emporte la marge. Vous gardez le médaillon.",
+          "give": "Le faux avis de Dieppe"
+        }
+      ]
+    },
+    "g": {
+      "art": 86,
+      "title": "Le bain du roi",
+      "act": "II",
+      "text": "La vapeur a effacé les vitres. Sur le bord du bassin, les traces de deux petits pieds mouillés s’arrêtent devant une porte condamnée. Derrière vous, un trousseau de clefs tinte. Gabriel souffle la chandelle.\nIl y a dans le mur une niche prévue pour une statue. Vous vous y glissez à deux. La pierre froide vous saisit à travers la soie. Gabriel offre de se retourner pour vous laisser le côté moins humide. L’opération prend un temps délicieux.\nUne femme entre. Vous reconnaissez la toux sèche de votre tante. Elle demande au gardien si la jeune personne est toujours raisonnable.\n« Tant qu’elle croit que sa cousine finira en prison si elle refuse de signer, madame. »\nLa porte se referme. Gabriel garde les mains à plat sur la pierre, de part et d’autre de votre taille. Vous pourriez sortir sans même devoir vous baisser.\n« S’il vous plaît, Victoria. Dites-moi si vous restez là parce que vous entendez encore quelqu’un. »\nVous tendez l’oreille. Il n’y a que le bruit de l’eau qui se déverse dans le bassin et celui, beaucoup moins régulier, de votre respiration.",
+      "fact": "Votre tante fait croire à Clara que vous risquez la prison si elle refuse de signer.",
+      "choices": [
+        {
+          "to": "h",
+          "label": "« Je reste pour vous. » Poser mes lèvres sur le creux de sa joue.",
+          "affinity": [
+            0,
+            1
+          ],
+          "beat": "Il tourne la tête juste assez. Son baiser est doux, presque prudent, jusqu’à ce que vous le reteniez par la nuque."
+        },
+        {
+          "to": "h",
+          "label": "« Je voudrais pouvoir vous croire si vous me disiez que tout ira bien. »",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "« Je ne peux pas vous le promettre. Je peux rester. » Il vous prête son mouchoir et vous laisse respirer."
+        },
+        {
+          "to": "h",
+          "label": "« Ma cousine est en danger. Aidez-moi à ouvrir cette porte. »",
+          "give": "La clef du bassin",
+          "beat": "Vous trouvez la clef dans le socle creux de la statue."
+        }
+      ]
+    },
+    "h": {
+      "art": 87,
+      "title": "Le ventre du cygne",
+      "act": "II",
+      "text": "Au fond du couloir de service, un cygne d’argent flotte dans une vasque. L’oiseau est plus petit que dans votre souvenir. Vous aviez oublié, en revanche, la cruauté de son œil de verre.\nUne main surgit de l’autre côté du socle et vous tend une manivelle.\n« Tu as toujours eu le côté facile », dit la voix de la petite fille au lit étroit.\nClara vous ressemble assez pour tromper un cocher dans la neige. De près, vous voyez une cicatrice blanche au bord de sa bouche, là où le perroquet l’avait mordue. Vous essayez de lui dire quelque chose de tendre et d’inoubliable.\n« Tu as emporté ma couverture. »\nElle éclate de rire. Vous aussi. Le bec de l’oiseau s’ouvre sur les premières notes de votre chanson.\nVotre oncle cachait dans ce jouet ses papiers les plus précieux. Clara a vu votre tante en tirer un acte avant de l’envoyer quinze ans en pension sous un autre nom. Ce soir elle veut savoir ce qui est resté au fond du tiroir. La manivelle résiste au dernier tour.",
+      "echoes": [
+        {
+          "requires": [
+            "Le serment des cousines"
+          ],
+          "text": "Avant de tourner, Clara accroche son petit doigt au vôtre. La promesse tient toujours."
+        }
+      ],
+      "choices": [
+        {
+          "to": "i",
+          "label": "Soulever le ressort que m’a montré l’horloger",
+          "need": "Le treizième rouage",
+          "give": "Le testament intact"
+        },
+        {
+          "to": "i",
+          "label": "Essayer la petite clef cachée dans le gant",
+          "need": "Le gant de Clara",
+          "give": "Le testament intact"
+        },
+        {
+          "to": "i",
+          "label": "Forcer le ressort avec une épingle à cheveux",
+          "skill": 0,
+          "difficulty": 4,
+          "fail": "i",
+          "winText": "Le tiroir s’ouvre tout entier. Le testament porte encore ses deux sceaux.",
+          "miss": "Une dent casse. Il ne vous reste que la moitié du feuillet.",
+          "give": "Le testament intact"
+        },
+        {
+          "to": "i",
+          "label": "Laisser Clara tirer la partie visible pour épargner le jouet",
+          "give": "La moitié du testament",
+          "affinity": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "i": {
+      "art": 88,
+      "title": "L’encre qui reste",
+      "act": "II",
+      "text": "Le papier tremble entre vos mains. La première clause est lisible. À la majorité de Clara, les bains lui reviennent en pleine propriété. Si elle meurt avant cet âge, ils seront vendus au profit d’un hôpital pour femmes. Vous relisez deux fois cette dernière phrase.\nVous n’avez jamais été héritière.\nLes trente mille livres destinées à votre mariage viennent de la vente d’un bien qui appartient à Clara. On a besoin de votre signature pour convaincre l’acheteur que la succession est réglée. Et de celle de Gabriel pour faire disparaître l’argent.\n« Alors pourquoi te faire passer pour moi ?\n— Parce que tu avais refusé, paraît-il. Et qu’on m’a montré les lettres dans lesquelles tu reconnaissais avoir déjà dépensé l’avance. »\nVous regardez sa main tachée de violet. Elle a passé quinze jours à copier votre écriture sur des cahiers fournis par votre tante. Vous prenez un de ces cahiers. À la troisième page, vous reconnaissez une phrase que vous n’avez confiée qu’à une seule personne, dans l’intimité d’une lettre glissée au chapitre douze d’un traité sur les poires, votre boîte aux lettres clandestine pendant deux ans.\nGabriel lit par-dessus votre épaule. Son visage se défait.",
+      "fact": "Clara possède les bains. La fortune promise à Gabriel provient de leur vente frauduleuse.",
+      "choices": [
+        {
+          "to": "j",
+          "label": "Demander à Clara de cacher un cahier sous sa robe",
+          "give": "Le cahier des imitations"
+        },
+        {
+          "to": "j",
+          "label": "Rendre les cahiers à Clara et chercher le vrai destinataire des lettres",
+          "give": "Le nom du prêteur",
+          "beat": "Sur le timbre de prêt, vous reconnaissez le paraphe de la bibliothécaire de votre tante."
+        }
+      ]
+    },
+    "j": {
+      "art": 89,
+      "title": "Une page pour deux",
+      "act": "II",
+      "text": "Dans le passage qui donne sur la cour, des stalactites pendent au bord de la voûte. Gabriel en brise une pour rafraîchir la marque rouge que votre masque a laissée sur votre joue. La glace fond entre ses doigts. Une goutte descend lentement le long de votre cou.\n« La première fois que je vous ai écrit, j’ai laissé ma lettre au chapitre onze. La bibliothécaire me l’a rapportée le soir même. Elle m’a dit que je m’étais trompé de page. »\nVous imaginez cette femme lisant vos lettres pendant deux ans, les recopiant avant de les remettre en place. Vous auriez voulu confier votre colère à quelqu’un. Vous avez surtout envie de reprendre possession de certaines phrases.\n« Est-ce que vous les savez encore ? »\nGabriel relève la tête. Il en récite une, tout bas. La plus imprudente. Vous sentez la chaleur vous monter jusqu’aux oreilles. Il se trompe au dernier mot.\n« Ce n’était pas demain, Gabriel. C’était maintenant. »\nIl pose le morceau de glace sur la balustrade et vous demande si vous tenez toujours à cette correction.",
+      "choices": [
+        {
+          "to": "k",
+          "label": "« Plus que jamais. » L’attirer sous la voûte.",
+          "affinity": [
+            0,
+            2
+          ],
+          "beat": "Sa bouche retrouve le chemin de la goutte d’eau. Quand vous remettez votre masque, il vous faut deux essais pour nouer le ruban."
+        },
+        {
+          "to": "k",
+          "label": "« Oui. Mais cette fois je veux que vous me répondiez de vive voix. »",
+          "affinity": [
+            1,
+            1
+          ],
+          "beat": "« Je vous aime. Je crains de vous avoir écrit six pages pour éviter ces trois mots. » Vous lui donnez votre réponse à l’oreille."
+        },
+        {
+          "to": "k",
+          "label": "« Ce que j’ai écrit appartenait à une autre femme. »",
+          "stop": true,
+          "beat": "Il acquiesce. Vous remontez côte à côte, le temps de faire vos adieux à cette version de vous-mêmes."
+        }
+      ]
+    },
+    "k": {
+      "art": 90,
+      "title": "Rouge sur blanc",
+      "act": "III",
+      "text": "Un verre se brise derrière la porte de la rotonde. Un filet rouge serpente entre les carreaux blancs. Vous pensez au sang avant de sentir l’odeur de groseille.\nClara, le poignet serré entre les doigts du gardien, vient de renverser le plateau de punch sur la table des signatures. Votre tante éponge le contrat avec un napperon. Derrière elle, le notaire tente désespérément de sauver sa perruque.\n« Ma nièce est souffrante », annonce votre tante.\nElle n’a pas encore vu que sa nièce se tient également à trois pas sur sa gauche.\nSur la table, vous repérez le cachet du notaire, une lettre de change et un petit carnet rouge. Le carnet, vous le connaissez. Chaque soir après souper, votre tante y consigne les dépenses de la maison, jusqu’au prix du sucre que vous prenez dans votre thé. Si elle a payé la pension de Clara pendant quinze ans, il doit en rester une trace.\nLe gardien vous aperçoit. Sa main se desserre. Il regarde Clara, puis vous, puis son verre vide.",
+      "choices": [
+        {
+          "label": "Reconnaître le chiffre des pensions au premier coup d’œil · Spécialité",
+          "to": "l",
+          "path": 0,
+          "give": "Les quinze années de pension",
+          "beat": "Un regard suffit. Vous récitez la ligne au notaire avant que votre tante ne referme son carnet."
+        },
+        {
+          "label": "Obtenir la clef du passage en charmant le gardien · Spécialité",
+          "to": "l",
+          "path": 1,
+          "give": "Clara à l’abri",
+          "beat": "Le gardien vous ouvre la porte. Clara gagne la sortie, le temps de reprendre son souffle."
+        },
+        {
+          "to": "l",
+          "label": "Prendre le carnet à la faveur de son hésitation",
+          "skill": 2,
+          "difficulty": 4,
+          "fail": "l",
+          "winText": "Le gardien vous couvre en renversant le reste du plateau. La pension figure sous le nom de votre cousine.",
+          "miss": "Votre tante referme son éventail sur vos doigts et reprend le carnet.",
+          "give": "Les quinze années de pension"
+        },
+        {
+          "to": "l",
+          "label": "Faire sortir Clara par le passage des domestiques",
+          "need": "La promesse de Martha",
+          "give": "Clara à l’abri"
+        },
+        {
+          "to": "l",
+          "label": "Ouvrir à Clara une retraite par le bassin",
+          "need": "La clef du bassin",
+          "give": "Clara à l’abri"
+        },
+        {
+          "to": "l",
+          "label": "Me montrer à visage découvert pour libérer Clara",
+          "give": "Deux Victoria",
+          "beat": "Le gardien lâche Clara. À la table voisine, une dame s’évanouit avec un sens admirable de l’occasion."
+        }
+      ]
+    },
+    "l": {
+      "art": 91,
+      "title": "Les comptes de famille",
+      "act": "III",
+      "text": "Votre tante vous rejoint derrière le paravent des musiciens. Pour la première fois de votre vie vous la voyez chercher une chaise avant de chercher ses mots.\n« Ton oncle a laissé vingt domestiques, deux petites filles et des créanciers qui venaient saisir le linge jusque sur les lits. J’ai payé. Puis j’ai continué à payer. »\nElle vous raconte les premières années. Les bijoux vendus, les repas dont elle se privait, la pension de Clara qu’elle avait choisie assez loin pour que personne ne pose de questions. Pendant une minute vous vous rappelez la femme qui restait près de vous les nuits de fièvre, le bras ankylosé sous votre oreiller.\nPuis elle ajoute que Clara avait fini par s’habituer à être morte.\nVous vous levez.\nElle sort de son corsage la reconnaissance d’une dette au nom de Gabriel. Le prêteur est l’acheteur des bains. Si la vente échoue, il demandera l’emprisonnement de votre compagnon dès demain matin.\n« Il ne sait pas que j’ai cette feuille. Fais-le monter dans la voiture. Je me charge du reste. »\nDe l’autre côté du paravent, Gabriel cesse de faire tourner son verre entre ses doigts.",
+      "fact": "Votre tante menace de faire emprisonner Gabriel pour dette si la vente échoue.",
+      "choices": [
+        {
+          "to": "m",
+          "label": "Passer la feuille à Gabriel et lui laisser décider ce qu’il risque",
+          "give": "La dette reconnue",
+          "affinity": [
+            2,
+            0
+          ],
+          "beat": "Il déplie le papier. « J’aurais préféré un voyage de noces. Mais je connais un très bon avocat. »"
+        },
+        {
+          "to": "m",
+          "label": "Faire croire à ma tante que la voiture est déjà partie",
+          "need": "Le faux ordre de départ",
+          "give": "La voiture fantôme",
+          "beat": "Elle donne au gardien l’ordre de courir après le fiacre, vous laissant la voie libre."
+        },
+        {
+          "to": "m",
+          "label": "Demander à Gabriel si notre valse est toujours inscrite à son carnet",
+          "affinity": [
+            0,
+            1
+          ],
+          "beat": "Il répond en vous offrant son bras. Votre tante vous suit jusque dans la lumière."
+        }
+      ]
+    },
+    "m": {
+      "art": 92,
+      "title": "Le dernier quart d’heure",
+      "act": "III",
+      "text": "Les portes de la rotonde s’ouvrent. On apporte le cygne sur un plateau. Une centaine de masques se tournent vers vous. Le notaire, qui a enfin remis sa perruque à l’endroit, réclame le silence pour l’annonce d’heureuses fiançailles.\nClara vous rejoint au pied de l’estrade. Elle a retiré votre manteau. En dessous elle porte une robe jaune dont vous reconnaissez le tissu. Pendant quinze ans, elle a conservé la couverture de votre enfance. Elle en a fait une robe de bal.\nVous songez qu’il serait très facile de pleurer et tout à fait impossible de vous arrêter ensuite.\n« Si tu me rends mon nom, dit-elle, je me débrouillerai pour les bains. Mais je ne veux plus monter dans une voiture dont quelqu’un d’autre a choisi la destination. »\nGabriel prend la plume que lui tend le notaire. Il vous l’offre, pointe vers lui, comme on remet une arme. Derrière vous, votre tante commence à défaire, un à un, les boutons de ses gants.",
+      "echoes": [
+        {
+          "requires": [
+            "La reprise commandée"
+          ],
+          "text": "L’horloger tient parole. Le cygne chante à onze heures précises et vous couvre assez longtemps pour prévenir Clara."
+        },
+        {
+          "requires": [
+            "La voiture attendra"
+          ],
+          "text": "Au fond de la salle, le cocher vous montre sa montre. Vous disposez encore d’un quart d’heure."
+        },
+        {
+          "requires": [
+            "Clara à l’abri"
+          ],
+          "text": "Martha a fait entrer deux blanchisseuses pour surveiller le gardien."
+        },
+        {
+          "requires": [
+            "Le nom du prêteur"
+          ],
+          "text": "La bibliothécaire s’éclipse lorsque vous prononcez son nom."
+        }
+      ],
+      "choices": [
+        {
+          "to": "n",
+          "label": "Lire le testament intact devant les acheteurs",
+          "need": "Le testament intact"
+        },
+        {
+          "to": "n",
+          "label": "Prouver que ma tante payait la pension d’une morte",
+          "need": "Les quinze années de pension"
+        },
+        {
+          "to": "n",
+          "label": "Rapprocher le faux avis de décès du cahier d’imitation",
+          "requires": [
+            "Le faux avis de Dieppe"
+          ],
+          "need": "Le cahier des imitations"
+        },
+        {
+          "to": "o",
+          "label": "Refuser le contrat et proposer à Clara de choisir notre destination"
+        },
+        {
+          "to": "p",
+          "label": "Faire reconnaître Clara devant le notaire en échange du silence sur ma tante"
+        }
+      ]
+    },
+    "n": {
+      "art": 93,
+      "title": "L’avis de résurrection",
+      "act": "III",
+      "text": "L’acheteur comprend avant le notaire. Il déchire la lettre de change et promet à Gabriel un délai de six mois, à la stricte condition que son nom ne paraisse jamais dans les journaux.\nÀ l’aube, vous faites tirer à vos frais une édition extraordinaire du Courrier de Bath. Une seule ligne au milieu de la page. « Mademoiselle Clara prie ses connaissances d’excuser la durée de son absence. »\nVotre tante achète les deux cents premiers exemplaires. Vous en imprimez mille autres.",
+      "end": true,
+      "together": "Gabriel a de l’encre sur les lèvres. Vous aussi, à présent. Vous l’installez devant une feuille blanche. « Réessayons cette demande. Avec mes propres mots, cette fois. »",
+      "apart": "Gabriel se fait engager pour tenir les comptes des bains. Désormais, ses lettres arrivent le premier du mois. Elles sont d’une exactitude parfaite."
+    },
+    "o": {
+      "art": 94,
+      "title": "La route du nord",
+      "act": "III",
+      "text": "Clara choisit la mer. Le cocher, consulté, trouve que l’Écosse comporte bien assez de côtes pour satisfaire tout le monde. Vous partez avec deux malles de linge qui ne vous appartient pas et un notaire qui monte à la dernière minute, de peur de manquer une occasion de facturer ses services.\nLa vente est suspendue. La dette de Gabriel reste entière. Au premier relais, vous envoyez au prêteur le nom d’un avocat et à votre tante la facture du voyage.",
+      "end": true,
+      "together": "Gabriel vous rejoint au relais, couvert de neige. Vous lui faites une place sous la couverture du fiacre. Clara, qui a le sommeil léger, vous recommande une longue promenade avant le dîner.",
+      "apart": "Vous laissez à Gabriel votre adresse de voyage. Il vous répond une fois, pour vous demander de prendre soin de vous. Clara vous tient la main tout le chemin du retour."
+    },
+    "p": {
+      "art": 95,
+      "title": "Une chambre jaune",
+      "act": "III",
+      "text": "Le notaire certifie l’identité de Clara en présence de votre tante. La vente est annulée. Les dettes, y compris celle de Gabriel, seront remboursées sur les premiers bénéfices des bains. Votre tante conserve une petite rente et perd toutes ses clefs.\nAu printemps, vous entrez pour la première fois depuis quinze ans dans la chambre jaune. Les murs ont pâli. Sur le rebord de la fenêtre, deux roses de papier attendent dans un verre. L’une contient un billet.",
+      "end": true,
+      "together": "Gabriel vous attend dans le jardin. Vous descendez pieds nus et posez vos pieds sur les siens. Il comprend sans un mot et commence à vous faire danser.",
+      "apart": "Gabriel a quitté Bath pour de bon. Vous ouvrez la fenêtre, et Clara vient appuyer son menton sur votre épaule. Ce soir vous dormirez près du mur."
+    }
+  },
+  "hook": "À la première page du registre retrouvé aux bains, une troisième enfant porte votre nom. Quelqu’un vient de payer sa pension pour l’année à venir.",
+  "past": {
+    "press": "Vous avez laissé à Nell les clefs de votre imprimerie. La dernière commande de la journée portait sur deux invitations identiques.",
+    "public": "Depuis la saisie de la presse de Vale, vous pensiez en avoir fini avec les faux. Bath manque décidément de distractions.",
+    "desk": "Depuis votre déclaration commune avec Gabriel, c’est le premier bal auquel on daigne vous inviter.",
+    "ice": "Depuis Lisbonne, Gabriel ne vous a pas adressé une ligne. Vous l’avez accusé pour vous sauver. Pourquoi revenir à Bath ?",
+    "aunt": "Vous pensiez que la seconde clef du secrétaire suffirait à tenir votre tante en respect. Vous aviez sous-estimé sa collection de serrures."
+  },
+  "reunion": [
+    "La dernière fois que vous l’avez vu, vous pensiez que cette histoire était terminée.",
+    "Vous aviez promis de ne plus laisser le moindre secret se glisser entre vous. Cette promesse a bien mal choisi son soir."
+  ]
+}
