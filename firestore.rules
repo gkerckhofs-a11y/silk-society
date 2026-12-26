@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function bounded(x, n) {
+      return x is int && x >= 0 && x <= n;
+    }
+    function validIdentity(p) {
+      let a = p.personal;
+      let b = p.base;
+      return p.keys().hasOnly(['name','personal','base'])
+        && p.name is string && p.name.matches("[A-Za-zÀ-ÖØ-öø-ÿŒœ][A-Za-zÀ-ÖØ-öø-ÿŒœ ’'-]{1,23}")
+        && a is list && a.size() == 5 && bounded(a[0],2) && bounded(a[1],3)
+        && bounded(a[2],5) && bounded(a[3],3) && bounded(a[4],5)
+        && b is list && b.size() == 4 && bounded(b[0],4) && bounded(b[1],4)
+        && bounded(b[2],4) && bounded(b[3],4) && b[0]+b[1]+b[2]+b[3] == 8;
+    }
+    function validSave(d) {
+      return d.keys().hasOnly(['identity','progress','revision','updatedAt'])
+        && d.updatedAt == request.time && d.revision is int
+        && d.progress is string && d.progress.size() <= 150000;
+    }
+    match /players/{uid} {
+      allow get: if own(uid);
+      allow create: if own(uid) && validSave(request.resource.data)
+        && request.resource.data.revision == 1 && validIdentity(request.resource.data.identity);
+      allow update: if own(uid) && validSave(request.resource.data)
+        && request.resource.data.identity == resource.data.identity
+        && request.resource.data.revision == resource.data.revision + 1;
+    }
+  }
+}

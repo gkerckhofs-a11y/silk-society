@@ -6,7 +6,7 @@ if(personal.length===4){personal.push(nativeDye[personal[2]]);draft=personal.sli
 function switchView(b){portrait=b;zoom=b;compare=original=false;fit()}
 function pickFeature(j){section=j;zoom=true;original=false;fit()}
 function applyFeature(i){draft[section]=i;original=false;zoom=true;fit()}
-function commitPortrait(){personal=draft.slice();save.personal=personal;persist();original=false;avatar();fit()}
+function commitPortrait(){if(window.silkCloud)return;personal=draft.slice();save.personal=personal;persist();original=false;avatar();fit()}
 function faceButtons(){
  const current=original?personal:draft,modified=personal.some((v,i)=>draft[i]!==v)
  const color=section===1?tones:section===3?pigments:section===4?dyeSwatches:null
@@ -15,7 +15,7 @@ function faceButtons(){
  return '<button aria-pressed="'+(current[section]===i)+'" class="option" onclick="applyFeature('+i+')">'+pic+t+'</button>'}).join('')+'</div><div class="edits">'+(modified?btn(original?'Retour aux modifications':'Voir avant','original=!original;fit()','')+btn('Annuler les changements','draft=personal.slice();original=false;fit()',''):'<small>Mon portrait</small>')+'</div>'+(modified?btn('Enregistrer mon portrait','commitPortrait()','cta'):btn('Essayer des tenues','switchView(false)','cta'))+'<p class="hint">'+(modified?'Les modifications du portrait sont gratuites.':'Portrait conservé sur cet appareil')+'</p>'
 }
 function dressingPanel(o,changed){
-return '<div class="rails">'+tabsFit.map((t,g)=>btn(t,'group='+g+';compare=false;fit()',group===g?'focus':'')).join('')+'</div><div class="variants">'+options[group].map((t,i)=>'<button class="option" aria-pressed="'+(o[group]===i)+'" onclick="choose(group,'+i+')">'+swatch(group,i)+t+'<span>'+(o[group]===i?'✓ ':'')+(charge(group,i)?money(charge(group,i)):(i||!group?'Acquis':'Retirer'))+'</span><span>'+bonusLabel(group,i)+'</span></button>').join('')+'</div>'+changes(o)+'<div class="edits">'+(changed?(compare?'<small>Tenue portée</small>':btn('Voir ma tenue portée','compare=!compare;fit()',''))+btn('Réinitialiser','compare=false;trial=[...worn];fit()',''):'<small>Tenue portée</small>')+'</div>'+(compare?btn('Revenir à l’essayage','compare=false;fit()','cta'):changed?btn(bill()?'Simuler l’achat · '+money(bill()):'Porter cette tenue','confirmLook()','cta'):btn('Explorer la boutique','go(4)','cta'))+'<p class="hint">'+(bill()&&!compare?'Essayage libre · Aucun débit réel':'Tenue enregistrée sur cet appareil')+'</p>'
+return '<div class="rails">'+tabsFit.map((t,g)=>btn(t,'group='+g+';compare=false;fit()',group===g?'focus':'')).join('')+'</div><div class="variants">'+options[group].map((t,i)=>'<button class="option" aria-pressed="'+(o[group]===i)+'" onclick="choose(group,'+i+')">'+swatch(group,i)+t+'<span>'+(o[group]===i?'✓ ':'')+(charge(group,i)?money(charge(group,i)):(i||!group?'Acquis':'Retirer'))+'</span><span>'+bonusLabel(group,i)+'</span></button>').join('')+'</div>'+changes(o)+'<div class="edits">'+(changed?(compare?'<small>Tenue portée</small>':btn('Voir ma tenue portée','compare=!compare;fit()',''))+btn('Réinitialiser','compare=false;trial=[...worn];fit()',''):'<small>Tenue portée</small>')+'</div>'+(compare?btn('Revenir à l’essayage','compare=false;fit()','cta'):changed?btn(bill()?'Simuler l’achat · '+money(bill()):'Porter cette tenue','confirmLook()','cta'):btn('Explorer la boutique','go(4)','cta'))+'<p class="hint">'+(bill()&&!compare?'Essayage libre · Aucun débit réel':'Tenue portée')+'</p>'
 }
 const models=new Map()
 function loadPiece(file){

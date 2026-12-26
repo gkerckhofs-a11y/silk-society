@@ -4,7 +4,7 @@ const actions=[
  [3,2,'Attirer le duc près de vous','« Vous préférez vraiment parler de courrier ? »',[
  'Il vous rejoint, un sourire au coin des lèvres. « J’aurais dû vous donner cette lettre hier. » De sa poche, il sort sa jumelle. Sur les deux enveloppes, la même faute dans votre nom.',
  'Edward vous offre son bras. « Une danse, alors. Mais ensuite, vous me direz pourquoi vous tremblez. » Vous avez le temps de glisser la lettre dans votre manche.',
- 'Il sourit sans quitter le papier des yeux. « Vous choisissez fort mal votre moment, Victoria. » Il reprend la lettre, mais sa main tremble davantage que la vôtre.',
+ 'Il sourit sans quitter le papier des yeux. « Vous choisissez fort mal votre moment, ' + (save.name||'Victoria') + '. » Il reprend la lettre, mais sa main tremble davantage que la vôtre.',
  'Vous reculez contre le cordon de la sonnette. La porte s’ouvre sur la comtesse de Bath. « Je vois que les leçons de danse se donnent désormais à huis clos. »']],
  [1,3,'Examiner le sceau à la dérobée','Identifier l’expéditeur avant de rendre la lettre.',[
  'Une fibre bleue dépasse de la cire. Vous la tirez et découvrez un second feuillet, si fin qu’il en est transparent. En filigrane apparaît le plan de la chapelle.',
@@ -43,7 +43,7 @@ function paintTarot(){
  scrollTo(0,0)
 }
 function opening(){
- return '<div class="tag">Chapitre I &nbsp; · &nbsp; Extrait jouable</div><h1>La lettre volée</h1><p>Le papier sent la violette. Vous avez à peine lu les premiers mots, <i>« Mon cher Ned »</i>, que la serrure tourne derrière vous.</p><p>— Lady Victoria. Dois-je comprendre que vous cherchez ma réponse ou que vous comptez l’écrire à ma place ?</p><div class="tarTop"><strong>Que faites-vous ?</strong>'+btn(save.base?'Ma fiche RPG':'Répartir mes 8 points','openSheet(-2)','')+'</div>'+
+ return '<div class="tag">Chapitre I &nbsp; · &nbsp; Extrait jouable</div><h1>La lettre volée</h1><p>Le papier sent la violette. Vous avez à peine lu les premiers mots, <i>« Mon cher Ned »</i>, que la serrure tourne derrière vous.</p><p>— Lady ' + (save.name||'Victoria') + '. Dois-je comprendre que vous cherchez ma réponse ou que vous comptez l’écrire à ma place ?</p><div class="tarTop"><strong>Que faites-vous ?</strong>'+btn(save.base?'Ma fiche RPG':'Répartir mes 8 points','openSheet(-2)','')+'</div>'+
  actions.map(([k,d,label],i)=>btn('<span>'+label+'<small>'+traits[k]+' '+total(k)+' &nbsp; · &nbsp; Difficulté '+d+'</small></span><b>'+actionOdds(i)+' %</b>','prepare('+i+')','risk')).join('')+
  btn('Avouer votre curiosité <b>Sans jet</b>','freeAct(0)','risk')+
  '<button class="risk" '+(worn[2]===1?'':'disabled')+' onclick="freeAct(1)">Ouvrir la doublure du pli <b>'+(worn[2]===1?'Broche de saphir':'Broche requise')+'</b></button><div class="tarTop">'+btn('Changer ma tenue','dressForTarot()','')+btn('Roman complet ›','read()','')+'</div>'
@@ -55,7 +55,7 @@ function prepare(i){
 }
 function drawView(t){
  const {i,k,d,label,p,r,score}=t,j=resultOf(r,p)
- const badge=r?arcana[j]:'Le destin de Victoria'
+ const badge=r?arcana[j]:'Le destin de ' + (save.name||'Victoria') + ''
  const visual=r?'<div class="flip">'+cardImg(j)+'</div>':'<button class="back" aria-label="Retourner la carte" onclick="reveal()"><span>✧</span><strong>SS</strong><span>✧</span></button>'
  return '<div class="draw"><div class="tag">'+traits[k]+' &nbsp; · &nbsp; '+p+' % de réussite</div><h2>'+badge+'</h2>'+visual+
  (r?'<strong class="verdict">'+outcomes[j]+' &nbsp; · &nbsp; Jet '+r+' / 100</strong><p>'+actions[i][4][j]+'</p>'+btn('Poursuivre le récit','finishRoll()','cta')+

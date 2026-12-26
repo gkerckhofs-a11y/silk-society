@@ -1,7 +1,7 @@
 function storeNight(){save.blackwood=night;persist()}
 function enterNight(){
  dlg.close();returnToNovel=false;window.fromTarot=false;page=0;main.className='nightPage'
- if(!night){night=freshNight();storeNight()}
+ if(!night){night=freshNight();save.blackwood=night}
  showNight()
 }
 function pickNight(i){
@@ -47,9 +47,12 @@ function showNight(){
  const body=night.roll?nightRoll():'<div class="tag">'+(done?'Fin '+(night.end+1)+' sur 4':'Chapitre '+(node.ch+1)+' sur 6 · '+node.time)+'</div><h1>'+node.title+'</h1>'+
  (night.last?'<div class="echo">'+paragraphs(night.last)+'</div>':'')+(night.news||[]).map(t=>'<div class="news">'+t+'</div>').join('')+paragraphs(node.text)+
  (done?'<div class="points">'+(night.reward?'Premier dénouement · +1 en '+traits[save.nightSkill]:'Fin enregistrée')+' · '+save.blackwoodEndings.length+'/4 fins</div><div class="actions">'+btn('Rejouer','resetNight()','cta')+btn('Mes fins','nightJournal()','pill')+'</div>':node.choices.map(choiceButton).join(''))
- main.innerHTML='<div class="tarTop">'+btn('‹ Bibliothèque','go(0)','')+btn('Règles','nightInfo()','')+btn('Journal · '+night.secrets.length+'/5','nightJournal()','')+'</div><div class="spreadTar"><aside class="setting"><div class="nightImage" style="background-image:linear-gradient(transparent 55%,#1b111e),url('+node.art+'.webp)"><small>Les Nuits de Blackwood</small><h2>'+chapterNames[node.ch]+'</h2></div><div class="meters"><span>Confiance '+night.trust+'</span><span>Désir '+night.spark+'</span><span>Scandale '+night.heat+'</span><span>Faveurs '+night.luck+'</span></div></aside><article class="story" aria-live="polite">'+body+(!night.roll&&!done?'<div class="tarTop">'+btn(save.base?'Ma fiche RPG':'Distribuer mes 8 points','openSheet(-3)','')+btn('Préparer ma tenue','returnToNovel=true;portrait=zoom=compare=false;go(1)','')+'</div>':'')+'<div class="hint">'+(storageError?'Sauvegarde indisponible · Partie temporaire':'Sauvegarde automatique sur cet appareil')+'</div></article></div>';scrollTo(0,0)
+ main.innerHTML='<div class="tarTop">'+btn('‹ Bibliothèque','go(0)','')+btn('Règles','nightInfo()','')+btn('Journal · '+night.secrets.length+'/5','nightJournal()','')+'</div><div class="spreadTar"><aside class="setting"><div class="nightImage" style="background-image:linear-gradient(transparent 55%,#1b111e),url('+node.art+'.webp)"><small>Les Nuits de Blackwood</small><h2>'+chapterNames[node.ch]+'</h2></div><div class="meters"><span>Confiance '+night.trust+'</span><span>Désir '+night.spark+'</span><span>Scandale '+night.heat+'</span><span>Faveurs '+night.luck+'</span></div></aside><article class="story" aria-live="polite">'+body+(!night.roll&&!done?'<div class="tarTop">'+btn(save.base?'Ma fiche RPG':'Distribuer mes 8 points','openSheet(-3)','')+btn('Préparer ma tenue','returnToNovel=true;portrait=zoom=compare=false;go(1)','')+'</div>':'')+'<div class="hint">'+(window.silkCloud?'Sauvegarde en ligne · Mon compte':storageError?'Sauvegarde indisponible · Partie temporaire':'Sauvegarde automatique sur cet appareil')+'</div></article></div>';scrollTo(0,0)
 }
 var returnToNovel=false
+if(!window.silkCloud || window.silkCloud.ready){
 avatar();go(location.hash==='#boudoir'?1:0)
 if(location.hash==='#blackwood')enterNight()
 else if(location.hash==='#tarot')tarotStart()
+
+}
