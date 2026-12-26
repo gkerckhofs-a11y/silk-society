@@ -51,6 +51,8 @@ for(const id of ['lot','loge']){
  for(const [k,n] of Object.entries(classic.scenes))if(n.end)assert(b.scenes[k]?.end)
  const size=core.check(b),seen=new Set(),actions=new Set(),echoes=new Set()
  const all=Object.values(b.scenes)
+ assert.equal(new Set(all.map(n=>n.art)).size,size)
+ const outcomes=new Set(),words=[]
  const endings=Object.keys(b.scenes).filter(k=>b.scenes[k].end)
  assert.equal(endings.length,5)
  const finals=new Set(),lengths=[],first=new Map()
@@ -60,6 +62,10 @@ for(const id of ['lot','loge']){
   assert(core.prose(n,s))
   n.echoes?.forEach((e,i)=>{if(core.visible(e,s))echoes.add(s.id+i)})
   if(n.end){
+   const rel=core.relation(b,s)
+   outcomes.add(s.id+":"+rel.won)
+   assert(rel.won?n.together:n.apart)
+   words.push([...s.trail.map(t=>t.id),s.id].reduce((a,k)=>a+b.scenes[k].text.split(" ").length,0))
    finals.add(s.id)
    lengths.push(s.trail.length)
    if(!first.has(s.id))first.set(s.id,s.trail.map(x=>x.id+':'+x.i+(x.ok?'':'!')).join(' '))
@@ -80,11 +86,13 @@ for(const id of ['lot','loge']){
   assert(free,s.id)
  }
  explore(core.start(b),[])
+ assert.equal(outcomes.size,9)
+ console.log(words.length,Math.min(...words.slice(0,100000)),Math.max(...words.slice(0,100000)),words.reduce((a,b)=>a+b) / words.length)
  console.log(b.title,first)
  assert.equal(finals.size,5)
  explore(core.start(b),[0,1,3,4])
  assert.equal(seen.size,size)
  assert.equal(actions.size,all.reduce((a,n)=>a+(n.choices?.length||0),0))
  assert.equal(echoes.size,all.reduce((a,n)=>a+(n.echoes?.length||0),0))
- console.log({scenes:size,actions:actions.size,echoes:echoes.size,min:Math.min(...lengths),max:Math.max(...lengths)})
+ console.log({scenes:size,actions:actions.size,echoes:echoes.size,min:lengths.reduce((a,b)=>Math.min(a,b)),max:lengths.reduce((a,b)=>Math.max(a,b))})
 }

@@ -16,7 +16,9 @@
           "give": "Le baiser de la vente",
           "skill": 3,
           "difficulty": 4,
-          "fail": "rebuff"
+          "fail": "rebuff",
+          "winText": "Le baiser détourne l’attention de la salle.",
+          "miss": "Votre tentative attire les regards. Il faudra changer de tactique."
         },
         {
           "label": "Ouvrir mon éventail et épier le registre dans le miroir",
@@ -29,7 +31,8 @@
           "to": "wax",
           "give": "La rature de Nell"
         }
-      ]
+      ],
+      "art": 32
     },
     "kiss": {
       "act": "I",
@@ -45,7 +48,8 @@
           "label": "Abandonner le bordereau à Gabriel et retrouver Nell",
           "to": "nell"
         }
-      ]
+      ],
+      "art": 33
     },
     "rebuff": {
       "act": "I",
@@ -61,7 +65,8 @@
           "to": "cloak",
           "give": "La dette de Gabriel"
         }
-      ]
+      ],
+      "art": 34
     },
     "fan": {
       "act": "I",
@@ -76,7 +81,8 @@
           "label": "Faire signe à Nell de me suivre",
           "to": "nell"
         }
-      ]
+      ],
+      "art": 35
     },
     "wax": {
       "act": "I",
@@ -94,9 +100,11 @@
           "skill": 0,
           "difficulty": 4,
           "fail": "nell",
-          "miss": "Le commis vous écarte du brasero. Nell vous fait signe de la suivre."
+          "miss": "Le commis vous écarte du brasero. Nell vous fait signe de la suivre.",
+          "winText": "Vous distinguez le numéro à travers le papier."
         }
-      ]
+      ],
+      "art": 36
     },
     "nell": {
       "act": "I",
@@ -113,7 +121,8 @@
           "to": "signed",
           "give": "Le nom de Nell livré"
         }
-      ]
+      ],
+      "art": 37
     },
     "cloak": {
       "act": "I",
@@ -121,8 +130,8 @@
       "text": "Le vestiaire est si plein de manteaux mouillés que Gabriel doit se tenir tout contre vous. Vous sentez, sous la laine de son habit, son cœur cogner à une vitesse peu compatible avec son ton mondain.\n« J’ai payé Vale pour retirer votre correspondance. Il a encaissé l’argent. Puis il m’a vendu une place au premier rang. »\nVous fouillez la poche qu’il vous désigne. Un reçu, plié autour d’une mèche de vos cheveux. Vous la lui aviez donnée à dix-neuf ans.\n« Vous l’avez gardée ?\n— J’ai gardé bien pire. »",
       "choices": [
         {
-          "label": "Prendre le reçu et descendre seule chez l’imprimeur",
-          "to": "stairs",
+          "label": "Prendre le reçu et gagner l’escalier de la cave",
+          "to": "letter",
           "give": "La dette de Gabriel"
         },
         {
@@ -131,8 +140,9 @@
           "give": "Le double du contrat",
           "skill": 2,
           "difficulty": 4,
-          "fail": "stairs",
-          "miss": "Gabriel garde le silence. Dans l’escalier, vous descendez deux marches devant lui pour ne plus sentir sa main dans votre dos."
+          "fail": "letter",
+          "miss": "Gabriel garde le silence. Dans l’escalier, vous descendez deux marches devant lui pour ne plus sentir sa main dans votre dos.",
+          "winText": "Gabriel vous livre une copie du contrat."
         }
       ],
       "echoes": [
@@ -142,7 +152,8 @@
           ],
           "text": "En rajustant sa cravate, vous découvrez sur le lin l’empreinte parfaite de votre bouche. Il vous empêche doucement de l’essuyer."
         }
-      ]
+      ],
+      "art": 38
     },
     "promise": {
       "act": "I",
@@ -151,10 +162,11 @@
       "choices": [
         {
           "label": "Mémoriser le numéro sur l’étiquette",
-          "to": "stairs",
+          "to": "letter",
           "give": "Le numéro 42"
         }
-      ]
+      ],
+      "art": 39
     },
     "signed": {
       "act": "I",
@@ -163,7 +175,7 @@
       "choices": [
         {
           "label": "Descendre avant que le commis ne revienne",
-          "to": "stairs",
+          "to": "letter",
           "give": "La signature de l’imprimeur"
         }
       ],
@@ -180,7 +192,8 @@
           ],
           "text": "Gabriel vous tend le double de sa convention avec Vale. Vous en reconnaissez la date."
         }
-      ]
+      ],
+      "art": 40
     },
     "stairs": {
       "act": "II",
@@ -215,7 +228,9 @@
           "give": "Le cuivre gravé",
           "skill": 1,
           "difficulty": 5,
-          "fail": "caught"
+          "fail": "caught",
+          "winText": "Vous dégagez le cuivre sans donner l’alerte.",
+          "miss": "Votre tentative attire les regards. Il faudra changer de tactique."
         },
         {
           "label": "Éteindre la bougie et nous cacher dans le séchoir",
@@ -229,7 +244,9 @@
           ],
           "text": "Sur la table, quatre entailles minuscules. Votre leçon d’écriture est devenue une technique de faussaire."
         }
-      ]
+      ],
+      "art": 41,
+      "fact": "La suite inventée de la lettre contient un détail que seule votre tante connaissait."
     },
     "plate": {
       "act": "II",
@@ -240,7 +257,8 @@
           "label": "Lui glisser la plaque sous son habit",
           "to": "dry"
         }
-      ]
+      ],
+      "art": 42
     },
     "invoice": {
       "act": "II",
@@ -251,7 +269,8 @@
           "label": "Refermer la porte derrière nous",
           "to": "dry"
         }
-      ]
+      ],
+      "art": 43
     },
     "caught": {
       "act": "II",
@@ -263,7 +282,8 @@
           "to": "confess",
           "give": "La dette de Gabriel"
         }
-      ]
+      ],
+      "art": 44
     },
     "dry": {
       "act": "II",
@@ -273,12 +293,22 @@
         {
           "label": "Poser sa main sur les agrafes de ma robe",
           "to": "skin",
-          "give": "L’agrafe de la robe"
+          "give": "L’agrafe de la robe",
+          "affinity": [
+            0,
+            1
+          ],
+          "beat": "Vous choisissez vous-même jusqu’où ira cette étreinte."
         },
         {
           "label": "Lui demander de rester là, tout près, et de parler",
           "to": "confess",
-          "give": "La distance choisie"
+          "give": "La distance choisie",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Sa main retombe. Il prend le temps de trouver les mots."
         },
         {
           "label": "Sortir seule en emportant une épreuve",
@@ -293,7 +323,9 @@
           ],
           "text": "« Et tout à l’heure ? » demandez-vous. Il baisse les yeux vers votre bouche. « Tout à l’heure, j’ai triché. »"
         }
-      ]
+      ],
+      "art": 45,
+      "fact": "Vale a commandé cinq cents couvertures pour les Nuits de Lady V."
     },
     "skin": {
       "act": "II",
@@ -305,7 +337,8 @@
           "to": "confess",
           "give": "La dette de Gabriel"
         }
-      ]
+      ],
+      "art": 46
     },
     "confess": {
       "act": "II",
@@ -314,13 +347,18 @@
       "choices": [
         {
           "label": "Prendre le contrat. Je déciderai seule de son sort",
-          "to": "midnight",
+          "to": "waltz",
           "give": "Le double du contrat"
         },
         {
           "label": "Exiger qu’il monte avouer sa faute devant tout le monde",
           "to": "witness",
-          "give": "Une nuit sans mensonge"
+          "give": "Une nuit sans mensonge",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Il accepte de se compromettre pour innocenter Nell."
         }
       ],
       "echoes": [
@@ -330,7 +368,9 @@
           ],
           "text": "Il rattache l’agrafe d’une main mal assurée. Vous n’avez jamais trouvé un homme si désirable, ni eu si peu envie de lui faciliter les choses."
         }
-      ]
+      ],
+      "art": 47,
+      "fact": "Gabriel a vendu votre signature à Vale pour payer ses dettes de jeu."
     },
     "alone": {
       "act": "II",
@@ -339,10 +379,12 @@
       "choices": [
         {
           "label": "La précéder dans la salle",
-          "to": "midnight",
+          "to": "waltz",
           "give": "La signature de l’imprimeur"
         }
-      ]
+      ],
+      "art": 48,
+      "fact": "Votre tante a révélé le marché de Gabriel. Le reçu mentionne cinq cents exemplaires."
     },
     "witness": {
       "act": "II",
@@ -351,7 +393,7 @@
       "choices": [
         {
           "label": "Me placer face à la salle",
-          "to": "midnight"
+          "to": "waltz"
         }
       ],
       "echoes": [
@@ -361,7 +403,9 @@
           ],
           "text": "Nell garde les yeux baissés. Le danger s’éloigne, mais votre nom au bas de sa déposition reste bien visible."
         }
-      ]
+      ],
+      "art": 49,
+      "fact": "Gabriel a témoigné publiquement. Le commis a rayé le nom de la graveuse."
     },
     "midnight": {
       "act": "III",
@@ -404,7 +448,8 @@
           "to": "bluff",
           "fail": "aunt",
           "unless": "La signature de l’imprimeur",
-          "miss": "Vale vous tend son livre, ouvert à une page blanche. Vous n’avez plus que le temps de négocier avec votre tante."
+          "miss": "Vale vous tend son livre, ouvert à une page blanche. Vous n’avez plus que le temps de négocier avec votre tante.",
+          "winText": "Votre bluff ébranle le commis."
         },
         {
           "label": "Offrir à ma tante le silence en échange des originaux",
@@ -430,36 +475,17 @@
           ],
           "text": "Gabriel est encore sur l’estrade. Il a laissé une place pour vous."
         }
-      ]
+      ],
+      "art": 50
     },
     "press": {
       "act": "III",
       "title": "Deux signatures de femmes",
       "text": "Le cuivre fait un bruit magnifique en tombant sur le pupitre. « Une plaque pareille vaut au moins une guinée. » Vale proteste aussitôt. « Deux shillings ! Je n’ai jamais payé cette fille davantage. » Il se mord la lèvre. L’éditrice du Courrier éclate de rire.\nSix mois plus tard, une enseigne paraît à Bath. « Victoria & Nell, imprimeuses ». Votre première commande est une affiche annonçant la vente judiciaire des biens de M. Vale.\nNell exige que vous la tiriez vous-même. Vous vous tachez jusqu’aux coudes. Vous ne vous êtes jamais sentie aussi élégante.",
       "end": true,
-      "echoes": [
-        {
-          "requires": [
-            "Une nuit sans mensonge",
-            "L’agrafe de la robe"
-          ],
-          "text": "Gabriel vient vous chercher chaque jeudi à la fermeture. Vous n’avez plus besoin d’écrire ce que vous faites ensuite."
-        },
-        {
-          "requires": [
-            "L’agrafe de la robe"
-          ],
-          "unless": "Une nuit sans mensonge",
-          "text": "Le jeudi, Gabriel vous écrit encore. Tant qu’il n’aura pas reconnu sa faute devant Nell, vous laisserez ses lettres sous clé."
-        },
-        {
-          "requires": [
-            "Une nuit sans mensonge"
-          ],
-          "unless": "L’agrafe de la robe",
-          "text": "Gabriel est votre meilleur client. Il a fait imprimer deux cents cartes de visite. Il en laisse une tous les jeudis, sans jamais forcer votre porte."
-        }
-      ]
+      "art": 51,
+      "together": "Chaque jeudi, Gabriel vous apporte une commande dérisoire. Un soir, vous retournez sa carte de visite. « Embrassez-moi », lisez-vous. Vous tirez le verrou de la boutique.",
+      "apart": "Gabriel vous commande deux cents cartes de visite. Il envoie son valet les chercher. Vous joignez le reçu, sans un mot de plus."
     },
     "public": {
       "act": "III",
@@ -472,38 +498,28 @@
             "Le nom de Nell livré"
           ],
           "text": "Nell a dû témoigner trois jours de suite. Quand vous lui envoyez ses gages doublés, elle vous renvoie la moitié."
-        },
-        {
-          "requires": [
-            "Une nuit sans mensonge"
-          ],
-          "text": "Dans un coin de la gravure, Gabriel attend son jugement à genoux. L’idée vous plaît assez pour l’inviter à dîner."
         }
-      ]
+      ],
+      "art": 52,
+      "together": "Dans un coin de la gravure, Gabriel attend son jugement à genoux. L’idée vous plaît assez pour l’inviter à dîner. Il reste pour le petit déjeuner.",
+      "apart": "Au bas de la gravure, Gabriel salue déjà une autre femme. Le dessinateur a eu la courtoisie de vous épargner son nom."
     },
     "desk": {
       "act": "III",
       "title": "Post-scriptum",
-      "text": "Vous signez le récit de la fraude. Gabriel signe dessous. Pendant un mois, on ne vous reçoit plus nulle part. Cela vous laisse bien des soirées.\nLa dernière, vous asseyez Gabriel devant votre secrétaire. « Une fois que… » dictez-vous. La plume s’immobilise.\n« Cette partie-là, Victoria, j’aimerais mieux que vous me la disiez à l’oreille. »\nVotre main se pose sur la clé.",
+      "text": "Vous signez le récit de la fraude. Gabriel signe dessous. Pendant un mois, on ne vous reçoit plus nulle part. Cela vous laisse bien des soirées.",
       "end": true,
-      "echoes": [
-        {
-          "requires": [
-            "L’agrafe de la robe"
-          ],
-          "text": "Vous fermez à double tour. La plume roule sur le tapis. Cette nuit, quand il en vient à la seconde agrafe, vous ne l’arrêtez pas. Au matin, vous retrouvez la première entre les pages du livre de comptes."
-        },
-        {
-          "unless": "L’agrafe de la robe",
-          "text": "« Ce soir, je préfère que vous me fassiez la cour. » Il repose la plume. « Très bien. À quelle heure dois-je me présenter demain ? » Vous lui prenez le bras. « Commencez par me raccompagner jusqu’au bout du couloir. Allez lentement. »"
-        }
-      ]
+      "art": 53,
+      "together": "La dernière, vous asseyez Gabriel devant votre secrétaire. « Une fois que… » dictez-vous. La plume s’immobilise.\n« Cette partie-là, Victoria, j’aimerais mieux que vous me la disiez à l’oreille. »\nVotre main se pose sur la clé.\n« Ce soir, je préfère que vous me fassiez la cour. » Il repose la plume. « Très bien. À quelle heure dois-je me présenter demain ? » Vous lui prenez le bras. « Commencez par me raccompagner jusqu’au bout du couloir. Allez lentement. »",
+      "apart": "Lorsque les invitations reprennent, Gabriel vous rapporte la plume avec laquelle vous avez signé. Il vous serre la main. Vous aviez oublié que cela pouvait faire mal."
     },
     "ice": {
       "act": "III",
       "title": "Le prix du silence",
       "text": "Vale prend le contrat. Gabriel comprend avant que vous ayez fini de parler. Il ne vous contredit sur aucun détail. La bonne société consent à vous plaindre et ferme ses portes à votre ancien amant.\nEn mars vous recevez de Lisbonne une enveloppe sans lettre. À l’intérieur, la minuscule signature découpée six mois plus tôt.\nVous la recollez. La jointure reste visible.",
-      "end": true
+      "end": true,
+      "art": 54,
+      "apart": "À la bibliothèque, le traité sur les poires est de nouveau disponible. Vous passez votre chemin."
     },
     "aunt": {
       "act": "III",
@@ -523,7 +539,10 @@
           ],
           "text": "Nell est partie avant le jour. Sa dernière fiche de paie porte une croix à la place de son nom."
         }
-      ]
+      ],
+      "art": 55,
+      "together": "Vous l’envoyez. Le lendemain, Gabriel sonne à quatre heures. Vous reconnaissez, au milieu de ses fleurs, une branche de poirier.",
+      "apart": "La lettre reste dans votre tiroir. Le mardi suivant, vous rendez le livre."
     },
     "bluff": {
       "act": "III",
@@ -538,7 +557,109 @@
           "label": "En faire le prix de ma liberté",
           "to": "aunt"
         }
+      ],
+      "art": 56
+    },
+    "letter": {
+      "act": "II",
+      "art": 57,
+      "title": "La lettre du mardi",
+      "text": "Sur le palier, Gabriel vous retient d’un mot.\n« Mardi. »\nPendant deux ans, le mardi, à l’heure où votre tante faisait la sieste, vous échangiez vos lettres à la bibliothèque. Vous laissiez les vôtres au chapitre douze d’un traité sur la culture des poires. Personne à Bath ne semblait pressé de le lire.\n« J’y suis retourné hier, dit-il. Quelqu’un a emprunté le livre. »\nVous sortez de votre poche la fiche de prêt. Il regarde la date. Six mois que vous renouvelez l’emprunt.\nDans la cave, le battement régulier de la presse s’interrompt. Gabriel attend que vous disiez quelque chose.",
+      "choices": [
+        {
+          "label": "« Je voulais que vous veniez les chercher chez moi. »",
+          "to": "stairs",
+          "affinity": [
+            1,
+            1
+          ],
+          "beat": "« J’ai fait le tour de votre maison tant de fois que votre chien me connaît. »"
+        },
+        {
+          "label": "« Vous me devez une explication pour ces six mois de silence. »",
+          "to": "stairs",
+          "affinity": [
+            2,
+            0
+          ],
+          "beat": "« Oui. Et je vous la donnerai devant qui vous voudrez. » Il vous laisse passer."
+        },
+        {
+          "label": "« Le chapitre douze méritait plusieurs lectures. »",
+          "to": "stairs",
+          "affinity": [
+            0,
+            2
+          ],
+          "beat": "Sa joue se colore. Il se souvient très bien de ce que vous aviez écrit dans la marge."
+        }
+      ]
+    },
+    "waltz": {
+      "act": "III",
+      "art": 62,
+      "title": "Le tour de salle",
+      "text": "Vale réclame une chandelle pour la dernière enchère. Le garçon de salle part en chercher une aux cuisines. Pour couvrir les protestations, les violons de la galerie reprennent la valse du dîner.\nGabriel vous rejoint au bord de la piste. « Votre tante nous regarde. Si nous nous disputons, elle saura que vous avez compris. »\nVous lui tendez la main. Le temps d’un tour, vous retrouvez l’aisance de vos premiers bals. Il ralentit avant le parquet disjoint, à l’endroit précis où vous aviez perdu un talon.\n« Je vous dois réparation. Même si vous ne voulez plus jamais me voir. »\nLe garçon revient, la flamme abritée au creux de sa paume.",
+      "choices": [
+        {
+          "label": "« Mardi, venez sonner. Je vous ouvrirai moi-même. »",
+          "to": "midnight",
+          "affinity": [
+            1,
+            1
+          ],
+          "beat": "Son pas hésite pour la première fois. « À quatre heures ? » Vous acquiescez."
+        },
+        {
+          "label": "« Demain, vous viendrez tout expliquer à Nell avec moi. »",
+          "to": "midnight",
+          "affinity": [
+            2,
+            0
+          ],
+          "beat": "« J’irai le premier. » Cette fois, il soutient votre regard."
+        },
+        {
+          "label": "« Encore un tour. J’ai envie de vous garder contre moi. »",
+          "to": "midnight",
+          "affinity": [
+            0,
+            2
+          ],
+          "beat": "Au dernier accord, vos doigts restent entrelacés un instant de trop. Votre tante le remarque."
+        },
+        {
+          "label": "« Réparez ce que vous avez fait. Entre nous, c’est fini. »",
+          "to": "midnight",
+          "affinity": [
+            0,
+            0
+          ],
+          "beat": "Il s’incline et vous laisse gagner seule le premier rang.",
+          "stop": true
+        }
       ]
     }
+  },
+  "love": "Gabriel",
+  "goal": "Renouer avec Gabriel et découvrir qui vend vos lettres.",
+  "origin": {
+    "name": "Lady Victoria",
+    "title": "L’encre violette",
+    "art": 59,
+    "body": "Votre tante vous a élevée dans la conviction qu’une dame ne devrait jamais voir son nom imprimé plus de trois fois. À sa naissance, à son mariage et à sa mort.\nÀ vingt ans, vous avez vendu au Courrier de Bath une chronique anonyme sur les bals de la saison. Avec votre première guinée, vous avez acheté de l’encre violette. Gabriel, seul lecteur à vous avoir reconnue, vous en a offert un flacon chaque année.\nIl a cessé de vous écrire il y a six mois. Ce matin, un catalogue de vente est arrivé chez vous. Entre ses pages, vous avez glissé…",
+    "options": [
+      [
+        "Ma première chronique, couverte de ses annotations",
+        "La chronique annotée par Gabriel",
+        "Gabriel reconnaît la coupure de presse entre les pages de votre catalogue. « Vous avez gardé mes corrections ? — Bien sûr. Je tiens le compte de toutes les fois où vous avez eu tort. »"
+      ],
+      [
+        "La dernière lettre de Gabriel, encore cachetée",
+        "Le dernier pli de Gabriel",
+        "Vous lui montrez son pli intact. « J’avais peur que ce soient des adieux. » Il baisse la voix. « Je vous demandais si je pouvais vous appeler Victoria. J’ai pris quelques libertés depuis. »"
+      ]
+    ],
+    "echo": "letter"
   }
 }

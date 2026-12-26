@@ -95,8 +95,8 @@ function vRender(){
   const slot=vState.slots.indexOf(i)
   return btn(vArt('j',i,j[0])+'<span>'+j[0]+'</span><small>'+vBonus(j)+'</small><b>'+(slot>=0?'✓ Équipé · '+(slot+1):vOwn(j)?'Équiper':'◇ '+j[1])+'</b>','vDetail('+i+')',slot>=0?'vSelected':'')
  }).join('')
- const back=window.returnToNovel?btn('‹ Reprendre Blackwood','enterNight()'):window.fromTarot?btn('‹ Retour au tarot','tarotStart()'):''
- main.innerHTML=back+'<div class="row"><small>'+(shopMode?'Boutique':'Boudoir')+' · '+modelName+'</small>'+btn('◇ '+pearls()+' perles','ledger()')+'</div>'+(shopMode?pearlShop.menu():vStoryButton())+'<div class="vLayout"><div class="vMirror">'+
+ const back=window.readingShop?readingReturn():window.returnToNovel?btn('‹ Reprendre Blackwood','enterNight()'):window.fromTarot?btn('‹ Retour au tarot','tarotStart()'):''
+ main.innerHTML=back+'<div class="row"><small>'+(shopMode?'Boutique':'Boudoir')+' · '+modelName+'</small>'+btn('◇ '+pearls()+' perles','ledger()')+'</div>'+(shopMode?pearlShop.menu():vStoryButton()+btn('Carnet des aventures','openShelf()'))+'<div class="vLayout"><div class="vMirror">'+
  btn(vArt('d',vPreview,current[0]),'vZoom()','vFull')+
  '<div class="vChoice"><small>'+(same?'Tenue portée':'Essayage')+'</small><h2>'+current[0]+'</h2><p>'+current[4]+'</p><strong>'+vBonus(current)+'</strong>'+(same?'':vCompare(current,gowns[vState.gown]))+'<div class="vRow">'+row+'</div>'+
  (same?btn(shopMode?'Mon boudoir':'Voir la boutique','go('+(shopMode?1:4)+')','cta'):btn(owned?'Porter cette tenue':'Acheter · '+current[1]+' perles','vConfirm(true,'+vPreview+')','cta'))+'</div></div>'+

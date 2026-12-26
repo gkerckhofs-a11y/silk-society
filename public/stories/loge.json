@@ -22,14 +22,17 @@
           "give": "La clé des cintres",
           "skill": 0,
           "difficulty": 4,
-          "fail": "drop"
+          "fail": "drop",
+          "miss": "Une planche cède sous votre poids. Vous perdez l’accès aux cintres.",
+          "winText": "Vous atteignez la passerelle sans alerter les machinistes."
         },
         {
           "label": "Descendre interroger la souffleuse",
           "to": "stage",
           "give": "La chanson inachevée"
         }
-      ]
+      ],
+      "art": 0
     },
     "mirror": {
       "act": "I",
@@ -45,7 +48,8 @@
           "to": "paper",
           "give": "Le faire-part annoté"
         }
-      ]
+      ],
+      "art": 1
     },
     "rope": {
       "act": "I",
@@ -61,7 +65,8 @@
           "to": "paper",
           "give": "Le faire-part annoté"
         }
-      ]
+      ],
+      "art": 2
     },
     "drop": {
       "act": "I",
@@ -73,7 +78,8 @@
           "to": "paper",
           "give": "Le faire-part annoté"
         }
-      ]
+      ],
+      "art": 3
     },
     "stage": {
       "act": "I",
@@ -91,9 +97,11 @@
           "skill": 2,
           "difficulty": 4,
           "fail": "hugh",
-          "miss": "Le cocher se dérobe. À sa place, une main familière vous saisit par le bras."
+          "miss": "Le cocher se dérobe. À sa place, une main familière vous saisit par le bras.",
+          "winText": "Le cocher s’arrête pour vous écouter."
         }
-      ]
+      ],
+      "art": 4
     },
     "coach": {
       "act": "I",
@@ -104,7 +112,8 @@
           "label": "Lui promettre une place dans ma voiture",
           "to": "iris"
         }
-      ]
+      ],
+      "art": 5
     },
     "hugh": {
       "act": "I",
@@ -121,7 +130,8 @@
           "to": "report",
           "give": "Le procès de Hugh"
         }
-      ]
+      ],
+      "art": 6
     },
     "report": {
       "act": "I",
@@ -133,7 +143,8 @@
           "to": "iris",
           "give": "Le faire-part annoté"
         }
-      ]
+      ],
+      "art": 7
     },
     "paper": {
       "act": "I",
@@ -153,7 +164,8 @@
           "skill": 1,
           "difficulty": 5,
           "fail": "iris",
-          "miss": "La cire se ramollit et le lion s’efface sous votre pouce. Vous n’en tirerez rien de plus."
+          "miss": "La cire se ramollit et le lion s’efface sous votre pouce. Vous n’en tirerez rien de plus.",
+          "winText": "La flamme révèle le défaut du cachet."
         },
         {
           "label": "Plier le feuillet et rejoindre Iris",
@@ -174,7 +186,8 @@
           ],
           "text": "Hugh vous donne le temps de lire puis vous laisse seul avec la feuille et son allumette. « Brûle ça quand tu auras fini. »"
         }
-      ]
+      ],
+      "art": 8
     },
     "seal": {
       "act": "I",
@@ -185,7 +198,8 @@
           "label": "Descendre avec cette certitude",
           "to": "iris"
         }
-      ]
+      ],
+      "art": 9
     },
     "iris": {
       "act": "II",
@@ -198,7 +212,12 @@
           "give": "Le secret de la chevalière",
           "requires": [
             "La griffe manquante"
-          ]
+          ],
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Elle écoute votre explication sans vous interrompre."
         },
         {
           "label": "Chanter le dernier couplet, comme autrefois",
@@ -206,7 +225,12 @@
           "give": "Le refrain retrouvé",
           "requires": [
             "La chanson inachevée"
-          ]
+          ],
+          "affinity": [
+            0,
+            1
+          ],
+          "beat": "Iris reconnaît les premières notes de votre chanson."
         },
         {
           "label": "Demander ce qu’elle a fait de son année loin de moi",
@@ -215,7 +239,8 @@
           "skill": 2,
           "difficulty": 4,
           "fail": "cold",
-          "miss": "« Vous me demandez le récit de mon année. Je crois qu’il faut commencer par la vôtre. »"
+          "miss": "« Vous me demandez le récit de mon année. Je crois qu’il faut commencer par la vôtre. »",
+          "winText": "Iris accepte de vous parler de Dublin."
         },
         {
           "label": "Lui dire combien je lui en veux de m’avoir laissé faire son deuil",
@@ -235,7 +260,9 @@
           ],
           "text": "Un huissier passe devant le soupirail avec Hugh. Iris reconnaît ses pas. Elle s’écarte de vous."
         }
-      ]
+      ],
+      "art": 10,
+      "fact": "Iris a fui à Dublin pour protéger le théâtre de sa mère. Son faire-part portait votre sceau."
     },
     "song": {
       "act": "II",
@@ -244,10 +271,11 @@
       "choices": [
         {
           "label": "Laisser Iris choisir la distance entre nous",
-          "to": "room",
+          "to": "duet",
           "give": "Un signe de sa mère"
         }
-      ]
+      ],
+      "art": 11
     },
     "listen": {
       "act": "II",
@@ -256,10 +284,11 @@
       "choices": [
         {
           "label": "La suivre dans son ancienne loge de comédienne",
-          "to": "room",
+          "to": "duet",
           "give": "Un signe de sa mère"
         }
-      ]
+      ],
+      "art": 12
     },
     "cold": {
       "act": "II",
@@ -268,9 +297,10 @@
       "choices": [
         {
           "label": "Entrer avec elle dans sa loge",
-          "to": "room"
+          "to": "duet"
         }
-      ]
+      ],
+      "art": 13
     },
     "room": {
       "act": "II",
@@ -280,12 +310,22 @@
         {
           "label": "Répondre oui et la laisser tourner la clé",
           "to": "nine",
-          "give": "Le baiser sous la scène"
+          "give": "Le baiser sous la scène",
+          "affinity": [
+            0,
+            1
+          ],
+          "beat": "Dans la glace, vous la voyez sourire."
         },
         {
           "label": "Lui rendre sa liberté en lui rendant la bague",
           "to": "free",
-          "give": "La bague rendue"
+          "give": "La bague rendue",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Vous lui laissez le choix de ce que deviendra votre promesse."
         },
         {
           "label": "Garder la porte ouverte et chercher le régisseur",
@@ -299,7 +339,8 @@
           ],
           "text": "« Je sais que vous avez protégé Hugh. Même quand vous le détestiez. »"
         }
-      ]
+      ],
+      "art": 14
     },
     "nine": {
       "act": "II",
@@ -315,7 +356,8 @@
           "label": "Repousser le miroir pour chercher l’origine de la voix",
           "to": "rig"
         }
-      ]
+      ],
+      "art": 15
     },
     "free": {
       "act": "II",
@@ -326,7 +368,8 @@
           "label": "Ouvrir la porte technique derrière la coiffeuse",
           "to": "rig"
         }
-      ]
+      ],
+      "art": 16
     },
     "rig": {
       "act": "II",
@@ -364,7 +407,8 @@
           "skill": 0,
           "difficulty": 5,
           "fail": "crash",
-          "miss": "La boucle casse. Vous n’avez plus le temps de prévenir Iris."
+          "miss": "La boucle casse. Vous n’avez plus le temps de prévenir Iris.",
+          "winText": "La ceinture tient. Le miroir s’immobilise."
         },
         {
           "label": "Hurler « Au feu ! » pour évacuer le parterre",
@@ -390,7 +434,9 @@
           ],
           "text": "« Deux places pour Dublin, souffle Iris. Cette fois, réservez une cabine. » Elle glisse le billet que vous lui tendez dans son gant."
         }
-      ]
+      ],
+      "art": 17,
+      "fact": "Le grand miroir est suspendu au-dessus de la salle. Son frein est accessible depuis les coulisses."
     },
     "fixed": {
       "act": "II",
@@ -407,7 +453,8 @@
           "to": "family",
           "give": "Un signe de sa mère"
         }
-      ]
+      ],
+      "art": 18
     },
     "clear": {
       "act": "II",
@@ -418,7 +465,8 @@
           "label": "Ramasser l’ordre de votre père",
           "to": "family"
         }
-      ]
+      ],
+      "art": 19
     },
     "crash": {
       "act": "II",
@@ -427,9 +475,10 @@
       "choices": [
         {
           "label": "Faire face au magistrat",
-          "to": "bell"
+          "to": "wing"
         }
-      ]
+      ],
+      "art": 20
     },
     "ledger": {
       "act": "II",
@@ -438,10 +487,12 @@
       "choices": [
         {
           "label": "Prendre le reçu et le registre",
-          "to": "bell",
+          "to": "wing",
           "give": "La griffe manquante"
         }
-      ]
+      ],
+      "art": 21,
+      "fact": "Votre père a payé le cocher et commandé une copie de votre chevalière."
     },
     "family": {
       "act": "II",
@@ -450,7 +501,7 @@
       "choices": [
         {
           "label": "Me lever avant qu’on ne m’y oblige",
-          "to": "bell"
+          "to": "wing"
         }
       ],
       "echoes": [
@@ -460,7 +511,8 @@
           ],
           "text": "Vous réalisez que vous portez encore, au creux du cou, une longue trace du rouge d’Iris. Sa mère la voit aussi. Elle a la bonté de ne pas sourire."
         }
-      ]
+      ],
+      "art": 22
     },
     "bell": {
       "act": "III",
@@ -506,7 +558,8 @@
           "to": "encore",
           "fail": "mother",
           "unless": "La déposition du cocher",
-          "miss": "Votre père a déjà payé son silence. Il ne vous reste que le témoignage des deux femmes."
+          "miss": "Votre père a déjà payé son silence. Il ne vous reste que le témoignage des deux femmes.",
+          "winText": "Le machiniste répète le signal devant témoins."
         },
         {
           "label": "Demander une audience privée pour Iris et sa mère",
@@ -532,7 +585,9 @@
           ],
           "text": "Iris touche son gant. « Si vous me le demandez encore une fois, la réponse sera oui. »"
         }
-      ]
+      ],
+      "art": 23,
+      "fact": "Votre père vous accuse devant le magistrat."
     },
     "light": {
       "act": "III",
@@ -542,29 +597,32 @@
       "echoes": [
         {
           "requires": [
-            "Le baiser sous la scène"
-          ],
-          "text": "Iris vous a engagé pour jouer son amant. Elle insiste sur les répétitions à huis clos."
-        },
-        {
-          "requires": [
             "La parole donnée à Hugh"
           ],
           "text": "Hugh vous envoie une paire de gants neufs. Dans le pouce gauche, comme autrefois, vous trouvez une dragée."
         }
-      ]
+      ],
+      "art": 24,
+      "together": "Iris vous a engagé pour jouer son amant. Elle insiste sur les répétitions à huis clos.",
+      "apart": "Iris vous réserve une place à chaque première. Vous avez fini par cesser de l’attendre à la sortie des artistes."
     },
     "dublin": {
       "act": "III",
-      "title": "Cabine pour deux",
-      "text": "Iris dépose l’ordre sur la table du magistrat et donne son nom véritable. La mère d’Iris se porte garante de votre retour pour le procès. Votre père est déjà en train de nier qu’il ait jamais eu de fils.\nAu large de Bristol, une cloison de chêne gémit entre votre cabine et le couloir. Trois coups. Deux rapides, un lent.\n« Iris, murmurez-vous à travers le bois, ce ténor a-t-il jamais terminé son air ? »\nLa porte s’ouvre. Elle a gardé les boucles d’oreilles.\n« Neuf minutes, je crois », dit-elle. Elle vous enlève votre montre, la remonte avec application et la glisse sous l’oreiller. « Ce soir, je refuse de me presser. »",
-      "end": true
+      "title": "La traversée",
+      "text": "Iris dépose l’ordre sur la table du magistrat et donne son nom véritable. La mère d’Iris se porte garante de votre retour pour le procès. Votre père est déjà en train de nier qu’il ait jamais eu de fils.",
+      "end": true,
+      "art": 25,
+      "together": "Au large de Bristol, une cloison de chêne gémit entre votre cabine et le couloir. Trois coups. Deux rapides, un lent.\n« Iris, murmurez-vous à travers le bois, ce ténor a-t-il jamais terminé son air ? »\nLa porte s’ouvre. Elle a gardé les boucles d’oreilles.\n« Neuf minutes, je crois », dit-elle. Elle vous enlève votre montre, la remonte avec application et la glisse sous l’oreiller. « Ce soir, je refuse de me presser. »",
+      "apart": "Au large de Bristol, vous entendez Iris répéter son texte de l’autre côté de la cloison. À terre, elle vous présente à sa troupe comme un vieil ami. Vous jouez votre rôle à la perfection."
     },
     "ring": {
       "act": "III",
       "title": "À votre tour",
-      "text": "Seule devant les feux, Iris raconte son départ. Sa mère fait déchirer la cession. Les ouvreuses ferment les portes jusqu’à ce que le magistrat ait entendu chacun des machinistes.\nAu printemps, Iris vous donne rendez-vous au dernier rang. Elle sort de son corsage la bague que vous lui avez rendue. Elle l’a fait agrandir.\n« Cette fois, Julian, c’est à vous qu’on pose la question. »\nVous lui tendez la main sous le programme. Du bout du pouce elle fait tourner l’anneau.",
-      "end": true
+      "text": "Seule devant les feux, Iris raconte son départ. Sa mère fait déchirer la cession. Les ouvreuses ferment les portes jusqu’à ce que le magistrat ait entendu chacun des machinistes.",
+      "end": true,
+      "art": 26,
+      "together": "Au printemps, Iris vous donne rendez-vous au dernier rang. Elle sort de son corsage la bague que vous lui avez rendue. Elle l’a fait agrandir.\n« Cette fois, Julian, c’est à vous qu’on pose la question. »\nVous lui tendez la main sous le programme. Du bout du pouce elle fait tourner l’anneau.",
+      "apart": "Au printemps, une enveloppe arrive de Dublin. La bague roule sur votre bureau. Vous saviez ce que contenait l’enveloppe. Vous aviez tout de même mis deux couverts."
     },
     "trial": {
       "act": "III",
@@ -578,7 +636,9 @@
           ],
           "text": "Votre cravate vous revient par la poste, lavée, repassée et soigneusement coupée en deux."
         }
-      ]
+      ],
+      "art": 27,
+      "apart": "Vous reconnaissez son écriture au bas de la déclaration. Vous ne la reverrez plus."
     },
     "mother": {
       "act": "III",
@@ -586,12 +646,6 @@
       "text": "La mère d’Iris réclame le huis clos. Elle refuse de signer le contrat et persuade le magistrat de vous laisser libre jusqu’à l’enquête. Le scandale ne franchit pas les portes du théâtre. Votre père, lui, les franchit fort vite.\nVous laissez aux deux femmes la seule pièce dont la porte ferme encore. Derrière le bois, un rire se brise et reprend.\nÀ l’aube, vous quittez le théâtre à pied.",
       "end": true,
       "echoes": [
-        {
-          "requires": [
-            "Le baiser sous la scène"
-          ],
-          "text": "À l’intérieur de votre habit, vous trouvez une épingle à cheveux et l’adresse d’une pension à Dublin."
-        },
         {
           "requires": [
             "La bague rendue"
@@ -610,7 +664,10 @@
           ],
           "text": "Hugh vous attend à la grille. Pour la première fois depuis l’enfance, c’est lui qui vous offre son bras."
         }
-      ]
+      ],
+      "art": 28,
+      "together": "Au coin de la rue, une voiture vous rattrape. Iris ouvre la portière. « Vous me devez encore une réponse. » Cette fois vous prenez le temps de l’embrasser avant de monter.",
+      "apart": "Vous rentrez seul. Au matin, la domestique vous demande si elle doit laisser le second couvert. Vous secouez la tête."
     },
     "rescue": {
       "act": "II",
@@ -621,7 +678,8 @@
           "label": "Maintenir le frein à deux",
           "to": "fixed"
         }
-      ]
+      ],
+      "art": 29
     },
     "encore": {
       "act": "III",
@@ -636,7 +694,109 @@
           "label": "Accepter une audience privée",
           "to": "mother"
         }
+      ],
+      "art": 30
+    },
+    "duet": {
+      "act": "II",
+      "art": 31,
+      "title": "La clef de sa loge",
+      "text": "Iris vous conduit à sa loge d’artiste. Sur la porte, on a vissé une petite plaque de cuivre à son nom. Les dates de sa naissance et de sa mort tiennent sur la même ligne.\nElle essaie sa clef. Sa main tremble si fort que le métal raye la serrure.\n« Aux funérailles, avez-vous lu quelque chose ?\n— Votre lettre de rupture. »\nElle se retourne, horrifiée.\n« J’ai sauté les passages qui me concernaient. Ça a été très court. »\nLe rire la prend par surprise. Elle appuie son front contre votre épaule. Sous votre menton, sa voix change.\n« Julian, si je vous avais demandé de partir avec moi, qu’auriez-vous répondu ? »",
+      "choices": [
+        {
+          "label": "« J’aurais dit oui. Et le lendemain, j’aurais eu une peur bleue. »",
+          "to": "room",
+          "affinity": [
+            1,
+            1
+          ],
+          "beat": "« Moi aussi. » Elle guide votre main jusqu’à la clef et vous la tournez ensemble."
+        },
+        {
+          "label": "« J’aurais voulu savoir ce que vous espériez trouver là-bas. »",
+          "to": "room",
+          "affinity": [
+            2,
+            0
+          ],
+          "beat": "« Une troupe qui m’engagerait sans connaître ma mère. » Elle vous confie qu’elle a obtenu le rôle."
+        },
+        {
+          "label": "« J’aurais manqué le bateau à force de vous dire adieu. »",
+          "to": "room",
+          "affinity": [
+            0,
+            2
+          ],
+          "beat": "Elle rit contre votre cou. « Vous étiez terriblement lent à prendre congé. »"
+        }
+      ]
+    },
+    "wing": {
+      "act": "III",
+      "art": 61,
+      "title": "Une place au premier rang",
+      "text": "Le magistrat réclame le silence. Dans le tumulte, Iris se glisse à votre côté. Un éclat de verre accroché au revers de votre habit lui renvoie un mince croissant de lumière. Elle le retire avec soin.\n« J’ai signé pour toute une saison à Dublin. Je repars demain. »\nElle déplie un programme froissé. Dans la marge, votre nom est écrit une dizaine de fois, suivi chaque fois d’un début de phrase différent.\n« J’avais préparé mon discours. À présent, tout ce dont j’ai envie, c’est de savoir si vous viendrez me voir jouer. »\nVotre père écarte les musiciens. Encore quelques secondes avant qu’il ne vous rejoigne.",
+      "choices": [
+        {
+          "label": "« Oui. Et après le salut, puis-je vous inviter à souper ? »",
+          "to": "bell",
+          "affinity": [
+            1,
+            1
+          ],
+          "beat": "« À condition de m’attendre à la sortie des artistes. » Elle a déjà choisi le restaurant."
+        },
+        {
+          "label": "« Je viendrai seul. À vous de choisir si on se voit après. »",
+          "to": "bell",
+          "affinity": [
+            2,
+            0
+          ],
+          "beat": "Elle replie le programme et le glisse dans votre poche. « Gardez-moi cette promesse. »"
+        },
+        {
+          "label": "« Je ne me souviens déjà plus de la couleur du rideau. »",
+          "to": "bell",
+          "affinity": [
+            0,
+            2
+          ],
+          "beat": "Elle approche ses lèvres de votre oreille. « Il est vert, Julian. Comme ma robe. »"
+        },
+        {
+          "label": "« J’ai trop souffert, Iris. Restons-en là. »",
+          "to": "bell",
+          "affinity": [
+            0,
+            0
+          ],
+          "beat": "Elle acquiesce et retire doucement sa main.",
+          "stop": true
+        }
       ]
     }
+  },
+  "love": "Iris",
+  "goal": "Retrouver Iris et comprendre qui a annoncé sa mort.",
+  "origin": {
+    "name": "Lord Julian",
+    "title": "Le fauteuil vide",
+    "art": 58,
+    "body": "Vous êtes le fils aîné d’un homme qui achète des théâtres et ne reste jamais jusqu’au salut. Vous, à douze ans, vous connaissiez par cœur les répliques des seconds rôles. Votre frère Hugh faisait le tonnerre avec une feuille de tôle.\nC’est dans ce théâtre qu’Iris vous a demandé de l’épouser. Vous lui avez fait répéter la question, rien que pour l’entendre une seconde fois.\nDepuis sa mort, vous louez deux fauteuils chaque jeudi. Ce soir, pour la première fois, vous avez apporté quelque chose à poser sur le sien.",
+    "options": [
+      [
+        "Le texte de la pièce où elle m’a remarqué",
+        "Le texte de votre première pièce",
+        "Iris aperçoit le texte sous votre bras. « Vous aviez une seule réplique, Julian. Vous l’avez dite à la mauvaise femme. » Vous vous souvenez de la façon dont elle avait ri."
+      ],
+      [
+        "Ma réponse à sa lettre de rupture, jamais envoyée",
+        "La réponse que vous aviez gardée",
+        "Vous lui tendez le pli. « Je croyais que vous ne vouliez plus de moi. » Iris reconnaît la date. « Voilà donc deux personnes qui ont passé un an à se tromper. »"
+      ]
+    ],
+    "echo": "iris"
   }
 }

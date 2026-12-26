@@ -49,6 +49,7 @@ with sync_playwright() as pw:
     assert page.evaluate('favor && trialRoll.moonUsed')
     hit('Boudoir')
     page.locator('.vStory').click()
+    page.locator('[onclick="pickOrigin(1)"]').click()
     choice=page.locator('.story .risk')
     assert choice.nth(0 if lord else 1).is_disabled()
     hit('‹ Boudoir')
@@ -63,17 +64,29 @@ with sync_playwright() as pw:
     if lord:
         choose(0)
         choose(1)
+        original=page.evaluate("reading.roll")
+        page.locator('.draw button[onclick="equipForDraw()"]').click()
+        hit("‹ Reprendre le tirage")
+        assert page.evaluate("reading.roll")==original
         hit('Relancer · Montre des heures perdues')
         hit('Accepter le tirage')
-        sequence=[3,0,0,0,1,0,1,0,1]
+        sequence=[3,0,0,0,0,1,0,1,0,0,1]
     else:
-        sequence=[0,1,0,0,0,1,0,2]
+        sequence=[0,0,1,0,0,0,1,0,0,2]
     page.reload()
     page.locator('.vStory').click()
     for i in sequence:
         choose(i)
     assert page.evaluate('reading.id')==('dublin' if lord else 'desk')
     page.locator('.points').wait_for()
+    assert page.evaluate("reading.won")
+    page.locator('[onclick="bookJournal()"]').click()
+    hit("Toutes mes aventures")
+    page.locator(".memoryRow").first.click()
+    hit("Revoir la fin")
+    hit("Relire cette nouvelle")
+    page.locator(".story .risk").first.wait_for()
+    assert page.evaluate("save.memories[vStory][0].notes.length && !reading.items.length")
     assert page.evaluate('pearls()===873')
     page.goto(root+('victoria.html' if lord else 'julian.html'))
     assert page.evaluate('pearls()===1800')

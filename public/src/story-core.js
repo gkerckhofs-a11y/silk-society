@@ -28,7 +28,7 @@ const storyCore=(()=>{
   for(const id of Object.keys(scenes))if(!visit.has(id))fail('Scène inaccessible · '+id)
   return visit.size
  }
- const start=b=>({id:b.start,items:[],trail:[],...(b.edition?{edition:b.edition}:{})})
+ const start=b=>({id:b.start,items:[],trail:[],...(b.love?{romance:true}:{}),...(b.edition?{edition:b.edition}:{})})
  const visible=(c,p)=>(c.requires||[]).every(k=>p.items.includes(k))&&(!c.unless||!p.items.includes(c.unless))
  const prose=(scene,p)=>[scene.text,...(scene.echoes||[]).filter(e=>visible(e,p)).map(e=>e.text)].join('\n')
  const allowed=(c,p,outfit,slots=[])=>visible(c,p)&&(c.relic==null||slots.includes(c.relic))&&(!c.need||p.items.includes(c.need))&&(!c.wear||outfit[c.wear[0]]===c.wear[1])
@@ -50,6 +50,18 @@ const storyCore=(()=>{
   const {i,r,p:threshold}=p.roll
   advance(b,p,i,r<=threshold)
  }
- return {check,start,visible,prose,allowed,choose,settleRoll}
+ function relation(b,p){
+  let trust=0,spark=0,stop=false
+  for(const t of p.trail){
+   if(!t.ok)continue
+   const c=b.scenes[t.id].choices[t.i]
+   if(c.affinity){trust+=c.affinity[0];spark+=c.affinity[1]}
+   if(c.stop)stop=true
+  }
+  const betrayal=['trial','ice'].includes(p.id)
+  const won=!!b.scenes[p.id].end&&!betrayal&&!stop&&trust>=2&&spark>=2
+  return {trust,spark,won,stop,betrayal}
+ }
+ return {relation,check,start,visible,prose,allowed,choose,settleRoll}
 })()
 if(typeof module!=='undefined')module.exports=storyCore

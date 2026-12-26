@@ -54,3 +54,7 @@
 .notebook p{font-size:16px}.notebook strong{color:var(--gold)}
 .nightPage .risk small{line-height:1.45}
 @media(max-width:850px){.nightPage .setting{position:static}.nightImage{aspect-ratio:2.3;padding:13px 15px}.nightImage h2{font-size:22px}.meters{font-size:12px;padding:9px 10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}.nightPage:has(.draw) .setting{display:none}.nightPage .story{padding:0 3px}}
+.chapterArt{aspect-ratio:3/2;background-size:400% 400%;transform:scale(1.025)}
+.loveBar,.reaction,.loveEnd,.memoryRow{background:#3a1e32;color:#f6d5bd;border:1px solid #ae846250;border-radius:14px;padding:12px 15px;margin:10px 0}
+.loveBar{font:15px/1.5 Georgia,serif;text-align:center}.story .reaction{font-style:italic}.loveEnd strong{font:23px Georgia,serif}
+.memoryRow{display:block;width:100%;text-align:left;line-height:1.55}.memo summary,.draw summary{cursor:pointer;color:#efc489;padding:12px 0}.memo p{line-height:1.55}.memo h3{margin-top:22px}
