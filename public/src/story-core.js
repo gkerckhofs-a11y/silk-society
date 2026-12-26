@@ -12,7 +12,7 @@ const storyCore=(()=>{
    if(!n.title||!n.text)fail('Texte manquant · '+id)
    visit.add(id);stack.add(id)
    if(!n.end){
-    if(!n.choices?.some(c=>!c.requires&&!c.unless&&!c.need&&!c.wear&&c.relic==null))fail('Prévoir un choix sans objet · '+id)
+    if(!n.choices?.some(c=>!c.keepsake&&!c.requires&&!c.unless&&!c.need&&!c.wear&&c.relic==null))fail('Prévoir un choix sans objet · '+id)
     for(const c of n.choices){
      if(!c.label)fail('Choix sans libellé · '+id)
      if(c.skill!=null){
@@ -31,7 +31,7 @@ const storyCore=(()=>{
  const start=b=>({id:b.start,items:[],trail:[],...(b.love?{romance:true}:{}),...(b.edition?{edition:b.edition}:{})})
  const visible=(c,p)=>(c.path==null||p.path===c.path)&&(c.requires||[]).every(k=>p.items.includes(k))&&(!c.unless||!p.items.includes(c.unless))
  const prose=(scene,p)=>[scene.text,...(scene.echoes||[]).filter(e=>visible(e,p)).map(e=>e.text)].join('\n')
- const allowed=(c,p,outfit,slots=[])=>visible(c,p)&&(c.relic==null||slots.includes(c.relic))&&(!c.need||p.items.includes(c.need))&&(!c.wear||outfit[c.wear[0]]===c.wear[1])
+ const allowed=(c,p,outfit,slots=[])=>visible(c,p)&&(!c.keepsake||p.keepsakes?.includes(c.keepsake))&&(c.relic==null||slots.includes(c.relic))&&(!c.need||p.items.includes(c.need))&&(!c.wear||outfit[c.wear[0]]===c.wear[1])
  function choose(b,p,i,outfit,chance,draw,slots=[]){
   if(p.roll)throw Error('Tirage en attente')
   const c=b.scenes[p.id].choices[i]
