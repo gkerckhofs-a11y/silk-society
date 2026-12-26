@@ -27,6 +27,7 @@ function finishChoice(choice,roll=null){
  night.log.push({title:source.title,action:roll?roll.label+' · '+arcana[resultOf(roll.r,roll.p)]:choice.label,text})
  if(night.id==='end'){
  night.end=endingForStory()
+ night.fresh=!(save.blackwoodEndings||[]).includes(night.end)
  save.blackwoodEndings=[...new Set([...(save.blackwoodEndings||[]),night.end])]
  if(save.nightSkill==null){save.nightSkill=has('won')?1:has('scandal')?0:2;night.reward=true}
  }

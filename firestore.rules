@@ -30,5 +30,36 @@ service cloud.firestore {
         && request.resource.data.identity == resource.data.identity
         && request.resource.data.revision == resource.data.revision + 1;
     }
+    function member(id) {
+      return exists(/databases/$(database)/documents/salon/$(id));
+    }
+    function myCard() {
+      return get(/databases/$(database)/documents/salon/$(request.auth.uid)).data;
+    }
+    match /salon/{uid} {
+      allow get: if own(uid) || (request.auth != null && member(request.auth.uid));
+      allow list: if request.auth != null && member(request.auth.uid) && request.query.limit <= 80;
+      allow create: if own(uid) && request.resource.data.keys().hasOnly(['name','personal'])
+        && request.resource.data.name == get(/databases/$(database)/documents/players/$(uid)).data.identity.name
+        && request.resource.data.personal == get(/databases/$(database)/documents/players/$(uid)).data.identity.personal;
+      allow delete: if own(uid);
+      match /blocked/{sender} {
+        allow read, delete: if own(uid);
+        allow create: if own(uid) && request.resource.data.keys().hasOnly(['name'])
+          && request.resource.data.name == get(/databases/$(database)/documents/salon/$(sender)).data.name;
+      }
+      match /mail/{id} {
+        allow read, delete: if own(uid);
+        allow create: if request.auth != null && request.auth.uid != uid && member(uid)
+          && !exists(/databases/$(database)/documents/salon/$(uid)/blocked/$(request.auth.uid))
+          && validLetter(request.resource.data, id);
+      }
+    }
+    function validLetter(d, id) {
+      return d.keys().hasOnly(['sender','name','kind','body','at'])
+        && d.sender == request.auth.uid && d.name == myCard().name && d.at == request.time
+        && ((d.kind == 'letter' && d.body is string && d.body.size() > 0 && d.body.size() <= 1000)
+          || (d.kind in ['rose','violet','heart'] && d.body == '' && id == d.kind + d.sender));
+    }
   }
 }

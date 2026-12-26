@@ -1,0 +1,11 @@
+{
+ "name":"Silk Society",
+ "short_name":"Silk Society",
+ "lang":"fr",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#160f19",
+ "theme_color":"#211626",
+ "icons":[{"src":"silk.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

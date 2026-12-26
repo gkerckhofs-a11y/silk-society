@@ -1,6 +1,21 @@
-# Silk Society · 0.2.0
+# Silk Society · 0.5.0
 
 Jeu narratif mobile. Le compte donne accès à une héroïne unique, à son boudoir et à sa partie des Nuits de Blackwood.
+
+## Recette privée
+
+La V0.5 ajoute les nouvelles à embranchements, les perles, les portraits du salon de Bath, les missives et trois attentions. La maquette reste séparée. Le manifeste prépare un affichage mobile autonome. Aucun achat en euros ni binaire Android dans cette version.
+
+- [Jeu privé](https://silk-society-v02.guilz.chatgpt.site/) et [atelier](https://silk-society-v02.guilz.chatgpt.site/atelier.html). Ce site est réservé au propriétaire. Utiliser deux comptes de jeu dans deux sessions indépendantes pour la recette. Ne pas utiliser de données personnelles dans les lettres.
+- Dans The Library, ouvrir Les Roses de Lady Whitmore. Les 3 fins rapportent 120 perles chacune. La première donne un point en empathie. Blackwood rapporte 150 perles par fin. Le solde est calculé à partir de 500 perles et des fins uniques, moins les achats. Les acquisitions existantes restent disponibles. Aucun débit bancaire.
+- Dans Society, entrer dans le salon pour publier prénom et portrait. Le registre affiche 80 membres au maximum. Correspondence affiche les 80 derniers envois reçus, actualisables manuellement. Un cœur, une rose et un bouquet par expéditeur tant que le destinataire les conserve. Les lettres restent après le départ du salon. Le blocage masque les courriers et interdit les nouveaux envois. Il ne rend pas le profil invisible.
+- Les règles Firestore protègent les comptes et les boîtes de réception. Une publication publique nécessitera notamment modération, signalement, limitation de fréquence et contrôle des accès. Les interfaces de test n’assurent pas une économie infalsifiable.
+
+## Écrire une nouvelle
+
+Ouvrir atelier.html pour modifier une copie du récit, ajouter des scènes et tester les deux résultats de chaque jet. Le brouillon est local au navigateur. Exporter le JSON pour le conserver. L’atelier n’écrit pas dans le catalogue partagé.
+
+Le moteur public/src/story-core.js vérifie le graphe. Le lecteur public/src/books.js applique les compétences et sauvegarde chaque livre par identifiant. Le fichier public/stories/roses.json sert de modèle. Pour ajouter un autre titre, lui attribuer un identifiant unique, conserver les identifiants de scènes stables entre versions et le raccorder au catalogue, aux illustrations et aux récompenses avant livraison. Le roman historique Blackwood garde son moteur existant.
 
 ## Essayer en local
 

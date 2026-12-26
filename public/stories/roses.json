@@ -1,0 +1,40 @@
+{
+  "id":"roses","title":"Les Roses de Lady Whitmore","start":"dawn","reward":2,
+  "scenes":{
+    "dawn":{"title":"La treizième rose","text":"Pendant douze matins, une rose blanche est arrivée avec votre thé. Ce matin, Lady Whitmore la porte elle-même. La fleur est rouge et sa manche aussi.\n« Ne sonnez pas, {name}. J’ai déjà eu toutes les peines du monde à vous trouver seule. »\nElle ouvre la main. Une épine s’y est enfoncée. Sous la fenêtre, quelqu’un referme la grille à clé.","choices":[
+      {"label":"Retirer l’épine avec la pointe de ma broche","wear":[2,1],"to":"hand","give":"Ruban"},
+      {"label":"Lui demander qui l’a suivie","skill":2,"difficulty":2,"to":"hand","fail":"gate","give":"Ruban"},
+      {"label":"Passer la tête par la fenêtre","to":"gate"}]},
+    "hand":{"title":"Le ruban de soie","text":"Vous nouez un ruban autour de sa paume. Elle en détache la moitié et la passe à votre poignet.\n« Je devais vous demander en mariage ce soir. Ma tante a jugé plus convenable de me faire interner cet après-midi. »\nVous manquez de lâcher sa main. « Vous pourriez commencer par me dire votre prénom. »\n« Marianne. Et vous avez jusqu’à quatre heures pour réfléchir. »","choices":[
+      {"label":"L’entraîner dans la serre avant que la maison ne s’éveille","to":"glass"},
+      {"label":"Faire diversion auprès du gardien","skill":3,"difficulty":3,"to":"ledger","fail":"glass","give":"Registre"}]},
+    "gate":{"title":"Un habit de médecin","text":"L’homme est déjà sous votre fenêtre. Il sort de sa poche un certificat et vous demande si Lady Whitmore divague encore.\n« Encore ? » répétez-vous.\n« Ma tante lui a payé deux visites », murmure-t-elle derrière vous. « C’est la première fois que je vois son visage. Appelez-moi Marianne. »","choices":[
+      {"label":"Mémoriser le nom du signataire","skill":1,"difficulty":3,"to":"ledger","give":"Registre","fail":"glass"},
+      {"label":"Feindre une crise d’allergie et filer par la serre","to":"glass"}]},
+    "ledger":{"title":"Deux visites à venir","text":"Au vestiaire, le médecin a laissé son livre de comptes dans une poche. Les deux visites sont inscrites à l’encre, sous la date de demain. Vous glissez le registre dans votre manchon.\nDans la serre, Marianne vous attend, pieds nus sur les dalles tièdes. « J’avais peur que vous ne reveniez pas. »","choices":[
+      {"label":"« Je ne suis pas revenue pour vos roses. »","to":"kiss"},
+      {"label":"« Aidez-moi à retrouver le jardinier. »","to":"witness"}]},
+    "glass":{"title":"La buée","text":"Quelqu’un a tracé deux lettres dans la buée. M et votre initiale. Marianne les efface du plat de la main.\n« J’ai vingt-neuf ans. J’ai traversé seule la mer d’Irlande. Il paraît que mon goût pour les femmes suffit à me faire enfermer. »\nLa poignée de la porte tourne. Elle vous regarde et attend votre décision.","choices":[
+      {"label":"Lui demander si elle a envie de m’embrasser","to":"kiss"},
+      {"label":"Ouvrir aussitôt la porte","to":"witness"}]},
+    "kiss":{"title":"La première fois","text":"« Oui », dit-elle. Vous vous embrassez trop vite. Vos dents se heurtent. Vous éclatez de rire et elle pose son front contre le vôtre.\n« J’aimerais beaucoup oublier ce premier baiser. »\nCette fois, elle prend son temps. Sa main se glisse à votre taille. Quand vos lèvres se séparent, la porte est ouverte et un jeune homme regarde ostensiblement ses bottes.","choices":[
+      {"label":"Inviter le jeune homme à entrer","to":"witness","give":"Promesse"},
+      {"label":"Suivre Marianne jusqu’à la voiture de sa tante","to":"aunt","give":"Promesse"}]},
+    "witness":{"title":"Le prix d’un rosier","text":"Le jardinier vous tend une enveloppe. « Le docteur m’a donné ça pour dire qu’elle enterrait des oiseaux vivants. Je ne l’ai pas ouvert. »\nSous le cachet, vous sentez les contours d’une pièce d’or. S’il témoigne, il perdra son logement. Marianne détache la clé de sa maison de campagne.","choices":[
+      {"label":"Lui offrir un toit, même s’il refuse de parler","to":"aunt","give":"Témoin"},
+      {"label":"Soulever le cachet sans le briser","skill":1,"difficulty":4,"to":"aunt","give":"Lettre","fail":"aunt","miss":"Le cachet se brise et le jardinier reprend l’enveloppe. « Je ne peux pas vous faire confiance. »"}]},
+    "aunt":{"title":"Quatre heures moins dix","text":"La tante de Marianne descend du fiacre. Elle tient le certificat d’internement d’une main, une demande de procuration de l’autre.\n« Signez la seconde, ma chère, et nous oublierons la première. »\nMarianne se tourne vers vous. « Ce sera ma décision. Mais à qui puis-je demander de rester ? »","choices":[
+      {"label":"Faire lire les dates du registre au magistrat","need":"Registre","to":"free"},
+      {"label":"Laisser le jardinier raconter sa visite","need":"Témoin","to":"free"},
+      {"label":"Remettre la lettre au cocher, devant témoins","need":"Lettre","to":"free"},
+      {"label":"Faire avouer le médecin en bluffant","skill":0,"difficulty":4,"to":"free","fail":"escape"},
+      {"label":"Ouvrir la portière et lui proposer de partir","to":"escape"}]},
+    "free":{"title":"Un mot de trop","text":"« Je n’ai reçu que dix livres ! » proteste le médecin. Dans le silence qui suit, le cocher ôte son chapeau. La tante de Marianne déchire la procuration.\nQuelques heures plus tard, sur le quai, Marianne vous tend un billet pour Dublin. « Vous savez maintenant ce que ma famille me reproche. Et vous, que me reprochez-vous ? »","choices":[
+      {"label":"« D’avoir attendu douze jours pour m’embrasser. »","need":"Promesse","to":"sea"},
+      {"label":"Lui montrer que je porte encore son ruban","need":"Ruban","to":"sea"},
+      {"label":"« D’avoir cru que mon amitié avait un prix. »","to":"garden"}]},
+    "sea":{"title":"Deux billets pour Dublin","text":"Marianne vous embrasse sur le pont, sans se retourner pour voir qui regarde. En mer, elle vous confie qu’elle déteste les roses. Au matin vous lui offrez un bouquet de persil volé aux cuisines. Des années plus tard, elle en rit encore.","end":true},
+    "garden":{"title":"La société des jardinières","text":"En avril, Marianne rachète la serre et engage le jardinier. Elle vous réserve une table où les femmes de Bath viennent vous confier leurs affaires. Votre première cliente arrive avec un certificat signé du même médecin.","end":true},
+    "escape":{"title":"Le treizième matin","text":"La diligence part avant que la tante ait compris. Marianne est libre, mais son compte reste bloqué. Chaque semaine, vous échangez des lettres sous un nom d’emprunt. La treizième contient une pièce d’or et une adresse. Le jardinier a changé d’avis.","end":true}
+  }
+}

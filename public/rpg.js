@@ -4,8 +4,8 @@ const gear=[[[0,1],[2,1],[0,2]], [null,[2,1],[3,2]], [null,[1,1],[3,2]], [null,[
 const bonusLabel=(g,i)=>gear[g][i]?('+'+gear[g][i][1]+' '+traits[gear[g][i][0]]):'Aucun bonus'
 const buff=(o,k)=>o.reduce((sum,id,g)=>sum+(gear[g][id]?.[0]===k?gear[g][id][1]:0),0)
 const historyStats=save.lessons||([0,1,2].includes(save.choice)?{6:[2,1,3][save.choice]}:{})
-const gained=k=>Number(save.nightSkill===k)+Number(save.tarotTrait===k)+Object.values(historyStats).filter(x=>x===k).length
-const level=()=>17+Math.floor((Object.keys(historyStats).length+Number(save.tarotTrait!=null)+Number(save.nightSkill!=null))/3)
+const gained=k=>Object.values(save.bookSkills||{}).filter(x=>x===k).length+Number(save.nightSkill===k)+Number(save.tarotTrait===k)+Object.values(historyStats).filter(x=>x===k).length
+const level=()=>17+Math.floor((Object.keys(save.bookSkills||{}).length+Object.keys(historyStats).length+Number(save.tarotTrait!=null)+Number(save.nightSkill!=null))/3)
 const total=(k,o=worn)=> (save.base?.[k]||0)+gained(k)+buff(o,k)
 let build,backBook
 function openSheet(n=-1){

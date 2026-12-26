@@ -22,3 +22,10 @@ body.locked header,body.locked main,body.locked #session,body:not(.locked) #gate
 .talent button{width:42px}
 #gate button:disabled{opacity:.42}
 @media(max-width:680px){.atelier{display:block;padding:18px}.bust{height:clamp(154px,25dvh,230px);margin:0 auto 15px;max-width:250px}#gate{padding:10px}.picks button{font-size:13px}.atelier .tag{text-align:center}}
+.club .pill,.inner .pill{margin:4px 4px 6px 0}
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:24px 0}
+.guest{background:#251925;border:1px solid #73533f;border-radius:20px;padding:14px;display:grid;justify-items:center;gap:12px;overflow-wrap:anywhere}
+.guest b{font:20px book,Georgia}.guest span{font-size:13px;color:var(--gold)}
+.mini{width:126px;height:144px;overflow:hidden;border-radius:75px 75px 8px 8px;background:radial-gradient(#9d6852,#211221)}
+.mini canvas{width:175px;margin-left:-24px}
+@media(max-width:700px){.wardrobe .meta{display:block;text-align:center;margin:4px 0 8px;font-size:12px}}

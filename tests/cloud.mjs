@@ -36,4 +36,30 @@ try{
  assert.equal((await getDocFromServer(ref(second))).data().progress,change.progress)
  await deny(updateDoc(ref(second),{...change,progress:'{}'}))
  console.log('OK · accès privé, validation des points et du portrait, identité figée, reprise et conflit')
+ const bob=b.auth.currentUser
+ await setDoc(doc(b.db,'players',bob.uid),initial)
+ const profile={name:identity.name,personal:identity.personal}
+ const sa=doc(a.db,'salon',alice.uid),sb=doc(b.db,'salon',bob.uid)
+ await setDoc(sa,profile)
+ await deny(getDocFromServer(doc(b.db,'salon',alice.uid)))
+ await deny(setDoc(sb,{...profile,name:'Autre'}))
+ await setDoc(sb,profile)
+ const envelope={sender:alice.uid,name:identity.name,kind:'rose',body:'',at:serverTimestamp()}
+ const inbox=(db,id)=>doc(db,'salon',bob.uid,'mail',id)
+ const rose='rose'+alice.uid
+ await setDoc(inbox(a.db,rose),envelope)
+ await deny(setDoc(inbox(a.db,rose),envelope))
+ await deny(getDocFromServer(inbox(a.db,rose)))
+ assert.equal((await getDocFromServer(inbox(b.db,rose))).data().kind,'rose')
+ const letter={...envelope,kind:'letter',body:'À demain'}
+ await deny(setDoc(inbox(a.db,'fake'),{...letter,sender:bob.uid}))
+ await setDoc(inbox(a.db,'one'),letter)
+ const blocked=doc(b.db,'salon',bob.uid,'blocked',alice.uid)
+ await setDoc(blocked,{name:identity.name})
+ await deny(setDoc(inbox(a.db,'two'),letter))
+ await deleteDoc(blocked)
+ await deleteDoc(sb)
+ await deny(setDoc(inbox(a.db,'three'),letter))
+ await deleteDoc(sa)
+ console.log('OK · salon, confidentialité des courriers, cadeaux uniques, blocage et retrait')
 }finally{await Promise.all(clients.map(deleteApp))}
