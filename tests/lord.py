@@ -51,6 +51,8 @@ with sync_playwright() as pw:
     page.reload()
     page.get_by_text('Le dernier rappel de Lady Ashford',exact=True).first.wait_for()
     assert 'Adrian' not in page.locator('main').inner_text()
+    page.locator("nav button").nth(1).click()
+    assert "Brocade ivoire" in page.locator(".figure canvas").get_attribute("aria-label")
     assert not errors,errors
     print('OK · Lord, catalogue, nouvelle, achat, cercle privé et préférence après reconnexion')
     browser.close()

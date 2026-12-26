@@ -1,0 +1,38 @@
+#carnet{float:left;color:var(--gold);padding:9px 0;font-size:13px}
+.ballPage{max-width:680px}
+.ballNav,.ballLine,.partner,.suitor,.album summary{display:flex;align-items:center;gap:12px}
+.ballNav,.ballLine{justify-content:space-between;margin-bottom:12px}
+.ballNav a,.ballPage strong,.album strong{color:var(--gold)}
+.ballCover,.ballLink{background:linear-gradient(90deg,#130810cf,transparent 90%),url(orchids.webp) center/cover;border-radius:18px;border:1px solid #aa865f66;padding:28px 20px}
+.ballLink{display:grid;gap:5px;width:100%;margin:16px 0;text-align:left;background-position:50% 52%;text-shadow:0 2px 6px black}
+.ballLink strong{font:normal clamp(23px,3vw,34px) book,Georgia}
+.ballLink span{font-size:13px;color:#ffe4b9}
+.ballCover h1{font:normal clamp(32px,6vw,52px)/1.1 book,Georgia;margin:8px 0 0}
+.ballPage h2{font:normal 27px book,Georgia;margin:12px 0 4px}
+.ballPage p,.album p{color:#d9c6c6;line-height:1.55}
+.ballPage small,.ballLink small{font:11px Arial;letter-spacing:1.2px;color:#e3ba86}
+.suitors,.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.suitor,.moves button,.guess span,.ballCard{border:1px solid #96725766;background:#271b26;border-radius:14px;overflow:hidden}
+.suitor{text-align:left;padding:10px}
+.partner img,.suitor img,.album summary img{width:80px;border-radius:50%}
+.album summary img{width:42px}
+.suitor b,.suitor em{display:block;font:normal 19px book,Georgia;margin:4px 0}
+.suitor em,.ballNote{font:13px Arial;color:#eec58d}
+.ballCard{padding:clamp(14px,3vw,27px);background:linear-gradient(#1b101cc9,#1b101c 215px),url(orchids.webp) top/auto 220px no-repeat}
+.ballCard .whisper{font:italic 18px/1.45 Georgia;color:#ffead0}
+.ballLine,.reaction{font-size:13px;color:var(--gold)}
+.ballPage .cta{width:100%;min-height:44px;white-space:normal;height:auto;padding:12px}
+.ballPage button:disabled{opacity:.5}
+.moves button{padding:10px 3px;min-height:48px}
+.moves button span{display:block;font-size:12px;margin-top:3px;color:#dbc8ca}
+.moves button.picked{background:#572839;border-color:#ffc989;opacity:1}
+.guess{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:5px 0}
+.guess span{padding:6px 1px;text-align:center;font-size:13px}
+.guess small{display:block;margin-top:2px;letter-spacing:0}
+.guess .hit{background:#1b4238}.hit small{color:#b4efce}
+.guess .miss{background:#401c2c}.miss small{color:#ffb6bf}
+.album progress{accent-color:#e4b575;width:100%;margin-top:8px}
+.visitor{position:relative}.visitor .guest{width:100%;height:100%}
+.saveGuest{position:absolute;top:3px;right:3px;background:#1a1021d9;border-radius:50%;width:42px;height:42px;color:var(--gold);font-size:24px}
+@media(max-width:540px){.suitor{display:block;text-align:center;padding:0 0 5px}.suitor img{width:100%;aspect-ratio:1.35;object-fit:cover;border-radius:0;margin-bottom:6px}.suitor small{font-size:10px;letter-spacing:0}.ballNav small{font-size:10px;letter-spacing:0}.ballCard .partner h2{font-size:22px}}
+.practice .sub{padding:14px;color:#edcfad;text-decoration:underline}.ballIntro h2{text-wrap:balance}

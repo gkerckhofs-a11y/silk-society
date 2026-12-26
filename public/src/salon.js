@@ -9,7 +9,7 @@ function suggested(i){
  const love=save.love??2
  return i===4?love===2:love===2||love===(i===3?Number(!isLord(save.personal)):i-1)
 }
-function switchSalon(i){room=i;go(2)}
+function switchSalon(i){favoritesOnly=false;room=i;go(2)}
 function roomMenu(){
  return '<div class="filters">'+circles.map((name,i)=>possible(i)?btn((suggested(i)?'✦ ':'')+name,'switchSalon('+i+')','pill '+(i===room?'selected':'')):'').join('')+'</div><p>✦ Suggestions privées · '+descriptions[room]+'</p>'
 }
@@ -59,7 +59,7 @@ async function salon(n){
    const card=await cardRef().get()
    if(epoch!==socialEpoch)return
    joined=card.exists
-   if(!joined&&n===2)return panel('Le salon de Bath','<p>En entrant, vous montrez votre prénom de jeu et votre portrait aux autres membres. Ils pourront vous adresser des missives, des fleurs et des cœurs. Votre e-mail et votre partie restent privés.</p><p>Vous pouvez quitter le salon à tout moment. Vos lettres déjà remises resteront chez leurs destinataires.</p>'+btn('Rejoindre le salon','membership(true)','cta'))
+   if(!joined&&n===2)return panel('Le salon de Bath',ballLink()+'<p>En entrant, vous montrez votre prénom de jeu et votre portrait aux autres membres. Ils pourront vous adresser des missives, des fleurs et des cœurs. Votre e-mail et votre partie restent privés.</p><p>Vous pouvez quitter le salon à tout moment. Vos lettres déjà remises resteront chez leurs destinataires.</p>'+btn('Rejoindre le salon','membership(true)','cta'))
    if(n===2&&room){
      const ticket=await ownRoom(room).get()
      if(epoch!==socialEpoch)return
@@ -75,9 +75,8 @@ async function salon(n){
      return
    }
    guests=list.docs.filter(d=>d.id!==activeUID&&!blocks.docs.some(b=>b.id===d.id)).map(d=>({uid:d.id,...d.data()}))
-   const names=guests.map((g,i)=>'<button class="guest" onclick="visitGuest('+i+')"><div class="mini"><canvas></canvas></div><b>'+safeGuest(g)+'</b><span>'+contactTitle(g)+'</span></button>').join('')
-   panel(circles[room],roomMenu()+(room?'<small>Rencontre possible selon votre sélection et le thème du salon. Seul un échange permet de connaître l’intérêt de l’autre.</small>':'')+'<p>Votre portrait est visible des membres. Les cadeaux sont symboliques et gratuits.</p>'+btn('Ma correspondance · '+received.length,'go(3)','pill')+btn('Actualiser','go(2)','pill')+'<div class="members">'+(names||'<p>Vous êtes la première personne ici. Le registre se remplira à mesure que d’autres joueurs rejoindront le salon.</p>')+'</div>'+blockedGuests.map((d,i)=>btn('Débloquer '+safeGuest(d.data()),'unblock('+i+')','pill')).join('')+(room?btn('Quitter ce cercle','enrollRoom(false)','sub'):btn('Quitter le salon','membership(false)','sub')))
-   document.querySelectorAll('.mini canvas').forEach((el,i)=>renderLook(el,[0,0,0,0],guests[i].personal))
+   panel(circles[room],roomMenu()+(room?'<small>Rencontre possible selon votre sélection et le thème du salon. Seul un échange permet de connaître l’intérêt de l’autre.</small>':'')+'<p>Votre portrait est visible des membres. Les cadeaux sont symboliques et gratuits.</p>'+btn('Ma correspondance · '+received.length,'go(3)','pill')+btn('Actualiser','go(2)','pill')+'<button id="toggleGuests" class="pill" onclick="favoritesOnly=!favoritesOnly;paintGuests()"></button><p>Vos étoiles restent privées. Liste limitée à 80 membres.</p><div class="members" id="visitors"></div>' +blockedGuests.map((d,i)=>btn('Débloquer '+safeGuest(d.data()),'unblock('+i+')','pill')).join('')+(room?btn('Quitter ce cercle','enrollRoom(false)','sub'):btn('Quitter le salon','membership(false)','sub')))
+   paintGuests()
  }catch(error){console.error(error.code||error.message);if(epoch===socialEpoch)panel('Registre indisponible',btn('Réessayer','go('+n+')','cta'))}
 }
 function invitationDuke(){
@@ -110,7 +109,7 @@ function openMail(i){
 function replyMail(i){const m=received[i];composeMail({uid:m.sender,name:m.name,title:m.title})}
 async function blockMail(i){
  const m=received[i]
- try{await cardRef().collection('blocked').doc(m.sender).set({name:m.name});go(3)}catch{socialError()}
+ try{await cardRef().collection('blocked').doc(m.sender).set({name:m.name});save.favorites=(save.favorites||[]).filter(uid=>uid!==m.sender);persist();go(3)}catch{socialError()}
 }
 async function unblock(i){try{await blockedGuests[i].ref.delete();go(2)}catch{socialError()}}
 async function removeMail(i){try{await received[i].ref.delete();go(3)}catch{socialError()}}
