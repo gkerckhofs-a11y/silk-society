@@ -46,13 +46,30 @@ for(const id of ['adrian','ashford']){
 }
 for(const id of ['lot','loge']){
  const b=require('../public/stories/'+id+'.json')
- core.check(b)
- const finals=new Set()
+ const classic=require('../public/stories/classic/'+id+'.json')
+ core.check(classic)
+ for(const [k,n] of Object.entries(classic.scenes))if(n.end)assert(b.scenes[k]?.end)
+ const size=core.check(b),seen=new Set(),actions=new Set(),echoes=new Set()
+ const all=Object.values(b.scenes)
+ const endings=Object.keys(b.scenes).filter(k=>b.scenes[k].end)
+ assert.equal(endings.length,5)
+ const finals=new Set(),lengths=[],first=new Map()
  function explore(s,slots){
   const n=b.scenes[s.id]
-  if(n.end){finals.add(s.id);return}
+  seen.add(s.id)
+  assert(core.prose(n,s))
+  n.echoes?.forEach((e,i)=>{if(core.visible(e,s))echoes.add(s.id+i)})
+  if(n.end){
+   finals.add(s.id)
+   lengths.push(s.trail.length)
+   if(!first.has(s.id))first.set(s.id,s.trail.map(x=>x.id+':'+x.i+(x.ok?'':'!')).join(' '))
+   return
+  }
+  let free=false
   for(const [i,c] of n.choices.entries()){
    if(!core.allowed(c,s,[],slots))continue
+   if(c.relic==null)free=true
+   actions.add(s.id+i)
    for(const r of c.skill!=null?[1,100]:[1]){
     const next=structuredClone(s)
     core.choose(b,next,i,[],()=>50,()=>r,slots)
@@ -60,9 +77,14 @@ for(const id of ['lot','loge']){
     explore(next,slots)
    }
   }
+  assert(free,s.id)
  }
  explore(core.start(b),[])
- assert.equal(finals.size,3)
- explore(core.start(b),[0,1,2,4])
- console.log(b.title,[...finals])
+ console.log(b.title,first)
+ assert.equal(finals.size,5)
+ explore(core.start(b),[0,1,3,4])
+ assert.equal(seen.size,size)
+ assert.equal(actions.size,all.reduce((a,n)=>a+(n.choices?.length||0),0))
+ assert.equal(echoes.size,all.reduce((a,n)=>a+(n.echoes?.length||0),0))
+ console.log({scenes:size,actions:actions.size,echoes:echoes.size,min:Math.min(...lengths),max:Math.max(...lengths)})
 }

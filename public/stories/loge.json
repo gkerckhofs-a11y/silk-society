@@ -2,129 +2,641 @@
   "id": "loge",
   "title": "La septième loge",
   "reward": 2,
+  "edition": 2,
   "start": "start",
   "scenes": {
     "start": {
+      "act": "I",
       "title": "Une place pour deux",
-      "text": "Le billet glissé dans votre gant sent la cire chaude. « Julian, loge sept, au second entracte. Apportez la bague. Je veux vous la rendre une deuxième fois. »\nIl y a un an, à cette place, Iris vous a rendu votre bague de fiançailles sans un mot. Le lendemain, sa voiture a sombré dans l’Avon. Vous avez porté le deuil d’une femme qui venait de vous quitter.\nCe soir, une main gantée écarte le velours de la septième loge. On en a muré la porte après l’incendie.",
+      "text": "Le billet glissé dans votre gant sent la cire chaude. « Julian, loge sept, au second entracte. Apportez la bague. Je veux vous la rendre une deuxième fois. »\nIl y a un an, à cette place, Iris vous a rendu votre bague de fiançailles sans un mot. Le lendemain, sa voiture a sombré dans l’Avon. Vous avez porté le deuil d’une femme qui venait de vous quitter.\nCe soir, pour le gala donné à sa mémoire, votre père a loué tout le parterre. Au-dessus de lui, une main gantée écarte le velours de la septième loge.\nOn en a muré la porte après l’incendie.\nLa main retire son gant, doigt après doigt. C’est la façon qu’avait Iris de vous annoncer, en plein dîner, qu’elle ne porterait bientôt plus que ses boucles d’oreilles.",
       "choices": [
         {
           "label": "Lever mes jumelles vers la main",
           "to": "mirror",
-          "relic": 1,
-          "give": "Reflet"
+          "give": "Le reflet inversé",
+          "relic": 1
         },
         {
-          "label": "Passer par la galerie des machinistes",
+          "label": "Gagner la loge par les cintres",
           "to": "rope",
+          "give": "La clé des cintres",
           "skill": 0,
           "difficulty": 4,
-          "fail": "stage",
-          "give": "Clé des cintres"
+          "fail": "drop"
         },
         {
           "label": "Descendre interroger la souffleuse",
-          "to": "stage"
+          "to": "stage",
+          "give": "La chanson inachevée"
         }
       ]
     },
     "mirror": {
+      "act": "I",
       "title": "La main gauche",
-      "text": "Dans les verres, vous voyez son petit doigt raide, souvenir d’une chute de cheval. Mais la blessure était à droite.\nQuand Iris écrit votre prénom dans la buée, vous le lisez à l’envers. Un miroir. Vous suivez le rayon de la rampe jusque dans les coulisses.",
+      "text": "Le petit doigt raide, souvenir d’une chute de cheval. Mais la blessure était à droite. Quand Iris écrit votre prénom dans la buée, vous le lisez à l’envers.\nUn miroir.\nVous suivez le rayon de la rampe jusqu’à une fente du décor. Votre frère Hugh y règle une poulie. Sa manche porte le brassard noir des parents de la défunte. Lorsqu’il vous aperçoit, il lâche la corde.",
       "choices": [
         {
-          "label": "Chercher la source du reflet",
-          "to": "iris"
+          "label": "Lui barrer la sortie",
+          "to": "hugh"
+        },
+        {
+          "label": "Ramasser le programme tombé de sa poche",
+          "to": "paper",
+          "give": "Le faire-part annoté"
         }
       ]
     },
     "rope": {
+      "act": "I",
       "title": "À trente pieds du parterre",
-      "text": "À califourchon sur une poutre, vous surprenez votre frère qui graisse la poulie d’un grand miroir incliné vers la loge. « Julian ? Par pitié, ne fais pas de bruit. Elle a déjà failli partir deux fois. »\nIl vous tend la clé des cintres et vous indique une porte sous la scène.",
+      "text": "Vous vous glissez le long de la passerelle. Sous vos bottes, des duchesses de la taille de dés à coudre agitent leurs éventails.\nVotre frère Hugh graisse la poulie d’un grand miroir incliné vers la loge. À sa ceinture pend une clé. Vous la faites sauter d’un doigt. Enfants, vous lui voliez ainsi ses dragées.\n« Si tu fais tomber cette glace, Julian, tu tueras papa. Attends au moins que je me sois écarté. »\nIl ne sourit pas.",
       "choices": [
         {
-          "label": "Rejoindre Iris sous la scène",
-          "to": "iris"
+          "label": "Lui demander depuis quand il sait",
+          "to": "hugh"
+        },
+        {
+          "label": "Ouvrir le placard du régisseur avec la clé",
+          "to": "paper",
+          "give": "Le faire-part annoté"
+        }
+      ]
+    },
+    "drop": {
+      "act": "I",
+      "title": "La chute",
+      "text": "La latte cède. Vous atterrissez dans une mer peinte. Au-dessus de vous, les violons continuent sur un tempo légèrement plus vif.\nLa souffleuse vous époussette. « Pourriez-vous, dans votre famille, vous décider à emprunter l’escalier ? »\nElle retire de votre manche un morceau de papier déchiré. Vous reconnaissez la bordure noire du faire-part d’Iris.",
+      "choices": [
+        {
+          "label": "Rassembler les morceaux",
+          "to": "paper",
+          "give": "Le faire-part annoté"
         }
       ]
     },
     "stage": {
-      "title": "Le trou du souffleur",
-      "text": "La souffleuse vous rattrape par la manche au bord d’une trappe ouverte. « Les messieurs de votre famille pourraient-ils, pour une fois, emprunter l’escalier ? »\nElle vous montre un passage sous le plateau. Une femme y fredonne faux. Irrémédiablement faux. Vous avez aimé cette voix au point de lui offrir un piano.",
+      "act": "I",
+      "title": "Deux notes fausses",
+      "text": "La souffleuse ne répond pas. Elle vous indique la trappe et met un doigt sur ses lèvres.\nQuelqu’un chante, sous le plateau, la romance irlandaise dont Iris massacrait le dernier couplet. Vous lui avez offert un piano dans l’espoir qu’elle s’améliore. Le professeur s’est enfui le premier.\nLa voix s’interrompt à l’endroit exact où vous deviez entrer en duo.\nUn homme trempé par la pluie traverse le couloir. Vous reconnaissez le cocher de la voiture repêchée dans l’Avon.",
       "choices": [
         {
-          "label": "Achever la chanson avec elle",
+          "label": "Achever la chanson à mi-voix",
+          "to": "iris"
+        },
+        {
+          "label": "Rattraper le cocher et gagner sa confiance",
+          "to": "coach",
+          "give": "La déposition du cocher",
+          "skill": 2,
+          "difficulty": 4,
+          "fail": "hugh",
+          "miss": "Le cocher se dérobe. À sa place, une main familière vous saisit par le bras."
+        }
+      ]
+    },
+    "coach": {
+      "act": "I",
+      "title": "Une place vide",
+      "text": "Le cocher tient son chapeau serré entre ses mains. « J’ai mené Mademoiselle au bateau de Dublin. Votre frère devait ramener la voiture. Quand j’ai vu les roues sortir de l’eau, j’ai cru qu’il était mort, lui. »\nIl vous tend une déposition signée. « Le vieux monsieur me paie chaque mois pour rester en Irlande. Ce soir je voudrais rentrer chez moi. »\nUne goutte tombe du bord de son chapeau et brouille la date. La signature est intacte.",
+      "choices": [
+        {
+          "label": "Lui promettre une place dans ma voiture",
+          "to": "iris"
+        }
+      ]
+    },
+    "hugh": {
+      "act": "I",
+      "title": "Les deux frères",
+      "text": "« Elle est vivante. Elle a voulu partir. Je l’ai aidée. »\nVous saisissez Hugh à la gorge avant de songer à lui demander pourquoi vous avez dû, seul, annoncer la mort d’Iris à sa mère.\n« Si je t’avais dit où elle était, tu aurais pris le premier bateau. Papa aurait fait suivre le second. Tu sais ce qu’il fait aux gens qui lui doivent de l’argent. »\nHugh sort une allumette. « Donne-moi ta parole que tu tairas mon nom et je te donne la preuve. »",
+      "choices": [
+        {
+          "label": "Jurer de protéger mon frère",
+          "to": "paper",
+          "give": "La parole donnée à Hugh"
+        },
+        {
+          "label": "Refuser son marché et prévenir le magistrat dans la salle",
+          "to": "report",
+          "give": "Le procès de Hugh"
+        }
+      ]
+    },
+    "report": {
+      "act": "I",
+      "title": "Sous bonne garde",
+      "text": "Le magistrat vous connaît depuis l’enfance. Il lui suffit de votre parole pour placer Hugh sous la garde d’un huissier jusqu’à la fin du spectacle.\nVotre frère vous regarde passer sans rien dire. L’huissier, lui, a une question. « Comment se fait-il que votre père nous ait déjà fourni la description du suspect ? »\nIl vous montre le papier. Au bas, un lion de cire noire.",
+      "choices": [
+        {
+          "label": "Retenir le détail du sceau",
+          "to": "iris",
+          "give": "Le faire-part annoté"
+        }
+      ]
+    },
+    "paper": {
+      "act": "I",
+      "title": "La date du décès",
+      "text": "Au dos du programme, une épreuve du faire-part. Dans la marge, l’imprimeur a noté l’heure de livraison demandée par votre père.\nLa veille de l’accident.\nVous relisez la date. En bas du feuillet, un lion de cire noire a laissé une empreinte sur le papier. Les lions de votre famille ont tous l’air de souffrir d’une terrible indigestion. Celui-ci vous effraie.\nLa trappe du souffleur s’ouvre sur un escalier éclairé au gaz.",
+      "choices": [
+        {
+          "label": "Comparer le sceau à ma chevalière",
+          "to": "seal",
+          "give": "La griffe manquante",
+          "relic": 3
+        },
+        {
+          "label": "Examiner la cire à travers la flamme",
+          "to": "seal",
+          "give": "La griffe manquante",
+          "skill": 1,
+          "difficulty": 5,
+          "fail": "iris",
+          "miss": "La cire se ramollit et le lion s’efface sous votre pouce. Vous n’en tirerez rien de plus."
+        },
+        {
+          "label": "Plier le feuillet et rejoindre Iris",
+          "to": "iris",
+          "give": "Le faire-part annoté"
+        },
+        {
+          "label": "Comparer la cire au cachet de la lettre écarlate",
+          "relic": 4,
+          "give": "La griffe manquante",
+          "to": "seal"
+        }
+      ],
+      "echoes": [
+        {
+          "requires": [
+            "La parole donnée à Hugh"
+          ],
+          "text": "Hugh vous donne le temps de lire puis vous laisse seul avec la feuille et son allumette. « Brûle ça quand tu auras fini. »"
+        }
+      ]
+    },
+    "seal": {
+      "act": "I",
+      "title": "La patte du lion",
+      "text": "Sur le cachet, il manque une griffe. Sur votre propre chevalière aussi. Vous l’avez ébréchée à vingt ans, en frappant un homme qui avait insulté votre frère.\nPendant la semaine qui a précédé la fuite d’Iris, votre père vous avait emprunté la bague pour, disait-il, la faire réparer.\nLe faire-part a été commandé en votre nom.",
+      "choices": [
+        {
+          "label": "Descendre avec cette certitude",
           "to": "iris"
         }
       ]
     },
     "iris": {
-      "title": "Le prix de votre nom",
-      "text": "Iris est assise sur une caisse de faux orangers. Vous aviez préparé tant de choses à dire à une morte. Rien pour une femme qui a froid. Vous lui passez votre habit.\n« Votre père avait promis de régler nos dettes si ma mère lui cédait le théâtre le jour de nos noces. J’ai pris le bateau pour Dublin. La voiture était vide. Quand j’ai lu l’avis de décès… j’ai eu la lâcheté de le garder. »\nElle pose votre main sur sa joue. « Votre frère a arrangé ce tour de miroir. Je voulais voir votre visage avant de décider si je pouvais vous parler. »",
+      "act": "II",
+      "title": "Le goût du sel",
+      "text": "Iris est assise sur une caisse de faux orangers. Vous aviez préparé tant de choses à dire à une morte. Rien pour une femme qui a froid. Vous lui passez votre habit.\n« J’ai pris le bateau pour Dublin. Votre père voulait le théâtre de ma mère en paiement de ses dettes le jour de nos noces. J’ai cru qu’en partant je le sauverais. »\nElle serre le col contre sa gorge. « Puis j’ai vu mon faire-part. Avec votre sceau. »\nVous avancez d’un pas. Elle aussi. Vos fronts se touchent. Vous sentez à nouveau le sel de ses larmes au coin de vos lèvres. Pendant un an, vous avez oublié qu’elle était un peu plus grande que vous.",
       "choices": [
         {
-          "label": "Lui demander ce qu’elle craint encore",
-          "to": "truth",
+          "label": "Lui dire qui avait ma chevalière cette semaine-là",
+          "to": "listen",
+          "give": "Le secret de la chevalière",
+          "requires": [
+            "La griffe manquante"
+          ]
+        },
+        {
+          "label": "Chanter le dernier couplet, comme autrefois",
+          "to": "song",
+          "give": "Le refrain retrouvé",
+          "requires": [
+            "La chanson inachevée"
+          ]
+        },
+        {
+          "label": "Demander ce qu’elle a fait de son année loin de moi",
+          "to": "listen",
+          "give": "Les billets de Dublin",
           "skill": 2,
           "difficulty": 4,
-          "fail": "bell",
-          "give": "Acte de vente"
+          "fail": "cold",
+          "miss": "« Vous me demandez le récit de mon année. Je crois qu’il faut commencer par la vôtre. »"
         },
         {
-          "label": "Lui dire enfin ce que cette année m’a coûté",
-          "to": "bell"
+          "label": "Lui dire combien je lui en veux de m’avoir laissé faire son deuil",
+          "to": "cold"
+        }
+      ],
+      "echoes": [
+        {
+          "requires": [
+            "Le reflet inversé"
+          ],
+          "text": "« Le reflet dans la loge, c’était vous ? » Elle hoche la tête. « Je voulais voir votre visage avant de décider si je pouvais vous parler. »"
         },
         {
-          "label": "Lui montrer la lettre écarlate de mon père",
-          "to": "truth",
-          "relic": 4,
-          "give": "Acte de vente"
+          "requires": [
+            "Le procès de Hugh"
+          ],
+          "text": "Un huissier passe devant le soupirail avec Hugh. Iris reconnaît ses pas. Elle s’écarte de vous."
         }
       ]
     },
-    "truth": {
-      "title": "La dernière clause",
-      "text": "Iris vous donne le contrat. Votre père exige maintenant le remboursement de la dette. À la dernière note de ce gala commémoratif, sa mère signera la vente. Elle est au premier rang.\n« Je ne peux pas remonter seule. Elle me croit morte depuis un an. » Vous lui offrez le bras. Elle y enfouit son visage un instant.",
+    "song": {
+      "act": "II",
+      "title": "La note tenue",
+      "text": "À la deuxième mesure, Iris vous accompagne. Toujours un demi-ton trop bas. Vous vous mettez à rire au beau milieu du refrain.\nDu parterre, trois coups d’éventail, deux rapides et un lent. Iris ouvre de grands yeux. « Maman. Elle me faisait ce signal les soirs où j’avais peur d’entrer en scène. »\nUn an que cette femme s’habille de noir. Il lui a fallu huit mesures pour reconnaître sa fille.",
       "choices": [
         {
-          "label": "Écouter la dernière mesure",
+          "label": "Laisser Iris choisir la distance entre nous",
+          "to": "room",
+          "give": "Un signe de sa mère"
+        }
+      ]
+    },
+    "listen": {
+      "act": "II",
+      "title": "Les dimanches de Dublin",
+      "text": "Iris sort de sa poche cinquante-deux billets de parterre. « Le dimanche je me payais une place. Une fois par semaine, je pouvais pleurer en public sans qu’on me demande mon nom. »\nElle glisse le dernier billet sous la porte. La souffleuse l’emporte. Bientôt, trois coups d’éventail répondent depuis la salle.\n« Ma mère m’a entendue. » Iris expire enfin. Vous vous apercevez que vous reteniez votre souffle aussi.",
+      "choices": [
+        {
+          "label": "La suivre dans son ancienne loge de comédienne",
+          "to": "room",
+          "give": "Un signe de sa mère"
+        }
+      ]
+    },
+    "cold": {
+      "act": "II",
+      "title": "Le portrait de la morte",
+      "text": "« Vous auriez pu m’écrire une ligne. J’ai choisi le marbre, Iris. On m’a demandé si je voulais que le sculpteur vous ouvre ou vous ferme les yeux. »\nElle ôte votre habit, le plie en quatre, le déplie. « Et qu’avez-vous choisi ? »\n« Ouverts. Je détestais l’idée que vous ne me voyiez plus. »\nUn long moment passe. Elle vous tend la main. « Je veux vous montrer quelque chose. »",
+      "choices": [
+        {
+          "label": "Entrer avec elle dans sa loge",
+          "to": "room"
+        }
+      ]
+    },
+    "room": {
+      "act": "II",
+      "title": "Toutes les épingles",
+      "text": "Devant le miroir piqué de noir, Iris retire une à une les épingles qui tiennent sa perruque de scène. Ses vrais cheveux sont courts maintenant. Une boucle humide se colle à sa nuque.\n« Pendant un an, dit-elle, j’ai imaginé que vous viendriez à Dublin. Dans certaines versions je vous giflais. »\n« Et dans les autres ? »\nDans la glace, ses yeux descendent sur votre bouche. « Voulez-vous vraiment que je vous montre ? »\nAu-dessus de vous, le ténor attaque un air de neuf minutes.",
+      "choices": [
+        {
+          "label": "Répondre oui et la laisser tourner la clé",
+          "to": "nine",
+          "give": "Le baiser sous la scène"
+        },
+        {
+          "label": "Lui rendre sa liberté en lui rendant la bague",
+          "to": "free",
+          "give": "La bague rendue"
+        },
+        {
+          "label": "Garder la porte ouverte et chercher le régisseur",
+          "to": "rig"
+        }
+      ],
+      "echoes": [
+        {
+          "requires": [
+            "La parole donnée à Hugh"
+          ],
+          "text": "« Je sais que vous avez protégé Hugh. Même quand vous le détestiez. »"
+        }
+      ]
+    },
+    "nine": {
+      "act": "II",
+      "title": "Neuf minutes",
+      "text": "Iris tourne la clé. « Dans cette version, c’est moi qui commence. »\nElle défait votre cravate, tire juste assez sur le dernier tour de soie pour vous ramener vers elle et pose ses lèvres sur les vôtres. Vous agrippez le rebord de la coiffeuse. Un pot de poudre bascule. Aucun de vous ne regarde où il tombe.\nÀ la reprise du refrain, elle vous demande tout bas si vous voulez qu’elle s’arrête. Vous répondez en l’embrassant dans le cou. Elle renverse la tête et, l’espace d’une mesure, le ténor chante seul.\nPuis une voix parle derrière la glace.\n« Au dernier accord, on lâche le contrepoids. La loge sept doit être vide. »",
+      "choices": [
+        {
+          "label": "Proposer à Iris de partir à deux pour Dublin",
+          "to": "rig",
+          "give": "Le billet pour Dublin"
+        },
+        {
+          "label": "Repousser le miroir pour chercher l’origine de la voix",
+          "to": "rig"
+        }
+      ]
+    },
+    "free": {
+      "act": "II",
+      "title": "Le petit doigt",
+      "text": "Vous déposez la bague dans sa paume. « Vendez-la. Gardez-la. Faites-en un hameçon. Je ne veux plus qu’elle serve à signer un marché. »\nIris l’essaie à son petit doigt. « Je l’aimais bien, cette bague. Surtout la façon que vous aviez de la faire tourner quand vous me teniez la main sous la table. »\nElle la passe à une chaîne autour de son cou. Derrière le miroir, une poulie grince. Une poussière blanche tombe sur vos épaules.",
+      "choices": [
+        {
+          "label": "Ouvrir la porte technique derrière la coiffeuse",
+          "to": "rig"
+        }
+      ]
+    },
+    "rig": {
+      "act": "II",
+      "title": "Le second accident",
+      "text": "La corde du grand miroir passe derrière la glace de la coiffeuse. On l’a sciée presque jusqu’au cœur. À la dernière note, le miroir tombera sur la table où la mère d’Iris doit signer la cession du théâtre.\nPar la fente du décor, vous voyez votre père déposer une plume devant elle et reculer de trois rangs.\nIris trouve un ordre écrit. « Lâcher la glace après la signature. » Au bas, votre lion noir. Vous reconnaissez la griffe ébréchée de votre chevalière. Voilà comment on fabrique un coupable.\nLe ténor reprend son souffle.",
+      "choices": [
+        {
+          "label": "Bloquer le treuil avec la clé des cintres",
+          "to": "fixed",
+          "give": "Le public hors de danger",
+          "requires": [
+            "La clé des cintres"
+          ]
+        },
+        {
+          "label": "Siffler le signal de mon frère",
+          "to": "rescue",
+          "give": "Le public hors de danger",
+          "requires": [
+            "La parole donnée à Hugh"
+          ]
+        },
+        {
+          "label": "Demander à Iris de rappeler sa mère par leur signal",
+          "to": "clear",
+          "give": "Le public hors de danger",
+          "requires": [
+            "Un signe de sa mère"
+          ]
+        },
+        {
+          "label": "Grimper jusqu’au frein et y passer ma ceinture",
+          "to": "fixed",
+          "give": "Le public hors de danger",
+          "skill": 0,
+          "difficulty": 5,
+          "fail": "crash",
+          "miss": "La boucle casse. Vous n’avez plus le temps de prévenir Iris."
+        },
+        {
+          "label": "Hurler « Au feu ! » pour évacuer le parterre",
+          "to": "crash"
+        }
+      ],
+      "echoes": [
+        {
+          "requires": [
+            "Le procès de Hugh"
+          ],
+          "text": "Vous appelez Hugh par réflexe. Seul l’huissier répond. Votre frère ne peut plus vous aider."
+        },
+        {
+          "requires": [
+            "La déposition du cocher"
+          ],
+          "text": "Dans la salle, le cocher s’est placé derrière votre père. Vous serrez sa déposition dans votre main."
+        },
+        {
+          "requires": [
+            "Le billet pour Dublin"
+          ],
+          "text": "« Deux places pour Dublin, souffle Iris. Cette fois, réservez une cabine. » Elle glisse le billet que vous lui tendez dans son gant."
+        }
+      ]
+    },
+    "fixed": {
+      "act": "II",
+      "title": "La corde tendue",
+      "text": "Le treuil s’immobilise avec un claquement sec. La glace s’arrête à une coudée de la tête du premier violon. Sur sa surface, immense et parfaitement net, apparaît votre père. Il donne au machiniste le signal de lâcher prise.\nLa salle applaudit. Les imbéciles croient que ce prodige a coûté le prix de leur place.\nVous pouvez maintenant accéder au bureau du régisseur, ou vous servir de cette dernière minute pour conduire Iris à sa mère.",
+      "choices": [
+        {
+          "label": "Chercher le registre des paiements",
+          "to": "ledger",
+          "give": "La déposition du cocher"
+        },
+        {
+          "label": "Descendre auprès de sa mère",
+          "to": "family",
+          "give": "Un signe de sa mère"
+        }
+      ]
+    },
+    "clear": {
+      "act": "II",
+      "title": "Trois coups",
+      "text": "Deux coups rapides, un lent. La mère d’Iris se lève et gravit les trois marches de la scène. Derrière elle, le grand miroir se fracasse sur une table vide.\nVous recevez un éclat dans la manche. Quand vous vous relevez, Iris est à genoux devant sa mère. Celle-ci la gronde parce qu’elle ne porte pas de bas assez chauds. C’est tout ce qu’elle arrive à dire.",
+      "choices": [
+        {
+          "label": "Ramasser l’ordre de votre père",
+          "to": "family"
+        }
+      ]
+    },
+    "crash": {
+      "act": "II",
+      "title": "Le verre et le sang",
+      "text": "Vous hurlez « Au feu ! » La première rangée se vide, les musiciens se jettent sous les pupitres. Le miroir s’abat sur la table. La mère d’Iris roule dans l’allée, le bras entaillé, bien vivante.\nLe magistrat ramasse l’ordre de dépose frappé de vos armes. Il vous saisit par le poignet.\n« Vous allez m’expliquer cela, monsieur. »\nIris se tient derrière lui. Elle a des éclats de verre dans les cheveux. Un geste de vous et elle devra se montrer.",
+      "choices": [
+        {
+          "label": "Faire face au magistrat",
           "to": "bell"
+        }
+      ]
+    },
+    "ledger": {
+      "act": "II",
+      "title": "Les appointements d’un mort",
+      "text": "Le livre des paiements comporte douze versements au cocher, en Irlande. Une lettre signée du cocher y est épinglée. Votre père lui ordonnait de se faire oublier jusqu’à la vente du théâtre.\nDans le dernier tiroir, un reçu pour le moulage de votre chevalière, commandé par votre père. Cette fois, la griffe manquante vous sauvera peut-être.",
+      "choices": [
+        {
+          "label": "Prendre le reçu et le registre",
+          "to": "bell",
+          "give": "La griffe manquante"
+        }
+      ]
+    },
+    "family": {
+      "act": "II",
+      "title": "La troisième place",
+      "text": "La mère d’Iris vous prend le visage entre les mains. « Vous aussi, mon garçon ? Vous aussi, il vous a laissé croire qu’elle était morte ? »\nVous acquiescez. Elle vous fait une place auprès d’elles.\nUne rangée de boutons de cuivre vous barre bientôt la lumière. Le magistrat a l’ordre signé à la main. Il attend des explications.",
+      "choices": [
+        {
+          "label": "Me lever avant qu’on ne m’y oblige",
+          "to": "bell"
+        }
+      ],
+      "echoes": [
+        {
+          "requires": [
+            "Le baiser sous la scène"
+          ],
+          "text": "Vous réalisez que vous portez encore, au creux du cou, une longue trace du rouge d’Iris. Sa mère la voit aussi. Elle a la bonté de ne pas sourire."
         }
       ]
     },
     "bell": {
-      "title": "Trois coups",
-      "text": "La rampe s’allume. Au premier rang, votre père déplie un contrat sur les genoux de la mère d’Iris. Une plume passe de main en main.\n« Je veux qu’elle sache que je suis vivante. Pour le reste, Julian, que voulez-vous ? »\nVous sortez la bague. Iris retient son souffle.",
+      "act": "III",
+      "title": "Le salut",
+      "text": "« La signature est de mon fils », annonce votre père.\nPas une toux dans la salle. Vous avez souvent rêvé de parler à cet homme devant témoins. Vous n’aviez pas prévu d’en avoir autant.\nIris vous regarde. La porte de service est entr’ouverte. Dehors, une voiture attend dans le brouillard. Sur scène, le rideau tremble dans le courant d’air.",
       "choices": [
         {
-          "label": "Déchirer le contrat sur scène et présenter Iris au public",
+          "label": "Produire la preuve du faux et faire arrêter mon père",
           "to": "light",
-          "need": "Acte de vente"
+          "requires": [
+            "La déposition du cocher",
+            "La griffe manquante"
+          ]
         },
         {
-          "label": "Donner la bague au régisseur pour qu’il fasse venir sa mère",
+          "label": "Confier les pièces au magistrat et partir pour Dublin à deux",
+          "to": "dublin",
+          "requires": [
+            "Le baiser sous la scène",
+            "Le billet pour Dublin",
+            "Le public hors de danger"
+          ]
+        },
+        {
+          "label": "Laisser Iris raconter l’histoire à sa façon",
+          "to": "ring",
+          "requires": [
+            "La bague rendue",
+            "Un signe de sa mère"
+          ]
+        },
+        {
+          "label": "Maintenir mon accusation contre Hugh pour gagner du temps",
+          "to": "trial",
+          "requires": [
+            "Le procès de Hugh"
+          ]
+        },
+        {
+          "label": "Tenter de faire répéter au machiniste le signal de mon père",
+          "skill": 3,
+          "difficulty": 5,
+          "to": "encore",
+          "fail": "mother",
+          "unless": "La déposition du cocher",
+          "miss": "Votre père a déjà payé son silence. Il ne vous reste que le témoignage des deux femmes."
+        },
+        {
+          "label": "Demander une audience privée pour Iris et sa mère",
           "to": "mother"
+        }
+      ],
+      "echoes": [
+        {
+          "requires": [
+            "Le procès de Hugh"
+          ],
+          "text": "Hugh est amené sous escorte. Il vous cherche parmi les silhouettes."
         },
         {
-          "label": "Inviter Iris à vous passer la bague au doigt, puis la rejoindre au parterre",
-          "to": "ring"
+          "requires": [
+            "La parole donnée à Hugh"
+          ],
+          "text": "Votre frère n’a qu’une protection contre votre père. Votre parole."
+        },
+        {
+          "requires": [
+            "Le billet pour Dublin"
+          ],
+          "text": "Iris touche son gant. « Si vous me le demandez encore une fois, la réponse sera oui. »"
         }
       ]
     },
     "light": {
+      "act": "III",
       "title": "Le premier rôle",
-      "text": "Votre père exige le silence. Le public le lui accorde, juste assez longtemps pour entendre Iris appeler sa mère. Puis le théâtre entier se lève.\nLe lendemain, votre père vous déshérite. Le premier salaire de votre vie vous est versé le vendredi suivant. Iris vous a engagé pour jouer son amant. Elle insiste sur les répétitions.",
-      "end": true
+      "text": "Le magistrat fait fouiller le secrétaire de votre père dans sa loge privée. Dans le tiroir, un moulage de votre chevalière. Sur le bureau, l’ordre d’imprimer le faire-part avant l’accident. Le témoignage du cocher établit le reste. Pour la première fois de votre vie, vous voyez votre père attendre qu’un autre homme lui ouvre une porte.\nLa saison suivante, les recettes d’une pièce sur la chute d’un miroir paient les dettes du théâtre. Votre père en réclame les droits depuis sa cellule.",
+      "end": true,
+      "echoes": [
+        {
+          "requires": [
+            "Le baiser sous la scène"
+          ],
+          "text": "Iris vous a engagé pour jouer son amant. Elle insiste sur les répétitions à huis clos."
+        },
+        {
+          "requires": [
+            "La parole donnée à Hugh"
+          ],
+          "text": "Hugh vous envoie une paire de gants neufs. Dans le pouce gauche, comme autrefois, vous trouvez une dragée."
+        }
+      ]
     },
-    "mother": {
-      "title": "La loge des dames",
-      "text": "La mère d’Iris reconnaît la bague et laisse tomber la plume. Vous lui cédez votre place dans les coulisses. Derrière la porte, un rire se brise et reprend.\nVous rentrez seul. Au printemps, deux billets vous parviennent de Dublin. Un pour la traversée. Un pour le premier rang.",
+    "dublin": {
+      "act": "III",
+      "title": "Cabine pour deux",
+      "text": "Iris dépose l’ordre sur la table du magistrat et donne son nom véritable. La mère d’Iris se porte garante de votre retour pour le procès. Votre père est déjà en train de nier qu’il ait jamais eu de fils.\nAu large de Bristol, une cloison de chêne gémit entre votre cabine et le couloir. Trois coups. Deux rapides, un lent.\n« Iris, murmurez-vous à travers le bois, ce ténor a-t-il jamais terminé son air ? »\nLa porte s’ouvre. Elle a gardé les boucles d’oreilles.\n« Neuf minutes, je crois », dit-elle. Elle vous enlève votre montre, la remonte avec application et la glisse sous l’oreiller. « Ce soir, je refuse de me presser. »",
       "end": true
     },
     "ring": {
+      "act": "III",
       "title": "À votre tour",
-      "text": "La bague s’arrête à la première phalange de votre petit doigt. Iris rit si fort que sa mère se retourne. La plume roule sous les sièges.\nAprès les embrassades, Iris vous entraîne sous le porche. « Nous n’avons toujours pas de contrat. »\n« Fort bien. » Vous l’embrassez. Elle vous reprend la bague, cette fois pour la faire agrandir.",
+      "text": "Seule devant les feux, Iris raconte son départ. Sa mère fait déchirer la cession. Les ouvreuses ferment les portes jusqu’à ce que le magistrat ait entendu chacun des machinistes.\nAu printemps, Iris vous donne rendez-vous au dernier rang. Elle sort de son corsage la bague que vous lui avez rendue. Elle l’a fait agrandir.\n« Cette fois, Julian, c’est à vous qu’on pose la question. »\nVous lui tendez la main sous le programme. Du bout du pouce elle fait tourner l’anneau.",
       "end": true
+    },
+    "trial": {
+      "act": "III",
+      "title": "Le frère aîné",
+      "text": "Il vous fallait une nuit pour trouver un avocat. Votre père n’a eu besoin que d’une heure pour faire disparaître ses papiers.\nHugh passe six mois en prison avant que le tribunal n’accepte enfin la parole du cocher. Le soir de sa libération, vous l’attendez devant la grille. Il vous remet la clé de votre chambre d’enfant et monte dans une autre voiture.\nDans le journal, Iris a fait publier sa propre déclaration. Elle y donne le nom de l’homme qui lui a sauvé la vie. C’est celui de votre frère.",
+      "end": true,
+      "echoes": [
+        {
+          "requires": [
+            "Le baiser sous la scène"
+          ],
+          "text": "Votre cravate vous revient par la poste, lavée, repassée et soigneusement coupée en deux."
+        }
+      ]
+    },
+    "mother": {
+      "act": "III",
+      "title": "La loge des dames",
+      "text": "La mère d’Iris réclame le huis clos. Elle refuse de signer le contrat et persuade le magistrat de vous laisser libre jusqu’à l’enquête. Le scandale ne franchit pas les portes du théâtre. Votre père, lui, les franchit fort vite.\nVous laissez aux deux femmes la seule pièce dont la porte ferme encore. Derrière le bois, un rire se brise et reprend.\nÀ l’aube, vous quittez le théâtre à pied.",
+      "end": true,
+      "echoes": [
+        {
+          "requires": [
+            "Le baiser sous la scène"
+          ],
+          "text": "À l’intérieur de votre habit, vous trouvez une épingle à cheveux et l’adresse d’une pension à Dublin."
+        },
+        {
+          "requires": [
+            "La bague rendue"
+          ],
+          "text": "Vous n’avez plus la bague à tourner entre vos doigts. Pour la première fois, le vide vous semble léger."
+        },
+        {
+          "requires": [
+            "Le procès de Hugh"
+          ],
+          "text": "À votre demande, le magistrat fait relâcher Hugh. Votre frère ne vous adresse plus la parole."
+        },
+        {
+          "requires": [
+            "La parole donnée à Hugh"
+          ],
+          "text": "Hugh vous attend à la grille. Pour la première fois depuis l’enfance, c’est lui qui vous offre son bras."
+        }
+      ]
+    },
+    "rescue": {
+      "act": "II",
+      "title": "Le signal des enfants",
+      "text": "Deux notes brèves, la troisième plus grave. Hugh surgit derrière le décor comme autrefois sous votre lit les soirs d’orage. Il saisit la manivelle. Le chanvre lui ouvre les paumes. Vous y enroulez votre cravate et la serrez aussi fort que vous pouvez. « Tu me la rends après », dites-vous. Il rit entre ses dents.",
+      "choices": [
+        {
+          "label": "Maintenir le frein à deux",
+          "to": "fixed"
+        }
+      ]
+    },
+    "encore": {
+      "act": "III",
+      "title": "Encore une fois",
+      "text": "Le machiniste lève deux doigts, puis rabat le pouce. À l’autre bout du théâtre votre père, par habitude, répond au signal. Il baisse le bras trop tard.\n« Allez chercher le cocher, dit le magistrat à son greffier. Et en attendant, fermez les portes. »\nIris vous prend la main. « Vous pourriez encore éviter à votre père un procès public. »",
+      "choices": [
+        {
+          "label": "Réclamer la saisie de ses papiers",
+          "to": "light"
+        },
+        {
+          "label": "Accepter une audience privée",
+          "to": "mother"
+        }
+      ]
     }
   }
 }

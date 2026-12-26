@@ -1,0 +1,104 @@
+{
+  "id": "lot",
+  "title": "Lot n° 17",
+  "reward": 1,
+  "start": "start",
+  "scenes": {
+    "start": {
+      "title": "À la plus offrante",
+      "text": "Bath, onze heures du soir. Vous venez de vous acheter pour trois guinées.\n« Une lettre autographe de Lady Victoria à son amant. » Le commissaire-priseur vous remet le pli sous les rires. Vous reconnaissez l’encre violette, la tache de thé et le début de la phrase que vous n’avez jamais osé finir.\nLa lettre n’a pourtant jamais quitté le tiroir de votre chambre.\n« Lot suivant. Le reste de la correspondance. »\nUne voix à votre oreille. « Si vous levez la main, je vous embrasse. Il faut absolument qu’on nous mette dehors. » C’est Gabriel, le seul homme qui aurait dû lire ces lettres.",
+      "choices": [
+        {
+          "label": "Lever lentement la main en regardant Gabriel",
+          "to": "kiss",
+          "skill": 3,
+          "difficulty": 4,
+          "fail": "hall",
+          "give": "Numéro du vendeur"
+        },
+        {
+          "label": "Lui tendre mon éventail pour masquer nos lèvres",
+          "to": "fan",
+          "relic": 1,
+          "give": "Numéro du vendeur"
+        },
+        {
+          "label": "Exiger de voir le lot avant la vente",
+          "to": "hall"
+        }
+      ]
+    },
+    "kiss": {
+      "title": "Un scandale très utile",
+      "text": "Il vous laisse le temps de changer d’avis. Vous le prenez par le revers de son habit. Une seconde avant que la salle ne proteste, vous sentez son rire contre votre bouche.\nDans le tumulte, Gabriel arrache le bordereau du lot au pupitre. Vendeur 42. On vous pousse dans le couloir, où il vous rend votre gant.\n« Pour ma part, je serais heureux d’être banni de toutes les ventes de la saison. »",
+      "choices": [
+        {
+          "label": "Lui demander ce qu’il sait",
+          "to": "paper"
+        }
+      ]
+    },
+    "fan": {
+      "title": "Entre deux brins",
+      "text": "« Regardez le miroir, murmure Gabriel. Le commis y tient son registre à l’envers. » Vous inclinez un peu la dentelle. Dans le reflet, le lot 17 est consigné par le vendeur 42.\n« Encore un instant. » Ses lèvres effleurent votre tempe. « Là, je n’ai plus aucune excuse. »",
+      "choices": [
+        {
+          "label": "L’entraîner dans le couloir",
+          "to": "paper"
+        }
+      ]
+    },
+    "hall": {
+      "title": "L’expertise",
+      "text": "Le commissaire vous refuse le lot. « Votre écriture est bien connue de ces dames. »\nNell, votre femme de chambre, vous apporte de l’eau. Sous la soucoupe, un billet. « Madame, demandez à votre ami pourquoi j’ai dû recopier quatre fois la même rature. Nell. »\nGabriel blêmit. Vous l’entraînez derrière le rideau.",
+      "choices": [
+        {
+          "label": "Lui montrer le billet",
+          "to": "paper"
+        },
+        {
+          "label": "Persuader Nell de vous confier le bordereau",
+          "to": "paper",
+          "skill": 2,
+          "difficulty": 4,
+          "fail": "paper",
+          "give": "Numéro du vendeur"
+        }
+      ]
+    },
+    "paper": {
+      "title": "La phrase inachevée",
+      "text": "Gabriel sort une feuille de sa poche. « Votre tante, la dame du siège 42, m’a vendu celle-ci hier. Elle disait avoir vos dettes de jeu à couvrir. »\nVous n’avez jamais touché une carte. Votre tante, en revanche, a perdu sa voiture au whist. Et elle possède la seconde clé de votre chambre.\nSur le papier, après votre dernier mot, une autre main a ajouté « je vous attends dans mon lit ».\n« Elle vous connaît mal », dit Gabriel.\n« Ne soyez pas si sûr de vous. » La clochette appelle les dernières enchères.",
+      "choices": [
+        {
+          "label": "Faire lire le nom du vendeur 42 devant la salle",
+          "to": "public",
+          "need": "Numéro du vendeur"
+        },
+        {
+          "label": "Faire à ma tante une offre en privé",
+          "to": "aunt"
+        },
+        {
+          "label": "Demander à Gabriel ce qu’il aurait répondu",
+          "to": "desk"
+        }
+      ]
+    },
+    "public": {
+      "title": "Adjugé",
+      "text": "Votre tante se lève avant même que le commis ait fini de prononcer son nom. Nell apporte les copies. La vente est annulée.\nÀ l’aube, la première carte de visite à votre porte est celle d’un éditeur. La seconde porte trois mots de Gabriel. « Et la suite ? »\nVous envoyez l’éditeur chez votre tante. Vous faites monter Gabriel.",
+      "end": true
+    },
+    "aunt": {
+      "title": "La seconde clé",
+      "text": "Votre tante rend les lettres en échange de votre silence. Vous exigez aussi la clé et six mois de gages pour Nell, votre femme de chambre.\nTrois semaines plus tard, votre tante a quitté la maison. Le soir, quand Gabriel vient souper, il frappe toujours deux fois au bois de votre porte. Il attend votre réponse. C’est le détail que vous aimez le plus.",
+      "end": true
+    },
+    "desk": {
+      "title": "Post-scriptum",
+      "text": "« J’aurais répondu oui. Puis j’aurais passé la nuit à chercher une manière plus élégante de le dire. »\nVous laissez les acheteurs se disputer vos fausses confidences. Chez vous, vous asseyez Gabriel devant le secrétaire et lui glissez la plume entre les doigts.\nAu matin, il n’y a qu’un mot sur la page. Il vous a paru parfaitement choisi.",
+      "end": true
+    }
+  }
+}
