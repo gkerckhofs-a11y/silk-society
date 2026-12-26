@@ -22,7 +22,7 @@ function openStudio(demo=false){
   <div class="pTools"><button id="undo">↶ Annuler</button><button id="pin">Mémoriser</button><button id="compareLook">Comparer</button></div>
   <button class="sub" onclick="${demo?'chooseTitle(true)':'chooseLove()'}">${demo?'Essayer Lady ou Lord':'‹ Préférences et titre'}</button>
   <div id="notice" role="status"></div>
-  ${demo?'<a class="cta" href="./">Retour au jeu</a><small>Essai sans sauvegarde. Votre personnage reste intact.</small>':'<button class="cta" id="nextPortrait">Choisir mes talents ›</button><button class="sub" id="exitStudio">Se déconnecter</button>'}
+  ${demo?'<a class="cta" id="demoShop">Essayer la boutique ›</a><a class="previewLink" href="./">Retour au jeu</a><small>Essai sans sauvegarde. Votre personnage reste intact.</small>':'<button class="cta" id="nextPortrait">Choisir mes talents ›</button><button class="sub" id="exitStudio">Se déconnecter</button>'}
  </div>`
  gate.replaceChildren(root)
  const find=s=>root.querySelector(s),all=s=>root.querySelectorAll(s)
@@ -85,6 +85,7 @@ function openStudio(demo=false){
   }catch{info('Le portrait n’a pas pu être chargé. Rechargez la page.')}
  }
  function refresh(){
+  if(demo)find('#demoShop').href='boutique.html#'+(state.compare?state.saved:initials.personal).join(',')
   const selected=initials.personal[featureIndex]
   const area=find('.pOptions'),f=featureIndex
   find('.pDresses').hidden=f!==7

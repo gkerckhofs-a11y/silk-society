@@ -40,3 +40,30 @@ main.fitting{max-width:1050px;padding-top:24px}.suite{display:grid;grid-template
 .effects .loss{color:#fea4af}
 @media(max-width:700px){.rails button{font-size:clamp(10px,3vw,13px)}.switcher button{font-size:12px}.variants.cuts .swatch{height:72px}.switcher{margin-top:8px}.option span{font-size:10px}.rpg .step{gap:5px}.rpg .stat strong{font-size:16px}.dyes .tone{width:38%}.wardrobe .edits{margin:5px 0}.sku b{font-size:12px}}
 @media(max-width:700px){.mirror{height:clamp(250px,35dvh,410px)}.studio .figure.zoom{transform:scale(4.65)}.effects{padding:7px;gap:4px}.switcher{margin-top:5px}}
+.emporium{max-width:980px;margin:auto}
+.emporium h2{margin:8px 0 15px}
+.rackTools{display:flex;flex-wrap:wrap;gap:6px}
+.rackTools .pill{padding:0 12px;min-height:40px}
+.emporium p,.presets p{line-height:1.55;color:#d4bdc8;font-size:14px}
+.rackFilters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}
+.rackFilters label{font-size:12px;color:#edc894}
+.rackFilters select{width:100%;margin-top:5px;background:#281a29;color:#ffefe2;font-size:16px;border:1px solid #906e56;border-radius:10px;padding:10px}
+.rackGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(204px,45%),1fr));gap:14px}
+.rackGrid .sku{display:grid;grid-template-rows:auto 1fr auto;align-items:start;gap:10px;background:#251924;border:1px solid #8a665577;padding:0 0 15px;overflow:hidden;border-radius:15px}
+.rackGrid .sku .swatch{width:100%;height:auto;aspect-ratio:1;border-radius:0}
+.swatch canvas{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.rackGrid .sku span,.rackGrid .sku b{padding:0 12px}
+.rackGrid .sku h3{margin:5px 0;font:21px book,Georgia}
+.rackGrid .sku em{color:#d8b7c8;font:13px Arial}
+.rackGrid .sku small{font-size:10px}
+.presets>div{display:flex;gap:5px;align-items:center;font-size:13px;margin:7px 0}
+.presets span{flex:1}
+.presets button{padding:0 9px;font-size:12px}
+.wardrobe .variants{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wardrobe .option .swatch{height:auto;aspect-ratio:1}
+.wardrobe .option{overflow-wrap:anywhere}
+@media(max-width:740px){.rackTools .pill{padding:0 9px;font-size:12px}.wardrobe .variants{display:flex;overflow:auto;scroll-snap-type:x proximity}.wardrobe .option{flex:0 0 27%;scroll-snap-align:start}.wardrobe .switcher button{font-size:11px;padding:7px 4px}.rackGrid .sku h3{font-size:18px}}
+.tryBar{background:#321e32;padding:10px;text-align:center;color:#eac593;font-size:13px}
+.tryBar a,nav a{color:inherit;text-decoration:none}
+.tryBar+header nav{display:flex;align-items:center;justify-content:center;gap:12px}
+.tryBar+header nav a,.tryBar+header nav button{font:13px Arial;padding:12px 0}

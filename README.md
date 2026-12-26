@@ -1,6 +1,6 @@
-# Silk Society · 0.5.0
+# Silk Society · 0.7.0
 
-Jeu narratif mobile. Le compte donne accès à une héroïne unique, à son boudoir et à sa partie des Nuits de Blackwood.
+Jeu narratif mobile. Un personnage permanent par compte, un boudoir et des aventures à choix.
 
 ## Recette privée
 
@@ -82,3 +82,12 @@ Le miroir libre est accessible via /portrait.html#entree. Dans le parcours avec 
 Les cercles sont des registres volontaires réservés aux membres, avec correspondance individuelle commune. Le titre et le portrait y sont visibles. Ne jamais copier love dans une fiche de salon. Les suggestions utilisent le choix local et le thème du cercle. Le libellé Cœurs échangés indique un envoi enregistré et un cœur dans les 80 dernières attentions reçues.
 
 Déployer firestore.rules avant le client. Sur le projet demo-silk-society, lancer les émulateurs et tester avec node tests/cloud.mjs, python tests/mobile.py puis python tests/lord.py. Les tests de parcours narratifs se lancent avec npm test.
+
+## 0.7 · Emporium et Bal des orchidées
+
+- Dans la boutique, filtrer par catégorie, bonus, budget ou inventaire. Essayer plusieurs pièces, comparer et confirmer le montant cumulé. Seules les pièces manquantes sont facturées en perles virtuelles. Trois ensembles peuvent être mémorisés dans le boudoir.
+- Les collections Lady et Lord ont chacune 5 tenues et 12 accessoires, dont des variantes de couleur. Les silhouettes sont composées en 2D avant adaptation à la morphologie. Le portrait du salon reste celui de l’identité publique.
+- Pour tester sans compte, ouvrir portrait.html#entree puis « Essayer la boutique ». Les achats simulés de boutique.html restent dans l’onglet par collection. Réinitialiser pour retrouver les 500 perles.
+- bal.html est la démonstration isolée. Depuis la bibliothèque, le bal enregistre la partie et les cœurs. Chaque invité rapporte une seule fois 60 perles et 15 de réputation. Le carnet réunit les conquêtes, fins et favoris privés.
+- npm test vérifie les règles du bal et les aventures. npm run test:boutique utilise Playwright Python avec Chromium sur un serveur local temporaire. Les tests de comptes exigent les émulateurs Firebase.
+- Les soldes sont calculés côté client pour le prototype. Aucun paiement réel. Une économie commerciale nécessitera une validation serveur.

@@ -164,12 +164,14 @@ function tailor(ctx,d,shape){
 }
 async function compose(o,p,preview=false){
  if(isLord(p))return lordLook(o,p,preview)
- const [f,t,h,m]=p,[d,coif,neck,hand]=o
- const [dress,face,hair,jewel,other,crown]=await Promise.all(['dress'+d,(f>=3?'face':'model')+f,h?'model'+(h+2):null,neck?'look-'+d+2+neck:null,hand?'look-'+d+3+hand:null,coif?'look-'+d+1+coif:null].map(v=>v?loadPiece(v):null))
+ const [f,t,h,m]=p,[look,coif,neck,hand]=o,d=cutOf(look)
+ const [dress,face,hair,jewel,other,crown]=await Promise.all(['dress'+d,(f>=3?'face':'model')+f,h?'model'+(h+2):null,neck?'look-'+d+2+metalOf(neck):null,hand?'look-'+d+3+metalOf(hand):null,coif?'look-'+d+1+metalOf(coif):null].map(v=>v?loadPiece(v):null))
  let ctx=surface(418,preview?310:1254)
  ctx.drawImage(dress,0,0)
  if(jewel)ctx.drawImage(jewel,0,0)
- if(hand===1)ctx.drawImage(other,0,0)
+ if(metalOf(hand)===1)handPiece(ctx,other,hand)
+ silkVariant(ctx,look,false,preview)
+ if(neck>2)jewels(ctx,2,neck,false,d)
  const head=h===4&&p.length>5?'M80 0H346V168L300 199H128L80 168Z':h>=3?'M104 0H319L318 162L283 201L134 202L106 145Z':h===2?'M125 10H279L305 142L299 199L260 196L253 222L245 203L178 203L176 229L157 222L140 167Z':'M125 14H277L283 133L275 185L255 194L217 199L180 191L144 185L134 149Z'
  masked(ctx,hair||face,head,4)
  if(h&&f)masked(ctx,face,h===5?'M185 109L241 107L246 126L239 168L225 182L195 177L186 136Z':'M185 103Q210 70 240 103L246 126L239 168L225 182L195 177L186 136Z',2.4)
@@ -177,8 +179,13 @@ async function compose(o,p,preview=false){
  dye(ctx,h,p[4])
  cosmetics(ctx,f,m)
  if(p.length>5)signatureDetails(ctx,p)
- if(crown){ctx.save();ctx.translate(0,[0,0,10,26,0,20][h]);ornament(ctx,crown,false);ctx.restore()}
- if(hand===2)ornament(ctx,other,true)
+ if(crown)headPiece(ctx,crown,h,coif)
+ if(metalOf(hand)===2){
+  ctx.save()
+  ctx.translate(0,[0,-2,0,-5,-5,-5][f])
+  if(hand===4)ctx.filter='sepia(1) saturate(3) brightness(1.9)'
+  ornament(ctx,other,true);ctx.restore()
+ }
  tailor(ctx,d,p[7])
  return ctx.canvas
 }
@@ -186,15 +193,16 @@ async function renderLook(canvas,o,p){
  try{
  const result=await compose(o,p)
  canvas.width=result.width;canvas.height=result.height;canvas.getContext('2d').drawImage(result,0,0)
- }catch(e){canvas.parentElement.innerHTML='<img alt="Tenue" src="'+(isLord(p)?"suit":"dress")+o[0]+'.webp">';console.error(e)}
+ }catch(e){canvas.replaceWith('Aperçu indisponible. Réessayez.');console.error(e);return false}
+ return true
 }
 let version=0
 async function avatar(){
  let id=++version
- const src=await compose([0,0,0,0],personal,true)
+ const src=await compose([...worn],personal,true)
  const thumb=surface(90,90)
  thumb.drawImage(src,201,4,450,450,0,0,90,90)
- if(id===version)$('.avatar').src=thumb.canvas.toDataURL()
+ if(id===version&&$('.avatar'))$('.avatar').src=thumb.canvas.toDataURL()
 }
 
 const lordSuits=['Frac grenat','Brocade ivoire','Habit de minuit']
@@ -202,9 +210,10 @@ const lordPalette=[['Julian','Augustin','Gabriel','Ren'],tones.map((_,i)=>styles
 const paletteFor=p=>isLord(p)?lordPalette:styles
 async function lordLook([d,pin,neck,chain],p,preview){
  const [f,t,h,m,color,eye,detail,shape]=p
- const [coat,face,hair]=await Promise.all(['suit'+d,'lord-face'+f,'lord-face'+h].map(loadPiece))
+ const [coat,face,hair]=await Promise.all(['suit'+cutOf(d),'lord-face'+f,'lord-face'+h].map(loadPiece))
  const ctx=surface(418,preview?310:1254)
  ctx.drawImage(coat,0,0)
+ silkVariant(ctx,d,true,preview)
  const layer=surface(418,205)
  layer.drawImage(face,72,31,276,276)
  if(h!==f){
@@ -241,11 +250,19 @@ async function lordLook([d,pin,neck,chain],p,preview){
   ctx.fillStyle=g;ctx.strokeStyle='#d5a663';ctx.lineWidth=1.5
   ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.stroke();ctx.restore()
  }
- if(pin)gem(294,271,pin===1?6:9,pin===1?'#ebd69b':'#39856a')
- if(neck)gem(211,219,8,neck===1?'#3764b1':'#ba2240')
+ if(pin){
+  if(pin>=3)for(let k=0;k<8;k++)gem(294+9*Math.sin(k*Math.PI/4),271+9*Math.cos(k*Math.PI/4),3,'#f8eaca')
+  gem(294,271,pin===1?6:9,['','#ebd69b','#39856a','#b456e2','#4477d7'][pin])
+ }
+ if(neck){
+  if(neck>=3)for(let k=-1;k<=1;k+=2)gem(211+11*k,219,4,'#ffecb3')
+  gem(211,219,8,['','#3764b1','#ba2240','#9158bc','#2ca269'][neck])
+ }
  if(chain){
-  ctx.save();ctx.strokeStyle=chain===1?'#dac9bf':'#ecbe70';ctx.lineWidth=2;ctx.setLineDash([2,1])
-  ctx.beginPath();ctx.moveTo(222,350);ctx.quadraticCurveTo(249,433,288,373);ctx.stroke();ctx.restore()
+  ctx.save();ctx.strokeStyle=chain%2?'#dac9bf':'#ecbe70';ctx.lineWidth=2;ctx.setLineDash([2,1])
+  ctx.beginPath();ctx.moveTo(222,350);ctx.quadraticCurveTo(249,433,288,373);ctx.stroke()
+  if(chain>=3){ctx.beginPath();ctx.moveTo(222,350);ctx.quadraticCurveTo(263,465,288,373);ctx.stroke();gem(263,399,11,chain===3?'#3b5978':'#7b2454')}
+  ctx.restore()
   gem(288,373,5,'#c99752')
  }
  tailor(ctx,2,shape)
