@@ -1,4 +1,4 @@
-const gameFiles = ['src/storage.js', 'src/society.js', 'rpg.js', 'hair.js', 'portrait.js', 'dressing.js', 'tarot.js', 'stories/blackwood.js', 'src/engine.js', 'src/studio.js', 'src/story-core.js', 'src/books.js', 'src/salon.js', 'src/reader.js']
+const gameFiles = ['src/invitation.js','src/storage.js', 'src/society.js', 'rpg.js', 'hair.js', 'portrait.js', 'dressing.js', 'tarot.js', 'stories/blackwood.js', 'src/engine.js', 'src/studio.js', 'src/story-core.js', 'src/books.js', 'src/salon.js', 'src/reader.js']
 const gate=document.getElementById('gate')
 const syncButton=document.getElementById('status')
 const localTest=['localhost','127.0.0.1'].includes(location.hostname)
@@ -64,7 +64,7 @@ async function flushProgress(){
 }
 function account(){
  if(blocked){blocked=false;flushProgress()}
- box('Silk Society','Lady '+save.name,'<p id="mail"></p><p>'+(pending?'Enregistrement en attente. Revenez ici une fois la synchronisation terminée.':'Votre partie est enregistrée en ligne.')+'</p>'+btn('Reprendre','dlg.close()','cta')+'<a class="sub previewLink" href="portrait.html" target="_blank" rel="noopener">Essayer un autre portrait ↗</a>'+(pending?'':btn('Se déconnecter','logout()','sub')))
+ box('Silk Society',titleOf(save.personal)+' '+save.name,'<p id="mail"></p><p>'+(pending?'Enregistrement en attente. Revenez ici une fois la synchronisation terminée.':'Votre partie est enregistrée en ligne.')+'</p>'+btn('Mes préférences','preferences()','pill')+btn('Reprendre','dlg.close()','cta')+'<a class="sub previewLink" href="portrait.html" target="_blank" rel="noopener">Essayer un autre portrait ↗</a>'+(pending?'':btn('Se déconnecter','logout()','sub')))
  document.getElementById('mail').textContent=authService.currentUser.email
 }
 async function logout(){
@@ -89,7 +89,7 @@ async function loadGame(record){
      document.body.append(script)
    })
  }
- if(!record)return atelier()
+ if(!record)return chooseTitle()
  gate.replaceChildren()
  document.body.classList.remove('locked')
  statusText(pending?'Enregistrement…':'Enregistré')
@@ -131,9 +131,9 @@ function atelier(step=stepIndex){
 
    editor='<p>'+points+' / 8 points à distribuer · 4 maximum par talent</p>'+traits.map((t,i)=>`<div class="talent"><div>${t}<small>${talents[i]}</small></div><button aria-label="Diminuer ${t}" onclick="initials.base[${i}]--;atelier()" ${base[i]?'':'disabled'}>−</button>${base[i]}<button aria-label="Augmenter ${t}" onclick="initials.base[${i}]++;atelier()" ${!points||base[i]===4?'disabled':''}>+</button></div>`).join('')+'<button class="cta" onclick="atelier(2)" '+(points?'disabled':'')+'>Vérifier ma fiche ›</button>'
  }else{
-   editor='<p>'+personal.map((v,i)=>styles[i][v]).join(' · ')+'</p><p>'+base.map((v,i)=>traits[i]+' '+v).join(' · ')+'</p><p>Un seul personnage par compte. Le prénom, le portrait et les points de départ seront définitifs. Vos tenues et vos aventures feront évoluer vos talents.</p><button class="cta" onclick="seal(this)">Créer définitivement Lady '+name+'</button>'
+   editor='<p>'+personal.slice(0,8).map((v,i)=>paletteFor(personal)[i][v]).join(' · ')+'</p><p>'+base.map((v,i)=>traits[i]+' '+v).join(' · ')+'</p><p>Attirance · '+hearts[attraction]+'</p><p>Un seul personnage par compte. Le prénom, le portrait et les points de départ seront définitifs. Vos tenues et vos aventures feront évoluer vos talents.</p><button class="cta" onclick="seal(this)">Créer définitivement '+titleOf(personal)+' '+name+'</button>'
  }
- gate.innerHTML=`<div class="atelier"><div class="bust"><div class="figure"><canvas aria-label="Aperçu du portrait"></canvas></div></div><div class="edit"><div class="tag">Silk Society · 0${step+1} / 03</div><h1>${['Votre portrait','Personnalité','Lady '+name][step]}</h1>${editor}<div role="alert" id="notice"></div><button class="sub" onclick="${step?'atelier('+(step-1)+')':'logout()'}">${step?'‹ Retour':'Se déconnecter'}</button></div></div>`
+ gate.innerHTML=`<div class="atelier"><div class="bust"><div class="figure"><canvas aria-label="Aperçu du portrait"></canvas></div></div><div class="edit"><div class="tag">Silk Society · 0${step+3} / 05</div><h1>${['Votre portrait','Personnalité',titleOf(personal)+' '+name][step]}</h1>${editor}<div role="alert" id="notice"></div><button class="sub" onclick="${step?'atelier('+(step-1)+')':'logout()'}">${step?'‹ Retour':'Se déconnecter'}</button></div></div>`
  renderLook(gate.querySelector('canvas'),[0,0,0,0],[...personal])
 }
 function nextStep(){
@@ -146,7 +146,7 @@ async function seal(button){
  gate.inert=true
  message('Inscription au registre…')
  try{
-   await playerDoc.set({identity:initials,revision:1,progress:JSON.stringify(blankProgress()),updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+   await playerDoc.set({identity:initials,revision:1,progress:JSON.stringify({...blankProgress(),love:attraction}),updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
    location.reload()
  }catch(e){
    gate.inert=false

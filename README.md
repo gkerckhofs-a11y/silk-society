@@ -74,3 +74,11 @@ Essai indépendant sur `/portrait.html` ou depuis Mon compte. Les essais et le p
 ## Silhouettes · 0.5.2
 
 Le huitième indice de personal désigne la silhouette, de 0 à 4. Les anciens formats gardent leur apparence initiale. Les visages 3 à 5 ont leurs propres textures. Les robes et les accessoires sont ajustés ensemble par interpolation horizontale dans tailor(). Tester chaque coupe depuis Silhouette, puis vérifier le rendu en pied. Le choix de robe dans le miroir est temporaire.
+
+## Silk Society 0.6 · Lady et Lord
+
+Le miroir libre est accessible via /portrait.html#entree. Dans le parcours avec compte, le titre est fixé lors de la signature. Un portrait Lord est identifié par la neuvième valeur 1. Les anciens formats Lady restent inchangés. Le champ love appartient à la progression privée (0 Ladies, 1 Lords, 2 les deux). Sans ce champ, les deux sélections sont visibles. Changer de préférence masque les titres correspondants sans effacer les parties.
+
+Les cercles sont des registres volontaires réservés aux membres, avec correspondance individuelle commune. Le titre et le portrait y sont visibles. Ne jamais copier love dans une fiche de salon. Les suggestions utilisent le choix local et le thème du cercle. Le libellé Cœurs échangés indique un envoi enregistré et un cœur dans les 80 dernières attentions reçues.
+
+Déployer firestore.rules avant le client. Sur le projet demo-silk-society, lancer les émulateurs et tester avec node tests/cloud.mjs, python tests/mobile.py puis python tests/lord.py. Les tests de parcours narratifs se lancent avec npm test.

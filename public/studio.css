@@ -62,3 +62,9 @@
 .pDresses button{flex:1;min-height:36px;border-radius:20px;border:1px solid #755749}
 .pDresses [aria-pressed=true]{color:#241326;background:#e8c590}
 @media(max-width:370px){.pTabs button,.pOptions button,.pDresses button{font-size:11px}}
+.portraits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.portraits button,.heartChoice{border-radius:100px 100px 12px 12px;border:1px solid #a87d57;overflow:hidden;font:24px book,Georgia;color:#ffe1b4;background:#321d2d;padding:0 0 12px}
+.portraits img{width:100%;display:block;margin-bottom:12px}
+.heartChoice{display:flex;align-items:center;width:100%;gap:16px;border-radius:12px;margin:8px 0;padding:13px;font-size:21px}
+.heartChoice span{width:36px;color:#edbb76}
+.heartChoice[aria-pressed=true],.heartChoice:hover,.portraits button:hover{background:#693646}

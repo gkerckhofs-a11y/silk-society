@@ -45,6 +45,16 @@ try{
  await deny(getDocFromServer(doc(b.db,'salon',alice.uid)))
  await deny(setDoc(sb,{...profile,name:'Autre'}))
  await setDoc(sb,profile)
+ const club=(db,id,room='1')=>doc(db,'circles',room,'guests',id)
+ await setDoc(club(a.db,alice.uid),profile)
+ await deny(getDocFromServer(club(b.db,alice.uid)))
+ await deny(setDoc(club(a.db,alice.uid,'2'),profile))
+ await deny(setDoc(club(b.db,bob.uid),{...profile,love:0}))
+ await setDoc(club(b.db,bob.uid),profile)
+ await getDocFromServer(club(b.db,alice.uid))
+ await deleteDoc(club(b.db,bob.uid))
+ await deny(getDocFromServer(club(b.db,alice.uid)))
+ await deleteDoc(club(a.db,alice.uid))
  const envelope={sender:alice.uid,name:identity.name,kind:'rose',body:'',at:serverTimestamp()}
  const inbox=(db,id)=>doc(db,'salon',bob.uid,'mail',id)
  const rose='rose'+alice.uid

@@ -52,7 +52,7 @@ function showNight(){
 var returnToNovel=false
 if(!window.silkCloud || window.silkCloud.ready){
 avatar();go(location.hash==='#boudoir'?1:0)
-if(location.hash==='#blackwood')enterNight()
-else if(location.hash==='#tarot')tarotStart()
+if(visibleBook(6)&&location.hash==='#blackwood')enterNight()
+else if(visibleBook(6)&&location.hash==='#tarot')tarotStart()
 
 }

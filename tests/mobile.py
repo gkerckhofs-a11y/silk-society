@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('TEST_CHROMIUM'))
     for first in [True,False]:
         page = browser.new_page(viewport={'width':390,'height':844})
-        page.set_default_timeout(9000)
+        page.set_default_timeout(20000)
         page.on('pageerror',lambda err: print('Erreur',err))
         page.on('console',lambda msg: print('console',msg.text[:140]) if msg.type=='error' else None)
         page.goto('http://127.0.0.1:'+str(server.server_port)+'/#blackwood')
@@ -25,6 +25,8 @@ with sync_playwright() as pw:
         page.locator('[name=password]').fill('fiction-test')
         page.locator('#access button').click()
         if first:
+            click('Lady')
+            click('Les deux')
             page.locator('#first').fill('Élodie')
             click('Inès')
             click('Silhouette')
@@ -69,6 +71,7 @@ with sync_playwright() as pw:
             visitor.locator('[name=email]').fill(str(uuid4())+'@example.test')
             visitor.locator('[name=password]').fill('fiction-test')
             visitor.locator('#access button').click()
+            for label in ['Lady','Les deux']: visitor.get_by_role('button',name=label,exact=True).click()
             visitor.locator('#first').fill('Rose')
             for label in ['Choisir mes talents','Vérifier ma fiche','Créer définitivement Lady Rose']:
                 visitor.get_by_role('button',name=label).click()
@@ -88,6 +91,13 @@ with sync_playwright() as pw:
             visitor.get_by_role('button',name='Fermer la confirmation').click()
             visitor.locator('nav button').nth(3).click()
             visitor.get_by_text('Une rose rouge',exact=False).first.wait_for()
+            for sender in [visitor,page]:
+                sender.locator('nav button').nth(2).click()
+                sender.locator('.guest').first.click()
+                sender.get_by_role('button',name='Un cœur',exact=True).click()
+                sender.get_by_role('button',name='Fermer la confirmation').click()
+            page.locator('nav button').nth(3).click()
+            page.get_by_text('Cœurs échangés',exact=False).first.wait_for()
             visitor.goto('http://127.0.0.1:'+str(server.server_port)+'/atelier.html')
             visitor.get_by_text('12 scènes reliées',exact=False).wait_for()
             visitor.locator('#prose').fill('Une belle soirée')

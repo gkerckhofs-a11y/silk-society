@@ -1,6 +1,6 @@
 let volume,reading
 function escapeHtml(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
-const pearls=()=>500+(save.blackwoodEndings?.length||0)*150+(save.collections?.roses?.length||0)*120-(save.spent||0)
+const pearls=()=>500+(save.blackwoodEndings?.length||0)*150+Object.values(save.collections||{}).reduce((n,a)=>n+a.length,0)*120-(save.spent||0)
 async function openVolume(id,replay=false){
  dlg.close()
  try{
@@ -54,7 +54,7 @@ function renderBook(){
    }).join('')
  }
  main.className='nightPage'
- main.innerHTML='<div class="tarTop">'+back+btn('Carnet · '+count+' fins','bookJournal()','pill')+'</div><div class="spreadTar"><aside class="setting"><div class="nightImage" style="'+bg(1)+'"></div></aside><article class="story">'+html+'</article></div>'
+ main.innerHTML='<div class="tarTop">'+back+btn('Carnet · '+count+' fins','bookJournal()','pill')+'</div><div class="spreadTar"><aside class="setting"><div class="nightImage" style="'+bg(volume.id==="adrian"?8:volume.id==="ashford"?7:1)+'"></div></aside><article class="story">'+html+'</article></div>'
  scrollTo(0,0)
 }
 function bookJournal(){
@@ -62,5 +62,5 @@ function bookJournal(){
  box('Souvenirs',volume.title,'<p>'+escapeHtml(reading.items.join(' · ')||'Aucun souvenir')+'</p><h3>Fins</h3>'+Object.entries(volume.scenes).filter(([,n])=>n.end).map(([id,n])=>'<p>'+(ends.includes(id)?escapeHtml(n.title):'◇ À découvrir')+'</p>').join('')+'<h3>Décisions</h3>'+reading.trail.map(t=>'<p>'+escapeHtml(volume.scenes[t.id].choices[t.i].label)+'</p>').join(''))
 }
 function ledger(){
- box('The Emporium','Mes perles','<p>Dotation de départ · 500</p><p>Blackwood · '+(save.blackwoodEndings?.length||0)+' × 150</p><p>Lady Whitmore · '+(save.collections?.roses?.length||0)+' × 120</p><p>Dépensé · '+(save.spent||0)+'</p><strong>Solde · '+pearls()+'</strong><p>Chaque fin différente rapporte une seule fois. Les perles de test n’ont aucune valeur monétaire.</p><h3>Mes acquisitions</h3>'+save.owned.map(x=>'<p>'+escapeHtml(x)+'</p>').join(''))
+ box('The Emporium','Mes perles','<p>Dotation de départ · 500</p><p>Blackwood · '+(save.blackwoodEndings?.length||0)+' × 150</p><p>Nouvelles · '+Object.values(save.collections||{}).reduce((n,a)=>n+a.length,0)+' × 120</p><p>Dépensé · '+(save.spent||0)+'</p><strong>Solde · '+pearls()+'</strong><p>Chaque fin différente rapporte une seule fois. Les perles de test n’ont aucune valeur monétaire.</p><h3>Mes acquisitions</h3>'+save.owned.map(x=>'<p>'+escapeHtml(x)+'</p>').join(''))
 }

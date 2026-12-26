@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict')
 const core=require('../public/src/story-core')
-const book=require('../public/stories/roses.json')
+let book=require('../public/stories/roses.json')
 assert.equal(core.check(book),12)
 const ends=new Set(),visited=new Set()
 let paths=0
@@ -35,3 +35,12 @@ for(const to of ['dawn','missing']){
  assert.throws(()=>core.check(invalid))
 }
 console.log('Lady Whitmore', {paths,ends:[...ends],scenes:visited.size})
+for(const id of ['adrian','ashford']){
+ book=require('../public/stories/'+id+'.json')
+ const size=core.check(book)
+ ends.clear();visited.clear();paths=0
+ for(const d of [0,1,2])walk(core.start(book),[d,0,0,0])
+ assert.equal(ends.size,3)
+ assert.equal(visited.size,size)
+ console.log(book.title,{paths,ends:[...ends],scenes:size})
+}
