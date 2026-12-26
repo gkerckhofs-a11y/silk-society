@@ -8,7 +8,12 @@ const gained=k=>Number(save.nightSkill===k)+Number(save.tarotTrait===k)+Object.v
 const level=()=>17+Math.floor((Object.keys(historyStats).length+Number(save.tarotTrait!=null)+Number(save.nightSkill!=null))/3)
 const total=(k,o=worn)=> (save.base?.[k]||0)+gained(k)+buff(o,k)
 let build,backBook
-function openSheet(n=-1){backBook=n;build=(save.base||[0,0,0,0]).slice();sheet()}
+function openSheet(n=-1){
+ if(window.silkCloud){
+  const rows=traits.map((t,k)=>'<div class="stat"><strong>'+t+' · '+total(k)+'</strong><div class="split">'+save.base[k]+' création + '+gained(k)+' récits + '+buff(worn,k)+' équipement</div></div>').join('')
+  return box('Lady '+save.name+' · Niveau '+level(),'Personnalité','<div class="rpg">Votre portrait et vos huit points de départ sont définitifs. Vos lectures et vos tenues font évoluer vos talents.'+rows+'</div>')
+ }
+backBook=n;build=(save.base||[0,0,0,0]).slice();sheet()}
 function remain(){return 8-build.reduce((s,n)=>s+n,0)}
 function adjust(k,v){if(build[k]+v<0||build[k]+v>4||v>remain())return;build[k]+=v;sheet()}
 function sheet(){
@@ -18,11 +23,11 @@ function sheet(){
  return '<div class="stat"><div><strong>'+t+' · '+(build[k]+gained(k)+buff(worn,k))+'</strong><div>'+talents[k]+'</div></div><div class="step">'+ctrl[0]+build[k]+ctrl[1]+'</div><div class="split">'+build[k]+' création  +  '+gained(k)+' récits  +  '+buff(worn,k)+' équipement</div></div>'
  }).join('')
  let info=(save.nightSkill!=null?"<div>Les Nuits · +1 "+traits[save.nightSkill]+"</div>":"")+(save.tarotTrait!=null?'<div>La lettre volée · +1 '+traits[save.tarotTrait]+'</div>':'')+Object.entries(historyStats).map(([id,k])=>'<div>'+titles[id]+' · +1 '+traits[k]+'</div>').join('')
- box('Lady Victoria · Niveau '+level(),'Personnalité','<div class="rpg"><div class="points" aria-live="polite">'+remain()+' / 8 points à distribuer</div>Répartissez vos points de création avec + et −. Maximum 4 par trait. À 3 au total, des choix spéciaux deviennent accessibles.'+rows+
+ box('Lady ' + (save.name||'Victoria') + ' · Niveau '+level(),'Personnalité','<div class="rpg"><div class="points" aria-live="polite">'+remain()+' / 8 points à distribuer</div>Répartissez vos points de création avec + et −. Maximum 4 par trait. À 3 au total, des choix spéciaux deviennent accessibles.'+rows+
  '<div class="spread">'+btn('Équilibrer','build=[2,2,2,2];sheet()','')+btn('Tout redistribuer','build=[0,0,0,0];sheet()','')+'</div><button class="cta" '+(remain()?'disabled':'')+' onclick="saveBuild()">Valider la répartition</button>'+
  '<details><summary>Équipement porté</summary>'+worn.map((i,g)=>gear[g][i]?'<div>'+options[g][i]+' · '+bonusLabel(g,i)+'</div>':'').join('')+'</details><details><summary>Journal · '+count+' / 9 étapes</summary>Un gain permanent par extrait. Un niveau tous les trois extraits.'+info+'</details></div>')
 }
-function saveBuild(){if(remain())return;save.base=build.slice();persist();dlg.close();if(page===1)fit();if(backBook===-3)enterNight();if(backBook===-2)tarotStart();if(backBook>=0)scene(backBook)}
+function saveBuild(){if(window.silkCloud)return;if(remain())return;save.base=build.slice();persist();dlg.close();if(page===1)fit();if(backBook===-3)enterNight();if(backBook===-2)tarotStart();if(backBook>=0)scene(backBook)}
 function changes(o){
  return '<div class="effects">'+traits.map((t,k)=>{
  let diff=total(k,o)-total(k)
@@ -40,7 +45,7 @@ const moments=[
 [[2,'Prendre sa main et ouvrir ensemble.','Sa main serre la vôtre. Deux pistes de neige fondue mènent à la chambre condamnée.'],[1,'Comparer l’écriture à celle du duc.','Au revers, le nom de Juliette se lit à l’endroit. Le billet a été décalqué.'],[3,'« Vous me devez toujours le récit de votre rêve. »','Edward sourit. « Dans mon rêve, vous m’embrassiez avant de poser vos questions. » Une femme rit derrière la porte. « Il me racontait le même. »'],[0,'Ouvrir brusquement la porte et offrir votre bras à l’inconnue.','Déconcertée, elle accepte. Edward blêmit. « Juliette ? » Elle vous souffle de regarder le portrait au-dessus du lit. Une seconde femme lui ressemble trait pour trait.']]
 ]
 function scene(n){if(n===6)return enterNight();
- const body=n===6?'Edward pose la lettre sur le lit. Quatre mots à l’encre rouge.</p><p><i>Demandez-lui qui est Juliette.</i></p><p>« Il y a six mois, Victoria, j’ai assisté à ses funérailles. » La poignée tourne lentement.':intro[n]
+ const body=n===6?'Edward pose la lettre sur le lit. Quatre mots à l’encre rouge.</p><p><i>Demandez-lui qui est Juliette.</i></p><p>« Il y a six mois, ' + (save.name||'Victoria') + ', j’ai assisté à ses funérailles. » La poignée tourne lentement.':intro[n]
  const choices=moments[n].map(([k,label],j)=>{
  const gated=j===3,locked=gated&&total(k)<3
  return '<button class="pill approach" '+(locked?'disabled':'')+' onclick="resolveScene('+n+','+j+')"><span>'+label+'</span><b>'+(gated?(locked?'Verrouillé · ':'✦ ')+traits[k]+' '+total(k)+' / 3':traits[k])+'</b></button>'

@@ -1,5 +1,5 @@
 const chapterNames=['Le billet de minuit','Une valse sans musique','Le pacte des époux','Les comptes de la nuit','Le prix du silence','La septième serrure']
-const endingNames=['La maison ouverte','Le nom de Victoria','La trêve de Bath','Le bal des corbeaux']
+const endingNames=['La maison ouverte','Le nom de ' + (save.name||'Victoria') + '','La trêve de Bath','Le bal des corbeaux']
 const objects={
  cle:'Clé d’argent',masque:'Masque d’Eleanor',lettre:'Lettre au parfum de violette',anneau:'Bague au rubis',calque:'Papier de report',recu:'Facture du joaillier',livre:'Livre des pensions',ordre:'Mandat bancaire',aveu:'Aveu signé',journal:'Journal d’Eleanor',epingle:'Épingle à cheveux',serment:'Lettre de Juliette'}
 const facts={
@@ -18,7 +18,7 @@ Sur le seuil de votre chambre, un coffret. Sous un masque de dentelle noire repo
  a('Lui écrire « Pourquoi attendre ? Ma porte est ouverte. »','arrival2','Il arrive si vite que vous soupçonnez le duc d’avoir couru. Il lui manque un bouton de manchette.','d+ invitation'),
  a('Faire porter le coffret au duc par Lucy','arrival2','Lucy revient avec Edward. « Milady, il a lu le billet deux fois avant de se souvenir de son manteau. »','t+ lucy'),
  a('Mettre le masque et descendre à sa rencontre','arrival2','Au détour de la galerie, Edward prononce le nom de sa femme morte. Puis il reconnaît votre sourire.','masqued','masque'))
-case 'arrival2':return p(0,'23 h 06','Une main étrangère','hero',`« Victoria, je n’ai pas écrit cela. » Edward pose sa véritable lettre près du billet. Les deux signatures se superposent jusqu’à la même petite tache au bout du E.
+case 'arrival2':return p(0,'23 h 06','Une main étrangère','hero',`« ${save.name||'Victoria'}, je n’ai pas écrit cela. » Edward pose sa véritable lettre près du billet. Les deux signatures se superposent jusqu’à la même petite tache au bout du E.
 Une lame du parquet craque derrière le mur. Le duc vous tend la main, paume ouverte. Le tremblement de ses doigts vous surprend.
 « On nous écoute. Laissez-moi appeler quelqu’un. »`,
  r('Le prendre par le col et improviser une querelle',3,2,a('','dance','Votre éclat de voix couvre le bruit du verrou. Une femme derrière la cloison murmure « Bath me tuera ».','d+ nom'),a('','dance','Il vous donne la réplique un peu trop bien. Deux valets s’arrêtent sur le palier.','h+')),
@@ -51,16 +51,16 @@ case 'fire':return p(2,'23 h 34','La promesse du duc','hero',`Vous retirez vos g
 « C’est donc cela que vous n’osiez pas écrire à ma tante ? »
 « Non. C’est la façon dont vous vous êtes fait pardonner. » Il se tait, délicieusement embarrassé. Vous pouvez encore entendre la neige contre les vitres.`,
  a('« J’aimerais vous embrasser. »','close','« J’en ai très envie, moi aussi. » Il prend le livre que vous tenez et marque la page avec le ruban de votre gant.','d+'),
- a('Rester blottis devant le feu, sans aller plus loin','desk','Il vous parle de la jument achetée parce qu’elle s’appelait Victoria. « Elle aussi ouvre les portes qu’on a pris la peine de fermer. » Vous emportez ce rire avec vous.','t+ quiet'),
+ a('Rester blottis devant le feu, sans aller plus loin','desk','Il vous parle de la jument achetée parce qu’elle s’appelait ' + (save.name||'Victoria') + '. « Elle aussi ouvre les portes qu’on a pris la peine de fermer. » Vous emportez ce rire avec vous.','t+ quiet'),
  a('Préparer ensemble la fouille du bureau','desk','Edward vous donne sa parole. Rien ne sera brûlé cette fois, même si les papiers compromettent sa famille.','t+ word'))
 case 'close':return p(2,'23 h 39','La page marquée','night1',`Il vous embrasse. Vous lui défaites sa cravate, lentement, parce que vous avez découvert que ce geste si simple lui ôte toute répartie. Quand vous glissez la main sous son col, son pouls bat contre votre pouce.
 « Encore ? » demande-t-il. Vous acquiescez. Ses lèvres effleurent votre tempe, descendent jusqu’au creux de votre épaule. Une épingle tombe de vos cheveux. Il la cherche à tâtons, sans cesser de vous regarder.
 « Si quelqu’un entre, dit-il, je vous préviens que je suis absolument incapable d’inventer une explication. »`,
- a('Lui rendre sa cravate et garder l’épingle','desk','Vous renouez sa cravate de travers. Il vous laisse faire. « À l’aube, Victoria, j’aimerais finir cette conversation. »','epingle d+ kiss'),
+ a('Lui rendre sa cravate et garder l’épingle','desk','Vous renouez sa cravate de travers. Il vous laisse faire. « À l’aube, ' + (save.name||'Victoria') + ', j’aimerais finir cette conversation. »','epingle d+ kiss'),
  a('Lui dire que vous préférez en rester là pour ce soir','desk','Il vous tend l’épingle. « Alors, si vous le permettez, je vais plutôt vous faire du thé. » Il apporte deux tasses au bureau.','epingle t+ quiet'))
 case 'desk':return p(3,'23 h 47','La lettre volée','desk',`Vous trouvez le bureau ouvert. Edward vous a laissée seule le temps de chercher une lampe. Une lettre à la violette repose sur le buvard. « Mon cher Ned, si Bath vend les pensions de nos filles, que leur restera-t-il ? »
 Sous la signature de Juliette, on a ajouté une menace. À défaut de sa signature avant l’aube, le duc verra publier la correspondance d’Eleanor.
-Edward rentre. « Lady Victoria, dois-je comprendre que vous cherchez ma réponse ou que vous comptez l’écrire à ma place ? »`,
+Edward rentre. « Lady ${save.name||'Victoria'}, dois-je comprendre que vous cherchez ma réponse ou que vous comptez l’écrire à ma place ? »`,
  r('Examiner la cire et le buvard',1,3,a('','proof','La pression de la plume a laissé sur le buvard les mots « verser à mon compte privé ». Le livre de paie confirme le détournement.','livre vol'),a('','proof','L’encre a bavé. Il reste sur le coin du bureau un paquet de factures.','smudge')),
  a('Ouvrir la doublure du pli avec une pointe fine','proof','Dans la doublure, le mandat de transfert du fonds vers un compte personnel. Il manque le nom de la bénéficiaire.','ordre vol','point'),
  a('Chercher la facture des bagues','proof','Le joaillier a facturé deux bagues jumelles à Eleanor. Vous gardez le reçu.','recu double'),

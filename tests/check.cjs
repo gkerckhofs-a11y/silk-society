@@ -2,10 +2,11 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const assert = require('node:assert/strict')
 const read = file => fs.readFileSync('public/'+file,'utf8')
-const scripts = [...read('index.html').matchAll(/<script src="([^"]+)"/g)].map(m=>m[1])
+const scripts = JSON.parse(read('src/account.js').split('\n')[0].split(' = ')[1].replaceAll("'",'"'))
 const code = scripts.map(name => new vm.Script(read(name),{filename:name}))
 const memory = new Map([['silkDemo','{"fav":[1]}']])
 const context = vm.createContext({
+  window:{},
   localStorage: {getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},
   assert, console, exists:file=>fs.existsSync('public/'+file+'.webp'),
   review:process.argv.includes('--review'),
@@ -13,7 +14,7 @@ const context = vm.createContext({
 })
 for (const name of ['src/storage.js','rpg.js','tarot.js','stories/blackwood.js','src/engine.js','src/reader.js']) {
   if(name==='rpg.js')vm.runInContext('let save=loadProfile(),worn=[0,0,0,0]',context)
-  vm.runInContext(read(name).split('avatar();go(')[0],context)
+  vm.runInContext(read(name).split('if(!window.silkCloud || window.silkCloud.ready)')[0],context)
 }
 vm.runInContext(`
 assert.equal(save.fav[0],1)

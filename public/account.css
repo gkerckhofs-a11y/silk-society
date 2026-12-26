@@ -1,0 +1,24 @@
+body.locked header,body.locked main,body.locked #session,body:not(.locked) #gate{display:none}
+#gate{min-height:100dvh;background:linear-gradient(100deg,#100b14ed,#190d19aa),url(hero.webp) center 30%/cover;display:grid;place-items:center;padding:24px 12px}
+#gate .invite,.atelier{border:1px solid #aa825b77;background:#1b121def;box-shadow:0 20px 70px #08020c99;border-radius:22px;width:min(100%,440px);padding:clamp(22px,5vw,44px)}
+#gate h1{font:normal clamp(31px,5vw,48px)/1.12 book,Georgia;margin:14px 0;color:#ffebce;overflow-wrap:anywhere}
+#gate p,#gate small{color:#d5c6ca;line-height:1.55}
+#gate small{display:block;font-size:12px}
+#gate label{display:block;font-size:14px;color:#edcfab;margin-top:14px}
+#gate input{display:block;width:100%;margin-top:7px;background:#100b14ab;border:1px solid #a68b7c88;padding:13px;border-radius:10px;font-size:16px}
+#gate .cta,.sub{width:100%;min-height:44px;margin:6px 0;height:auto;padding:12px;overflow-wrap:anywhere}
+.sub{color:#edc894}
+#notice{font-size:14px;color:#ffbaa8;margin:8px 0}
+#session{background:#211626;text-align:right;padding:0 5%}
+#status{font-size:13px;color:#e3c696;padding:9px}
+.atelier{width:min(100%,870px);display:grid;grid-template-columns:42% 1fr;gap:28px;align-items:center}
+.bust{height:400px;overflow:hidden;border-radius:50% 50% 12px 12px;background:radial-gradient(#925947,#241724);border:1px solid #987251}
+.bust .figure{height:340%;aspect-ratio:1/3;left:50%;transform:translateX(-50%)}
+.picks{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0}
+.picks button,.talent button{border:1px solid #b6926880;padding:9px;border-radius:12px;min-height:40px}
+.picks .focus{background:#edd0a3;color:#251321}
+.talent{display:flex;align-items:center;gap:10px;padding:7px 0}
+.talent div{flex:1}
+.talent button{width:42px}
+#gate button:disabled{opacity:.42}
+@media(max-width:680px){.atelier{display:block;padding:18px}.bust{height:clamp(154px,25dvh,230px);margin:0 auto 15px;max-width:250px}#gate{padding:10px}.picks button{font-size:13px}.atelier .tag{text-align:center}}

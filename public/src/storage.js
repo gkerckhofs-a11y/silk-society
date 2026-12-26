@@ -2,6 +2,7 @@ const profileKey = 'silk.profile.v1'
 let storageError = false
 
 function loadProfile() {
+  if(window.silkCloud) return window.silkCloud.profile
   const defaults = { fav: [], owned: [], sent: [], look: 'Broche de saphir' }
   try {
     const raw = localStorage.getItem(profileKey) ?? localStorage.getItem('silkDemo')
@@ -19,6 +20,7 @@ function loadProfile() {
 }
 
 function persist() {
+  if(window.silkCloud) return window.silkCloud.queue(save)
   if (storageError) return
   try {
     localStorage.setItem(profileKey, JSON.stringify(save))
