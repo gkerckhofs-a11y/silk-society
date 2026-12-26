@@ -70,3 +70,7 @@ Pour la relecture, vérifier à quel instant Victoria apprend chaque secret, ce 
 ## Miroir de création · 0.5.1
 
 Essai indépendant sur `/portrait.html` ou depuis Mon compte. Les essais et le portrait mémorisé restent temporaires. La création définitive ajoute deux indices à personal (iris et détails de peau). Les profils existants à cinq valeurs restent valides et immuables. Publier les règles avant le client. Test local avec Playwright et Chromium via `npm run test:portrait`.
+
+## Silhouettes · 0.5.2
+
+Le huitième indice de personal désigne la silhouette, de 0 à 4. Les anciens formats gardent leur apparence initiale. Les visages 3 à 5 ont leurs propres textures. Les robes et les accessoires sont ajustés ensemble par interpolation horizontale dans tailor(). Tester chaque coupe depuis Silhouette, puis vérifier le rendu en pied. Le choix de robe dans le miroir est temporaire.

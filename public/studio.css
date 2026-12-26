@@ -54,3 +54,11 @@
  .pTools{margin:9px 0 0}.pTools button{font-size:12px}
  #gate .portraitRoom .cta{margin:0}
 }
+#gate .pName{display:flex}
+#gate .pName input{min-width:0}
+.pTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pTabs button{padding:0 2px}
+.pDresses>div{display:flex;gap:6px;margin-top:6px}
+.pDresses button{flex:1;min-height:36px;border-radius:20px;border:1px solid #755749}
+.pDresses [aria-pressed=true]{color:#241326;background:#e8c590}
+@media(max-width:370px){.pTabs button,.pOptions button,.pDresses button{font-size:11px}}

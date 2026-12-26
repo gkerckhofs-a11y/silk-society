@@ -21,7 +21,7 @@ try{
  await deny(getDocFromServer(ref(b)))
  await deny(setDoc(ref(a),{...initial,identity:{...identity,base:[4,4,4,4]}}))
  await deny(setDoc(ref(a),{...initial,identity:{...identity,personal:[0,0,9,0,0]}}))
- for(const personal of [[0,0,0,0,0,1],[0,6,0,0,0,1,1],[0,1,0,0,0,5,0],[0,1,0,0,0,0,4]]) await deny(setDoc(ref(a),{...initial,identity:{...identity,personal}}))
+ for(const personal of [[6,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5],[0,0,0,0,0,1],[0,6,0,0,0,1,1],[0,1,0,0,0,5,0],[0,1,0,0,0,0,4]]) await deny(setDoc(ref(a),{...initial,identity:{...identity,personal}}))
  await setDoc(ref(a),initial)
  await make(b)
  await deny(getDocFromServer(ref(b)))

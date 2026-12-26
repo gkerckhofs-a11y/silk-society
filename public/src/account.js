@@ -3,7 +3,7 @@ const gate=document.getElementById('gate')
 const syncButton=document.getElementById('status')
 const localTest=['localhost','127.0.0.1'].includes(location.hostname)
 let authService, database, playerDoc, activeUID, revision=0, pending=null, saving=false, blocked=false
-const initials={name:'Victoria',personal:[0,2,0,0,0,0,0],base:[2,2,2,2]}
+const initials={name:'Victoria',personal:[0,2,0,0,0,0,0,0],base:[2,2,2,2]}
 const blankProgress=()=>({fav:[],owned:[],sent:[],look:'Broche de saphir'})
 function invitation(content){
  gate.innerHTML='<section class="invite"><div class="tag">Silk Society · '+(localTest?'Test local':'Invitation privée')+'</div>'+content+'</section>'
