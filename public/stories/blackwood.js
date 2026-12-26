@@ -126,8 +126,8 @@ function finale(){
 }
 const conditions={
  lucy:['Avoir confié le coffret à Lucy',()=>has('lucy')],
- saphir:['Broche de saphir',()=>worn[2]===1],
- point:['Broche ou épingle',()=>worn[2]===1||has('epingle')],
+ saphir:['Broche de saphir',()=>storyOutfit()[2]===1],
+ point:['Broche ou épingle',()=>storyOutfit()[2]===1||has('epingle')],
  copieOuPreuve:['Calque comparé, certificat examiné ou lettre de Juliette',()=>has('copie')||has('watermark')||has('serment')],
  complete:['Détournement et auteur établis',()=>has('vol')&&has('auteur')],
  witness:['Juliette protégée, confiance ≥ 3 et une preuve financière ou du chantage',()=>has('protect')&&night.trust>=3&&(has('vol')||has('auteur'))]
