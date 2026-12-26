@@ -12,7 +12,7 @@ const storyCore=(()=>{
    if(!n.title||!n.text)fail('Texte manquant · '+id)
    visit.add(id);stack.add(id)
    if(!n.end){
-    if(!n.choices?.some(c=>!c.need&&!c.wear&&c.relic==null))fail('Prévoir un choix sans objet · '+id)
+    if(!n.choices?.some(c=>!c.requires&&!c.unless&&!c.need&&!c.wear&&c.relic==null))fail('Prévoir un choix sans objet · '+id)
     for(const c of n.choices){
      if(!c.label)fail('Choix sans libellé · '+id)
      if(c.skill!=null){
@@ -28,8 +28,10 @@ const storyCore=(()=>{
   for(const id of Object.keys(scenes))if(!visit.has(id))fail('Scène inaccessible · '+id)
   return visit.size
  }
- const start=b=>({id:b.start,items:[],trail:[]})
- const allowed=(c,p,outfit,slots=[])=>(c.relic==null||slots.includes(c.relic))&&(!c.need||p.items.includes(c.need))&&(!c.wear||outfit[c.wear[0]]===c.wear[1])
+ const start=b=>({id:b.start,items:[],trail:[],...(b.edition?{edition:b.edition}:{})})
+ const visible=(c,p)=>(c.requires||[]).every(k=>p.items.includes(k))&&(!c.unless||!p.items.includes(c.unless))
+ const prose=(scene,p)=>[scene.text,...(scene.echoes||[]).filter(e=>visible(e,p)).map(e=>e.text)].join('\n')
+ const allowed=(c,p,outfit,slots=[])=>visible(c,p)&&(c.relic==null||slots.includes(c.relic))&&(!c.need||p.items.includes(c.need))&&(!c.wear||outfit[c.wear[0]]===c.wear[1])
  function choose(b,p,i,outfit,chance,draw,slots=[]){
   if(p.roll)throw Error('Tirage en attente')
   const c=b.scenes[p.id].choices[i]
@@ -48,6 +50,6 @@ const storyCore=(()=>{
   const {i,r,p:threshold}=p.roll
   advance(b,p,i,r<=threshold)
  }
- return {check,start,allowed,choose,settleRoll}
+ return {check,start,visible,prose,allowed,choose,settleRoll}
 })()
 if(typeof module!=='undefined')module.exports=storyCore

@@ -58,20 +58,34 @@ with sync_playwright() as pw:
     page.locator('.vStory').click()
     choice.nth(0 if lord else 1).click()
     choice.first.click()
+    def choose(i):
+        page.locator(f'button[onclick="actBook({i})"]').click()
     if lord:
-        choice.first.click()
+        choose(0)
+        choose(1)
         hit('Relancer · Montre des heures perdues')
         hit('Accepter le tirage')
-        choice.nth(1).click()
+        sequence=[3,0,0,0,1,0,1,0,1]
     else:
-        choice.first.click()
+        sequence=[0,1,0,0,0,1,0,2]
+    page.reload()
+    page.locator('.vStory').click()
+    for i in sequence:
+        choose(i)
+    assert page.evaluate('reading.id')==('dublin' if lord else 'desk')
     page.locator('.points').wait_for()
     assert page.evaluate('pearls()===873')
     page.goto(root+('victoria.html' if lord else 'julian.html'))
     assert page.evaluate('pearls()===1800')
     page.goto(root+('julian.html' if lord else 'victoria.html'))
     assert page.evaluate('pearls()===873')
-    assert not errors,errors
+    page.evaluate("save.books[vStory]={id:'start',items:[],trail:[]};persist()")
+    page.reload()
+    page.locator('.vStory').click()
+    hit('Version courte · Découvrir la version longue')
+    hit('Commencer la version longue')
+    page.locator('.story .risk').first.wait_for()
+    assert page.evaluate('reading.edition===2 && pearls()===873')
     assert not errors,errors
     print('OK · quatre tenues, quatre places, remplacement, relance et solde')
     browser.close()

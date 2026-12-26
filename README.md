@@ -1,4 +1,4 @@
-# Silk Society · 0.9.0
+# Silk Society · 0.10.0
 
 Jeu narratif mobile. Un personnage permanent par compte, un boudoir et des aventures à choix.
 
@@ -103,3 +103,11 @@ Pour un essai sans compte, ouvrir victoria.html. Les 1 800 perles et les quatre 
 Ouvrir julian.html ou victoria.html pour essayer les deux collections dans des sessions distinctes par onglet. Dans le jeu connecté, la collection proposée dans le Boudoir dépend du titre choisi. Le personnage permanent, les achats classiques et le portrait public restent intacts. La romance du Boudoir connecté respecte les préférences de lecture. Les deux démonstrations donnent accès à leur histoire sans connexion au compte du jeu.
 
 La septième loge et Lot n° 17 sont deux premières nouvelles courtes. Les choix conditionnels dépendent des objets équipés au moment du choix. Chaque nouvelle a trois fins accessibles sans achat. npm test parcourt leurs chemins et npm run test:boutique contrôle les achats, les relances et le changement de personnage. Voir docs/essai-duo.md pour la séance sur téléphone.
+
+## 0.10 · Éditions longues
+
+Dans le Boudoir illustré, Lot n° 17 et La septième loge comportent trois actes et cinq fins chacune. Les choix conditionnels dépendent des souvenirs de la partie. Les paragraphes conditionnels conservent les répercussions des décisions jusque dans les épilogues. Les objets de la collection donnent des options supplémentaires.
+
+Les parties antérieures sans numéro d’édition restent lisibles avec les fichiers stories/classic. La bascule vers la version longue demande confirmation et repart au premier acte. Les identifiants des fins communes restent inchangés pour éviter les doubles récompenses.
+
+npm test vérifie les graphes avec et sans objets. Les deux parcours de tests/victoria.py vérifient les lectures mobiles, les relances, la reprise et le passage entre éditions.
