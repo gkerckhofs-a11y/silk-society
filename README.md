@@ -66,3 +66,7 @@ Pour la relecture, vérifier à quel instant Victoria apprend chaque secret, ce 
 - public/rpg.js et public/tarot.js gèrent les compétences et les tirages. Le boudoir utilise dressing.js, portrait.js et hair.js.
 - tests/check.cjs simule 4 000 parcours reproductibles, vérifie le chargement des scripts avec un DOM simulé, la reprise des jets, les relances, les conditions, les illustrations des scènes, les fins et la récompense unique. Le rendu graphique reste à contrôler sur appareils.
 - Version issue de la maquette privée du 26 décembre 2026. Playfair Display est fourni avec [sa licence](public/OFL.txt).
+
+## Miroir de création · 0.5.1
+
+Essai indépendant sur `/portrait.html` ou depuis Mon compte. Les essais et le portrait mémorisé restent temporaires. La création définitive ajoute deux indices à personal (iris et détails de peau). Les profils existants à cinq valeurs restent valides et immuables. Publier les règles avant le client. Test local avec Playwright et Chromium via `npm run test:portrait`.
