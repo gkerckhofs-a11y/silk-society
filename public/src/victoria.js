@@ -49,7 +49,9 @@ function vStoryButton(){
 }
 let vPreview=0
 function victoriaNav(n){
- if(vDemo){
+ if(window.studyMode){
+  if(collection.enter(n))return true
+ }else if(vDemo){
   nav.innerHTML=['Boudoir','Boutique','Tarot'].map((t,i)=>btn(t,['go(1)','go(4)','tarotStart()'][i],n===[1,4,0][i]?'on':'')).join('')
   if(n===0){tarotStart();return true}
  }
@@ -89,29 +91,30 @@ function vRender(){
  main.className=gentleman?'victoria julian':'victoria'
  const shopMode=page===4
  const current=gowns[vPreview],owned=vOwn(current),same=vPreview===vState.gown
- const row=gowns.map((g,i)=>btn(vArt('d',i,g[0])+'<span>'+(i===vState.gown?'Portée':vOwn(g)?'Acquise':'◇ '+g[1])+'</span>','vPreview='+i+';pearlShop.log(&quot;essayage&quot;,gowns[vPreview][0]);vRender()',i===vPreview?'vSelected':'')).join('')
+ const row=gowns.map((g,i)=>window.studyMode&&!shopMode&&!vOwn(g)?'':btn(vArt('d',i,g[0])+'<span>'+(i===vState.gown?'Portée':vOwn(g)?'Acquise':'◇ '+g[1])+'</span>','vPreview='+i+';pearlShop.log(&quot;essayage&quot;,gowns[vPreview][0]);vRender()',i===vPreview?'vSelected':'')).join('')
  const rack=jewelsV.map((j,i)=>{
   if(!shopMode&&!vOwn(j))return ''
   const slot=vState.slots.indexOf(i)
   return btn(vArt('j',i,j[0])+'<span>'+j[0]+'</span><small>'+vBonus(j)+'</small><b>'+(slot>=0?'✓ Équipé · '+(slot+1):vOwn(j)?'Équiper':'◇ '+j[1])+'</b>','vDetail('+i+')',slot>=0?'vSelected':'')
  }).join('')
  const back=window.readingShop?readingReturn():window.returnToNovel?btn('‹ Reprendre Blackwood','enterNight()'):window.fromTarot?btn('‹ Retour au tarot','tarotStart()'):''
- main.innerHTML=back+'<div class="row"><small>'+(shopMode?'Boutique':'Boudoir')+' · '+modelName+'</small>'+btn('◇ '+pearls()+' perles','ledger()')+'</div>'+(shopMode?pearlShop.menu():vStoryButton()+btn('Carnet des aventures','openShelf()'))+'<div class="vLayout"><div class="vMirror">'+
+ main.innerHTML=back+(window.studyMode?'':'<div class="row"><small>'+(shopMode?'Boutique':'Boudoir')+' · '+modelName+'</small>'+btn('◇ '+pearls()+' perles','ledger()')+'</div>'+(shopMode?pearlShop.menu():vStoryButton()+btn('Carnet des aventures','openShelf()'))) +'<div class="vLayout"><div class="vMirror">'+
  btn(vArt('d',vPreview,current[0]),'vZoom()','vFull')+
  '<div class="vChoice"><small>'+(same?'Tenue portée':'Essayage')+'</small><h2>'+current[0]+'</h2><p>'+current[4]+'</p><strong>'+vBonus(current)+'</strong>'+(same?'':vCompare(current,gowns[vState.gown]))+'<div class="vRow">'+row+'</div>'+
  (same?btn(shopMode?'Mon boudoir':'Voir la boutique','go('+(shopMode?1:4)+')','cta'):btn(owned?'Porter cette tenue':'Acheter · '+current[1]+' perles','vConfirm(true,'+vPreview+')','cta'))+'</div></div>'+
  '<div class="vBox"><div class="row"><h2>'+(shopMode?'Les objets':'Mon écrin')+'</h2><strong>'+vState.slots.length+' / 4 équipés</strong></div>'+
  '<p>Choisissez jusqu’à quatre objets. Leurs effets s’ajoutent à la tenue portée, sans modifier l’illustration.</p>'+
  '<div class="vRack '+(!shopMode&&jewelsV.filter(vOwn).length<=4?'ownedOnly':'')+'">'+rack+'</div>'+
- (!shopMode&&jewelsV.some(j=>!vOwn(j))?btn('Découvrir les objets en boutique ›','go(4)','vShopLink'):'')+'<h3>Talents avec la tenue portée</h3>'+vStats()+
+ (!shopMode&&jewelsV.some(j=>!vOwn(j))?btn('Découvrir les objets en boutique ›',window.studyMode?'go(4);collection.shop(1)':'go(4)','vShopLink'):'')+'<h3>Talents avec la tenue portée</h3>'+vStats()+
  '<div class="actions">'+btn('Tester le tarot','tarotStart()','cta')+btn('Ma fiche','openSheet()')+'</div>'+
  (vDemo?'':btn('Revenir à la garde-robe classique','vSwitch(false)','pill'))+'</div></div>'
+ if(window.studyMode)collection.finishRoom()
 }
 function vZoom(){box(modelName,gowns[vPreview][0],'<div class="vZoom">'+vArt('d',vPreview,'Tenue en pied')+'</div>')}
 function vDetail(i){
  pearlShop.log('objet',jewelsV[i][0])
  const item=jewelsV[i],on=vState.slots.includes(i),full=vState.slots.length===4
- const body='<div class="vDetail">'+vArt('j',i,item[0])+'<strong>'+vBonus(item)+'</strong><p>'+item[5]+'</p></div>'
+ const body='<div class="vDetail">'+vArt('j',i,item[0])+'<strong>'+vBonus(item)+'</strong>'+(window.studyMode&&!on&&!full?vCompare(item):'')+'<p>'+item[5]+'</p></div>'
  const action=on?btn('Retirer de l’écrin','vRemove('+i+')','cta'):btn((vOwn(item)?'':item[1]+' perles · ')+(full?'Choisir un remplacement':'Équiper'),'vConfirm(false,'+i+')','cta')
  box(item[4],item[0],body,action)
 }

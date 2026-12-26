@@ -11,7 +11,7 @@ function parseStudy(text){
  })
  if(keys.length!==values.length)throw Error()
  const r=Object.fromEntries(keys.map((k,i)=>[k,values[i]]))
- if(!/^[a-z0-9]{1,12}$/.test(r.essai)||!['0.11','0.12','0.13'].includes(r.version)||!['victoria','julian'].includes(r.personnage))throw Error()
+ if(!/^[a-z0-9]{1,12}$/.test(r.essai)||!['0.11','0.12','0.13','0.14'].includes(r.version)||!['victoria','julian'].includes(r.personnage))throw Error()
  for(const k of ['secondes','visites_boutique','essayages','soldes_insuffisants','ouvertures_packs','packs_consultes','packs_confirmes','annulations','centimes_simules','perles_achetees','perles_depensees','solde','fins']){
   if(!/^\d{1,9}$/.test(r[k]))throw Error()
   r[k]=Number(r[k])
@@ -19,11 +19,12 @@ function parseStudy(text){
  r.orders=r.packs?r.packs.split(' | '):[]
  if(r.orders.length!==r.packs_confirmes||r.orders.reduce((a,name)=>a+prices[name],0)!==r.centimes_simules||150+120*r.fins+r.perles_achetees-r.perles_depensees!==r.solde)throw Error()
  for(const k of ['extraits','offres_suite','refus_suite','achat_suite','suite_centimes','suite_fin','suite_secondes']){
-  if(r.version!=='0.13')r[k]='0'
+  if(!['0.13','0.14'].includes(r.version))r[k]='0'
   if(!/^\d{1,9}$/.test(r[k]))throw Error()
   r[k]=Number(r[k])
  }
- if(r.achat_suite>1||r.suite_fin>r.achat_suite||r.suite_centimes!==299*r.achat_suite)throw Error()
+ if(r.achat_suite>1||r.suite_fin>r.achat_suite||(r.version==='0.14'?![0,299].includes(r.suite_centimes):r.suite_centimes!==299*r.achat_suite))throw Error()
+ if(r.version==='0.14'&&(!['0','1'].includes(r.second_personnage)||!['0','250','500'].includes(r.suites_perles)))throw Error()
  return r
 }
 function table(id,head,rows){
@@ -38,7 +39,7 @@ function table(id,head,rows){
  }
 }
 function refresh(){
- const all=[...sessions.values()].filter(r=>!el('model').value||r.personnage===el('model').value)
+ const all=[...sessions.values()].filter(r=>!el('model').value||(r.premier_personnage||r.personnage)===el('model').value)
  const n=all.length, count=k=>all.filter(r=>r[k]>0).length
  const rate=x=>n?Math.round(100*x/n)+' %':'—'
  const total=all.reduce((a,r)=>a+r.centimes_simules+r.suite_centimes,0)
@@ -48,13 +49,15 @@ function refresh(){
   const card=document.createElement('div'),num=document.createElement('strong')
   num.textContent=value;card.append(name,num);el('metrics').append(card)
  }
- const eligible=all.filter(r=>r.version==='0.13')
+ const eligible=all.filter(r=>['0.13','0.14'].includes(r.version))
  const done=eligible.filter(r=>r.suite_fin&&r.suite_secondes).map(r=>r.suite_secondes).sort((a,b)=>a-b)
  const median=done.length?(done[Math.floor(done.length/2)]+done[Math.floor((done.length-1)/2)])/120:0
  const yes=eligible.filter(r=>r.achat_suite).length
+ const afterPreview=eligible.filter(r=>r.achat_suite&&r.extraits).length
+ const copies=eligible.reduce((n,r)=>n+Number(r.suites_perles||0)/250+r.suite_centimes/299,0)
  const samples=eligible.filter(r=>r.extraits).length
- el('serials').textContent='Épisode II · '+eligible.length+' essais compatibles · '+samples+' extraits ouverts · '+yes+' achats simulés ('+money(299*yes)+') · '+(samples?Math.round(100*yes/samples)+' % après extrait':'—')+' · '+eligible.filter(r=>r.suite_fin).length+' lectures terminées · Durée médiane '+(median?median.toFixed(1)+' min':'—')
- const fields=[['Essayage','essayages'],['Solde insuffisant','soldes_insuffisants'],['Packs affichés','ouvertures_packs'],['Pack consulté','packs_consultes'],['Annulation','annulations'],['Pack confirmé','packs_confirmes'],['Article acheté','perles_depensees'],['Récit terminé','fins']]
+ el('serials').textContent='Épisode II · '+eligible.length+' essais compatibles · '+samples+' essais avec extrait · '+yes+' acheteurs · '+copies+' suites ('+eligible.reduce((a,r)=>a+Number(r.suites_perles||0),0)+' perles · '+money(eligible.reduce((a,r)=>a+r.suite_centimes,0))+') · '+(samples?Math.round(100*afterPreview/samples)+' % des essais avec extrait ont un achat':'—')+' · '+eligible.filter(r=>r.suite_fin).length+' lectures terminées · Durée médiane '+(median?median.toFixed(1)+' min':'—')
+ const fields=[['Second personnage', 'second_personnage'],['Essayage','essayages'],['Solde insuffisant','soldes_insuffisants'],['Packs affichés','ouvertures_packs'],['Pack consulté','packs_consultes'],['Annulation','annulations'],['Pack confirmé','packs_confirmes'],['Article acheté','perles_depensees'],['Récit terminé','fins']]
  table('flow',['Action','Séances','Part'],fields.map(([name,k])=>[name,count(k),rate(count(k))]))
  const orders=all.flatMap(r=>r.orders)
  table('packs',['Pack','Unités','Simulé'],Object.entries(prices).map(([name,price])=>{
