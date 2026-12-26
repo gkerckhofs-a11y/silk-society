@@ -201,7 +201,7 @@ async function avatar(){
  let id=++version
  if(typeof vActive==='function'&&vActive()){
   const icon=$('.avatar')
-  if(icon){icon.style.objectPosition='top';icon.style.objectFit='cover';icon.src='victoria-art/d'+vState.gown+'.webp'}
+  if(icon){icon.style.objectPosition='top';icon.style.objectFit='cover';icon.src=artFolder+'d'+vState.gown+'.webp'}
   return
  }
  const src=await compose([...worn],personal,true)

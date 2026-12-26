@@ -1,4 +1,5 @@
 """Collection Victoria, emplacements et tarot."""
+import sys
 import os
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -14,7 +15,8 @@ with sync_playwright() as pw:
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.set_default_timeout(4000)
-    page.goto(root+'victoria.html')
+    lord='--lord' in sys.argv
+    page.goto(root+('julian.html' if lord else 'victoria.html'))
     page.wait_for_load_state('networkidle')
     assert not errors,errors
     assert page.evaluate('traits.map((_,k)=>total(k))')==[4,3,4,4]
@@ -42,9 +44,34 @@ with sync_playwright() as pw:
     page.evaluate('Math.random=()=>.999')
     page.locator('.risk').first.click()
     page.locator('.back').click()
-    hit('Relancer · Lune de Blackwood')
+    hit('Relancer · Montre des heures perdues' if lord else 'Relancer · Lune de Blackwood')
     assert not page.locator('[onclick="vRetryTarot()"]').count()
     assert page.evaluate('favor && trialRoll.moonUsed')
+    hit('Boudoir')
+    page.locator('.vStory').click()
+    choice=page.locator('.story .risk')
+    assert choice.nth(0 if lord else 1).is_disabled()
+    hit('‹ Boudoir')
+    page.locator('.vRack button').nth(1).click()
+    hit('Choisir un remplacement')
+    page.locator('.vReplace').last.click()
+    page.locator('.vStory').click()
+    choice.nth(0 if lord else 1).click()
+    choice.first.click()
+    if lord:
+        choice.first.click()
+        hit('Relancer · Montre des heures perdues')
+        hit('Accepter le tirage')
+        choice.nth(1).click()
+    else:
+        choice.first.click()
+    page.locator('.points').wait_for()
+    assert page.evaluate('pearls()===873')
+    page.goto(root+('victoria.html' if lord else 'julian.html'))
+    assert page.evaluate('pearls()===1800')
+    page.goto(root+('julian.html' if lord else 'victoria.html'))
+    assert page.evaluate('pearls()===873')
+    assert not errors,errors
     assert not errors,errors
     print('OK · quatre tenues, quatre places, remplacement, relance et solde')
     browser.close()

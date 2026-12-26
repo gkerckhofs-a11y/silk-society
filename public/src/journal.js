@@ -1,6 +1,6 @@
 function journal(){
  const info=dance.stats(save)
- const names={roses:'Les Roses de Lady Whitmore',ashford:'Le dernier rappel de Lady Ashford',adrian:'Le portrait de Lord Adrian'}
+ const names={lot:'Lot n° 17',loge:'La septième loge',roses:'Les Roses de Lady Whitmore',ashford:'Le dernier rappel de Lady Ashford',adrian:'Le portrait de Lord Adrian'}
  const books=Object.entries(names).filter(([id])=>save.collections?.[id]?.length).map(([id,title])=>'<p>'+title+' · '+save.collections[id].length+' / 3</p>').join('')
  const pages=(save.blackwoodEndings?.length?'<p>Les Nuits de Blackwood · '+save.blackwoodEndings.length+' / 4</p>':'')+books
  const trophies=(save.seals||[]).map(i=>'<details><summary>'+guestArt(i)+' ♥ '+dance.guests[i][0]+'</summary><p>'+dance.guests[i][5]+'</p></details>').join('')

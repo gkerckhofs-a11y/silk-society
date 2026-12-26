@@ -1,0 +1,130 @@
+{
+  "id": "loge",
+  "title": "La septième loge",
+  "reward": 2,
+  "start": "start",
+  "scenes": {
+    "start": {
+      "title": "Une place pour deux",
+      "text": "Le billet glissé dans votre gant sent la cire chaude. « Julian, loge sept, au second entracte. Apportez la bague. Je veux vous la rendre une deuxième fois. »\nIl y a un an, à cette place, Iris vous a rendu votre bague de fiançailles sans un mot. Le lendemain, sa voiture a sombré dans l’Avon. Vous avez porté le deuil d’une femme qui venait de vous quitter.\nCe soir, une main gantée écarte le velours de la septième loge. On en a muré la porte après l’incendie.",
+      "choices": [
+        {
+          "label": "Lever mes jumelles vers la main",
+          "to": "mirror",
+          "relic": 1,
+          "give": "Reflet"
+        },
+        {
+          "label": "Passer par la galerie des machinistes",
+          "to": "rope",
+          "skill": 0,
+          "difficulty": 4,
+          "fail": "stage",
+          "give": "Clé des cintres"
+        },
+        {
+          "label": "Descendre interroger la souffleuse",
+          "to": "stage"
+        }
+      ]
+    },
+    "mirror": {
+      "title": "La main gauche",
+      "text": "Dans les verres, vous voyez son petit doigt raide, souvenir d’une chute de cheval. Mais la blessure était à droite.\nQuand Iris écrit votre prénom dans la buée, vous le lisez à l’envers. Un miroir. Vous suivez le rayon de la rampe jusque dans les coulisses.",
+      "choices": [
+        {
+          "label": "Chercher la source du reflet",
+          "to": "iris"
+        }
+      ]
+    },
+    "rope": {
+      "title": "À trente pieds du parterre",
+      "text": "À califourchon sur une poutre, vous surprenez votre frère qui graisse la poulie d’un grand miroir incliné vers la loge. « Julian ? Par pitié, ne fais pas de bruit. Elle a déjà failli partir deux fois. »\nIl vous tend la clé des cintres et vous indique une porte sous la scène.",
+      "choices": [
+        {
+          "label": "Rejoindre Iris sous la scène",
+          "to": "iris"
+        }
+      ]
+    },
+    "stage": {
+      "title": "Le trou du souffleur",
+      "text": "La souffleuse vous rattrape par la manche au bord d’une trappe ouverte. « Les messieurs de votre famille pourraient-ils, pour une fois, emprunter l’escalier ? »\nElle vous montre un passage sous le plateau. Une femme y fredonne faux. Irrémédiablement faux. Vous avez aimé cette voix au point de lui offrir un piano.",
+      "choices": [
+        {
+          "label": "Achever la chanson avec elle",
+          "to": "iris"
+        }
+      ]
+    },
+    "iris": {
+      "title": "Le prix de votre nom",
+      "text": "Iris est assise sur une caisse de faux orangers. Vous aviez préparé tant de choses à dire à une morte. Rien pour une femme qui a froid. Vous lui passez votre habit.\n« Votre père avait promis de régler nos dettes si ma mère lui cédait le théâtre le jour de nos noces. J’ai pris le bateau pour Dublin. La voiture était vide. Quand j’ai lu l’avis de décès… j’ai eu la lâcheté de le garder. »\nElle pose votre main sur sa joue. « Votre frère a arrangé ce tour de miroir. Je voulais voir votre visage avant de décider si je pouvais vous parler. »",
+      "choices": [
+        {
+          "label": "Lui demander ce qu’elle craint encore",
+          "to": "truth",
+          "skill": 2,
+          "difficulty": 4,
+          "fail": "bell",
+          "give": "Acte de vente"
+        },
+        {
+          "label": "Lui dire enfin ce que cette année m’a coûté",
+          "to": "bell"
+        },
+        {
+          "label": "Lui montrer la lettre écarlate de mon père",
+          "to": "truth",
+          "relic": 4,
+          "give": "Acte de vente"
+        }
+      ]
+    },
+    "truth": {
+      "title": "La dernière clause",
+      "text": "Iris vous donne le contrat. Votre père exige maintenant le remboursement de la dette. À la dernière note de ce gala commémoratif, sa mère signera la vente. Elle est au premier rang.\n« Je ne peux pas remonter seule. Elle me croit morte depuis un an. » Vous lui offrez le bras. Elle y enfouit son visage un instant.",
+      "choices": [
+        {
+          "label": "Écouter la dernière mesure",
+          "to": "bell"
+        }
+      ]
+    },
+    "bell": {
+      "title": "Trois coups",
+      "text": "La rampe s’allume. Au premier rang, votre père déplie un contrat sur les genoux de la mère d’Iris. Une plume passe de main en main.\n« Je veux qu’elle sache que je suis vivante. Pour le reste, Julian, que voulez-vous ? »\nVous sortez la bague. Iris retient son souffle.",
+      "choices": [
+        {
+          "label": "Déchirer le contrat sur scène et présenter Iris au public",
+          "to": "light",
+          "need": "Acte de vente"
+        },
+        {
+          "label": "Donner la bague au régisseur pour qu’il fasse venir sa mère",
+          "to": "mother"
+        },
+        {
+          "label": "Inviter Iris à vous passer la bague au doigt, puis la rejoindre au parterre",
+          "to": "ring"
+        }
+      ]
+    },
+    "light": {
+      "title": "Le premier rôle",
+      "text": "Votre père exige le silence. Le public le lui accorde, juste assez longtemps pour entendre Iris appeler sa mère. Puis le théâtre entier se lève.\nLe lendemain, votre père vous déshérite. Le premier salaire de votre vie vous est versé le vendredi suivant. Iris vous a engagé pour jouer son amant. Elle insiste sur les répétitions.",
+      "end": true
+    },
+    "mother": {
+      "title": "La loge des dames",
+      "text": "La mère d’Iris reconnaît la bague et laisse tomber la plume. Vous lui cédez votre place dans les coulisses. Derrière la porte, un rire se brise et reprend.\nVous rentrez seul. Au printemps, deux billets vous parviennent de Dublin. Un pour la traversée. Un pour le premier rang.",
+      "end": true
+    },
+    "ring": {
+      "title": "À votre tour",
+      "text": "La bague s’arrête à la première phalange de votre petit doigt. Iris rit si fort que sa mère se retourne. La plume roule sous les sièges.\nAprès les embrassades, Iris vous entraîne sous le porche. « Nous n’avons toujours pas de contrat. »\n« Fort bien. » Vous l’embrassez. Elle vous reprend la bague, cette fois pour la faire agrandir.",
+      "end": true
+    }
+  }
+}

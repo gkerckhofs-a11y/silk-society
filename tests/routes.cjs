@@ -44,3 +44,25 @@ for(const id of ['adrian','ashford']){
  assert.equal(visited.size,size)
  console.log(book.title,{paths,ends:[...ends],scenes:size})
 }
+for(const id of ['lot','loge']){
+ const b=require('../public/stories/'+id+'.json')
+ core.check(b)
+ const finals=new Set()
+ function explore(s,slots){
+  const n=b.scenes[s.id]
+  if(n.end){finals.add(s.id);return}
+  for(const [i,c] of n.choices.entries()){
+   if(!core.allowed(c,s,[],slots))continue
+   for(const r of c.skill!=null?[1,100]:[1]){
+    const next=structuredClone(s)
+    core.choose(b,next,i,[],()=>50,()=>r,slots)
+    if(next.roll)core.settleRoll(b,next)
+    explore(next,slots)
+   }
+  }
+ }
+ explore(core.start(b),[])
+ assert.equal(finals.size,3)
+ explore(core.start(b),[0,1,2,4])
+ console.log(b.title,[...finals])
+}
