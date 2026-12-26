@@ -16,7 +16,7 @@ async function openVolume(id,replay=false){
  }catch{box('The Library','Lecture indisponible','<p>Vérifiez votre connexion et réessayez.</p>')}
 }
 function actBook(i){
- storyCore.choose(volume,reading,i,storyOutfit(),(k,d)=>odds(total(k),d),()=>1+Math.floor(Math.random()*100))
+ storyCore.choose(volume,reading,i,storyOutfit(),(k,d)=>odds(total(k),d),()=>1+Math.floor(Math.random()*100),vActive()?vState.slots:[])
  saveBook()
 }
 function vRetryBook(){
@@ -45,23 +45,23 @@ function renderBook(){
  const count=save.collections?.[volume.id]?.length||0
  const copy=s=>escapeHtml(s.replaceAll('{name}',save.name||'Victoria'))
  const trophy=reading.fresh?'Nouvelle fin · +10 de réputation · +120 perles'+(count===1?' · +1 en '+traits[volume.reward]:''):'Fin déjà découverte'
- const back=btn('‹ Bibliothèque','go(0)','pill')
+ const back=volume.id===vStory?btn('‹ Boudoir','go(1)','pill'):btn('‹ Bibliothèque','go(0)','pill')
  let html='<div class="tag">'+escapeHtml(volume.title)+'</div><h1>'+escapeHtml(n.title)+'</h1>'
  if(roll){
    const c=n.choices[roll.i],j=resultOf(roll.r,roll.p)
-   html+='<div class="draw"><p>'+copy(c.label)+'</p>'+cardImg(j)+'<h2>'+arcana[j]+'</h2><p>'+traits[c.skill]+' · '+outcomes[j]+' · '+roll.r+' / '+roll.p+'</p>'+(roll.r>roll.p&&vMoon(reading)?btn('Relancer · Lune de Blackwood','vRetryBook()'):'')+btn('Accepter le tirage','acceptBook()','cta')+'</div>'
+   html+='<div class="draw"><p>'+copy(c.label)+'</p>'+cardImg(j)+'<h2>'+arcana[j]+'</h2><p>'+traits[c.skill]+' · '+outcomes[j]+' · '+roll.r+' / '+roll.p+'</p>'+(roll.r>roll.p&&vMoon(reading)?btn('Relancer · '+rerollName,'vRetryBook()'):'')+btn('Accepter le tirage','acceptBook()','cta')+'</div>'
  }else{
    if(previous&&last.ok&&previous.give)html+='<div class="news">Souvenir · '+escapeHtml(previous.give)+'</div>'
    if(previous&&!last.ok&&previous.miss)html+='<p><i>'+copy(previous.miss)+'</i></p>'
    html+=copy(n.text).split('\n').map(s=>'<p>'+s+'</p>').join('')
    html+=n.end?'<div class="points">'+trophy+'</div>'+btn('Relire cette nouvelle','openVolume(volume.id,true)','cta'):n.choices.map((c,i)=>{
-    const info=[c.need,c.wear&&options[c.wear[0]][c.wear[1]],c.skill!=null&&traits[c.skill]+' · '+odds(total(c.skill),c.difficulty)+' %'].filter(Boolean).join(' · ')
-    const ok=storyCore.allowed(c,reading,storyOutfit())
+    const info=[c.need,c.relic!=null&&jewelsV[c.relic][0],c.wear&&options[c.wear[0]][c.wear[1]],c.skill!=null&&traits[c.skill]+' · '+odds(total(c.skill),c.difficulty)+' %'].filter(Boolean).join(' · ')
+    const ok=storyCore.allowed(c,reading,storyOutfit(),vActive()?vState.slots:[])
     return '<button class="risk" '+(ok?'':'disabled')+' onclick="actBook('+i+')"><span>'+copy(c.label)+'<small>'+(ok?'':'Verrouillé · ')+(escapeHtml(info)||'Choix libre')+'</small></span>›</button>'
    }).join('')
  }
  main.className='nightPage'
- main.innerHTML='<div class="tarTop">'+back+btn('Carnet · '+count+' fins','bookJournal()','pill')+'</div><div class="spreadTar"><aside class="setting"><div class="nightImage" style="'+bg(volume.id==="adrian"?8:volume.id==="ashford"?7:1)+'"></div></aside><article class="story">'+html+'</article></div>'
+ main.innerHTML='<div class="tarTop">'+back+btn('Carnet · '+count+' fins','bookJournal()','pill')+'</div><div class="spreadTar"><aside class="setting"><div class="nightImage" style="'+(volume.id===vStory?'background:url('+artFolder+'d'+vState.gown+'.webp) center 12% / cover':bg(volume.id==="adrian"?8:volume.id==="ashford"?7:1))+'"></div></aside><article class="story">'+html+'</article></div>'
  scrollTo(0,0)
 }
 function bookJournal(){

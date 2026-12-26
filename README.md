@@ -1,4 +1,4 @@
-# Silk Society · 0.8.0
+# Silk Society · 0.9.0
 
 Jeu narratif mobile. Un personnage permanent par compte, un boudoir et des aventures à choix.
 
@@ -97,3 +97,9 @@ Déployer firestore.rules avant le client. Sur le projet demo-silk-society, lanc
 Dans le Boudoir ou l’Emporium d’un compte Lady, ouvrir la collection illustrée. Le choix reste réversible et ne change ni l’identité ni les achats classiques. Les bonus de la robe et des quatre objets remplacent l’équipement classique. La Lune accorde une relance après un échec, indépendamment des faveurs, une fois par partie du roman, de la nouvelle ou de la scène de tarot.
 
 Pour un essai sans compte, ouvrir victoria.html. Les 1 800 perles et les quatre objets de départ sont propres à cette démonstration. La session de l’onglet est indépendante du jeu connecté. Le bouton Réinitialiser efface uniquement cette démonstration.
+
+## 0.9 · Deux personnages illustrés
+
+Ouvrir julian.html ou victoria.html pour essayer les deux collections dans des sessions distinctes par onglet. Dans le jeu connecté, la collection proposée dans le Boudoir dépend du titre choisi. Le personnage permanent, les achats classiques et le portrait public restent intacts. La romance du Boudoir connecté respecte les préférences de lecture. Les deux démonstrations donnent accès à leur histoire sans connexion au compte du jeu.
+
+La septième loge et Lot n° 17 sont deux premières nouvelles courtes. Les choix conditionnels dépendent des objets équipés au moment du choix. Chaque nouvelle a trois fins accessibles sans achat. npm test parcourt leurs chemins et npm run test:boutique contrôle les achats, les relances et le changement de personnage. Voir docs/essai-duo.md pour la séance sur téléphone.

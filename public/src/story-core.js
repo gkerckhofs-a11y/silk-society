@@ -12,7 +12,7 @@ const storyCore=(()=>{
    if(!n.title||!n.text)fail('Texte manquant · '+id)
    visit.add(id);stack.add(id)
    if(!n.end){
-    if(!n.choices?.some(c=>!c.need&&!c.wear))fail('Prévoir un choix sans objet · '+id)
+    if(!n.choices?.some(c=>!c.need&&!c.wear&&c.relic==null))fail('Prévoir un choix sans objet · '+id)
     for(const c of n.choices){
      if(!c.label)fail('Choix sans libellé · '+id)
      if(c.skill!=null){
@@ -29,11 +29,11 @@ const storyCore=(()=>{
   return visit.size
  }
  const start=b=>({id:b.start,items:[],trail:[]})
- const allowed=(c,p,outfit)=>(!c.need||p.items.includes(c.need))&&(!c.wear||outfit[c.wear[0]]===c.wear[1])
- function choose(b,p,i,outfit,chance,draw){
+ const allowed=(c,p,outfit,slots=[])=>(c.relic==null||slots.includes(c.relic))&&(!c.need||p.items.includes(c.need))&&(!c.wear||outfit[c.wear[0]]===c.wear[1])
+ function choose(b,p,i,outfit,chance,draw,slots=[]){
   if(p.roll)throw Error('Tirage en attente')
   const c=b.scenes[p.id].choices[i]
-  if(!allowed(c,p,outfit))throw Error('Condition manquante')
+  if(!allowed(c,p,outfit,slots))throw Error('Condition manquante')
   if(c.skill!=null)p.roll={i,r:draw(),p:chance(c.skill,c.difficulty)}
   else advance(b,p,i,true)
  }
