@@ -11,7 +11,7 @@ function parseStudy(text){
  })
  if(keys.length!==values.length)throw Error()
  const r=Object.fromEntries(keys.map((k,i)=>[k,values[i]]))
- if(!/^[a-z0-9]{1,12}$/.test(r.essai)||r.version!=='0.11'||!['victoria','julian'].includes(r.personnage))throw Error()
+ if(!/^[a-z0-9]{1,12}$/.test(r.essai)||!['0.11','0.12'].includes(r.version)||!['victoria','julian'].includes(r.personnage))throw Error()
  for(const k of ['secondes','visites_boutique','essayages','soldes_insuffisants','ouvertures_packs','packs_consultes','packs_confirmes','annulations','centimes_simules','perles_achetees','perles_depensees','solde','fins']){
   if(!/^\d{1,9}$/.test(r[k]))throw Error()
   r[k]=Number(r[k])

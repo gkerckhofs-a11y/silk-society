@@ -1,12 +1,10 @@
 function journal(){
  const info=dance.stats(save)
- const names={lot:'Lot n° 17',loge:'La septième loge',roses:'Les Roses de Lady Whitmore',ashford:'Le dernier rappel de Lady Ashford',adrian:'Le portrait de Lord Adrian'}
- const books=Object.entries(names).filter(([id])=>save.collections?.[id]?.length).map(([id,title])=>'<p>'+title+' · '+save.collections[id].length+' / '+(['lot','loge'].includes(id)?5:3)+'</p>').join('')
- const pages=(save.blackwoodEndings?.length?'<p>Les Nuits de Blackwood · '+save.blackwoodEndings.length+' / 4</p>':'')+books
+ const pages=adventureShelf()
  const trophies=(save.seals||[]).map(i=>'<details><summary>'+guestArt(i)+' ♥ '+dance.guests[i][0]+'</summary><p>'+dance.guests[i][5]+'</p></details>').join('')
  box('Carnet privé · '+titleOf(save.personal)+' '+save.name,info.rank,
  '<div class="album"><strong>'+info.fame+' de réputation · '+pearls()+' perles</strong><progress value="'+info.fame+'" max="'+(info.next||info.fame)+'"></progress><p>'+(info.next?'Encore '+(info.next-info.fame)+' points avant le prochain rang.':'Dernier rang atteint.')+'</p><h3>Cœurs du bal · '+info.hearts+' / 4</h3>'+(trophies||'<p>Une première danse vous attend à l’orangerie.</p>')+
- ballLink()+'<h3>Dénouements · '+info.endings+'</h3>'+(pages||'<p>Terminez une aventure pour inscrire une première fin.</p>')+'<p>Chaque fin différente vaut 10 points. Chaque nouveau cœur du bal en vaut 15. Les achats et les cœurs entre joueurs ne donnent aucun point.</p></div>'+
+ ballLink()+'<h3>Aventures · fins trouvées · '+info.endings+'</h3>'+(pages||'<p>Terminez une aventure pour inscrire une première fin.</p>')+'<p>Chaque fin différente vaut 10 points. Chaque nouveau cœur du bal en vaut 15. Les achats et les cœurs entre joueurs ne donnent aucun point.</p></div>'+
  btn('Mes talents','openSheet()')+btn('Mes favoris secrets · '+(save.favorites||[]).length,'favoritesOnly=true;room=0;go(2)'))
 }
 let favoritesOnly=false

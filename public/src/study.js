@@ -11,12 +11,12 @@ const study=(()=>{
   main.innerHTML='<div class="studyIntro"><small>Silk Society &nbsp; ✦ &nbsp; Essai 18+</small><h1>Votre première soirée</h1><p>Choisissez votre personnage. Préparez votre tenue et découvrez son secret.</p>'+
     (priorStudy?btn('Reprendre · '+escapeHtml(priorStudy.name),'location.hash=priorStudy.study.model','pill'):'')+
     '<div class="studyModels">'+link('victoria','Lady Victoria')+link('julian','Lord Julian')+'</div>'+
-    '<strong>150 perles offertes · Aucun débit réel</strong><p>Vous pouvez jouer sans acheter de pack. Tous les prix sont fictifs.</p><p class="pSmall">Cet essai conserve dans cet onglet vos actions de boutique, le nombre de fins et vos réponses facultatives. Aucun envoi automatique. Utilisez « Bilan » avant de fermer la page pour partager vos résultats.</p></div>'
+    '<strong>150 perles offertes · Aucun débit réel</strong><p>Vous pouvez jouer sans acheter de pack. Tous les prix sont fictifs.</p><p class="pSmall">Cet essai conserve dans cet onglet vos actions de boutique, le temps de lecture, la séduction, le nombre de fins et vos réponses facultatives. Aucun envoi automatique. Utilisez « Bilan » avant de fermer la page pour partager vos résultats.</p></div>'
  }
  const cents=()=>pearlShop.sum('cents')
  const count=k=>s.counts[k]||0
  const fields=()=>({
-  essai:s.id,personnage:s.model,version:'0.11',depart:150,secondes:Math.max(0,Math.floor(((s.finish||Date.now())-s.start)/1000)),
+  essai:s.id,personnage:s.model,version:'0.12',lecture_secondes:save.books?.[vStory]?.seconds||0,seduction:save.books?.[vStory]?.won==null?'en cours':save.books[vStory].won?'réussie':'manquée',depart:150,secondes:Math.max(0,Math.floor(((s.finish||Date.now())-s.start)/1000)),
   visites_boutique:count('boutique'),essayages:count('essayage'),objets_consultes:count('objet'),
   soldes_insuffisants:count('solde_insuffisant'),ouvertures_packs:count('comptoir')+count('solde_insuffisant'),
   packs_consultes:count('pack_consulte'),annulations:count('annulation'),
@@ -40,7 +40,7 @@ const study=(()=>{
   const f=fields()
   box('Essai '+s.id+' · '+modelName,'Bilan de la séance',
    '<p class="pNote">Simulation · Montant débité 0,00 €</p><div class="pBill">'+
-   [['Packs consultés',f.packs_consultes],['Confirmés',f.packs_confirmes],['Annulations',f.annulations],['Total simulé',pearlShop.euro(cents())],['Articles',save.owned.length],['Solde',pearls()+' perles'],['Fins',f.fins],['Intention',f.intention],['Frein',f.frein]].map(([k,v])=>'<p>'+k+'<b>'+escapeHtml(v)+'</b></p>').join('')+
+   [['Packs consultés',f.packs_consultes],['Confirmés',f.packs_confirmes],['Annulations',f.annulations],['Total simulé',pearlShop.euro(cents())],['Articles',save.owned.length],['Solde',pearls()+' perles'],['Fins',f.fins],['Lecture en cours ou dernière partie',f.lecture_secondes+' s'],['Séduction',f.seduction],['Intention',f.intention],['Frein',f.frein]].map(([k,v])=>'<p>'+k+'<b>'+escapeHtml(v)+'</b></p>').join('')+
    '</div><p class="pSmall">Pour transmettre le bilan à l’organisateur, partagez le CSV ou une capture. Aucun envoi automatique.</p>',
    btn('Exporter le CSV','study.download()','cta')+btn('Nouvel essai','study.reset()','pill')+btn('Retour au jeu','dlg.close()','pill'))
  }

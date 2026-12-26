@@ -1,6 +1,6 @@
 {
   "name": "silk-society",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "private": true,
   "scripts": {
     "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory public",

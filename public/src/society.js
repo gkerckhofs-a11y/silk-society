@@ -4,12 +4,12 @@ const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'
 let cat=0,mode=0,page=0,save=loadProfile()
 
 function bg(i){if(i>6)return 'background-image:url('+(i===7?'face5':'lord-face1')+'.webp);background-position:center;background-size:cover';return i===6?'background-image:url(hero.webp)':'background-image:url(covers.webp);background-size:300% 200%;background-position:'+i%3*50+'% '+(i>2?100:0)+'%'}
-function modal(html){$('section').innerHTML=html;dlg.showModal();dlg.scrollTop=0}
+function modal(html){dlg.querySelector('section').innerHTML=html;dlg.showModal();dlg.scrollTop=0}
 function box(tag,title,body,actions=''){modal('<div class="inner"><small>'+tag+'</small><h2>'+title+'</h2>'+body+actions+'</div>')}
 function btn(label,fn,style='pill'){return '<button class="'+style+'" onclick="'+fn+'">'+label+'</button>'}
 function fav(i){return '<button aria-label="Marque-page" aria-pressed="'+save.fav.includes(i)+'" class="round '+(save.fav.includes(i)?'active':'')+'" onclick="mark('+i+')">'+icon(5)+'</button>'}
 function mark(i){save.fav=save.fav.includes(i)?save.fav.filter(x=>x!==i):[...save.fav,i];persist();go(0,false);if(dlg.open)detail(i)}
-function go(n,reset=true){if(window.stopSalon)window.stopSalon();if(n===0)window.returnToNovel=false;dlg.close();page=n;if(reset)scrollTo(0,0);nav.innerHTML=tabs.map((t,i)=>btn(icon(i)+'<em style="font-style:normal">The </em>'+t+(i===3&&save.unread?'<i></i>':''),'go('+i+')',n===i?'on':'')).join('')
+function go(n,reset=true){if(window.stopSalon)window.stopSalon();if(n!==4&&n!==1)window.readingShop=null;if(n===0)window.returnToNovel=false;dlg.close();page=n;if(reset)scrollTo(0,0);nav.innerHTML=tabs.map((t,i)=>btn(icon(i)+'<em style="font-style:normal">The </em>'+t+(i===3&&save.unread?'<i></i>':''),'go('+i+')',n===i?'on':'')).join('')
 if(typeof fittingDemo!=='undefined')demoNav()
 main.className=n===1?"fitting":"";if(typeof victoriaNav==="function"&&victoriaNav(n))return;if(n===1)return fit();if(n===4)return shop();if(n)return salon(n)
 main.innerHTML=(spotlight()||'<div class="hero"><div class="tag">After Midnight · Roman complet</div><h1>Les Nuits de<br>Blackwood</h1><p>'+(save.blackwood?.end!=null?'Épilogue':save.blackwood?'Chapitre '+(novel().ch+1)+' · '+chapterNames[novel().ch]:'Six chapitres · Quatre fins')+'</p><div class="actions">'+btn(icon(0)+(save.blackwood?'Reprendre la lecture':'Commencer le roman'),'read()','cta')+fav(6)+btn('✦ Démo du tarot','tarotStart()','pill')+'</div></div>')+ballLink()+'<div class="row"><h2>The Library</h2>'+btn(icon(6)+' Filtres'+(mode?' (1)':''),'filters()','')+'</div><div class="filters">'+cats.map((c,i)=>btn((i===1?icon(7):'')+c,'filter('+i+')','pill '+(i===cat?'selected':i===1?'moon':''))).join('')+'</div><div id="cards"></div>';cards()}

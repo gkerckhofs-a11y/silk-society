@@ -19,6 +19,7 @@ function nightDraw(retry=false){
   if(!vMoon(night)||t.r<=t.p)return
   night.moonUsed=true
  }else if(retry){if(!night.luck||t.r<=t.p)return;night.luck--}
+ if(retry){t.score=total(t.k);t.p=odds(t.score,t.d)}
  t.r=1+Math.floor(Math.random()*100);storeNight();showNight()
 }
 function settle(){
@@ -29,7 +30,7 @@ function settle(){
 function nightRoll(){
  const t=night.roll,j=resultOf(t.r,t.p),x=novel().choices[t.i]
  return '<div class="draw"><div class="tag">'+traits[t.k]+' · '+t.p+' % de réussite</div><h2>'+(t.r?arcana[j]:'Tarot du destin')+'</h2>'+
- (t.r?'<div class="flip">'+cardImg(j)+'</div><strong class="verdict">'+outcomes[j]+' · '+t.r+' / 100</strong><p>'+(t.r<=t.p?x.win:x.lose).text+'</p>'+(j===0?'Confiance +1':j===3?'Scandale +1':'')+btn('Accepter et continuer','settle()','cta')+(j>=2&&vMoon(night)?btn('Relancer · '+rerollName,"nightDraw('moon')",'link'):'')+(j>=2&&night.luck?btn('Relancer · '+night.luck+' faveur(s) restante(s)','nightDraw(true)','link'):''):
+ (t.r?'<div class="flip">'+cardImg(j)+'</div><strong class="verdict">'+outcomes[j]+' · '+t.r+' / 100</strong><p>Il fallait tirer '+t.p+' ou moins. Talent '+t.score+' · Difficulté '+t.d+'.</p>'+(j>=2&&vActive()?btn('Boutique · Améliorer '+traits[t.k],'returnToNovel=true;go(4)'):'')+'<p>'+(t.r<=t.p?x.win:x.lose).text+'</p>'+(j===0?'Confiance +1':j===3?'Scandale +1':'')+btn('Accepter et continuer','settle()','cta')+(j>=2&&vMoon(night)?btn('Relancer · '+rerollName,"nightDraw('moon')",'link'):'')+(j>=2&&night.luck?btn('Relancer · '+night.luck+' faveur(s) restante(s)','nightDraw(true)','link'):''):
  '<button class="back" onclick="nightDraw()" aria-label="Tirer"><span>✧</span><strong>SS</strong><span>✧</span></button><h3>'+t.label+'</h3><div class="math">'+(save.base?.[t.k]||0)+' (création) + '+gained(t.k)+' (récits) + '+buff(worn,t.k)+' (tenue)<br>Total '+t.score+' · Difficulté '+t.d+' · Réussite de 1 à '+t.p+'</div>'+btn('Retourner la carte','nightDraw()','cta')+btn('Changer d’approche','night.roll=null;storeNight();showNight()','link'))+'</div>'
 }
 function paragraphs(t){return t.split('\n').map(s=>'<p>'+s+'</p>').join('')}

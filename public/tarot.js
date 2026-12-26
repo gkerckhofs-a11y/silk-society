@@ -58,7 +58,7 @@ function drawView(t){
  const badge=r?arcana[j]:'Le destin de ' + (save.name||'Victoria') + ''
  const visual=r?'<div class="flip">'+cardImg(j)+'</div>':'<button class="back" aria-label="Retourner la carte" onclick="reveal()"><span>✧</span><strong>SS</strong><span>✧</span></button>'
  return '<div class="draw"><div class="tag">'+traits[k]+' &nbsp; · &nbsp; '+p+' % de réussite</div><h2>'+badge+'</h2>'+visual+
- (r?'<strong class="verdict">'+outcomes[j]+' &nbsp; · &nbsp; Jet '+r+' / 100</strong><p>'+actions[i][4][j]+'</p>'+btn('Poursuivre le récit','finishRoll()','cta')+
+ (r?'<strong class="verdict">'+outcomes[j]+' &nbsp; · &nbsp; Jet '+r+' / 100</strong><p>Il fallait tirer '+t.p+' ou moins.</p><p>'+actions[i][4][j]+'</p>'+btn('Poursuivre le récit','finishRoll()','cta')+
  (j>=2&&vMoon(t)?btn('Relancer · '+rerollName,'vRetryTarot()','link'):'')+(j>=2&&favor?btn('Utiliser ma faveur · Relancer une fois','retryRoll()','link'):'')+
  '<div class="hint">'+(favor?'':'Faveur utilisée · ')+traits[k]+' '+score+' · Difficulté '+d+'</div>':
  '<h3>'+label+'</h3><p class="whisper">'+actions[i][3]+'</p><div class="math">'+(save.base?.[k]||0)+' (création) + '+gained(k)+' (récits) + '+buff(worn,k)+' (tenue)<br>'+traits[k]+' '+score+' · Difficulté '+d+' · Réussite de 1 à '+p+'</div>'+btn('Retourner la carte','reveal()','cta')+btn('Choisir une autre approche','trialRoll=null;paintTarot()','link'))+'</div>'

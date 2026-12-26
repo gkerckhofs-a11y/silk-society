@@ -13,7 +13,7 @@ def js(m):
     text=(root/m[1]).read_text()
     assert '</script' not in text
     return '<script>'+text+'</script>'
-assets={str(f.relative_to(root)):asset(str(f.relative_to(root))) for pattern in ('*-art/*.webp','arc?.webp') for f in root.glob(pattern)}
+assets={str(f.relative_to(root)):asset(str(f.relative_to(root))) for pattern in ('*-art/*.webp','arc?.webp','scenes/*.webp') for f in root.glob(pattern)}
 books={id:json.loads((root/'stories'/(id+'.json')).read_text()) for id in ['lot','loge']}
 page=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,page)
 page=page.replace('<script src="src/study-start.js">','<script>window.testArt='+json.dumps(assets)+';window.testStories='+json.dumps(books).replace('<','\\u003c')+'</script><script src="src/study-start.js">')
