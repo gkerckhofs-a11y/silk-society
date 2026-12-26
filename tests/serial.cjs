@@ -1,7 +1,7 @@
 const core=require('../public/src/story-core'),assert=require('node:assert/strict')
 for(const id of ['maree','cygne']){
  const b=require('../public/stories/'+id+'.json')
- assert.equal(core.check(b),16)
+ assert.equal(core.check(b),17)
  const endings=new Set(), visited=new Set(),actions=new Set()
  let low=Infinity,high=0,count=0
  const wc=s=>s.trim().split(/\s+/).length
@@ -30,8 +30,11 @@ for(const id of ['maree','cygne']){
    }
   })
  }
- for(let path of [0,1])walk({...core.start(b),path},0)
- assert.equal(visited.size,16)
+ const locked={...core.start(b),id:'b'}
+ const choice=b.scenes.b.choices[2]
+ assert(!core.allowed(choice,locked,[]))
+ for(let path of [0,1])walk({...core.start(b),path,keepsakes:path?[choice.keepsake]:[]},0)
+ assert.equal(visited.size,17)
  assert.equal(endings.size,6)
  assert.equal(actions.size,Object.values(b.scenes).reduce((a,c)=>a+(c.choices?.length||0),0))
  console.log(id,{count,low,high,actions:actions.size})

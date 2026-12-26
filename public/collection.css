@@ -60,3 +60,48 @@
 .sPlayer span{display:flex;align-items:center;gap:12px}
 .study .sPlayer small{font-size:11px;letter-spacing:.025em}
 @media(max-width:480px){.study .sTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.study .sTabs:has(:nth-child(3):last-child){grid-template-columns:auto auto auto}.study .sTabs button{padding:10px 6px}.study .sPlayer{font-size:17px}.sPlayer span{gap:7px}.study .sPlayer small{font-size:10px}}
+.gain .visit,.continueBook{padding:16px;background:linear-gradient(115deg,#492538,#271b27);border:1px solid #97694d;border-radius:14px}
+.gain h3{margin:22px 0 8px;font:24px book}.inner .gain p{font-size:16px;margin:9px 0}
+.gain progress{width:100%;accent-color:#e6bc79}.gain ul{padding:0;margin:6px 0 14px}
+.gain li,.continueBook{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gain li{padding:10px 0;border-bottom:1px solid #ffffff19}
+.gain b,.gain strong,.continueBook b{color:#f0c993;white-space:nowrap}
+.gain small,.continueBook small{font:13px/1.45 Arial;text-transform:none;color:#d9bdba;display:block;margin:4px 0}
+.continueBook{width:100%;text-align:left;font-size:14px;margin:14px 0}
+.continueBook strong{display:block;font:24px/1.2 book;margin-bottom:6px}
+#rewardToast{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;background:#ffdea8;color:#281321;border-radius:18px;padding:12px 20px;width:max-content;max-width:90%;pointer-events:none;text-align:center;box-shadow:0 6px 28px #0007}
+.study .sEarn{border:1px solid #b78963;border-radius:24px;font-size:13px;padding:10px 14px;color:#ffe0a6}
+.study .sTop{justify-content:space-between;flex-wrap:wrap}
+.mLayout{max-width:780px;margin:12px auto}
+.mLayout h2,.mLayout h3,.study .victoria>h2{font:29px/1.16 book;margin:18px 0 12px}
+.mLayout p{font:17px/1.5 Georgia;color:#e3cfcf;margin:10px 0 16px}
+.mLayout .pill,.study .victoria>.pill{margin:6px 6px 6px 0}
+.mGrid,.mRack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 22px}
+.mDept,.study .mRack button,.mSell{background:linear-gradient(145deg,#392333,#201721);border:1px solid #91684999;border-radius:14px;overflow:hidden}
+.mDept,.mRack button{display:flex;flex-direction:column;align-items:stretch}
+.mDept>img,.mArt{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 10%;background-size:400% 400%}
+.mDept span:not(.mArt){display:block;padding:12px 4px 15px}
+.mDept strong,.mProduct strong{font:22px/1.05 book}
+.mDept small,.mProduct em,.study .mRack small,.mSell small{font:13px/1.4 Arial;text-transform:none;display:block;padding:5px;color:#edcc96}
+.mDept:hover,.mProduct:hover,.mSell:hover{border-color:#f1ce95}
+.study .mRack .mArt{min-height:0;margin:0;padding:0}
+.mProduct strong{margin:12px 6px 6px}
+.mProduct em{margin-top:auto;color:#ddc8d3}
+.study .mRack b{background:#e2be86;color:#251321;border-radius:8px;font-size:14px;width:90%;margin:6px auto 10px}
+.vDetail .mArt{width:65%;margin:auto;border-radius:12px}
+.mSell{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding-right:10px;margin-bottom:10px}
+.mSell img,.mSell .mArt{width:76px;height:85px;object-fit:cover;object-position:50% 10%}
+.mSell b{margin-left:auto;color:#f0d091;white-space:nowrap}
+.mQuest{max-width:500px;margin:auto}.mQuest .setting{position:static;text-align:center}
+.mLayout .vMirror{max-width:600px;margin:auto}
+@media(max-width:880px){
+ .mGrid,.mRack{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .mDept strong,.mProduct strong{font-size:20px;overflow-wrap:anywhere}
+ .mDept small,.mProduct em,.study .mRack small{font-size:12px}
+ .mSell{gap:7px}.mSell small{padding-left:0}
+}
+.saveDevice{display:block;color:#ecd3ac;border:1px solid #73553a;padding:14px;border-radius:12px;margin:12px 0;font:14px/1.45 Arial}
+.saveDevice input{width:18px;height:18px;vertical-align:middle;accent-color:#b5794b}
+.study .sPlayer span{flex-direction:column;align-items:flex-start;gap:0}
+.study .sPlayer small{letter-spacing:0;font-size:10px}
+@media(max-width:390px){.study .sEarn{padding:10px;font-size:12px}.study .sPlayer{gap:6px}.study .sTop{gap:6px}.study .sPlayer img{width:34px;height:34px}}

@@ -6,7 +6,7 @@ const collection=(()=>{
  const art=(key)=>window.testArt?.[key]||key
  const face=()=>'<img alt="" src="'+art(next+'-art/d2.webp')+'">'
  const wallet=()=>btn('◇ '+pearls()+' perles','ledger()','pill')
- let filter=0,shopTab=0
+ let filter=0,shopTab=-1,roomTab=0
  function tabs(list,selected,fn){
   return '<div class="sTabs">'+list.map((name,i)=>'<button aria-pressed="'+(selected===i)+'" onclick="collection.'+fn+'('+i+')">'+name+'</button>').join('')+'</div>'
  }
@@ -18,7 +18,7 @@ const collection=(()=>{
  }
  function heading(section){
   document.querySelector('.sWallet').innerHTML=wallet()
-  return '<div class="row sTop">'+btn(vArt('d',vState.gown,'')+'<span>'+modelName+'<small>Niveau '+level()+' · Changer ›</small></span>','collection.cast()','sPlayer')+'</div><h1>'+section+'</h1>'
+  return '<div class="row sTop">'+btn(vArt('d',vState.gown,'')+'<span>'+modelName+'<small>Niveau '+level()+' · Changer ›</small></span>','collection.cast()','sPlayer') +btn('Gagner des perles','rewardsUI.show()','sEarn')+'</div><h1>'+section+'</h1>'
  }
  function castCard(){
   return '<div class="sCast">'+face()+'<div><small>'+(save.companion?'Dans ma collection':'Nouveau personnage')+'</small><h3>'+other+'</h3><p>'+titles+'</p><p>'+(save.companion?'Retrouver sa progression et ses tenues.':'Premier récit inclus, suite vendue séparément. Équipement et progression individuels.')+'</p>'+
@@ -49,7 +49,7 @@ const collection=(()=>{
    const label=!b.owned?'Lire l’extrait gratuit':done?'Revoir la fin':p?'Reprendre l’épisode '+b.tag:'Lire l’épisode '+b.tag
    return '<article class="sBook"><div class="sArt">'+scenePicture({title:bookNames[b.id],art:b.art})+'<span>'+b.label+'</span></div><div class="sBody"><small>Épisode '+b.tag+' · '+b.genre+'</small><h2>'+bookNames[b.id]+'</h2><p>'+b.desc+'</p><div class="sBuy">'+btn(label,b.owned?"openVolume('"+b.id+"')":"previewSerial()",isFirst?'cta startStory':'cta')+(b.owned?'':btn('Acheter · '+episodePrice+' perles','offerSerial()','pill'))+'</div></div></article>'
   }).join('')
-  main.innerHTML=heading('Bibliothèque')+tabs(['Tout','Secrets de famille','After Midnight','Mes livres'],filter,'library')+'<div class="sBooks">'+cards+'</div><div class="actions">'+btn('Carnet des aventures','openShelf()')+btn('Mes personnages','collection.cast()')+'</div>'
+  main.innerHTML=heading('Bibliothèque')+rewardsUI.bookmark()+tabs(['Tout','Secrets de famille','After Midnight','Mes livres'],filter,'library')+'<div class="sBooks">'+cards+'</div><div class="actions">'+btn('Carnet des aventures','openShelf()')+btn('Mes personnages','collection.cast()')+'</div>'
  }
  function offer(kind){
   const hero=kind==='hero',price=hero?heroPrice:episodePrice,name=hero?other:bookNames[serialId]
@@ -84,32 +84,25 @@ const collection=(()=>{
  function enter(n){
   navigation(n)
   if(n===0){library(0);return true}
-  if(n===4)shopTab=window.readingShop?1:0
+  if(n===4)shopTab=window.readingShop?8:-1
+  if(n===1)roomTab=0
   return false
+ }
+ function room(i){
+  roomTab=i;vPreview=vState.gown;vRender()
  }
  function finishRoom(){
   const store=page===4
-  const mirror=main.querySelector('.vMirror'),boxEl=main.querySelector('.vBox')
-  const head=heading(store?'Boutique':'Boudoir')
-  if(store){
-   boxEl.querySelector('.actions').remove()
-   main.querySelector('.vLayout').insertAdjacentHTML('beforebegin',head+pearlShop.menu()+tabs(['Tenues','Objets','Personnages'],shopTab,'shop'))
-   if(shopTab===2)main.querySelector('.vLayout').innerHTML=castCard()
-   else{
-    if(shopTab===1)mirror.remove()
-    else boxEl.remove()
-    main.querySelector('.vLayout').classList.add('sSingle')
-   }
-  }else{
-   main.querySelector('.vLayout').insertAdjacentHTML('beforebegin',head+'<div class="actions">'+btn('Ma fiche','collection.sheet()')+btn('Mon carnet','openShelf()')+'</div>')
-   boxEl.querySelector('.actions').remove()
-  }
+  market.display(store,store?shopTab:roomTab,main.querySelector('.vMirror'),heading(store?'Boutique':'Boudoir'),castCard,tabs)
+  if(!store&&roomTab===3)main.querySelector('.mLayout').innerHTML=sheet(true)
  }
- function sheet(){
+ function sheet(inline=false){
   const r=dance.stats(save)
   const specialty=pathways[save.paths?.[serialId]]
   const rows=traits.map((t,k)=>'<p><b>'+t+' · '+total(k)+'</b><br><small>Base '+save.base[k]+' · Récits +'+gained(k)+' · Équipement +'+vBuff(k)+'</small></p>').join('')
-  box('Niveau '+level()+' · '+r.rank,modelName,'<p>'+r.fame+' de réputation · '+r.endings+' fins découvertes</p><p>'+(specialty?'Spécialité · '+specialty[1]:'Spécialité à choisir dans l’épisode II')+'</p>'+rows+'<h3>Équipement porté</h3>'+vLoad().map(a=>'<p>'+a[0]+' · '+vBonus(a)+'</p>').join(''),btn('Mon carnet','openShelf()')+btn('Tester le tarot','tarotStart()'))
+  const body='<p>'+r.fame+' de réputation · '+r.endings+' fins découvertes</p><p>'+(specialty?'Spécialité · '+specialty[1]:'Spécialité à choisir dans l’épisode II')+'</p>'+rows+'<h3>Équipement porté</h3>'+vLoad().map(a=>'<p>'+a[0]+' · '+vBonus(a)+'</p>').join('')+btn('Tester le tarot','tarotStart()')
+  if(inline)return '<h2>'+r.rank+' · Niveau '+level()+'</h2>'+body
+  box('Niveau '+level(),modelName,body)
  }
- return {enter,library,shop,refresh,cast,switchHero,offer,confirm,finishRoom,sheet,episodePrice}
+ return {enter,room,library,shop,refresh,cast,switchHero,offer,confirm,finishRoom,sheet,episodePrice}
 })()

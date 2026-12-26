@@ -1,7 +1,16 @@
 let volume,reading
 function escapeHtml(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
-const startingPearls=()=>window.studyMode?150:typeof vDemo!=='undefined'&&vDemo?1800:500
-const pearls=()=>startingPearls()+(save.companion?dance.stats(save.companion).endings*120:0)+(typeof pearlShop==="undefined"?0:pearlShop.credit())+dance.stats(save).reward+(save.blackwoodEndings?.length||0)*150+Object.values(save.collections||{}).reduce((n,a)=>n+a.length,0)*120-(save.spent||0)
+const startingPearls=()=>window.studyMode?(save.study.rewards?.base??100):typeof vDemo!=='undefined'&&vDemo?1800:500
+const pearls=()=>window.studyMode?startingPearls()+(save.study.rewards?.earned||0)+pearlShop.sum('resale')+pearlShop.credit()-(save.spent||0):startingPearls()+(typeof pearlShop==="undefined"?0:pearlShop.credit())+dance.stats(save).reward+(save.blackwoodEndings?.length||0)*150+Object.values(save.collections||{}).reduce((n,a)=>n+a.length,0)*120-(save.spent||0)
+const storyTokens={loge:'La clé des cintres',lot:'L’agrafe de la robe'}
+function syncTokens(){
+ const source=volume.parent||volume.id,item=storyTokens[source]
+ if(!item)return
+ const bag=save.keepsakes??=[]
+ const found=save.books?.[source]?.items.includes(item)||save.memories?.[source]?.some(m=>m.items.includes(item))
+ if(found&&!bag.includes(item))bag.push(item)
+ reading.keepsakes=bag.slice()
+}
 async function openVolume(id,replay=false){
  if(['maree','cygne'].includes(id)){
   if(id!==serialId)return
@@ -19,6 +28,7 @@ async function openVolume(id,replay=false){
   save.books??={}
   if(!save.books[id]||replay){save.books[id]=storyCore.start(book);if(replay)persist()}
   reading=save.books[id]
+  syncTokens()
   if(book.parent&&!reading.history){
    const prior=save.books[book.parent]
    reading.history=book.past[prior?.id]?{id:prior.id,won:!!prior.won}:save.lastEpisode?.[book.parent]||{}
@@ -29,8 +39,14 @@ async function openVolume(id,replay=false){
    if(reading.origin==null)reading.origin=save.origins?.[id]??null
    reading.romance=true
   }
-  if(!replay&&!reading.trail.length)persist()
+  const y=reading.mark?.y||0
+  if(window.studyMode){
+   rewardsUI.mark(volume,reading)
+   if(reading.mark)reading.mark.y=y
+   persist()
+  }else if(!replay&&!reading.trail.length)persist()
   renderBook()
+  if(y)requestAnimationFrame(()=>{if(main.querySelector('[data-reading]'))scrollTo(0,y)})
  }catch{box('The Library','Lecture indisponible','<p>Vérifiez votre connexion et réessayez.</p>')}
 }
 function newEdition(){
@@ -51,6 +67,7 @@ function vRetryBook(){
 }
 function acceptBook(){storyCore.settleRoll(volume,reading);saveBook()}
 function saveBook(){
+ syncTokens()
  if(volume.scenes[reading.id].end){
   if(volume.love&&reading.romance){
    reading.won=storyCore.relation(volume,reading).won
@@ -63,12 +80,17 @@ function saveBook(){
   }
   save.collections??={}
   const ends=save.collections[volume.id]??=[]
+  reading.first=!ends.length
   reading.fresh=!ends.includes(reading.id)
   if(reading.fresh)ends.push(reading.id)
   if(ends.length===1&&reading.fresh){
    save.bookSkills??={}
    save.bookSkills[volume.id]=volume.reward
   }
+ }
+ if(window.studyMode){
+  rewardsUI.mark(volume,reading)
+  rewardsUI.record(volume,reading)
  }
  persist();renderBook()
 }
@@ -77,7 +99,7 @@ function renderBook(){
  const previous=last&&volume.scenes[last.id].choices[last.i]
  const count=save.collections?.[volume.id]?.length||0
  const copy=s=>escapeHtml(s.replaceAll('{name}',save.name||'Victoria'))
- const trophy=reading.fresh?'Nouvelle fin · +10 de réputation · +120 perles'+(count===1?' · +1 en '+traits[volume.reward]:''):'Fin déjà découverte'
+ const trophy=(reading.fresh?'Nouvelle fin · +10 de réputation'+(count===1?' · +1 en '+traits[volume.reward]:''):'Fin déjà découverte')+(window.studyMode?(reading.finalGain?' · +'+reading.finalGain+' perles au dénouement':''):reading.fresh?' · +120 perles':'')
  const back=window.studyMode?btn('‹ Bibliothèque','go(0)','pill'):volume.parent||volume.id===vStory?btn('‹ Boudoir','go(1)','pill'):btn('‹ Bibliothèque','go(0)','pill')
  const old=volume.id===vStory&&!volume.edition
  let html=(old?btn('Version courte · Découvrir la version longue','newEdition()','pill'):'')+'<div class="tag">'+escapeHtml(volume.title)+(n.act?' · Acte '+n.act:'')+'</div><h1>'+escapeHtml(n.title)+'</h1>'
@@ -100,7 +122,7 @@ function renderBook(){
    const c=n.choices[roll.i],j=resultOf(roll.r,roll.p)
    html+='<div class="draw"><p>'+copy(c.label)+'</p>'+cardImg(j)+'<h2>'+arcana[j]+'</h2><p>'+traits[c.skill]+' · '+outcomes[j]+' · '+drawExplanation(c,roll)+(roll.r>roll.p&&vMoon(reading)?btn('Relancer · '+rerollName,'vRetryBook()'):'')+btn('Accepter le tirage','acceptBook()','cta')+'</div>'
  }else{
-   if(previous&&last.ok&&previous.give)html+='<div class="news">Souvenir · '+escapeHtml(previous.give)+'</div>'
+   if(previous&&last.ok&&previous.give)html+='<div class="news">'+(reading.keepsakes?.includes(previous.give)?'Conservé dans le Boudoir · ':'Souvenir · ')+escapeHtml(previous.give)+'</div>'
    if(previous&&!last.ok&&previous.miss)html+='<p><i>'+copy(previous.miss)+'</i></p>'
    html+=copy(storyCore.prose(n,reading)).split('\n').map(s=>'<p>'+s+'</p>').join('')
    if(n.end&&volume.love)html+=conclusion(n)
@@ -109,7 +131,7 @@ function renderBook(){
    if(n.end&&volume.id===vStory&&volume.edition)html+=serialCard()
    if(!(volume.parent&&reading.id==='i'&&reading.path==null))html+=n.end?'<div class="points">'+trophy+'</div>'+btn(volume.love&&!reading.won?'Retenter la séduction':'Relire cette nouvelle','openVolume(volume.id,true)','cta'):n.choices.map((c,i)=>{
     if(!storyCore.visible(c,reading))return ''
-    const info=[c.need,c.relic!=null&&jewelsV[c.relic][0],c.wear&&options[c.wear[0]][c.wear[1]],c.skill!=null&&traits[c.skill]+' · '+odds(total(c.skill),c.difficulty)+' %'].filter(Boolean).join(' · ')
+    const info=[c.keepsake&&c.keepsake+' · Épisode I',c.need,c.relic!=null&&jewelsV[c.relic][0],c.wear&&options[c.wear[0]][c.wear[1]],c.skill!=null&&traits[c.skill]+' · '+odds(total(c.skill),c.difficulty)+' %'].filter(Boolean).join(' · ')
     const ok=storyCore.allowed(c,reading,storyOutfit(),vActive()?vState.slots:[])
     return '<button class="risk" '+(ok?'':'disabled')+' onclick="actBook('+i+')"><span>'+copy(c.label)+'<small>'+(ok?'':'Verrouillé · ')+(escapeHtml(info)||'Choix libre')+'</small></span>›</button>'
    }).join('')
@@ -125,7 +147,12 @@ function ledger(){
  box('The Emporium','Mes perles','<p>Dotation de départ · '+startingPearls()+'</p><p>Blackwood · '+(save.blackwoodEndings?.length||0)+' × 150</p><p>Nouvelles · '+Object.values(save.collections||{}).reduce((n,a)=>n+a.length,0)+' × 120</p><p>Bal des orchidées · '+dance.stats(save).hearts+' × 60</p><p>Dépensé · '+(save.spent||0)+'</p><strong>Solde · '+pearls()+'</strong><p>Chaque fin différente rapporte une seule fois. Les perles de test n’ont aucune valeur monétaire.</p><h3>Mes acquisitions</h3>'+save.owned.map(x=>'<p>'+escapeHtml(x)+'</p>').join(''))
 }
 
+function tokenPicture(i,title){
+ const path='scenes/keepsakes.webp'
+ return '<div class="chapterArt" role="img" aria-label="'+escapeHtml(title)+'" style="background-image:url('+(window.testArt?.[path]||path)+');background-size:200% 200%;background-position:'+(i%2*100)+'% '+(i>=2?100:0)+'%"></div>'
+}
 function scenePicture(n){
+ if(n.art>=96)return tokenPicture(n.art-94,n.title)
  const file='scenes/'+Math.floor(n.art/16)+'.webp'
  const x=n.art%4*100/3,y=Math.floor(n.art%16/4)*100/3
  return '<div class="chapterArt" role="img" aria-label="'+escapeHtml(n.title)+'" style="background-image:url('+(window.testArt?.[file]||file)+');background-position:'+x+'% '+y+'%"></div>'
@@ -273,5 +300,6 @@ function trainSerial(i){
  if(volume.id!==serialId||reading.id!=='i'||reading.path!=null||!pathways[i])return
  ;(save.paths??={})[serialId]=reading.path=i
  ;(save.bookSkills??={})[serialId+'-path']=pathways[i][0]
+ if(window.studyMode){rewardsUI.visit();rewardsUI.mark(volume,reading)}
  persist();renderBook()
 }

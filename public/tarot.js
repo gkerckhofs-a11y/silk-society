@@ -89,7 +89,7 @@ function freeAct(i){
 }
 function conclude(k,title,body){
  const fresh=save.tarotTrait==null
- if(fresh){save.tarotTrait=k;persist()}
+ if(fresh){save.tarotTrait=k;if(window.studyMode)rewardsUI.visit();persist()}
  sceneEnd={title,body,note:fresh?traits[k]+' +1 permanent · Total '+total(k):'Relecture · Gain conservé en '+traits[save.tarotTrait]}
  paintTarot()
 }

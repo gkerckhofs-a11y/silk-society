@@ -46,6 +46,11 @@
         {
           "to": "d",
           "label": "Me glisser à la proue et faire parler la sirène"
+        },
+        {
+          "to": "x",
+          "label": "Essayer la clé de Hugh sur le coffre des décors",
+          "keepsake": "La clé des cintres"
         }
       ]
     },
@@ -432,6 +437,12 @@
         {
           "to": "p",
           "label": "Livrer le tampon, taire le nom de Hugh et suivre la barque"
+        },
+        {
+          "need": "Les enveloppes de solde",
+          "to": "o",
+          "label": "Faire ouvrir devant témoins les enveloppes de solde restées scellées",
+          "beat": "Les sept hommes jurent avoir été privés de leur solde. Le douanier saisit les enveloppes et ordonne l’arrestation de Vane."
         }
       ]
     },
@@ -461,6 +472,28 @@
       "end": true,
       "together": "Au débarcadère, Iris attend, deux pains chauds dans les mains. Vous l’embrassez si maladroitement qu’un pain tombe à l’eau. « Nous partagerons », dit-elle contre votre bouche.",
       "apart": "Vous regardez le soleil se lever sur les toits de Dublin en vous demandant derrière quelle cheminée se trouve la fenêtre qui ferme mal."
+    },
+    "x": {
+      "title": "Le coffre en tournée",
+      "act": "I",
+      "art": 96,
+      "text": "Sur le coffre calé sous votre siège, les initiales de la troupe à la peinture blanche. Le théâtre de la mère d’Iris a donc envoyé ses décors jusqu’ici. Hugh avait fait tailler la même serrure pour toutes les malles de la troupe. Votre clé tourne sans effort.\nUn masque de satyre, trois perruques de juge et, tout au fond, une liasse d’enveloppes cachetées. Sept noms. Les mêmes que sur le programme. Une enveloppe est encore tiède, comme si elle venait de quitter la poche de quelqu’un.\nUn billet de Hugh est épinglé à la doublure. « Si tu trouves ceci, tu m’as encore volé ma clé. Pour une fois, j’en suis ravi. »\nDans l’orchestre, le violon manque une note. Le vieux Doyle vous fixe. Il a vu ce que vous tenez.",
+      "choices": [
+        {
+          "label": "Conserver les enveloppes et rejoindre le violoniste",
+          "give": "Les enveloppes de solde",
+          "to": "c"
+        },
+        {
+          "label": "Confier les enveloppes à Doyle et suivre le marin",
+          "to": "d",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Doyle presse les enveloppes contre lui. Vous lui avez confié la preuve que quelqu’un cherche encore son fils."
+        }
+      ]
     }
   },
   "hook": "Le lendemain, une annonce paraît à Londres. On engage un homme capable d’imiter votre voix. L’audition aura lieu chez votre père.",

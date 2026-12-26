@@ -73,6 +73,7 @@ function vAsset(type,i){
  return window.testArt?.[path]||path
 }
 function vArt(type,i,name){
+ if(window.studyMode&&type==='j'&&i>=6)return market.image(i,name)
  return '<img src="'+vAsset(type,i)+'" alt="'+name+'">'
 }
 function vCompare(item,old){
@@ -92,7 +93,7 @@ function vRender(){
  const shopMode=page===4
  const current=gowns[vPreview],owned=vOwn(current),same=vPreview===vState.gown
  const row=gowns.map((g,i)=>window.studyMode&&!shopMode&&!vOwn(g)?'':btn(vArt('d',i,g[0])+'<span>'+(i===vState.gown?'Portée':vOwn(g)?'Acquise':'◇ '+g[1])+'</span>','vPreview='+i+';pearlShop.log(&quot;essayage&quot;,gowns[vPreview][0]);vRender()',i===vPreview?'vSelected':'')).join('')
- const rack=jewelsV.map((j,i)=>{
+ const rack=window.studyMode?'':jewelsV.map((j,i)=>{
   if(!shopMode&&!vOwn(j))return ''
   const slot=vState.slots.indexOf(i)
   return btn(vArt('j',i,j[0])+'<span>'+j[0]+'</span><small>'+vBonus(j)+'</small><b>'+(slot>=0?'✓ Équipé · '+(slot+1):vOwn(j)?'Équiper':'◇ '+j[1])+'</b>','vDetail('+i+')',slot>=0?'vSelected':'')

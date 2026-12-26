@@ -36,7 +36,7 @@ const pearlShop=(()=>{
   const message=pending?'<p>'+escapeHtml(pending.name)+' · '+pending.price+' perles<br>Il vous manque <b>'+short+' perles</b>.</p>':''
   const offers=packs.map((p,i)=>'<button class="pOffer" onclick="pearlShop.select('+i+')"><span class="pearlsMark"></span><span><b>'+p.qty+' perles</b><em>'+p.name+' · '+euro(Math.round(100*p.cents/p.qty))+' / 100</em></span><strong>'+euro(p.cents)+'</strong></button>').join('')
   box('Solde · '+pearls()+' perles','Le comptoir des perles',warning+message+offers+
-   '<p class="pSmall">Vous pouvez aussi gagner 120 perles par nouvelle fin. Les cinq fins de votre récit sont accessibles sans achat.</p>',
+   (study?'<p class="pSmall">Première fin +30 perles · Chaque autre fin inédite +10.</p>':'<p class="pSmall">Vous pouvez aussi gagner 120 perles par nouvelle fin.</p>'),
    btn('Continuer sans pack','pearlShop.leave()','pill')+btn('Historique et solde','pearlShop.history()','pill'))
  }
  function select(i){
@@ -77,11 +77,11 @@ const pearlShop=(()=>{
   pending=null;vConfirm(dress,i,replace)
  }
  function history(){
-  const list=rows().slice().reverse().map(r=>'<p>'+escapeHtml(r.name)+'<b>'+(r.qty?'+'+r.qty+' · '+euro(r.cents):'−'+r.cost+' perles')+'</b></p>').join('')
-  const reward=pearls()-startingPearls()-credit()+(save.spent||0)
+  const list=rows().slice().reverse().map(r=>'<p>'+escapeHtml(r.name)+'<b>'+(r.resale?'Reprise +'+r.resale+' perles':r.qty?'+'+r.qty+' · '+euro(r.cents):'−'+r.cost+' perles')+'</b></p>').join('')
+  const reward=pearls()-startingPearls()-credit()-sum('resale')+(save.spent||0)
   box('Solde · '+pearls()+' perles','Mes perles',warning+
-   '<div class="pBill"><p>Départ <b>'+startingPearls()+'</b></p><p>Récompenses <b>+'+reward+'</b></p><p>Packs <b>+'+credit()+'</b></p><p>Utilisées <b>−'+(save.spent||0)+'</b></p><p>Total simulé <b>'+euro(sum('cents'))+'</b></p></div><h3>Achats de la collection</h3><div class="pBill">'+(list||'Aucune opération pour le moment.')+'</div>',
-   btn('Voir les packs','pearlShop.open()','cta')+btn('Fermer','pearlShop.leave()','pill'))
+   '<div class="pBill"><p>Départ <b>'+startingPearls()+'</b></p><p>Récompenses <b>+'+reward+'</b></p><p>Packs <b>+'+credit()+'</b></p><p>Reventes <b>+'+sum('resale')+'</b></p><p>Utilisées <b>−'+(save.spent||0)+'</b></p><p>Total simulé <b>'+euro(sum('cents'))+'</b></p></div><h3>Achats de la collection</h3><div class="pBill">'+(list||'Aucune opération pour le moment.')+'</div>',
+   (study?btn('Gagner des perles','rewardsUI.show()','cta'):'')+btn('Voir les packs','pearlShop.open()','cta')+btn('Fermer','pearlShop.leave()','pill'))
  }
  function quitOrder(){if(order)log('annulation',packs[order.i].name);order=null;pending=null}
  if(typeof dlg!=='undefined'&&dlg.addEventListener)dlg.addEventListener('close',()=>{if(!dlg.open)quitOrder()})

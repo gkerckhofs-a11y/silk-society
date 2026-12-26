@@ -46,6 +46,11 @@
         {
           "to": "d",
           "label": "Remonter la mélodie jusqu’à la galerie des musiciens"
+        },
+        {
+          "to": "x",
+          "label": "Glisser mon agrafe dans la fente du coffret à musique",
+          "keepsake": "L’agrafe de la robe"
         }
       ]
     },
@@ -433,6 +438,12 @@
         {
           "to": "p",
           "label": "Faire reconnaître Clara devant le notaire en échange du silence sur ma tante"
+        },
+        {
+          "need": "Le reçu de la pension",
+          "to": "n",
+          "label": "Présenter le reçu signé de la main de ma tante",
+          "beat": "Le notaire examine la signature. « Votre nièce défunte coûte décidément fort cher en leçons de maintien, madame. »"
         }
       ]
     },
@@ -462,6 +473,28 @@
       "end": true,
       "together": "Gabriel vous attend dans le jardin. Vous descendez pieds nus et posez vos pieds sur les siens. Il comprend sans un mot et commence à vous faire danser.",
       "apart": "Gabriel a quitté Bath pour de bon. Vous ouvrez la fenêtre, et Clara vient appuyer son menton sur votre épaule. Ce soir vous dormirez près du mur."
+    },
+    "x": {
+      "title": "La dent de rubis",
+      "act": "I",
+      "art": 97,
+      "text": "À côté du vestiaire, un coffret joue la même mélodie que la boîte de la galerie. La fente de la serrure est si mince qu’un ongle n’y passe pas. Vous détachez de votre bracelet l’agrafe que vous avez gardée depuis cette nuit dans le séchoir. Le petit crochet trouve le ressort. Un déclic familier. Vous rougissez malgré vous.\nUn reçu plié en accordéon se déploie entre vos doigts. Pour quinze années de pension, réglées par votre tante, au nom d’une certaine Clara. Le dernier versement date d’hier.\nAu dos, une enfant a dessiné deux paires de pieds sous une couverture. Vous reconnaissez votre façon de compter six orteils à chaque pied.\nLa préposée revient avec le plateau de monnaie. Vous avez le temps d’emporter le reçu ou de remonter le mécanisme pour découvrir qui l’a fabriqué.",
+      "choices": [
+        {
+          "label": "Cacher le reçu et descendre aux lavoirs",
+          "give": "Le reçu de la pension",
+          "to": "c"
+        },
+        {
+          "label": "Chercher la marque de l’horloger et suivre la musique",
+          "to": "d",
+          "affinity": [
+            1,
+            0
+          ],
+          "beat": "Sous la laque, une adresse et deux initiales. L’artisan a son atelier au-dessus des bains."
+        }
+      ]
     }
   },
   "hook": "À la première page du registre retrouvé aux bains, une troisième enfant porte votre nom. Quelqu’un vient de payer sa pension pour l’année à venir.",
