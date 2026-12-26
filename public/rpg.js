@@ -11,7 +11,7 @@ let build,backBook
 function openSheet(n=-1){
  if(window.silkCloud){
   const rows=traits.map((t,k)=>'<div class="stat"><strong>'+t+' · '+total(k)+'</strong><div class="split">'+save.base[k]+' création + '+gained(k)+' récits + '+buff(worn,k)+' équipement</div></div>').join('')
-  return box('Lady '+save.name+' · Niveau '+level(),'Personnalité','<div class="rpg">Votre portrait et vos huit points de départ sont définitifs. Vos lectures et vos tenues font évoluer vos talents.'+rows+'</div>')
+  return box(titleOf(save.personal)+' '+save.name+' · Niveau '+level(),'Personnalité','<div class="rpg">Votre portrait et vos huit points de départ sont définitifs. Vos lectures et vos tenues font évoluer vos talents.'+rows+'</div>')
  }
 backBook=n;build=(save.base||[0,0,0,0]).slice();sheet()}
 function remain(){return 8-build.reduce((s,n)=>s+n,0)}
@@ -58,6 +58,6 @@ function resolveScene(n,j){
  const fresh=historyStats[n]==null
  if(fresh){historyStats[n]=k;save.lessons=historyStats;persist()}
  const note=fresh?traits[k]+' +1 · Total '+total(k)+(Object.keys(historyStats).length%3===0?' · Niveau '+level()+' atteint !':''):'Relecture · Gain déjà obtenu'
- const next=titles.findIndex((_,i)=>historyStats[i]==null&&(i!==6||save.nightSkill==null))
+ const next=titles.findIndex((_,i)=>i<7&&visibleBook(i)&&historyStats[i]==null&&(i!==6||save.nightSkill==null))
  box('Fin de l’extrait',titles[n],'<p>'+line+'</p><div class="points">'+note+'</div>',btn('Voir ma progression','openSheet('+n+')')+btn('Essayer un autre choix','scene('+n+')')+(next>=0?btn('Autre extrait · '+titles[next],'scene('+next+')'):'')+btn('Fermer le livre','dlg.close()'))
 }

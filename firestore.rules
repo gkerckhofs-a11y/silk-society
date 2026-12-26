@@ -15,7 +15,8 @@ service cloud.firestore {
         && a is list
         && ((a.size() == 5 && bounded(a[0],2) && bounded(a[1],3))
           || (((a.size() == 7 && bounded(a[0],2))
-            || (a.size() == 8 && bounded(a[0],5) && bounded(a[7],4)))
+            || (a.size() == 8 && bounded(a[0],5) && bounded(a[7],4))
+            || (a.size() == 9 && a[8] == 1 && bounded(a[0],3) && bounded(a[2],3) && bounded(a[3],2) && bounded(a[7],4)))
             && bounded(a[1],5) && bounded(a[5],4) && bounded(a[6],3)))
         && bounded(a[2],5) && bounded(a[3],3) && bounded(a[4],5)
         && b is list && b.size() == 4 && bounded(b[0],4) && bounded(b[1],4)
@@ -59,8 +60,21 @@ service cloud.firestore {
           && validLetter(request.resource.data, id);
       }
     }
+    match /circles/{room}/guests/{uid} {
+      function inside() {
+        return request.auth != null && member(request.auth.uid)
+          && exists(/databases/$(database)/documents/circles/$(room)/guests/$(request.auth.uid));
+      }
+      allow get: if own(uid) || inside();
+      allow list: if request.query.limit <= 80 && inside();
+      allow create: if own(uid) && member(uid) && request.resource.data == myCard()
+        && (room in ['3','4'] || (room == '1' && myCard().personal.size() < 9)
+          || (room == '2' && myCard().personal.size() == 9));
+      allow delete: if own(uid);
+    }
     function validLetter(d, id) {
-      return d.keys().hasOnly(['sender','name','kind','body','at'])
+      return d.keys().hasOnly(['sender','name','kind','body','at','title'])
+        && (!('title' in d) || d.title == (myCard().personal.size() == 9 ? 'Lord' : 'Lady'))
         && d.sender == request.auth.uid && d.name == myCard().name && d.at == request.time
         && ((d.kind == 'letter' && d.body is string && d.body.size() > 0 && d.body.size() <= 1000)
           || (d.kind in ['rose','violet','heart'] && d.body == '' && id == d.kind + d.sender));

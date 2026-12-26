@@ -163,6 +163,7 @@ function tailor(ctx,d,shape){
  ctx.putImageData(dest,0,0)
 }
 async function compose(o,p,preview=false){
+ if(isLord(p))return lordLook(o,p,preview)
  const [f,t,h,m]=p,[d,coif,neck,hand]=o
  const [dress,face,hair,jewel,other,crown]=await Promise.all(['dress'+d,(f>=3?'face':'model')+f,h?'model'+(h+2):null,neck?'look-'+d+2+neck:null,hand?'look-'+d+3+hand:null,coif?'look-'+d+1+coif:null].map(v=>v?loadPiece(v):null))
  let ctx=surface(418,preview?310:1254)
@@ -185,7 +186,7 @@ async function renderLook(canvas,o,p){
  try{
  const result=await compose(o,p)
  canvas.width=result.width;canvas.height=result.height;canvas.getContext('2d').drawImage(result,0,0)
- }catch(e){canvas.parentElement.innerHTML='<img alt="Tenue" src="dress'+o[0]+'.webp">';console.error(e)}
+ }catch(e){canvas.parentElement.innerHTML='<img alt="Tenue" src="'+(isLord(p)?"suit":"dress")+o[0]+'.webp">';console.error(e)}
 }
 let version=0
 async function avatar(){
@@ -194,4 +195,59 @@ async function avatar(){
  const thumb=surface(90,90)
  thumb.drawImage(src,201,4,450,450,0,0,90,90)
  if(id===version)$('.avatar').src=thumb.canvas.toDataURL()
+}
+
+const lordSuits=['Frac grenat','Brocade ivoire','Habit de minuit']
+const lordPalette=[['Julian','Augustin','Gabriel','Ren'],tones.map((_,i)=>styles[1][i]),['Ondulations','Relevé','Boucles','Raie de côté'],['Naturel','Rosé','Hâlé'],shades,styles[5],styles[6],['Classique','Élancée','Athlétique','Ajustée','Corpulente']]
+const paletteFor=p=>isLord(p)?lordPalette:styles
+async function lordLook([d,pin,neck,chain],p,preview){
+ const [f,t,h,m,color,eye,detail,shape]=p
+ const [coat,face,hair]=await Promise.all(['suit'+d,'lord-face'+f,'lord-face'+h].map(loadPiece))
+ const ctx=surface(418,preview?310:1254)
+ ctx.drawImage(coat,0,0)
+ const layer=surface(418,205)
+ layer.drawImage(face,72,31,276,276)
+ if(h!==f){
+  const cut=surface(418,205)
+  cut.filter='blur(4px)';cut.fill(new Path2D('M140 26H280V112L252 108L245 83Q211 60 174 85L166 107H140Z'))
+  cut.filter='none';cut.globalCompositeOperation='source-in';cut.drawImage(hair,72,31,276,276)
+  layer.drawImage(cut.canvas,0,0,418,205)
+ }
+ const pixels=layer.getImageData(0,0,836,410),a=pixels.data
+ const dyeColor=dyeSwatches[color].slice(1).match(/../g).map(s=>parseInt(s,16))
+ for(let i=0;i<a.length;i+=4){
+  const x=i/4%836/2,y=Math.floor(i/3344)/2
+  if(x<140||x>280||y<28||y>190)continue
+  const hairZone=(y<69||y<100&&Math.abs(x-210)>38)&&Math.hypot((x-210)/63,(y-94)/65)<1
+  if(hairZone&&color){
+   for(let j=0;j<3;j++)a[i+j]=a[i+j]*.81+dyeColor[j]*.35
+  }else if(!hairZone&&t!==2&&a[i]>a[i+2]+13){
+   for(let j=0;j<3;j++)a[i+j]=a[i+j]*shifts[t][j]+shifts[t][j+3]
+  }
+ }
+ layer.putImageData(pixels,0,0)
+ const mask=surface(418,205)
+ mask.filter='blur(4px)';mask.fill(new Path2D('M145 110Q138 40 210 31Q279 34 275 111L261 142L246 167L226 185H194L173 165L158 140L145 110Z'))
+ mask.filter='none';mask.globalCompositeOperation='source-in';mask.drawImage(layer.canvas,0,0,418,205)
+ ctx.drawImage(mask.canvas,0,0,418,205)
+ if(m){blush(ctx,182,124,16,8,m===1?'#b74952':'#743a1b',.28);blush(ctx,238,124,16,8,m===1?'#b74952':'#743a1b',.28)}
+ ctx.save();ctx.translate(-4,[ -10,-11,-15,-10][f]);ctx.translate(214,118);ctx.rotate(.08);ctx.translate(-214,-118)
+ signatureDetails(ctx,[0,0,0,0,0,eye,detail]);ctx.restore()
+ function gem(x,y,r,c){
+  ctx.save();ctx.translate(x,y)
+  ctx.shadowColor='#210d0e';ctx.shadowBlur=6
+  const g=ctx.createRadialGradient(-r*.3,-r*.4,0,0,0,r)
+  g.addColorStop(0,'#fff6d4');g.addColorStop(.4,c);g.addColorStop(1,'#21152b')
+  ctx.fillStyle=g;ctx.strokeStyle='#d5a663';ctx.lineWidth=1.5
+  ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.stroke();ctx.restore()
+ }
+ if(pin)gem(294,271,pin===1?6:9,pin===1?'#ebd69b':'#39856a')
+ if(neck)gem(211,219,8,neck===1?'#3764b1':'#ba2240')
+ if(chain){
+  ctx.save();ctx.strokeStyle=chain===1?'#dac9bf':'#ecbe70';ctx.lineWidth=2;ctx.setLineDash([2,1])
+  ctx.beginPath();ctx.moveTo(222,350);ctx.quadraticCurveTo(249,433,288,373);ctx.stroke();ctx.restore()
+  gem(288,373,5,'#c99752')
+ }
+ tailor(ctx,2,shape)
+ return ctx.canvas
 }
