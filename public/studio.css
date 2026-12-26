@@ -1,0 +1,56 @@
+@font-face{font-family:book;src:url(display.ttf)}
+.rehearsal{margin:0;background:#150d19;color:#f8edf1;font:15px Arial,sans-serif;--gold:#e5bf87}
+.rehearsal *{box-sizing:border-box}
+.rehearsal button,.rehearsal input{font:inherit;background:none;border:none;color:inherit;cursor:pointer}
+.previewLink{display:block;color:#ecd1ab;text-align:center}
+#gate:has(.portraitRoom){display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at 30% 50%,#46273a8a,#140d18eb),url(hero.webp) center/cover;padding:24px}
+.portraitRoom{width:min(980px,100%);display:grid;grid-template-columns:48% 52%;background:#201522;border:1px solid #856448;border-radius:26px;overflow:hidden;box-shadow:0 20px 70px #100711ac}
+.pMirror{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 24%,#784135 5%,transparent 68%),linear-gradient(100deg,#240f1e,#391727 50%,#250d1a);min-height:490px}
+.pMirror:before{content:"";position:absolute;inset:8% 7% 0;border:1px solid #dcb68088;border-radius:50% 50% 0 0/34% 34% 0 0;outline:1px solid #ebc78655;outline-offset:6px}
+.pMirror:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#150b17da,transparent 23%);pointer-events:none}
+.pMirror canvas{position:absolute;width:100%;height:100%;inset:0;mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent)}
+.pBrand,.eyebrow{font-size:10px;letter-spacing:3px;color:#edcf9f}
+.pBrand{position:absolute;top:3%;z-index:1;text-align:center;width:100%;text-shadow:0 1px 5px #100812}
+.pViews{display:flex;position:absolute;z-index:1;bottom:14px;left:50%;transform:translateX(-50%);border-radius:26px;white-space:nowrap;padding:3px;background:#1a101be0;border:1px solid #997d6070}
+.portraitRoom button{font:inherit;font-size:13px;border:0;cursor:pointer;background:transparent;color:#e3cfcf;padding:0}
+.portraitRoom button:focus-visible{outline:2px solid #ffe2af;outline-offset:2px}
+.pViews button,.pTabs button{border-radius:24px;padding:0 14px;min-height:37px}
+.pViews [aria-pressed=true],.pTabs [aria-pressed=true]{color:#241326;background:#e8c590}
+.pPanel{padding:38px;min-width:0;background:linear-gradient(145deg,#2c1c2a,#1a111e 72%)}
+.pTitle,.pTools,.pName{display:flex;align-items:center;justify-content:space-between}
+#gate .pTitle h1{font-size:38px;margin:6px 0}
+#shuffle{padding:10px;background:#352436;border:1px solid #775841;border-radius:50%;color:#eac48e}
+#shuffle svg{width:24px;height:24px;display:block}
+#gate .pName{font:italic 20px Georgia;color:#e1bd93;border-bottom:1px solid #96755988;margin:6px 0 19px}
+#gate .pName input{margin:0;padding:8px 10px;background:transparent;color:#ffefe0;font:21px book,Georgia;border:none;cursor:text}
+.pTabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pTabs button{border:1px solid #7656608c;flex:auto;padding:0 11px}
+.pCaption{text-align:center;font:18px book,Georgia;margin:20px auto 10px;color:#f4d8b6}
+.pOptions{display:grid;grid-template-columns:repeat(var(--count),1fr);justify-items:center;gap:4px;min-height:105px;align-items:center}
+.pOptions button{font-size:12px;min-width:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;line-height:1.15}
+.pOptions i,.pOptions canvas{width:min(88%,76px);aspect-ratio:1;border:2px solid #241623;outline:1px solid #ae846869;border-radius:50%;background:#422333}
+.pOptions i{max-width:48px;background:radial-gradient(circle at 32% 17%,#ffffff40,transparent 55%,#13051550),var(--pigment)}
+.pOptions [aria-pressed=true]{color:#ffe0ac}
+.pOptions [aria-pressed=true] :is(canvas,i){outline:2px solid #ebc58e;box-shadow:0 0 18px #fbcb7838}
+.pTools{border-top:1px solid #75574972;margin:17px 0 5px;padding-top:4px}
+.pTools button{min-height:40px;color:#eeca99;padding:2px 6px}
+#gate .portraitRoom .cta{display:flex;align-items:center;justify-content:center;background:#eac591;color:#291827;font:bold 15px Arial,sans-serif;border-radius:100px;text-decoration:none}
+#gate .portraitRoom small{text-align:center;margin-top:8px}
+.portraitRoom .sub{padding:4px;min-height:32px}
+.portraitRoom #notice:empty{display:none}
+@media(max-width:740px){
+ #gate:has(.portraitRoom){display:block;padding:0;background:#1a111e}
+ .portraitRoom{display:block;border:0;border-radius:0}
+ .pMirror{height:clamp(235px,38svh,410px);min-height:0}
+ .pPanel{padding:15px max(16px,5vw) max(10px,env(safe-area-inset-bottom))}
+ #gate .pTitle h1{font-size:28px;margin:2px 0}
+ .pBrand,.eyebrow{font-size:9px}
+ #gate .pName{margin:0 0 12px;font-size:17px}
+ #gate .pName input{font-size:18px;padding:6px 8px}
+ .pViews{bottom:8px}.pViews button{min-height:32px}
+ .pTabs button{padding:0 8px;min-height:35px;font-size:12px}
+ .pCaption{margin:12px auto 6px;font-size:16px}
+ .pOptions{min-height:78px}.pOptions canvas{max-width:60px}
+ .pTools{margin:9px 0 0}.pTools button{font-size:12px}
+ #gate .portraitRoom .cta{margin:0}
+}

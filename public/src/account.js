@@ -1,9 +1,9 @@
-const gameFiles = ['src/storage.js', 'src/society.js', 'rpg.js', 'hair.js', 'portrait.js', 'dressing.js', 'tarot.js', 'stories/blackwood.js', 'src/engine.js', 'src/story-core.js', 'src/books.js', 'src/salon.js', 'src/reader.js']
+const gameFiles = ['src/storage.js', 'src/society.js', 'rpg.js', 'hair.js', 'portrait.js', 'dressing.js', 'tarot.js', 'stories/blackwood.js', 'src/engine.js', 'src/studio.js', 'src/story-core.js', 'src/books.js', 'src/salon.js', 'src/reader.js']
 const gate=document.getElementById('gate')
 const syncButton=document.getElementById('status')
 const localTest=['localhost','127.0.0.1'].includes(location.hostname)
 let authService, database, playerDoc, activeUID, revision=0, pending=null, saving=false, blocked=false
-const initials={name:'Victoria',personal:[0,2,0,0,0],base:[2,2,2,2]}
+const initials={name:'Victoria',personal:[0,2,0,0,0,0,0],base:[2,2,2,2]}
 const blankProgress=()=>({fav:[],owned:[],sent:[],look:'Broche de saphir'})
 function invitation(content){
  gate.innerHTML='<section class="invite"><div class="tag">Silk Society · '+(localTest?'Test local':'Invitation privée')+'</div>'+content+'</section>'
@@ -64,7 +64,7 @@ async function flushProgress(){
 }
 function account(){
  if(blocked){blocked=false;flushProgress()}
- box('Silk Society','Lady '+save.name,'<p id="mail"></p><p>'+(pending?'Enregistrement en attente. Revenez ici une fois la synchronisation terminée.':'Votre partie est enregistrée en ligne.')+'</p>'+btn('Reprendre','dlg.close()','cta')+(pending?'':btn('Se déconnecter','logout()','sub')))
+ box('Silk Society','Lady '+save.name,'<p id="mail"></p><p>'+(pending?'Enregistrement en attente. Revenez ici une fois la synchronisation terminée.':'Votre partie est enregistrée en ligne.')+'</p>'+btn('Reprendre','dlg.close()','cta')+'<a class="sub previewLink" href="portrait.html" target="_blank" rel="noopener">Essayer un autre portrait ↗</a>'+(pending?'':btn('Se déconnecter','logout()','sub')))
  document.getElementById('mail').textContent=authService.currentUser.email
 }
 async function logout(){
@@ -126,22 +126,14 @@ function atelier(step=stepIndex){
  const {base,personal,name}=initials
  const points=8-base.reduce((a,b)=>a+b,0)
  let editor
- if(step===0){
-   editor=`<label>Prénom de votre personnage<input id="first" maxlength="24" autocomplete="off"></label>
-   <div class="picks">${[0,1,2,4,3].map(i=>btn(features[i],'featureIndex='+i+';atelier()',featureIndex===i?'focus':'')).join('')}</div>
-   <div class="picks">${styles[featureIndex].map((s,i)=>btn(s,'initials.personal[featureIndex]='+i+';atelier()',personal[featureIndex]===i?'focus':'')).join('')}</div>
-   <button class="cta" onclick="nextStep()">Choisir mes talents ›</button>`
- }else if(step===1){
+ if(step===0)return openStudio()
+ if(step===1){
+
    editor='<p>'+points+' / 8 points à distribuer · 4 maximum par talent</p>'+traits.map((t,i)=>`<div class="talent"><div>${t}<small>${talents[i]}</small></div><button aria-label="Diminuer ${t}" onclick="initials.base[${i}]--;atelier()" ${base[i]?'':'disabled'}>−</button>${base[i]}<button aria-label="Augmenter ${t}" onclick="initials.base[${i}]++;atelier()" ${!points||base[i]===4?'disabled':''}>+</button></div>`).join('')+'<button class="cta" onclick="atelier(2)" '+(points?'disabled':'')+'>Vérifier ma fiche ›</button>'
  }else{
    editor='<p>'+personal.map((v,i)=>styles[i][v]).join(' · ')+'</p><p>'+base.map((v,i)=>traits[i]+' '+v).join(' · ')+'</p><p>Un seul personnage par compte. Le prénom, le portrait et les points de départ seront définitifs. Vos tenues et vos aventures feront évoluer vos talents.</p><button class="cta" onclick="seal(this)">Créer définitivement Lady '+name+'</button>'
  }
  gate.innerHTML=`<div class="atelier"><div class="bust"><div class="figure"><canvas aria-label="Aperçu du portrait"></canvas></div></div><div class="edit"><div class="tag">Silk Society · 0${step+1} / 03</div><h1>${['Votre portrait','Personnalité','Lady '+name][step]}</h1>${editor}<div role="alert" id="notice"></div><button class="sub" onclick="${step?'atelier('+(step-1)+')':'logout()'}">${step?'‹ Retour':'Se déconnecter'}</button></div></div>`
- if(step===0){
-  const field=document.querySelector('#first')
-  field.value=name
-  field.oninput=()=>initials.name=field.value
- }
  renderLook(gate.querySelector('canvas'),[0,0,0,0],[...personal])
 }
 function nextStep(){

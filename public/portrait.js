@@ -1,6 +1,6 @@
-const features=['Visage','Teint','Coiffure','Maquillage','Couleur']
-const styles=[['Victoria','Iris','Adèle'],['Porcelaine','Sable','Ambre','Ébène'],['Boucles','Tresses','Ondulations','Chignon','Afro','Carré'],['Naturel','Rose','Carmin','Prune'],shades]
-const tones=['#f1c6a9','#d59972','#ab6441','#63362a'], pigments=['#bc836f','#ce7188','#ae1d38','#682646']
+const features=['Visage','Teint','Coiffure','Maquillage','Couleur','Yeux','Détails']
+const styles=[['Victoria','Iris','Adèle'],['Porcelaine','Sable','Ambre','Ébène','Miel','Acajou'],['Boucles','Tresses','Ondulations','Chignon','Afro','Carré'],['Naturel','Rose','Carmin','Prune'],shades,['Origine','Noisette','Jade','Océan','Gris perle'],['Sans ajout','Éphélides','Grain de beauté','Constellation']]
+const tones=['#f1c6a9','#d59972','#ab6441','#63362a','#c58055','#88472e'], pigments=['#bc836f','#ce7188','#ae1d38','#682646']
 let personal=save.personal||[0,2,0,0],draft=personal.slice(),portrait=false,section=0,original=false
 if(personal.length===4){personal.push(nativeDye[personal[2]]);draft=personal.slice()}
 function switchView(b){portrait=b;zoom=b;compare=original=false;fit()}
@@ -39,22 +39,48 @@ function blush(ctx,x,y,w,h,color,amount){
  ctx.globalAlpha=amount;ctx.fillStyle=gr;ctx.fillRect(-1,-1,2,2);ctx.restore()
 }
 const shifts=[
- [1.32,1.56,1.76,12,16,19],[1.14,1.23,1.29,6,9,10],[1,1,1,0,0,0],[.59,.55,.61,2,2,4]
+ [1.32,1.56,1.76,12,16,19],[1.14,1.23,1.29,6,9,10],[1,1,1,0,0,0],[.59,.55,.61,2,2,4],[1.06,1.10,1.13,4,7,6],[.81,.77,.78,0,0,2]
 ]
 const areas=[
  'M95 335L144 343L134 410L86 396Z M310 345L339 343L350 399L313 418Z',
  '',
  'M105 383L146 381L150 567L113 594L85 552Z M307 383L347 399L372 569L328 594L313 540Z M156 295L309 310L296 439L316 612L305 730L300 890L171 890L176 719L159 634L173 448Z'
 ]
+function signatureDetails(ctx,[face,,hair,,,eye,skin]){
+ ctx.save()
+ // Iris centres follow the eye line of each illustrated face.
+ const pair=face===2?[[196.5,120.4],[234.7,117.3]]:face===1?[[196,118],[232,115.5]]:[[194,120.3],[233.5,116.6]]
+ if(eye)for(const [x,y] of pair){
+  ctx.save();ctx.translate(x,y);ctx.rotate(-.08)
+  ctx.beginPath();ctx.ellipse(0,0,3.35,face===1?1.87:2.13,0,0,Math.PI*2);ctx.clip()
+  const color=['','#d88d3f','#43a680','#508ac7','#b2b6cc'][eye]
+  const iris=ctx.createRadialGradient(0,-.3,.85,0,-.3,3.5)
+  iris.addColorStop(0,'#090611');iris.addColorStop(.24,'#1b1116');iris.addColorStop(.55,color);iris.addColorStop(1,'#211622')
+  ctx.globalAlpha=.56;ctx.fillStyle=iris;ctx.fillRect(-4,-3,8,6)
+  ctx.globalAlpha=.87;ctx.fillStyle='#fffbef';ctx.beginPath();ctx.arc(-.85,-.65,.53,0,Math.PI*2);ctx.fill()
+  ctx.restore()
+ }
+ ctx.globalCompositeOperation='multiply'
+ ctx.fillStyle='#57261f'
+ function spot(x,y,r,alpha){ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()}
+ if(skin===1||skin===3){
+  for(let i=0;i<75;i++){
+   const x=184+(i*37%61),y=130+5*Math.sin(i*37)+3*Math.cos(i*13)+(x<202?3:0)
+   spot(x,y,.23+.38*((i*17)%19)/19,.18+.27*(i%7)/7)
+  }
+ }
+ if(skin===2||skin===3){spot(236,146,1.35,.24);spot(236,146,.92,.78)}
+ ctx.restore()
+}
 function complexion(ctx,d,tone,hair){
  if(tone===2)return
- const mask=surface(418,900),s=shifts[tone]
+ const height=Math.min(900,ctx.canvas.height/2),mask=surface(418,height),s=shifts[tone]
  mask.filter='blur(3px)'
  const face='M172 125Q171 82 210 71Q238 68 252 103L270 121L267 153L252 167L250 193Q250 224 278 234L193 244L163 233Q201 220 192 179L169 157Z'
  const chest=d===2?'M108 280Q108 231 156 233L209 213L293 240Q339 234 339 285L251 311Z':'M155 233L214 214L297 241L308 297L176 295Z'
  let hands='M93 577L129 574L147 665L132 687L81 670L71 610Z M329 579L364 576L379 661L325 684Z'
  mask.fill(new Path2D([face,chest,hands,areas[d]].join(' ')),'nonzero')
- let shot=ctx.getImageData(0,0,836,1800),px=shot.data,a=mask.getImageData(0,0,836,1800).data
+ let shot=ctx.getImageData(0,0,836,height*2),px=shot.data,a=mask.getImageData(0,0,836,height*2).data
  const clamp=v=>Math.min(1,Math.max(0,v))
  for(let i=0;i<px.length;i+=4){
   if(!a[i+3])continue
@@ -100,19 +126,20 @@ function ornament(ctx,img,mask){
  }
  layer.putImageData(p,0,0);ctx.drawImage(layer.canvas,0,0,418,180)
 }
-async function compose(o,p){
+async function compose(o,p,preview=false){
  const [f,t,h,m]=p,[d,coif,neck,hand]=o
  const [dress,face,hair,jewel,other,crown]=await Promise.all(['dress'+d,'model'+f,h?'model'+(h+2):null,neck?'look-'+d+2+neck:null,hand?'look-'+d+3+hand:null,coif?'look-'+d+1+coif:null].map(v=>v?loadPiece(v):null))
- let ctx=surface(418,1254)
+ let ctx=surface(418,preview?310:1254)
  ctx.drawImage(dress,0,0)
  if(jewel)ctx.drawImage(jewel,0,0)
  if(hand===1)ctx.drawImage(other,0,0)
- const head=h>=3?'M104 0H319L318 162L283 201L134 202L106 145Z':h===2?'M125 10H279L305 142L299 199L260 196L253 222L245 203L178 203L176 229L157 222L140 167Z':'M125 14H277L283 133L275 185L255 194L217 199L180 191L144 185L134 149Z'
+ const head=h===4&&p.length>5?'M80 0H346V168L300 199H128L80 168Z':h>=3?'M104 0H319L318 162L283 201L134 202L106 145Z':h===2?'M125 10H279L305 142L299 199L260 196L253 222L245 203L178 203L176 229L157 222L140 167Z':'M125 14H277L283 133L275 185L255 194L217 199L180 191L144 185L134 149Z'
  masked(ctx,hair||face,head,4)
  if(h&&f)masked(ctx,face,h===5?'M185 109L241 107L246 126L239 168L225 182L195 177L186 136Z':'M185 103Q210 70 240 103L246 126L239 168L225 182L195 177L186 136Z',2.4)
  complexion(ctx,d,t,h)
  dye(ctx,h,p[4])
  cosmetics(ctx,f,m)
+ if(p.length>5)signatureDetails(ctx,p)
  if(crown){ctx.save();ctx.translate(0,[0,0,10,26,0,20][h]);ornament(ctx,crown,false);ctx.restore()}
  if(hand===2)ornament(ctx,other,true)
  return ctx.canvas
@@ -126,8 +153,8 @@ async function renderLook(canvas,o,p){
 let version=0
 async function avatar(){
  let id=++version
- const src=await compose([0,0,0,0],personal)
+ const src=await compose([0,0,0,0],personal,true)
  const thumb=surface(90,90)
- thumb.drawImage(src,243,30,372,372,0,0,90,90)
+ thumb.drawImage(src,201,4,450,450,0,0,90,90)
  if(id===version)$('.avatar').src=thumb.canvas.toDataURL()
 }

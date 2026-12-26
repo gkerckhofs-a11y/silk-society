@@ -1,6 +1,6 @@
 {
   "name": "silk-society",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "scripts": {
     "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory public",
@@ -10,6 +10,7 @@
     "build": "node tests/vendor.cjs",
     "emulators": "firebase emulators:start --only auth,firestore --project demo-silk-society",
     "test:cloud": "node tests/cloud.mjs",
+    "test:portrait": "python3 tests/portrait.py",
     "test:mobile": "python3 tests/mobile.py"
   },
   "dependencies": {
