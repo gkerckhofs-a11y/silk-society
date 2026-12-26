@@ -1,0 +1,66 @@
+const study=(()=>{
+ const s=save.study
+ function start(model){
+  if(priorStudy&&!confirm('Commencer un nouvel essai efface le précédent dans cet onglet. Avez-vous conservé le bilan souhaité ?'))return
+  studyWrite(freshStudy(model))
+  location.hash=model
+ }
+ function intro(){
+  document.body.classList.add('welcomeStudy')
+  const link=(m,n)=>'<button onclick="study.start(\''+m+'\')"><img src="'+(window.testArt?.[m+'-art/d2.webp']||m+'-art/d2.webp')+'" alt=""><b>'+n+'</b></button>'
+  main.innerHTML='<div class="studyIntro"><small>Silk Society &nbsp; ✦ &nbsp; Essai 18+</small><h1>Votre première soirée</h1><p>Choisissez votre personnage. Préparez votre tenue et découvrez son secret.</p>'+
+    (priorStudy?btn('Reprendre · '+escapeHtml(priorStudy.name),'location.hash=priorStudy.study.model','pill'):'')+
+    '<div class="studyModels">'+link('victoria','Lady Victoria')+link('julian','Lord Julian')+'</div>'+
+    '<strong>150 perles offertes · Aucun débit réel</strong><p>Vous pouvez jouer sans acheter de pack. Tous les prix sont fictifs.</p><p class="pSmall">Cet essai conserve dans cet onglet vos actions de boutique, le nombre de fins et vos réponses facultatives. Aucun envoi automatique. Utilisez « Bilan » avant de fermer la page pour partager vos résultats.</p></div>'
+ }
+ const cents=()=>pearlShop.sum('cents')
+ const count=k=>s.counts[k]||0
+ const fields=()=>({
+  essai:s.id,personnage:s.model,version:'0.11',depart:150,secondes:Math.max(0,Math.floor(((s.finish||Date.now())-s.start)/1000)),
+  visites_boutique:count('boutique'),essayages:count('essayage'),objets_consultes:count('objet'),
+  soldes_insuffisants:count('solde_insuffisant'),ouvertures_packs:count('comptoir')+count('solde_insuffisant'),
+  packs_consultes:count('pack_consulte'),annulations:count('annulation'),
+  consultations_par_pack:JSON.stringify(s.byPack?.pack_consulte||{}).replaceAll('"',''),annulations_par_pack:JSON.stringify(s.byPack?.annulation||{}).replaceAll('"',''),
+  packs_confirmes:count('pack_confirme'),packs:pearlShop.rows().filter(o=>o.qty).map(o=>o.name).join(' | '),
+  centimes_simules:cents(),perles_achetees:pearlShop.credit(),perles_depensees:save.spent||0,
+  articles:save.owned.join(' | '),solde:pearls(),fins:dance.stats(save).endings,
+  intention:s.intent||'sans réponse',frein:s.reason||'sans réponse'
+ })
+ function select(id,title,list,value){
+  return '<label>'+title+'<select id="'+id+'">'+['sans réponse',...list].map(v=>'<option '+(value===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'
+ }
+ function survey(){
+  box('Essai · '+modelName,'Votre avis',
+   '<div class="studyForm">'+select('intent','Si ces prix étaient réels, achèteriez-vous un pack ?',['oui','peut-être','non'],s.intent)+
+   select('reason','Quel serait votre principal frein ?',['aucun','prix élevé','pas assez de choix','bonus peu utiles','perles gratuites suffisantes','achat difficile à comprendre','autre'],s.reason)+'</div><p class="pSmall">Réponses facultatives. Le bilan reste dans cet onglet.</p>',
+   btn('Voir mon bilan','study.finish()','cta')+btn('Continuer à jouer','dlg.close()','pill'))
+ }
+ function finish(){
+  s.intent=$('#intent').value;s.reason=$('#reason').value;s.finish=Date.now();persist()
+  const f=fields()
+  box('Essai '+s.id+' · '+modelName,'Bilan de la séance',
+   '<p class="pNote">Simulation · Montant débité 0,00 €</p><div class="pBill">'+
+   [['Packs consultés',f.packs_consultes],['Confirmés',f.packs_confirmes],['Annulations',f.annulations],['Total simulé',pearlShop.euro(cents())],['Articles',save.owned.length],['Solde',pearls()+' perles'],['Fins',f.fins],['Intention',f.intention],['Frein',f.frein]].map(([k,v])=>'<p>'+k+'<b>'+escapeHtml(v)+'</b></p>').join('')+
+   '</div><p class="pSmall">Pour transmettre le bilan à l’organisateur, partagez le CSV ou une capture. Aucun envoi automatique.</p>',
+   btn('Exporter le CSV','study.download()','cta')+btn('Nouvel essai','study.reset()','pill')+btn('Retour au jeu','dlg.close()','pill'))
+ }
+ function download(){
+  const f=fields()
+  const line=values=>values.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')
+  const csv='\uFEFF'+line(Object.keys(f))+'\r\n'+line(Object.values(f))+'\r\n'
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+  a.download='Silk-'+s.model+'-'+s.id+'.csv'
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }
+ function reset(){
+  if(!confirm('Effacer la partie et son bilan pour le prochain essai ?'))return
+  try{sessionStorage.removeItem(studyKey)}catch{}
+  location.hash=''
+ }
+ if(inTrial){
+  studyWrite(save);avatar();go(1)
+  if(studyMemory)document.querySelector('.tryBar').prepend('Sans sauvegarde · ')
+ }else intro()
+ return {start,survey,finish,download,reset,fields}
+})()

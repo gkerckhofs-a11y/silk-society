@@ -28,3 +28,13 @@ Laisser la personne chercher. Noter la première hésitation et toute aide donn�
 | Problème à corriger en priorité | |
 
 L’essai en perles fictives mesure la compréhension du système. Il ne permet pas de déduire une intention d’achat en argent réel.
+
+## Variante économique 0.11
+
+Donner à chaque adulte le même fichier d’essai ou ouvrir la page essai sur le téléphone de démonstration. Ne pas utiliser les anciennes démos à 1 800 perles pour cette étude.
+
+Consigne à lire avant la séance
+
+« Tu as 150 perles pour cette soirée. Tous les prix sont simulés, rien ne te sera facturé. Prépare ton personnage et joue à ta façon. Tu es libre de ne rien acheter. À la fin, ouvre Bilan et, si tu le souhaites, renvoie-moi le CSV même si tu n’as rien dépensé. »
+
+Ne pas montrer comment ouvrir le comptoir avant la première décision. Distinguer une tentative spontanée d’une manipulation guidée. Conserver les bilans refusant l’achat dans le dénominateur. Noter à part le nombre de participants sans bilan. Comparer les intentions déclarées et les actions, en particulier les confirmations simulées suivies d’un refus de payer réellement.

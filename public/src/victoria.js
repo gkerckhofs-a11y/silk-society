@@ -54,7 +54,7 @@ function victoriaNav(n){
   if(n===0){tarotStart();return true}
  }
  if(![1,4].includes(n))return false
- if(vActive()){vPreview=vState.gown;vRender();return true}
+ if(vActive()){if(n===4)pearlShop.log('boutique');vPreview=vState.gown;vRender();return true}
  if(n===1)fit();else shop()
  main.insertAdjacentHTML('afterbegin',btn('<img src="'+artFolder+'d2.webp"  alt=""><span><small>Nouvelle collection</small><br>'+modelName+' · Découvrir l’écrin ›</span>','vInvite()','vInvite'))
  return true
@@ -66,8 +66,12 @@ function vSwitch(on){
  vState.active=on
  persist();avatar();go(page)
 }
+function vAsset(type,i){
+ const path=artFolder+type+i+'.webp'
+ return window.testArt?.[path]||path
+}
 function vArt(type,i,name){
- return '<img src="'+artFolder+type+i+'.webp" alt="'+name+'">'
+ return '<img src="'+vAsset(type,i)+'" alt="'+name+'">'
 }
 function vCompare(item,old){
  const changes=traits.map((t,k)=>{
@@ -85,14 +89,14 @@ function vRender(){
  main.className=gentleman?'victoria julian':'victoria'
  const shopMode=page===4
  const current=gowns[vPreview],owned=vOwn(current),same=vPreview===vState.gown
- const row=gowns.map((g,i)=>btn(vArt('d',i,g[0])+'<span>'+(i===vState.gown?'Portée':vOwn(g)?'Acquise':'◇ '+g[1])+'</span>','vPreview='+i+';vRender()',i===vPreview?'vSelected':'')).join('')
+ const row=gowns.map((g,i)=>btn(vArt('d',i,g[0])+'<span>'+(i===vState.gown?'Portée':vOwn(g)?'Acquise':'◇ '+g[1])+'</span>','vPreview='+i+';pearlShop.log(&quot;essayage&quot;,gowns[vPreview][0]);vRender()',i===vPreview?'vSelected':'')).join('')
  const rack=jewelsV.map((j,i)=>{
   if(!shopMode&&!vOwn(j))return ''
   const slot=vState.slots.indexOf(i)
   return btn(vArt('j',i,j[0])+'<span>'+j[0]+'</span><small>'+vBonus(j)+'</small><b>'+(slot>=0?'✓ Équipé · '+(slot+1):vOwn(j)?'Équiper':'◇ '+j[1])+'</b>','vDetail('+i+')',slot>=0?'vSelected':'')
  }).join('')
  const back=window.returnToNovel?btn('‹ Reprendre Blackwood','enterNight()'):window.fromTarot?btn('‹ Retour au tarot','tarotStart()'):''
- main.innerHTML=back+'<div class="row"><small>'+(shopMode?'Boutique':'Boudoir')+' · '+modelName+'</small>'+btn('◇ '+pearls()+' perles','ledger()')+'</div>'+(shopMode?'':vStoryButton())+'<div class="vLayout"><div class="vMirror">'+
+ main.innerHTML=back+'<div class="row"><small>'+(shopMode?'Boutique':'Boudoir')+' · '+modelName+'</small>'+btn('◇ '+pearls()+' perles','ledger()')+'</div>'+(shopMode?pearlShop.menu():vStoryButton())+'<div class="vLayout"><div class="vMirror">'+
  btn(vArt('d',vPreview,current[0]),'vZoom()','vFull')+
  '<div class="vChoice"><small>'+(same?'Tenue portée':'Essayage')+'</small><h2>'+current[0]+'</h2><p>'+current[4]+'</p><strong>'+vBonus(current)+'</strong>'+(same?'':vCompare(current,gowns[vState.gown]))+'<div class="vRow">'+row+'</div>'+
  (same?btn(shopMode?'Mon boudoir':'Voir la boutique','go('+(shopMode?1:4)+')','cta'):btn(owned?'Porter cette tenue':'Acheter · '+current[1]+' perles','vConfirm(true,'+vPreview+')','cta'))+'</div></div>'+
@@ -105,6 +109,7 @@ function vRender(){
 }
 function vZoom(){box(modelName,gowns[vPreview][0],'<div class="vZoom">'+vArt('d',vPreview,'Tenue en pied')+'</div>')}
 function vDetail(i){
+ pearlShop.log('objet',jewelsV[i][0])
  const item=jewelsV[i],on=vState.slots.includes(i),full=vState.slots.length===4
  const body='<div class="vDetail">'+vArt('j',i,item[0])+'<strong>'+vBonus(item)+'</strong><p>'+item[5]+'</p></div>'
  const action=on?btn('Retirer de l’écrin','vRemove('+i+')','cta'):btn((vOwn(item)?'':item[1]+' perles · ')+(full?'Choisir un remplacement':'Équiper'),'vConfirm(false,'+i+')','cta')
@@ -116,7 +121,7 @@ function vRemove(i){
 }
 function vConfirm(dress,i,replace=-1){
  const item=(dress?gowns:jewelsV)[i],price=vOwn(item)?0:item[1]
- if(price>pearls())return box('Solde · '+pearls()+' perles',item[0],'<p>Il vous manque '+(price-pearls())+' perles.</p>',btn('Fermer','dlg.close()'))
+ if(price>pearls())return pearlShop.open({dress,i,replace,price,name:item[0]})
  if(!dress&&vState.slots.length===4&&replace===-1){
   return box('Quatre places occupées','Quel objet retirer ?','<p>Pour équiper '+item[0]+', choisissez un objet. Il restera dans votre collection.</p>'+vState.slots.map(id=>btn(jewelsV[id][0]+' · '+vBonus(jewelsV[id])+vCompare(item,jewelsV[id]),'vConfirm(false,'+i+','+id+')','vReplace')).join(''))
  }
@@ -127,7 +132,7 @@ function vApply(dress,i,replace,price){
  const item=(dress?gowns:jewelsV)[i],slot=vState.slots.indexOf(replace)
  if(!vActive()||!item||price!==(vOwn(item)?0:item[1])||price>pearls())return
  if(!dress&&(vState.slots.includes(i)||(slot<0&&vState.slots.length>=4)))return
- if(price){save.spent=(save.spent||0)+price;save.owned.push(item[0])}
+ if(price){save.spent=(save.spent||0)+price;save.owned.push(item[0]);pearlShop.purchased(item[0],price)}
  if(dress)vState.gown=i
  else if(slot>=0)vState.slots[slot]=i
  else vState.slots.push(i)
