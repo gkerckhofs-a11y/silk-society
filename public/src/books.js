@@ -1,7 +1,7 @@
 let volume,reading
 function escapeHtml(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 const startingPearls=()=>window.studyMode?150:typeof vDemo!=='undefined'&&vDemo?1800:500
-const pearls=()=>startingPearls()+(typeof pearlShop==="undefined"?0:pearlShop.credit())+dance.stats(save).reward+(save.blackwoodEndings?.length||0)*150+Object.values(save.collections||{}).reduce((n,a)=>n+a.length,0)*120-(save.spent||0)
+const pearls=()=>startingPearls()+(save.companion?dance.stats(save.companion).endings*120:0)+(typeof pearlShop==="undefined"?0:pearlShop.credit())+dance.stats(save).reward+(save.blackwoodEndings?.length||0)*150+Object.values(save.collections||{}).reduce((n,a)=>n+a.length,0)*120-(save.spent||0)
 async function openVolume(id,replay=false){
  if(['maree','cygne'].includes(id)){
   if(id!==serialId)return
@@ -78,7 +78,7 @@ function renderBook(){
  const count=save.collections?.[volume.id]?.length||0
  const copy=s=>escapeHtml(s.replaceAll('{name}',save.name||'Victoria'))
  const trophy=reading.fresh?'Nouvelle fin · +10 de réputation · +120 perles'+(count===1?' · +1 en '+traits[volume.reward]:''):'Fin déjà découverte'
- const back=volume.parent||volume.id===vStory?btn('‹ Boudoir','go(1)','pill'):btn('‹ Bibliothèque','go(0)','pill')
+ const back=window.studyMode?btn('‹ Bibliothèque','go(0)','pill'):volume.parent||volume.id===vStory?btn('‹ Boudoir','go(1)','pill'):btn('‹ Bibliothèque','go(0)','pill')
  const old=volume.id===vStory&&!volume.edition
  let html=(old?btn('Version courte · Découvrir la version longue','newEdition()','pill'):'')+'<div class="tag">'+escapeHtml(volume.title)+(n.act?' · Acte '+n.act:'')+'</div><h1>'+escapeHtml(n.title)+'</h1>'
  const opening=volume.origin&&reading.origin==null&&!reading.trail.length&&!roll
@@ -115,6 +115,7 @@ function renderBook(){
    }).join('')
 
  }
+ if(window.studyMode)document.querySelector('.sWallet').innerHTML=btn('◇ '+pearls()+' perles','ledger()')
  main.className='nightPage'
  main.innerHTML='<div data-reading class="tarTop">'+back+btn('Carnet · '+count+' / '+(volume.id===vStory?5:3),'bookJournal()','pill')+'</div><div class="spreadTar"><aside class="setting">'+(opening?scenePicture(volume.origin):n.art!=null?scenePicture(n):'<div class="nightImage" style="'+(volume.id===vStory?'background:url(' +vAsset('d',vState.gown)+') center 12% / cover':bg(volume.id==="adrian"?8:volume.id==="ashford"?7:1))+'"></div>')+'</aside><article class="story">'+html+'</article></div>'
  scrollTo(0,0)
@@ -223,15 +224,15 @@ function pickOrigin(i){
  saveBook()
 }
 
-// An episode belongs to one protagonist. Story purchases never affect the pearl ledger.
+// An episode belongs to one protagonist. Study purchases share the pearl ledger.
 const serialId=vStory==='loge'?'maree':'cygne'
 const pathways=serialId==='maree'?[[0,'Pied marin','Intercepter une cargaison'],[3,'Voix de scène','Rallier un témoin']]:[[1,'Œil de graveuse','Déchiffrer un registre'],[3,'Art du bal','Détourner un gardien']]
-const hasSerial=()=>save.episodes?.[serialId]===299
+const hasSerial=()=>[299,'pearls'].includes(save.episodes?.[serialId])
 function serialCard(){
  const owns=hasSerial(),id=serialId
  const hook=id==='maree'?'Chaque soir, un marin se noie sous les applaudissements. Ce soir, Hugh est sur la liste.':'Une femme entre au bal sous votre nom. À onze heures, elle épousera Gabriel.'
  const p=save.books?.[id]
- return '<div class="serial"><div class="setting">'+scenePicture({art:id==='maree'?64:80,title:bookNames[id]})+'</div><small>Épisode II · '+(owns?'Dans ma collection':'Extrait gratuit · 2,99 € simulés')+'</small><h3>'+bookNames[id]+'</h3><p>'+hook+'</p>'+
+ return '<div class="serial"><div class="setting">'+scenePicture({art:id==='maree'?64:80,title:bookNames[id]})+'</div><small>Épisode II · '+(owns?'Dans ma collection':window.studyMode?'Extrait gratuit · '+collection.episodePrice+' perles':'Extrait gratuit · 2,99 € simulés')+'</small><h3>'+bookNames[id]+'</h3><p>'+hook+'</p>'+
  btn(owns?(p?'Reprendre l’épisode II':'Lire l’épisode II'):'Lire l’extrait gratuit',owns?'openVolume(serialId)':'previewSerial()','cta')+
  '<small>'+modelName+' · Niveau '+level()+(p?.path!=null?' · '+pathways[p.path][1]:'')+'</small></div>'
 }
@@ -242,17 +243,19 @@ async function previewSerial(){
   pearlShop.log('extrait')
   box(modelName+' · Extrait offert',b.title,'<div class="setting">'+scenePicture(b.scenes.a)+'</div>'+b.scenes.a.text.split('\n').map(l=>'<p>'+escapeHtml(l)+'</p>').join('')+
    '<p class="pNote">3 actes · 3 fins · 1 spécialité au choix<br>Vous pouvez jouer directement ou terminer l’épisode I pour retrouver vos décisions.</p>',
-   btn('Débloquer · 2,99 € simulés','offerSerial()','cta')+btn('Plus tard','declineSerial()'))
+   btn(window.studyMode?'Débloquer · '+collection.episodePrice+' perles':'Débloquer · 2,99 € simulés','offerSerial()','cta')+btn('Plus tard','declineSerial()'))
  }catch{box('Extrait','Récit indisponible','<p>Vérifiez votre connexion.</p>')}
 }
 function declineSerial(){pearlShop.log('suite_refus');dlg.close()}
 function offerSerial(){
  if(hasSerial())return
  pearlShop.log('suite_offre')
+ if(window.studyMode)return collection.offer('episode')
  box('Simulation · Aucun paiement',bookNames[serialId],'<p>Achat unique de l’épisode II pour '+modelName+'. Relectures comprises. Les perles restent disponibles pour la boutique.</p><p>Montant simulé <b>2,99 €</b><br>Débit réel <b>0,00 €</b></p>'+(vDemo||window.studyMode?'<p>Déblocage conservé dans cet onglet jusqu’à la fin du test.</p>':''),
  btn('Confirmer la simulation','buySerial()','cta')+btn('Annuler','declineSerial()'))
 }
 function buySerial(){
+ if(window.studyMode)return collection.offer('episode')
  if(hasSerial())return
  ;(save.episodes??={})[serialId]=299
  pearlShop.log('suite_achat')

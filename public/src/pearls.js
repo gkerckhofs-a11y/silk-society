@@ -65,13 +65,14 @@ const pearlShop=(()=>{
   if(rows().length>=100)return box("Essai","Limite de simulation","<p>Le registre est complet. Aucun débit.</p>")
   ;(save.simOrders??=[]).push({...p})
   log('pack_confirme',p.name)
-  persist();vRender()
+  persist();if(study)collection.refresh();else vRender()
   const resume=pending?btn(pearls()>=pending.price?'Revoir mon article':'Revoir les packs','pearlShop.resume()','cta'):''
-  box('Reçu de simulation','+'+p.qty+' perles',warning+'<p>Solde · '+pearls()+' perles</p><p>Montant simulé · '+euro(p.cents)+'</p>',resume+btn('Retour à la boutique','pearlShop.leave()','pill'))
+  box('Reçu de simulation','+'+p.qty+' perles',warning+'<p>Solde · '+pearls()+' perles</p><p>Montant simulé · '+euro(p.cents)+'</p>',resume+btn(study&&page!==4?'Fermer':'Retour à la boutique','pearlShop.leave()','pill'))
  }
  function resume(){
   if(!pending)return
   if(pearls()<pending.price)return catalog()
+  if(pending.kind){const {kind}=pending;pending=null;return collection.offer(kind)}
   const {dress,i,replace}=pending
   pending=null;vConfirm(dress,i,replace)
  }
