@@ -25,7 +25,7 @@ const actions=[
 function odds(score,difficulty){return Math.max(5,Math.min(95,50+(score-difficulty)*5))}
 function resultOf(r,p){return r<=5?0:r<=p?1:r<=95?2:3}
 function actionOdds(i){const [k,d]=actions[i];return odds(total(k),d)}
-function cardImg(i){return '<img class="arc" src="arc'+i+'.webp" alt="'+arcana[i]+'">'}
+function cardImg(i){return '<img class="arc" src="'+(window.testArt?.['arc'+i+'.webp']||'arc'+i+'.webp')+'" alt="'+arcana[i]+'">'}
 function guide(i=0){
  const p=trialRoll?.p??actionOdds(0),chance=[5,p-5,95-p,5][i]
  modal('<div class="inner guide"><small>Le tarot du destin</small>'+cardImg(i)+'<h2>'+arcana[i]+'</h2><strong>'+outcomes[i]+' · '+chance+' %</strong><p>'+['Une réussite et un indice supplémentaire.','Votre action réussit.','Un obstacle change la suite de la scène.','Une complication inattendue bouleverse votre plan.'][i]+'</p><div class="arcRow">'+arcana.map((name,j)=>btn(cardImg(j),'guide('+j+')',i===j?'picked':'')).join('')+'</div><p class="math">'+(trialRoll?'Pour ce jet':'Exemple avec le charme')+' · '+p+' % de réussite au total.<br>Chaque point au-dessus ou au-dessous de la difficulté modifie de 5 points la base de 50 %. Les chances restent entre 5 % et 95 %. Le Soleil et la Dague occupent chacun 5 % des tirages.</p>'+btn('Revenir au récit','dlg.close()','cta')+'</div>')
@@ -46,7 +46,7 @@ function opening(){
  return '<div class="tag">Chapitre I &nbsp; · &nbsp; Extrait jouable</div><h1>La lettre volée</h1><p>Le papier sent la violette. Vous avez à peine lu les premiers mots, <i>« Mon cher Ned »</i>, que la serrure tourne derrière vous.</p><p>— Lady ' + (save.name||'Victoria') + '. Dois-je comprendre que vous cherchez ma réponse ou que vous comptez l’écrire à ma place ?</p><div class="tarTop"><strong>Que faites-vous ?</strong>'+btn(save.base?'Ma fiche RPG':'Répartir mes 8 points','openSheet(-2)','')+'</div>'+
  actions.map(([k,d,label],i)=>btn('<span>'+label+'<small>'+traits[k]+' '+total(k)+' &nbsp; · &nbsp; Difficulté '+d+'</small></span><b>'+actionOdds(i)+' %</b>','prepare('+i+')','risk')).join('')+
  btn('Avouer votre curiosité <b>Sans jet</b>','freeAct(0)','risk')+
- '<button class="risk" '+(storyOutfit()[2]===1?'':'disabled')+' onclick="freeAct(1)">Ouvrir la doublure du pli <b>'+(storyOutfit()[2]===1?'Broche de saphir':'Broche requise')+'</b></button><div class="tarTop">'+btn('Changer ma tenue','dressForTarot()','')+btn('Roman complet ›','read()','')+'</div>'
+ '<button class="risk" '+(storyOutfit()[2]===1?'':'disabled')+' onclick="freeAct(1)">Ouvrir la doublure du pli <b>'+(storyOutfit()[2]===1?'Broche de saphir':'Broche requise')+'</b></button><div class="tarTop">'+btn('Changer ma tenue','dressForTarot()','')+(window.studyMode?'':btn('Roman complet ›','read()',''))+'</div>'
 }
 function prepare(i){
  const [k,d,label]=actions[i]
@@ -93,4 +93,4 @@ function conclude(k,title,body){
  sceneEnd={title,body,note:fresh?traits[k]+' +1 permanent · Total '+total(k):'Relecture · Gain conservé en '+traits[save.tarotTrait]}
  paintTarot()
 }
-function epilogue(){return '<div class="tag">Fin de la scène</div><h1>'+sceneEnd.title+'</h1><p>'+sceneEnd.body+'</p><div class="points">'+sceneEnd.note+'</div><p class="math">La première fin accorde un point au trait utilisé. Vous pouvez rejouer librement avec une nouvelle faveur gratuite par partie.</p><div class="actions">'+btn('Rejouer la scène','tarotStart()','cta')+btn('Lire le roman','read()','pill')+'</div>'}
+function epilogue(){return '<div class="tag">Fin de la scène</div><h1>'+sceneEnd.title+'</h1><p>'+sceneEnd.body+'</p><div class="points">'+sceneEnd.note+'</div><p class="math">La première fin accorde un point au trait utilisé. Vous pouvez rejouer librement avec une nouvelle faveur gratuite par partie.</p><div class="actions">'+btn('Rejouer la scène','tarotStart()','cta')+(window.studyMode?'':btn('Lire le roman','read()','pill'))+'</div>'}

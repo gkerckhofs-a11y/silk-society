@@ -1,0 +1,33 @@
+.pBanner,.pOffer{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #876547;background:linear-gradient(112deg,#442538,#211923);border-radius:14px;padding:13px;margin:0 0 14px}
+.julian .pBanner{background:linear-gradient(115deg,#273e50,#171828)}
+.pearlsMark{display:block;width:28px;height:28px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 35% 29%,white 3%,#faedd4 18%,#dec4c3 42%,#9d787f 65%,#f3d9bd 85%);box-shadow:0 3px 8px #0007,0 0 0 2px #bda06b44}
+.pBanner b,.pOffer b{font:21px book}
+.pBanner i,.pOffer strong{margin-left:auto;color:var(--gold);white-space:nowrap;font-style:normal}
+.pBanner i{font:27px book}
+.pBanner em,.pOffer em,.pSmall{display:block;font:12px/1.45 Arial;color:#e3c9c4}
+.pOffer{background:#1d141e;margin:10px 0;padding:13px 10px}
+.pOffer:nth-of-type(2){background:#342134}
+.pOffer:nth-of-type(3){background:#213041}
+.pOffer b{font-size:20px}
+.pOffer .pearlsMark{width:21px;height:21px}
+.inner .pNote,.pNote{color:#f5d399;font:14px/1.45 Arial}
+.pBill p{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff19;font:14px/1.4 Arial;margin:0}
+.pBill b{color:#f2d5a5;text-align:right}
+dialog .inner .pill{margin:6px 6px 0 0;white-space:normal}
+@media(max-width:410px){.pOffer{gap:7px}.pOffer em{font-size:11px}.pOffer b{font-size:18px}.pBanner b{font-size:19px}}
+.welcomeStudy header,.welcomeStudy .tryBar{display:none}
+.welcomeStudy main{padding:0 0 30px}
+.studyIntro{max-width:510px;margin:auto;text-align:center;padding:clamp(22px,6vh,55px) 0}
+.studyIntro h1{font:clamp(34px,8vw,46px) book;margin:12px 0}
+.studyIntro p{line-height:1.55;color:#d9cbcd;margin:12px auto}
+.studyIntro strong,.studyIntro small{color:#ebc88f}
+.studyModels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px auto}
+.studyModels button{overflow:hidden;background:#291c25;border:1px solid #956c49;border-radius:12px}
+.studyModels b{font:clamp(18px,5vw,25px) book;display:block;padding:12px 0}
+.studyModels img{width:100%;height:clamp(180px,35vh,340px);object-fit:cover;object-position:center 2%}
+.studyForm label{display:block;color:#ecd3ac;margin:16px 0}
+.studyForm select{display:block;color:white;background:#211620;border:1px solid #ac8565;border-radius:10px;width:100%;font-size:16px;padding:12px;margin:8px 0}
+.study .tryBar{background:#251925;padding:6px;color:#d5c4ba}
+.study .tryBar button{padding:7px 15px;border:1px solid #ab8767;color:#ffe1ab;border-radius:24px;margin-left:10px}
+dialog .inner .pSmall{font:14px/1.45 Arial}
+dialog .inner .pBill p{font:14px/1.5 Arial}

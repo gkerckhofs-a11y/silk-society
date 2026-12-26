@@ -1,4 +1,4 @@
-# Silk Society · 0.10.0
+# Silk Society · 0.11.0
 
 Jeu narratif mobile. Un personnage permanent par compte, un boudoir et des aventures à choix.
 
@@ -111,3 +111,15 @@ Dans le Boudoir illustré, Lot n° 17 et La septième loge comportent trois acte
 Les parties antérieures sans numéro d’édition restent lisibles avec les fichiers stories/classic. La bascule vers la version longue demande confirmation et repart au premier acte. Les identifiants des fins communes restent inchangés pour éviter les doubles récompenses.
 
 npm test vérifie les graphes avec et sans objets. Les deux parcours de tests/victoria.py vérifient les lectures mobiles, les relances, la reprise et le passage entre éditions.
+
+## 0.11 · Boutique et tests économiques
+
+Le comptoir propose trois simulations sans paiement, dans les deux collections illustrées. L’achat du pack crédite le solde. Une confirmation séparée est nécessaire pour acquérir la pièce. Les opérations du compte sont intégrées à la progression, les profils d’essai restent isolés.
+
+Pour une étude, ouvrir essai.html. Chaque séance commence à 150 perles avec deux objets gratuits. Le récit offre 120 perles par nouvelle fin. Le bouton Bilan propose deux questions facultatives et un CSV individuel. Les données restent dans la session de l’onglet. Récupérer le bilan avant fermeture et choisir Nouvel essai entre deux participants.
+
+Pour générer le fichier autonome, exécuter `python3 tools/build-study.py /tmp/Silk-Society-Test.html`. Le fichier contient les illustrations, les aventures et le code du parcours sans configuration de compte. Le navigateur doit prendre en charge les scripts dans les fichiers HTML locaux. Les aperçus des messageries peuvent désactiver les scripts.
+
+Importer les CSV sur resultats.html. Les comparaisons portent sur les séances rapportées, avec ou sans achats. En cas de doublon, conserver la séance la plus longue. Les pourcentages ne mesurent pas la conversion réelle. Cette version ne contient ni paiement ni validation de transaction côté serveur.
+
+Tests par `npm run test:economy` et `python3 tests/economy.py /tmp/Silk-Society-Test.html`.
