@@ -1,0 +1,172 @@
+'use strict';
+const STATS={cha:'Charme',int:'Intelligence',aud:'Audace',rus:'Ruse',emp:'Empathie',mys:'Mystère'};
+const keys=Object.keys(STATS);
+const houses={
+ Valrose:['Tout commence par un regard.',{cha:2,emp:1},'Parfum de rose de Damas','+1 en tête-à-tête intime'],
+ Vesper:['Chaque secret a son prix.',{rus:2,int:1},'Clé d’or','Ouvre certains coffres et tiroirs'],
+ Montclair:['La fortune aime ceux qui osent.',{aud:2,cha:1},'Chevalière du lion','+1 en Audace face à un rang supérieur'],
+ Bellamy:['L’esprit précède le désir.',{int:2,rus:1},'Lunette de cristal','Examinez les indices comme avec un monocle'],
+ Clairval:['Les cœurs s’ouvrent à qui sait écouter.',{emp:2,mys:1},'Médaillon de nacre','Une relance gratuite pour une confidence'],
+ Ravenshade:['La vertu a ses secrets.',{mys:2,aud:1},'Perle noire de Venise','+1 en Mystère après minuit']
+};
+const profiles=[
+ ['Libertin','Je faisais rire la table d’honneur.',{cha:3,aud:2,mys:1}],
+ ['Énigmatique','J’attendais qu’on vienne à moi.',{mys:3,rus:2,int:1}],
+ ['Romantique','Je tenais compagnie à qui restait seul.',{emp:3,cha:2,int:1}],
+ ['Stratège','Je cherchais qui avait placé les invités.',{int:3,rus:2,emp:1}],
+ ['Tentateur','J’invitais la personne qu’on m’interdisait.',{cha:2,mys:2,aud:2}],
+ ['Équilibré','Je changeais de tactique à chaque danse.',{cha:1,int:1,aud:1,rus:1,emp:1,mys:1}]
+];
+const locks=['Curiosité','Passion','Confiance','Secret','Désir','Vulnérabilité','Abandon'];
+const arcana=['La Tour','Le Diable','La Lune','La Justice','L’Étoile','L’Impératrice','Le Soleil','Le Monde'];
+const endings=['','Séparation','Complicité','Nuit de passion','Amour','Amour exceptionnel'];
+const stories={
+ E:{name:'Lady Eleanor Ravenscroft',short:'Eleanor',title:'La Veuve de minuit · Notre étoile',date:'14 novembre',portrait:'E01',hint:'Une lettre venue d’outre-tombe, un observatoire interdit et une comtesse qui en sait trop sur vous.',quote:'J’ai entendu parler de vous. Suffisamment pour être intriguée. Peut-être regretterai-je de vous avoir convié à ma réception de vendredi prochain. J’espère sincèrement que ce sera le cas.',note:'Deuil, manipulation et danger armé.'},
+ B:{name:'Lord Arthur Blackwood',short:'Arthur',title:'Les Nuits de Blackwood · La seconde épreuve',date:'20 novembre',portrait:'B01',hint:'Une vente masquée, une gravure convoitée et un vicomte qui préfère dessiner les autres.',quote:'On me dit que vous avez l’œil pour les détails. Venez jeudi à neuf heures. Je porterai un masque de renard. Si nous nous ennuyons, je vous montrerai par quelle fenêtre sortir.',note:'Chantage, blessure et imposture.'}
+};
+const packs=[['La Tentation',40,'0,99'],['Le Caprice',130,'2,99'],['Le Désir',250,'4,99'],['La Passion',550,'9,99'],['La Déraison',1200,'19,99'],['La Fortune',3500,'49,99']];
+const goods={
+ blue:['Bleu nuit brodé d’argent',55,'wear',{cha:1,emp:1}],velvet:['Velours noir',60,'wear',{mys:2}],ivory:['Soie ivoire',60,'wear',{cha:2}],scarlet:['Écarlate de Saint-James',60,'wear',{aud:2}],
+ monocle:['Monocle d’écaille',25,'access',{int:1},'Permet un examen minutieux.'],gloves:['Gants en cuir',25,'access',{cha:1}],watch:['Montre à secret',25,'access',{rus:1}],scarf:['Foulard au santal',25,'access',{mys:1}],
+ map:['Carte céleste de 1784',15,'bag',{},'Une carte annotée. +1 à son examen astronomique.','E'],roses:['Douze roses rouges',10,'bag',{},'À offrir, si le moment s’y prête.','E'],
+ print:['Le Pont sous la neige',15,'bag',{},'Une épreuve d’artiste, vendue sans signature.','B'],paper:['Papier de Chine',5,'bag',{},'Assez fin pour relever une empreinte.','B'],
+ tarot:['Tarot vénitien',35,'bag',{},'Une relance gratuite par aventure.'],
+ register:['Registre des Ombres',0,'proof',{},'Une preuve conservée pour les prochaines aventures.'],
+ ribbon:['Ruban d’Eleanor',0,'access',{cha:1},'+1 Empathie lors d’une confidence.'],renard:['Renard d’argent',0,'access',{},'+1 Intelligence pour examiner une image.']
+};
+const rankList=[['Chevalier',1,0,0],['Baron',4,35,1],['Vicomte',7,70,3],['Comte',10,120,6],['Marquis',15,200,10],['Duc',20,300,15]];
+const startStats=(house,pts)=>Object.fromEntries(keys.map(k=>[k,3+(houses[house][1][k]||0)+(pts[k]||0)]));
+function profile(d){
+ if(!d.name.trim()||d.name.length>24||!Number.isInteger(d.face)||d.face<0||d.face>11||!houses[d.house]||keys.some(k=>!Number.isInteger(d.points[k]??0)||(d.points[k]||0)<0||(d.points[k]||0)>3)||keys.reduce((a,k)=>a+(d.points[k]||0),0)!==6)throw Error('Profil à compléter.');
+ return {name:d.name.trim(),house:d.house,face:d.face,base:startStats(d.house,d.points),master:{},owned:[],wear:null,access:null,earned:{},xp:0,level:1,points:0,tokens:0,rep:10,scandal:0,coins:100,ledger:[['Testament',100]],runs:{},archive:{E:{},B:{}},notes:{E:[],B:[]}};
+}
+const scene=(r,p)=>r.id==='E'?eleanorScene(r,p):arthurScene(r,p);
+const rank=p=>rankList.filter(x=>p.level>=x[1]&&p.rep>=x[2]&&['E','B'].filter(id=>p.earned[id+'heart']).length>=x[3]).at(-1)[0];
+function startRun(p,id){
+ const r={id,scene:id+'00',locks:[],a:0,c:0,time:null,flags:{},bag:p.owned.filter(k=>goods[k][2]==='bag'&&(!goods[k][5]||id===goods[k][5])),clues:[],history:[],spent:0,won:false};
+ p.runs[id]=r;return r;
+}
+function pay(p,n,why){
+ if(!Number.isInteger(n)||p.coins+n<0)throw Error('Votre solde est insuffisant.');
+ p.coins+=n;p.ledger.unshift([why,n]);p.ledger.length=Math.min(120,p.ledger.length);
+}
+function equip(p,k){
+ const slot=goods[k][2];
+ if(!p.owned.includes(k)||!['access','wear'].includes(slot))return;
+ p[slot]=p[slot]===k?null:k;
+}
+function buy(p,k){
+ const [title,price,type,,,id]=goods[k];
+ if(p.owned.includes(k)||!price)return;
+ pay(p,-price,title);p.owned.push(k);
+ if(type==='bag'){
+  for(const r of Object.values(p.runs))if(!r.end&&(!id||r.id===id))r.bag.push(k);
+ }else equip(p,k);
+}
+function nextXP(p){return 50*(p.level+1)}
+function improve(p,k){if(p.points>0&&keys.includes(k)&&p.base[k]<10){p.base[k]++;p.points--}}
+function skill(p,r,k,q={}){
+ const b=[['Base',p.base[k]]];
+ for(const item of [p.wear,p.access]){
+  if(item&&goods[item][3][k])b.push([goods[item][0],goods[item][3][k]]);
+ }
+ const mid=r&&(r.scene.slice(1,3)>=(r.id==='E'?'11':'07'));
+ if(k==='mys'&&mid&&p.house==='Ravenshade')b.push(['Perle de minuit',1]);
+ if(k==='aud'&&q.higher&&p.house==='Montclair'&&rankList.findIndex(a=>a[0]===rank(p))<(r?.id==='E'?3:2))b.push(['Chevalière',1]);
+ if(k==='int'&&q.imageTest&&p.access==='renard')b.push(['Renard',1]);
+ if(k==='emp'&&q.confidence&&p.access==='ribbon')b.push(['Ruban',1]);
+ if(q.bonus)b.push([q.reason||'Circonstances',q.bonus]);
+ const sum=b.reduce((s,[,n])=>s+n,0),total=Math.min(10,sum);
+ return {total,detail:b.map(([why,n])=>why+' '+n).join(' + ')+(sum>10?' (plafond 10)':'')};
+}
+function odds(total,dc){return Math.max(0,Math.min(8,5+total-dc))*12.5}
+function available(r,q){return !q.locked&&(r.time===null||r.time>=(q.minutes||0))}
+function card(){return (crypto.getRandomValues(new Uint8Array(1))[0]%8)-3}
+function choose(p,r,id,rng=card){
+ if(r.draw||r.end||r.feedback)return;
+ const sc=scene(r,p),q=sc.choices.find(x=>x.id===id);
+ if(!q||!available(r,q))return;
+ if(q.stat){
+  const {total,detail}=skill(p,r,q.stat,q),chance=odds(total,q.dc);
+  if(!chance)return;
+  if(chance!==100){r.draw={q,total,detail,chance,value:rng(),revealed:false};return;}
+ }
+ resolve(p,r,q,true);
+}
+function remedies(p,r){
+ const d=r.draw;
+ if(!d?.revealed||d.used||d.total+d.value>=d.q.dc)return [];
+ const miss=d.q.dc-d.value-d.total, list=[];
+ if(!r.nacre&&p.house==='Clairval'&&d.q.confidence)list.push(['nacre','Médaillon de nacre',0]);
+ if(!r.deck&&p.owned.includes('tarot'))list.push(['deck','Tarot vénitien',0]);
+ if(p.tokens)list.push(['token','Utiliser un jeton',0]);
+ if(r.spent<2){
+  list.push(['reroll','Retirer une carte',20]);
+  if(miss<=3)list.push(['correct','Ajouter +'+miss+' · réussite garantie',10+20*miss]);
+ }
+ return list;
+}
+function settle(p,r,how,rng=card){
+ const d=r.draw;if(!d?.revealed)return;
+ if(how!=='accept'){
+  const opt=remedies(p,r).find(x=>x[0]===how);
+  if(!opt)return;
+  if(opt[2]){pay(p,-opt[2],opt[1]);r.spent++}
+  if(how==='token')p.tokens--;
+  if(how==='deck'||how==='nacre')r[how]=true;
+  d.used=how;
+  if(how==='correct')d.adjust=d.q.dc-d.total-d.value;
+  else{d.value=rng();d.revealed=false;}
+  return;
+ }
+ resolve(p,r,d.q,d.total+d.value+(d.adjust||0)>=d.q.dc);
+}
+function resolve(p,r,q,ok){
+ const e=ok?q.ok:q.fail, msg=[],src=r.scene,story=scene(r,p);
+ function grant(tag,xp,coins,rep,desc){
+  if(p.earned[r.id+tag])return;
+  p.earned[r.id+tag]=true;p.xp+=xp;p.rep+=rep;pay(p,coins,desc);
+  msg.push('+'+xp+' XP · +'+coins+' perles'+(rep?' · +'+rep+' réputation':''));
+ }
+ if(q.stat&&ok&&!p.earned[src+'skill']){
+  p.earned[src+'skill']=true;
+  const n=(p.master[q.stat]||0)+1;
+  p.master[q.stat]=n%5;
+  if(n===5&&p.base[q.stat]<10){p.base[q.stat]++;msg.push(STATS[q.stat]+' +1 permanent');}
+  else msg.push(STATS[q.stat]+' · maîtrise '+p.master[q.stat]+'/5');
+ }
+ if(r.time!==null)r.time-=q.minutes||0;
+ if('setTime'in e)r.time=e.setTime;
+ if(e.consume)r.bag=r.bag.filter(k=>k!==e.consume);
+ for(const key of e.flags||[])r.flags[key]=true;
+ for(const clue of e.clues||[]){
+  if(!r.clues.includes(clue))r.clues.unshift(clue);
+  if(!p.notes[r.id].some(x=>x.text===clue))p.notes[r.id].unshift({text:clue,src,title:story.title});
+ }
+ for(const k of ['a','c'])r[k]=Math.max(0,Math.min(100,r[k]+(e[k]||0)));
+ if(e.scandal&&!p.earned[src+'scandal']){p.earned[src+'scandal']=true;p.scandal+=e.scandal;msg.push('Scandale +'+e.scandal)}
+ for(const k of e.locks||[]){
+  if(!r.locks.includes(k)){r.locks.push(k);msg.push(locks[k-1]+' · serrure ouverte');grant('lock'+k,25,5,0,locks[k-1]);}
+ }
+ if(e.win){
+  r.won=true;
+  grant('win',50,0,10,'Intrigue résolue');
+  if(r.id==='E'&&!p.owned.includes('register'))p.owned.push('register');
+ }
+ r.history.unshift({title:story.title,label:q.label,src,text:e.text});
+ delete r.draw;
+ if(e.end){
+  if(e.end>=4){
+   r.locks.push(7);grant('heart',250,120,25,'Cœur de '+stories[r.id].short);
+   const item=r.id==='E'?'ribbon':'renard';
+   if(!p.owned.includes(item)){p.owned.push(item);msg.push(goods[item][0]+' rejoint votre écrin.')}
+  }
+  r.end=e; p.archive[r.id][e.end]=e;
+ }
+ while(p.xp>=nextXP(p)){
+  p.xp-=nextXP(p);p.level++;p.points++;p.tokens++;pay(p,25,'Niveau '+p.level);
+  msg.push('Niveau '+p.level+' · 1 point, 1 jeton et 25 perles');
+ }
+ if(!e.end)r.scene=e.next;
+ r.feedback={src,art:story.art||src,title:story.title,text:e.text,ok,test:!!q.stat,msg,clues:e.clues||[],a:e.a,c:e.c};
+}

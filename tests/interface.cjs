@@ -1,0 +1,87 @@
+'use strict';
+// node tests/interface.cjs public/pilot   (Node 18+, aucune dépendance)
+// Test du rendu et des actions. Le DOM minimal ne simule pas la mise en page.
+const assert = require('node:assert/strict');
+const { readFileSync, existsSync } = require('node:fs');
+const { resolve, join } = require('node:path');
+const vm = require('node:vm');
+const root = process.argv[2] ? resolve(process.argv[2]) : __dirname;
+const store = new Map(), art = new Set();
+const localStorage = { getItem: k => store.get(k) ?? null, setItem: (k,v) => store.set(k,String(v)) };
+let draws = 0;
+const noop = () => {};
+function boot() {
+  const events = {};
+  const app = { querySelector: () => ({scrollIntoView:noop}) };
+  const modal = { addEventListener:noop, showModal(){ this.open=true }, close(){ this.open=false } };
+  const notice = { classList:{add:noop,remove:noop} };
+  const document = {
+    querySelector: key => ({'#app':app,'#modal':modal,'#notice':notice})[key],
+    documentElement: {classList:{toggle:noop}},
+    addEventListener: (key,fn) => {events[key] = fn}
+  };
+  const env = vm.createContext({document, localStorage, window:{innerWidth:390,scrollTo:noop},
+    crypto:{getRandomValues: arr => { draws++; return arr.fill(6) }},
+    setTimeout:noop, clearTimeout:noop});
+  const run = script => vm.runInContext(script,env);
+  for (const file of ['eleanor','arthur','game','ui']) run(readFileSync(join(root,file+'.js'),'utf8'));
+  function screen(){
+    const html = modal.open ? modal.innerHTML : app.innerHTML;
+    assert.ok(html, 'Écran vide');
+    for (const [,src] of html.matchAll(/<img[^>]* src="([^"]+)"/g)) {
+      if (!art.has(src)) assert.ok(existsSync(join(root,src)), 'Illustration absente '+src);
+      art.add(src);
+    }
+    return html;
+  }
+  screen();
+  return {
+    click(...actions) {
+      for (const action of actions) {
+        const button = screen().match(/<button\b[^>]*>/g)?.find(b=>b.includes('data-do="'+action+'"'));
+        assert.ok(button && !/\bdisabled\b/.test(button),'Commande inaccessible '+action);
+        env.action = action;
+        run('act(action)');
+        screen();
+      }
+    },
+    create(name){
+      this.click('begin','house:Ravenshade','faces');
+      events.input({target:{id:'name',value:name}});
+      this.click('face:0','talents','profile:4','sign','seal');
+      assert.equal(run('data.p.name'),name);
+      assert.equal(run('data.p.coins'),100);
+    },
+    run
+  };
+}
+let ui = boot();
+ui.create('Camille');
+ui.click('shop','tab:wear','item:blue','buy:blue');
+assert.equal(ui.run('data.p.wear'),'blue');
+assert.equal(ui.run('data.p.coins'),45);
+ui.click('tab:pearls','pack:0');
+assert.equal(ui.run('data.p.coins'),45);
+ui.click('packYes:0','library','invite:E','start:E','pick:D','reveal');
+assert.equal(ui.run('data.p.coins'),85);
+assert.equal(ui.run('data.p.runs.E.draw.value'),3);
+ui = boot();
+assert.equal(ui.run('data.p.runs.E.draw.revealed'),true);
+ui.click('settle:accept','continue','library','invite:B','start:B','pick:A','continue','journal');
+assert.equal(draws,1);
+assert.equal(ui.run('data.p.runs.E.scene'),'E01');
+assert.equal(ui.run('data.p.runs.B.scene'),'B01');
+assert.ok(ui.run('data.p.notes.E.length && data.p.notes.B.length'));
+for (const [i,name] of [[2,'Alex'],[3,'Claude']]) {
+  ui.click('settings','slot:'+i);
+  ui.create(name);
+}
+ui = boot();
+assert.equal(ui.run('data.p.name'),'Claude');
+ui.click('settings','slot:1','library','resume:E');
+assert.equal(ui.run('data.p.name'),'Camille');
+assert.equal(ui.run('data.p.coins'),85);
+assert.equal(ui.run('data.p.wear'),'blue');
+assert.equal(ui.run('data.story'),'E');
+assert.ok(art.size >= 24);
+console.log('OK interface · 3 profils, 2 aventures, boutique, reprise, '+art.size+' illustrations vérifiées');
