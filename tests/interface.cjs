@@ -57,10 +57,17 @@ function boot() {
 }
 let ui = boot();
 ui.create('Camille');
-ui.click('shop','tab:wear','item:blue','buy:blue');
+ui.click('shop','tab:wear','item:blue','buy:blue:f');
 assert.equal(ui.run('data.p.wear'),'blue');
 assert.equal(ui.run('data.p.coins'),45);
-ui.click('tab:pearls','pack:0');
+ui.click('cut:m','item:blue','equip:blue:m');
+assert.equal(ui.run('data.p.wornCut'),'m');
+assert.equal(ui.run('data.p.wear'),'blue');
+assert.equal(ui.run('data.p.coins'),45);
+ui.click('boudoir','wardrobe:blue','viewcut:blue:f','equip:blue:f');
+assert.equal(ui.run('data.p.wornCut'),'f');
+assert.equal(ui.run('data.p.coins'),45);
+ui.click('shop','tab:pearls','pack:0');
 assert.equal(ui.run('data.p.coins'),45);
 ui.click('packYes:0','library','invite:E','start:E','pick:D','reveal');
 assert.equal(ui.run('data.p.coins'),85);

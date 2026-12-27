@@ -1,11 +1,12 @@
 'use strict';
 const app=document.querySelector('#app'),modal=document.querySelector('#modal'),notice=document.querySelector('#notice');
-const storeKey='silk.season16.v1';
+const study=window.SilkStudy;
+const storeKey='silk.season16.v1'+(study?.suffix||'');
 function initial(){return {page:'intro',draft:{house:'',points:{},face:-1,name:'',profile:-1},story:'E',quiet:false,large:false,version:0}}
 let data=initial(),unavailable=false,toastTimer,storeTab='wear',journalTab='clues',libraryTab='books',book='E';
 let slot=1;
 function readSlot(i){try{return JSON.parse(localStorage.getItem(storeKey+'.'+i))}catch{unavailable=true;return null}}
-try{slot=Number(localStorage.getItem('silk.selected'))||1;data=readSlot(slot)||initial()}catch{unavailable=true}
+try{slot=Number(localStorage.getItem((study?storeKey+'.selected':'silk.selected')))||1;data=readSlot(slot)||initial()}catch{unavailable=true}
 function toast(text){notice.textContent=text;notice.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>notice.classList.remove('show'),3700)}
 function persist(){
  try{
@@ -104,31 +105,37 @@ function invitation(id){
  const s=stories[id];
  pop(s.short,art(s.portrait,'','wide')+'<div class="kicker">'+s.date+' · Londres, 1817</div><p class="letter">« '+s.quote+' »</p><h3>'+s.title+'</h3><p>'+s.note+' Romance pour adultes. Scènes intimes facultatives.</p>'+main('start:'+id,'Accepter l’invitation')+back('close','Plus tard'))
 }
+function styleChoice(){
+ return '<div class="cuts"><b>Coupe</b>'+chips('cut',{f:'Féminin',m:'Masculin'},data.cut||'f')+'</div>';
+}
+const cutArt=(k,cut)=>({blue:'f',ivory:'f',velvet:'m',scarlet:'m'})[k]===cut?k:k+'-'+cut;
 function shop(p){
  const tabs={wear:'Tenues',access:'Accessoires',bag:'Curiosités',pearls:'Perles'};
  let pack=storeTab==='pearls',r=p.runs[data.story];
- const listing=Object.entries(goods).filter(([,v])=>v[1]&&v[2]===storeTab).map(([k,[name,cost,type,b,info,id]])=>btn('item:'+k,art(k)+'<div><b>'+name+'</b><small>'+(statline(b)||info)+'</small>'+(id?'<small>'+stories[id].short+'</small>':'')+'<strong>'+(p.owned.includes(k)?p[type]===k?'Équipé':'Acquis':coin(cost))+'</strong></div>','item')).join('');
+ const listing=Object.entries(goods).filter(([,v])=>v[1]&&v[2]===storeTab).map(([k,[name,cost,type,b,info,id]])=>btn('item:'+k,art(type==='wear'?cutArt(k,data.cut||'f'):k)+'<div><b>'+name+'</b><small>'+(statline(b)||info)+'</small>'+(id?'<small>'+stories[id].short+'</small>':'')+'<strong>'+(p.owned.includes(k)?p[type]===k&&(type!=='wear'||(p.wornCut||'f')===(data.cut||'f'))?'Équipé':'Acquis':coin(cost))+'</strong></div>','item')).join('');
  const packsHTML='<p class="box">Achats simulés. Aucune carte bancaire, aucun débit réel.</p><div class="list">'+packs.map(([n,v,c],i)=>btn('pack:'+i,coin(v)+'<b>'+n+'</b><span>'+c+' €</span>','pack')).join('')+'</div>'+small('earn','Gagner des perles')+small('ledger','Consulter mes opérations');
  return '<section class="inner">'+title('Bond Street','La boutique')+(r&&!r.end?'<div class="prompt">'+btn('resume:'+r.id,r.shopping?'Rejoindre la réception':'Reprendre avec '+stories[r.id].short,'primary')+'</div>':'')+
- chips('tab',tabs,storeTab)+(pack?packsHTML:'<p class="muted">Touchez une pièce pour l’examiner. '+(storeTab==='bag'?'Les présents s’utilisent au fil de vos rencontres.':'L’achat équipe la pièce. Vous pouvez la ranger dans le Boudoir.')+'</p><div class="shopgrid">'+listing+'</div>')+'</section>'
+ chips('tab',tabs,storeTab)+(storeTab==='wear'?styleChoice():'')+(pack?packsHTML:'<p class="muted">Touchez une pièce pour l’examiner. '+(storeTab==='wear'?'Un achat débloque les deux coupes. Les bonus sont identiques.':storeTab==='bag'?'Les présents s’utilisent au fil de vos rencontres.':'L’achat équipe la pièce. Vous pouvez la ranger dans le Boudoir.')+'</p><div class="shopgrid">'+listing+'</div>')+'</section>'
 }
-function goodsInfo(p,k){
+function goodsInfo(p,k,fromWardrobe=false){
  const [name,cost,type,b,info,id]=goods[k],own=p.owned.includes(k),gear=['wear','access'].includes(type),r=p.runs[data.story];
- let h=art(k,'','detail')+'<p class="gold">'+statline(b)+'</p><p>'+esc(info)+'</p>'+(id?'<p>Objet de l’aventure de '+stories[id].short+'. Un exemplaire par nouvelle lecture.</p>':'');
+ const cut=fromWardrobe&&p.wear===k?p.wornCut||'f':data.cut||'f';
+ const changeCut=type==='wear'&&p.wear===k&&(p.wornCut||'f')!==cut;
+ let h=art(type==='wear'?cutArt(k,cut):k,'','detail')+(type==='wear'?'<p class="center">'+(cut==='m'?'Habit de soirée':'Robe de bal')+' · '+btn('viewcut:'+k+':'+(cut==='m'?'f':'m'),'Voir l’autre coupe','link')+'</p>':'')+'<p class="gold">'+statline(b)+'</p><p>'+esc(info)+'</p>'+(id?'<p>Objet de l’aventure de '+stories[id].short+'. Un exemplaire par nouvelle lecture.</p>':'');
  if(gear){
-  const next={...p,[type]:p[type]===k?null:k};
-  h+='<h3>'+(p[type]===k?'Si vous rangez cette pièce':'Essayage sur votre fiche')+'</h3><div class="preview">'+keys.map(s=>{const before=skill(p,r,s).total,after=skill(next,r,s).total;return '<span>'+STATS[s]+' '+before+(before===after?'':' <b> → '+after+'</b>')+'</span>'}).join('')+'</div>';
+  const next={...p,[type]:p[type]===k&&!changeCut?null:k};
+  h+='<h3>'+(p[type]===k&&!changeCut?'Si vous rangez cette pièce':'Essayage sur votre fiche')+'</h3><div class="preview">'+keys.map(s=>{const before=skill(p,r,s).total,after=skill(next,r,s).total;return '<span>'+STATS[s]+' '+before+(before===after?'':' <b> → '+after+'</b>')+'</span>'}).join('')+'</div>';
   if(p[type]&&p[type]!==k)h+='<p>Remplace '+goods[p[type]][0]+'.</p>';
  }
- if(!own)h+='<p>Solde après achat · '+(p.coins>=cost?coin(p.coins-cost):'il manque '+(cost-p.coins)+' perles')+'</p>'+ (p.coins>=cost?main('buy:'+k,(gear?'Acheter et équiper · ':'Acheter · ')+cost+' perles'):main('wallet','Voir les écrins de perles'));
- else if(gear)h+=main('equip:'+k,p[type]===k?'Ranger dans mon écrin':'Équiper');
+ if(!own)h+='<p>Solde après achat · '+(p.coins>=cost?coin(p.coins-cost):'il manque '+(cost-p.coins)+' perles')+'</p>'+ (p.coins>=cost?main('buy:'+k+':'+cut,(gear?'Acheter et équiper · ':'Acheter · ')+cost+' perles'):main('wallet','Voir les écrins de perles'));
+ else if(gear)h+=main('equip:'+k+':'+cut,changeCut?'Porter cette coupe · Gratuit':p[type]===k?'Ranger dans mon écrin':'Équiper');
  else h+='<p>Dans votre collection.</p>';
  pop(name,h+back('close','Fermer'))
 }
 function boudoir(p,r){
  return '<section class="inner narrow">'+title('Mon personnage','Boudoir')+identity(p,(data.titleStyle===2?'':(data.titleStyle===1?({Chevalier:'Chevalière',Baron:'Baronne',Vicomte:'Vicomtesse',Comte:'Comtesse',Marquis:'Marquise',Duc:'Duchesse'})[rank(p)]:rank(p))+' · ')+'Niveau '+p.level+' · '+p.xp+' / '+nextXP(p)+' XP')+'<p>Réputation '+p.rep+' &nbsp; · &nbsp; Scandale '+p.scandal+' &nbsp; · &nbsp; Jetons '+p.tokens+'</p>'+
  (p.points?'<div class="box">'+p.points+' point(s) à attribuer</div>':'')+stats(p,r,true)+'<h2>Mon héritage</h2><p>'+houses[p.house][2]+' · '+houses[p.house][3]+'</p>'+
- ['wear','access','bag','proof'].map((type,i)=>{const a=p.owned.filter(k=>goods[k][2]===type);return '<h3>'+['Garde-robe','Accessoires et souvenirs','Objets d’aventure','Preuves conservées'][i]+'</h3>'+(a.length?'<div class="icons">'+a.map(k=>btn('item:'+k,art(k)+'<span>'+goods[k][0]+(p[type]===k?' · Équipé':r&&goods[k][5]===r.id&&!r.bag.includes(k)?' · Utilisé':'')+'</span>',p[type]===k?'chosen':'')).join('')+'</div>':'<p class="muted">'+(i===0?'Tenue de ville · Équipée, sans bonus.':'Aucune pièce pour le moment.')+'</p>')}).join('')+small('shop','Visiter Bond Street')+'</section>'
+ ['wear','access','bag','proof'].map((type,i)=>{const a=p.owned.filter(k=>goods[k][2]===type);return '<h3>'+['Garde-robe','Accessoires et souvenirs','Objets d’aventure','Preuves conservées'][i]+'</h3>'+(a.length?'<div class="icons">'+a.map(k=>btn('wardrobe:'+k,art(type==='wear'?cutArt(k,p.wear===k?p.wornCut||'f':data.cut||'f'):k)+'<span>'+goods[k][0]+(p[type]===k?' · Équipé':r&&goods[k][5]===r.id&&!r.bag.includes(k)?' · Utilisé':'')+'</span>',p[type]===k?'chosen':'')).join('')+'</div>':'<p class="muted">'+(i===0?'Tenue de ville · Équipée, sans bonus.':'Aucune pièce pour le moment.')+'</p>')}).join('')+small('shop','Visiter Bond Street')+'</section>'
 }
 function journal(p){
  const r=p.runs[book];
@@ -171,7 +178,7 @@ function storyView(p,r){
  else if(r.feedback){artwork=r.feedback.art;panel=outcome(p,r)}
  else if(end){
   if(r.private&&!data.quiet){artwork=r.id+'tendre';panel=title('After Midnight',end.endTitle)+txt(end.privateText)+main('epilogue','À l’aube')}
-  else{artwork=r.id==='E'?'E12':'B11';panel=title('Épilogue · '+endings[end.end],end.endTitle)+txt(end.epilogue)+relation(r)+'<p>'+(r.won?'Intrigue résolue':'Intrigue inachevée')+(end.end>=4?' · Cœur rare obtenu':'')+'</p>'+main('library','Retourner à la Bibliothèque')+small('restart:'+r.id,'Rejouer cette rencontre')}
+  else{artwork=r.id==='E'?'E12':'B11';panel=title('Épilogue · '+endings[end.end],end.endTitle)+txt(end.epilogue)+relation(r)+(study?.feedback(data,r)||'')+'<p>'+(r.won?'Intrigue résolue':'Intrigue inachevée')+(end.end>=4?' · Cœur rare obtenu':'')+'</p>'+main('library','Retourner à la Bibliothèque')+small('restart:'+r.id,'Rejouer cette rencontre')}
  }else{
   const sc=scene(r,p); artwork=sc.art||r.scene;
   panel=title(stories[r.id].short+(sc.timeLabel?' · '+sc.timeLabel:''),sc.title)+txt(sc.body)+flower+options(p,r,sc)
@@ -185,7 +192,7 @@ function render(stay=false){
   (page==='read'&&r?storyView(p,r):'<main>'+(page==='shop'?shop(p):page==='journal'?journal(p):page==='boudoir'?boudoir(p,r):library(p))+'</main>')+
   (page!=='read'&&r&&!r.end&&page!=='library'&&page!=='shop'?'<div class="resume">'+btn('resume:'+r.id,ico('book')+' Reprendre avec '+stories[r.id].short,'bare')+'</div>':'')+nav(page);
  app.innerHTML=(unavailable?'<div class="error">Sauvegarde locale indisponible sur ce navigateur.</div>':'')+view;
- if(!stay)window.scrollTo(0,0);
+ if(!stay)window.scrollTo(0,0);study?.status();
 }
 function advance(p,r){delete r.feedback;delete r.shopping;data.page='read'}
 function openKeepsake(p,id,n,show=false){
@@ -211,7 +218,7 @@ function checkMission(p,r){
 }
 function settings(){
  pop('Préférences','<p>Partie enregistrée dans ce navigateur uniquement. Tous les achats sont simulés.</p>'+
- small('quiet',data.quiet?'Réactiver les scènes privées':'Masquer les scènes privées')+small('large',data.large?'Taille de texte normale':'Agrandir le texte')+
+ (study?.settings(data)||'')+small('quiet',data.quiet?'Réactiver les scènes privées':'Masquer les scènes privées')+small('large',data.large?'Taille de texte normale':'Agrandir le texte')+
  small('titleStyle','Titre affiché · '+['Chevalier','Chevalière','Masqué'][data.titleStyle||0])+
  '<h3>Changer de personnage</h3><p>Trois places indépendantes pour vos essais. La partie en cours reste disponible.</p>'+[1,2,3].map(n=>btn('slot:'+n,'Profil '+n+' · '+esc((n===slot?data:readSlot(n))?.p?.name||'À créer'),'secondary',n===slot)).join('')+
  '<h3>Aide</h3><p>Les objets modifient vos chances avant le choix. Les pourcentages indiquent si votre action réussit. La réaction de l’autre dépend de ce que vous avez compris.</p>'+small('reset','Effacer ce profil de test'))
@@ -219,9 +226,11 @@ function settings(){
 function act(action){
  const [a,k,n]=action.split(':'),d=data.draft,p=data.p,r=p?.runs[data.story];
  let stay=false,feedback=r?.feedback;
+ const before=study?.before(data,a,k);
+ if(study?.handle(data,a,k))return;
  switch(a){
   case 'close':modal.close();return;
-  case 'begin':data.page='houses';break;
+  case 'begin':if(study?.ask(data))return;data.page='houses';break;
   case 'previous':data.page=['intro','houses','faces','talents'][['houses','faces','talents','sign'].indexOf(data.page)];break;
   case 'house':d.house=k;stay=true;break;
   case 'faces':case 'talents':case 'sign':data.page=a;break;
@@ -243,9 +252,12 @@ function act(action){
   case 'street':delete r.feedback;r.shopping=true;storeTab='wear';data.page='shop';break;
   case 'tab':storeTab=k;stay=true;break;
   case 'wallet':data.page='shop';storeTab='pearls';break;
+  case 'cut':data.cut=k;stay=true;break;
+  case 'viewcut':data.cut=n;persist();render(true);goodsInfo(p,k);return;
+  case 'wardrobe':goodsInfo(p,k,true);return;
   case 'item':goodsInfo(p,k);return;
-  case 'buy':buy(p,k);toast(goods[k][0]+' · '+(goods[k][2]==='bag'?'ajouté à vos objets':'équipement mis à jour'));stay=true;break;
-  case 'equip':equip(p,k);toast('Équipement modifié');stay=true;break;
+  case 'buy':buy(p,k);if(goods[k][2]==='wear')p.wornCut=n||data.cut||'f';toast(goods[k][0]+' · '+(goods[k][2]==='bag'?'ajouté à vos objets':'équipement mis à jour'));stay=true;break;
+  case 'equip':if(goods[k][2]==='wear'){if(p.wear!==k||(p.wornCut||'f')===n)equip(p,k);p.wornCut=n||'f'}else equip(p,k);toast('Équipement modifié');stay=true;break;
   case 'pack':pop('Achat simulé','<p>'+packs[k][0]+' · '+packs[k][2]+' € fictifs</p><p>Solde après simulation : '+coin(p.coins+packs[k][1])+'</p>'+main('packYes:'+k,'Simuler l’achat · '+packs[k][1]+' perles')+back('close','Annuler'));return;
   case 'packYes':pay(p,packs[k][1],'Simulation · '+packs[k][0]);toast('Simulation réussie · Aucun débit réel');stay=true;break;
   case 'earn':showEarnings(p);return;
@@ -277,15 +289,15 @@ function act(action){
   case 'kept':case 'preview':openKeepsake(p,k,n,a==='preview');return;
   case 'improve':pop('Développer mon talent','<p>'+STATS[k]+' · '+p.base[k]+' → '+(p.base[k]+1)+'</p><p>Cette attribution est permanente.</p>'+main('improveYes:'+k,'Attribuer un point')+back('close','Annuler'));return;
   case 'improveYes':improve(p,k);stay=true;break;
-  case 'settings':settings();return;
-  case 'titleStyle':case 'quiet':case 'large':data[a]=a==='titleStyle'?((data[a]||0)+1)%3:!data[a];if(data.quiet&&r)delete r.private;persist();render(true);settings();return;
-  case 'slot':if(unavailable){toast('Stockage local indisponible. Gardez cette partie ouverte.');return}slot=+k;data=readSlot(slot)||initial();book=data.story;libraryTab='books';try{localStorage.setItem('silk.selected',k)}catch{}break;
+  case 'settings':settings();study?.status();return;
+  case 'titleStyle':case 'quiet':case 'large':data[a]=a==='titleStyle'?((data[a]||0)+1)%3:!data[a];if(data.quiet&&r)delete r.private;persist();render(true);settings();study?.status();return;
+  case 'slot':if(unavailable){toast('Stockage local indisponible. Gardez cette partie ouverte.');return}slot=+k;data=readSlot(slot)||initial();book=data.story;libraryTab='books';try{localStorage.setItem((study?storeKey+'.selected':'silk.selected'),k)}catch{}break;
   case 'reset':pop('Effacer ce profil ?','<p>Les personnages, souvenirs, perles et parties de la place '+slot+' seront perdus dans ce navigateur. Les autres places ne changeront pas.</p>'+main('wipe','Effacer cette place')+back('close','Annuler'));return;
   case 'wipe':{const v=data.version;data=initial();data.version=v;libraryTab='books';break}
   default:return;
  }
  if(r&&!feedback&&r.feedback)checkMission(p,r);
- modal.close();persist();render(stay);
+ study?.after(data,a,k,before);modal.close();persist();render(stay);
  if(a==='profile'&&k==='6')app.querySelector('.attr')?.scrollIntoView({block:'center'});
  if(a==='house'&&window.innerWidth<650)app.querySelector('.inherit')?.scrollIntoView({block:'nearest'});
 }
@@ -302,4 +314,4 @@ document.addEventListener('input',e=>{
  persist()
 });
 book=data.story;
-render();
+render();study?.init();

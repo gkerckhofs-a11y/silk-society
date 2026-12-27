@@ -2,6 +2,29 @@
 
 Ce pilote V0.16 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
 
+## Recette Firebase sur smartphone
+
+Le pilote peut être hébergé séparément, à la racine du site Firebase dédié. La version pour les tests contient un tableau de résultats et une invitation pour collecter les résultats. Les quatre tenues comportent chacune une robe et un habit. Acheter une coupe débloque la seconde sans supplément. La coupe choisie et la coupe équipée restent distinctes jusqu’à la confirmation dans la fiche de la tenue.
+
+### Publication depuis Google Cloud Shell
+
+L’archive autonome contient les trois modules Web Firebase et les polices. Depuis une copie Git, exécuter au préalable `npm ci`, puis `mkdir -p public/pilot/vendor` et `cp node_modules/firebase/firebase-{app,auth,firestore}-compat.js public/pilot/vendor/` sous Bash. L’archive dispense de ces étapes.
+
+Depuis la racine du paquet, exécuter `python3 deploy-pilot.py` dans le compte Google autorisé sur le projet `silk-society`. Le script vérifie la région de la base, préserve les règles déployées, ajoute le bloc du pilote et refuse de remplacer une autre application déjà publiée. Il ne demande aucune activation de facturation. Si la connexion anonyme n’a pas été initialisée et que Google refuse son activation, ouvrir Authentication dans la console du projet, commencer la configuration, activer Anonyme et relancer le script.
+
+### Après publication
+
+- Copier **le lien testeur complet**, y compris la partie commençant par `#test=`. Le partager uniquement avec les testeurs adultes. L’adresse sans invitation permet de jouer sans envoi. Les ressources graphiques du site restent accessibles sur le Web.
+- La première entrée propose de participer ou jouer sans transmettre. Chaque profil participant reçoit une référence aléatoire. Le prénom, le portrait et le texte du récit ne sont pas inclus dans les résultats. Le consentement s’arrête dans Réglages. Pour une suppression, utiliser la référence dans la collection `silkResults` et retirer les tentatives concernées en console.
+- Ouvrir la page `/resultats.html` du site déployé. Dans la [console Firestore](https://console.firebase.google.com/project/silk-society/firestore/databases/-default-/data/~2FsilkConfig~2Fpilot16), lire en privé le champ `readerKey` du document `silkConfig/pilot16`. Coller sa valeur dans le tableau sur votre appareil de confiance. Ne jamais partager ce champ avec les testeurs. Fermer l’accès sur les appareils partagés.
+- Faire une partie courte puis vérifier dans la régie l’apparition du profil et sa dernière scène. Actualiser pour récupérer les changements. Chaque relecture crée une ligne. Le temps actif est estimé sur les scènes visibles avec un plafond de 90 secondes entre deux gestes. Les achats précédant la première invitation sont rattachés à la tentative suivante. Les symboles + et − du parcours indiquent une action testée réussie ou manquée.
+- Les avis sont facultatifs. Les résultats sont déclaratifs. Une partie en cours peut être en pause. Le questionnaire se trouve dans l’épilogue. L’export CSV porte sur les lignes filtrées. Le tableau et la sauvegarde de jeu sont indépendants. La reprise reste locale au même navigateur en utilisant la même invitation.
+- Passer `active` à faux dans la configuration à la fin de la campagne, exporter les résultats, puis supprimer les données de test devenues inutiles. Une nouvelle valeur aléatoire de 32 caractères hexadécimaux dans `readerKey` révoque les anciens lecteurs. Le pilote ne fixe aucune date de purge automatique.
+
+### Tests des règles
+
+Le bloc dans `pilot-additions.rules` complète les règles Firestore existantes. Pour tester localement, écrire dans un répertoire temporaire le résultat de `merge_rules` de `deploy-pilot.py` appliqué aux règles de base et au bloc du pilote. Le configurer comme fichier de règles pour les émulateurs. Utiliser uniquement le projet de démonstration `demo-silk-society`, avec Firestore sur le port 8787 et Auth sur 9099. Les commandes `node tests/pilot-rules-test.cjs` et `node tests/pilot-integration.cjs public/pilot` créent des comptes et des résultats sur les émulateurs. Le premier vérifie les autorisations, le second exécute une aventure via le SDK. Ne pas remplacer les règles du projet en ligne par les règles du dépôt sans le bloc du pilote.
+
 ## Préparer une partie
 
 1. Choisir une Maison et un portrait. Entrer le prénom puis sélectionner un tempérament ou répartir manuellement six points. Le total initial est de 27, soit six talents à 3, trois points de Maison et six points au choix. Le registre se signe une seule fois par profil.
@@ -33,4 +56,4 @@ Le premier test exerce les règles, des routes gratuites vers les dix dénouemen
 
 - `game.js` gère les talents, les tirages, la progression, les récompenses uniques et les achats. `eleanor.js` et `arthur.js` définissent les scènes conditionnelles. `ui.js` assure les interactions, le rendu et les trois sauvegardes sous `silk.season16.v1`.
 - Les illustrations sont livrées en WebP et les polices sont locales. Les licences de Lato et Playfair Display figurent dans `assets`.
-- Aucune synchronisation Firebase, transaction monétaire, publication sur les stores ou fonction sociale dans ce pilote. Les soldes et les horloges locales ne conviennent pas aux achats réels. Seuls les premiers rangs sont accessibles avec deux cœurs au catalogue.
+- Les envois Firebase concernent uniquement les résultats de la campagne. Les paiements, la publication sur les stores et le réseau social restent hors de ce pilote. Les soldes et les horloges locales ne conviennent pas aux achats réels. Seuls les premiers rangs sont accessibles avec deux cœurs au catalogue.

@@ -231,3 +231,13 @@ dialog .detail{width:47%;border-radius:14px;margin:10px auto}
  .identity img:last-child{width:41px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cuts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cuts .tabs{margin:0}
+.cuts .tabs .on{background:#e8c489;color:#180e16;border-color:#f8dfbf}
+.shopgrid .item:has(img[src*="blue"]),.shopgrid .item:has(img[src*="ivory"]),.shopgrid .item:has(img[src*="velvet"]),.shopgrid .item:has(img[src*="scarlet"]){align-self:stretch}
+.shopgrid .item img{object-fit:contain;background:#150816}
+.scores{display:flex;flex-wrap:wrap;gap:6px}
+.scores button{border:1px solid var(--line);border-radius:8px;min-width:44px;padding:8px}
+.scores button.chosen{color:#160f1a;background:var(--gold)}
+.sync{display:block;color:var(--quiet);font-size:.91rem;margin:10px 0}
+.sync.wait{color:#fbba9d}
