@@ -1,0 +1,52 @@
+name: Silk Society Firebase
+on:
+  push:
+    branches: ['feature/v0.16-sept-serrures']
+permissions:
+  contents: read
+concurrency:
+  group: silk-firebase-live
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node tests/pilot.cjs public/pilot
+          node tests/interface.cjs public/pilot
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p public/pilot/vendor
+          cp node_modules/firebase/firebase-{app,auth,firestore}-compat.js public/pilot/vendor/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: public/pilot/vendor
+          retention-days: 1
+  hosting:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: public/pilot/vendor
+      - uses: google-github-actions/auth@v3
+        id: google
+        with:
+          project_id: silk-society
+          token_format: access_token
+          workload_identity_provider: projects/563266151591/locations/global/workloadIdentityPools/silk-actions/providers/github
+          service_account: silk-hosting@silk-society.iam.gserviceaccount.com
+      - name: Publier uniquement sur Hosting
+        env:
+          HOSTING_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: python3 hosting-ci.py
