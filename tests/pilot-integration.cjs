@@ -22,7 +22,7 @@ async function test(){
  const run=Function('document','window','firebase','location','localStorage',program+'\n;return code=>eval(code)')(dom,window,firebase,{hash:'#test='+invite,hostname:'127.0.0.1'},localStorage);
  const click=(...actions)=>actions.forEach(a=>run('act('+JSON.stringify(a)+')'));
  const create=agree=>{
-   click('begin','join:'+agree,'house:Valrose','faces','face:0');
+   click('begin','join:'+agree,'house:Valrose','faces','gallery:classic','face:0');
    run('data.draft.name="NomPrive"');
    click('talents','profile:4','sign','seal');
  };

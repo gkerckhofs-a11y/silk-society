@@ -26,6 +26,18 @@ const stories={
 };
 const packs=[['La Tentation',40,'0,99'],['Le Caprice',130,'2,99'],['Le Désir',250,'4,99'],['La Passion',550,'9,99'],['La Déraison',1200,'19,99'],['La Fortune',3500,'49,99']];
 const goods={
+ ivy:['Le Lierre d’émeraude',55,'wear',{rus:1,int:1},'Dans les feuilles brodées, un fil d’or dessine le plan des couloirs de service.'],
+ lilac:['Violettes de Bath',60,'wear',{emp:2},'Des perles cousues à la main par les sœurs de la maison Bell. Chaque cliente leur confie un secret.'],
+ bronze:['Braise de minuit',55,'wear',{aud:1,rus:1},'Le cuivre ne se révèle qu’à la lueur des bougies. De loin, on vous croit en deuil.'],
+ frost:['Le Givre de Greenwich',60,'wear',{int:2},'Le ciel du solstice est brodé au fil d’argent. Une étoile manque volontairement à l’appel.'],
+ ruby:['Bague du défi',25,'access',{aud:1},'On tourne le rubis vers la paume pour accepter un défi.'],
+ fan:['Éventail de confidence',25,'access',{emp:1},'Derrière les plis d’ivoire, deux personnes peuvent se parler à l’abri des regards.'],
+ sapphire:['Saphir de la marquise',45,'access',{cha:1,int:1},'La marquise portait cette broche lors de ses célèbres joutes verbales.'],
+ compass:['Boussole du fugitif',45,'access',{rus:1,aud:1},'Une gravure au dos indique le chemin du débarcadère privé.'],
+ domino:['Loup d’améthyste',45,'access',{mys:1,rus:1},'Un masque de soie couleur d’orage, porté au dernier bal clandestin de Soho.'],
+ amber:['Ambre et tabac',45,'access',{cha:1,mys:1},'Une goutte au poignet laisse un sillage de miel sombre et de fumée.'],
+ opera:['Jumelles de Drury Lane',45,'access',{int:1,emp:1},'Le meilleur spectacle se joue parfois dans les loges d’en face.'],
+ silk:['Mouchoir de Grenat',45,'access',{aud:1,emp:1},'Un carré de soie marqué de deux initiales. À qui oserez-vous le rendre ?'],
  blue:['Bleu nuit brodé d’argent',55,'wear',{cha:1,emp:1}],velvet:['Velours noir',60,'wear',{mys:2}],ivory:['Soie ivoire',60,'wear',{cha:2}],scarlet:['Écarlate de Saint-James',60,'wear',{aud:2}],
  monocle:['Monocle d’écaille',25,'access',{int:1},'Permet un examen minutieux.'],gloves:['Gants en cuir',25,'access',{cha:1}],watch:['Montre à secret',25,'access',{rus:1}],scarf:['Foulard au santal',25,'access',{mys:1}],
  map:['Carte céleste de 1784',15,'bag',{},'Une carte annotée. +1 à son examen astronomique.','E'],roses:['Douze roses rouges',10,'bag',{},'À offrir, si le moment s’y prête.','E'],
@@ -37,7 +49,7 @@ const goods={
 const rankList=[['Chevalier',1,0,0],['Baron',4,35,1],['Vicomte',7,70,3],['Comte',10,120,6],['Marquis',15,200,10],['Duc',20,300,15]];
 const startStats=(house,pts)=>Object.fromEntries(keys.map(k=>[k,3+(houses[house][1][k]||0)+(pts[k]||0)]));
 function profile(d){
- if(!d.name.trim()||d.name.length>24||!Number.isInteger(d.face)||d.face<0||d.face>11||!houses[d.house]||keys.some(k=>!Number.isInteger(d.points[k]??0)||(d.points[k]||0)<0||(d.points[k]||0)>3)||keys.reduce((a,k)=>a+(d.points[k]||0),0)!==6)throw Error('Profil à compléter.');
+ if(!d.name.trim()||d.name.length>24||!Number.isInteger(d.face)||d.face<0||d.face>=24||!houses[d.house]||keys.some(k=>!Number.isInteger(d.points[k]??0)||(d.points[k]||0)<0||(d.points[k]||0)>3)||keys.reduce((a,k)=>a+(d.points[k]||0),0)!==6)throw Error('Profil à compléter.');
  return {name:d.name.trim(),house:d.house,face:d.face,base:startStats(d.house,d.points),master:{},owned:[],wear:null,access:null,earned:{},xp:0,level:1,points:0,tokens:0,rep:10,scandal:0,coins:100,ledger:[['Testament',100]],runs:{},archive:{E:{},B:{}},notes:{E:[],B:[]}};
 }
 const scene=(r,p)=>r.id==='E'?eleanorScene(r,p):arthurScene(r,p);

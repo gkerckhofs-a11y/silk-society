@@ -247,3 +247,7 @@ textarea{background:#160f1a;color:var(--ivory);font:inherit;padding:10px;border:
 a.link{text-align:center}
 .courrier,.seasonRow{display:flex;align-items:center;gap:18px;text-align:left;width:100%;margin:16px 0 24px;padding:18px;border:1px solid #aa866e;border-radius:12px;background:linear-gradient(120deg,#502538,#261525);color:var(--gold)}
 .courrier svg{width:34px;height:34px}.courrier b{font:1.2rem Silk,serif}.seasonRow img{width:30%;border-radius:8px}.seasonRow div{flex:1}
+.chosenFace{display:flex;align-items:center;gap:16px;color:var(--gold);margin:14px 0}
+.chosenFace img{width:100px;border-radius:10px}
+.filter{margin:14px 0}.filter .tabs{margin:10px}
+.shopgrid .item img{aspect-ratio:1;object-fit:contain;background:#140917}

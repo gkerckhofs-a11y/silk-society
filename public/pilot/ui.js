@@ -3,6 +3,7 @@ const app=document.querySelector('#app'),modal=document.querySelector('#modal'),
 const study=window.SilkStudy;
 const storeKey='silk.season16.v1'+(study?.suffix||'');
 function initial(){return {page:'intro',draft:{house:'',points:{},face:-1,name:'',profile:-1},story:'E',quiet:false,large:false,version:0}}
+let focusStat='all';
 let data=initial(),unavailable=false,toastTimer,storeTab='wear',journalTab='clues',libraryTab='books',book='E';
 let slot=1;
 function readSlot(i){try{return JSON.parse(localStorage.getItem(storeKey+'.'+i))}catch{unavailable=true;return null}}
@@ -62,7 +63,7 @@ function creator(d,page){
   html=title('Le testament d’Agatha','Choisissez votre Maison')+'<p class="letter">Le notaire a fait servir le thé et n’y a pas touché. Devant lui, six écrins. « Votre grand-mère m’a laissé des instructions détestablement précises. À vous de choisir le nom sous lequel la Cour vous connaîtra. »</p><div class="houses">'+Object.entries(houses).map(([k,v])=>btn('house:'+k,art(k)+'<b>'+k+'</b><span>'+statline(v[1])+'</span>','crest '+(d.house===k?'chosen':''),false,'aria-pressed="'+(d.house===k)+'"')).join('')+'</div>'+
   (house?'<div class="inherit"><em>« '+house[0]+' »</em><p><strong>'+house[2]+'</strong> · '+house[3]+'</p></div>':'<p class="muted center">Touchez un blason pour découvrir votre héritage.</p>')+main('faces','Accepter cet héritage',!house)
  }else if(step===1){
-  html=title('La galerie','Votre portrait')+'<p class="letter">« Quel portrait remettrons-nous au maître de cérémonie ? Le peintre vous a prêté six expressions différentes. J’espère qu’il vous en a laissé quelques-unes pour ce soir. »</p><div class="faces">'+Array.from({length:12},(_,i)=>btn('face:'+i,art('face'+i,'Portrait '+(i+1)),d.face===i?'chosen':'',false,'aria-pressed="'+(d.face===i)+'"')).join('')+'</div><label for="name">Votre prénom</label><div class="input"><input id="name" autocomplete="off" maxlength="24" placeholder="Camille" value="'+esc(d.name)+'"><span>de '+d.house+'</span></div>'+main('talents','Rencontrer le notaire',d.face===-1||!d.name.trim())
+  html=title('La galerie','Votre portrait')+'<p class="letter">« Quel portrait remettrons-nous au maître de cérémonie ? Choisissez avec soin. Dès demain, tout Londres voudra mettre un visage sur votre nom. »</p>'+chips('gallery',{new:'Salon de minuit',classic:'Salon d’origine'},d.gallery||(d.face>=0&&d.face<12?'classic':'new'))+'<div class="faces">'+Array.from({length:12},(_,j)=>j+((d.gallery||(d.face>=0&&d.face<12?'classic':'new'))==='new'?12:0)).map(i=>btn('face:'+i,art('face'+i,'Portrait '+(i+1)),d.face===i?'chosen':'',false,'aria-pressed="'+(d.face===i)+'"')).join('')+'</div>'+(d.face>=0?'<div class="chosenFace">'+art('face'+d.face)+'<span>Portrait retenu · '+(d.face+1)+'</span></div>':'')+'<label for="name">Votre prénom</label><div class="input"><input id="name" autocomplete="off" maxlength="24" placeholder="Camille" value="'+esc(d.name)+'"><span>de '+d.house+'</span></div>'+main('talents','Rencontrer le notaire',d.face===-1||!d.name.trim())
  }else if(step===2){
   let rest=6-Object.values(d.points).reduce((a,b)=>a+b,0);
   html=title('La première danse','Votre tempérament')+'<p class="letter">« Au bal, que faisiez-vous pendant la première danse ? »</p><div class="list">'+profiles.map(([n,t,o],i)=>btn('profile:'+i,'<b>'+n+'</b> '+t+'<small>'+statline(o)+'</small>','answer '+(d.profile===i?'chosen':''))).join('')+'</div>'+small('profile:6','Je répartis mes six points')+
@@ -108,14 +109,16 @@ function invitation(id){
 function styleChoice(){
  return '<div class="cuts"><b>Coupe</b>'+chips('cut',{f:'Féminin',m:'Masculin'},data.cut||'f')+'</div>';
 }
-const cutArt=(k,cut)=>({blue:'f',ivory:'f',velvet:'m',scarlet:'m'})[k]===cut?k:k+'-'+cut;
+const cutArt=(k,cut)=>({ivy:'f',bronze:'f',frost:'f',lilac:'f',blue:'f',ivory:'f',velvet:'m',scarlet:'m'})[k]===cut?k:k+'-'+cut;
 function shop(p){
  const tabs={wear:'Tenues',access:'Accessoires',bag:'Curiosités',pearls:'Perles'};
  let pack=storeTab==='pearls',r=p.runs[data.story];
- const listing=Object.entries(goods).filter(([,v])=>v[1]&&v[2]===storeTab).map(([k,[name,cost,type,b,info,id]])=>btn('item:'+k,art(type==='wear'?cutArt(k,data.cut||'f'):k)+'<div><b>'+name+'</b><small>'+(statline(b)||info)+'</small>'+(id?'<small>'+stories[id].short+'</small>':'')+'<strong>'+(p.owned.includes(k)?p[type]===k&&(type!=='wear'||(p.wornCut||'f')===(data.cut||'f'))?'Équipé':'Acquis':coin(cost))+'</strong></div>','item')).join('');
+ const gear=['wear','access'].includes(storeTab);
+ const filters=gear?'<details class="filter"><summary>Talent recherché · '+(STATS[focusStat]||'Tous')+'</summary>'+chips('filter',{all:'Tous',...STATS},focusStat)+'</details>':'';
+ const listing=Object.entries(goods).filter(([,v])=>v[1]&&v[2]===storeTab&&(!gear||focusStat==='all'||v[3][focusStat])).map(([k,[name,cost,type,b,info,id]])=>btn('item:'+k,art(type==='wear'?cutArt(k,data.cut||'f'):k)+'<div><b>'+name+'</b><small>'+(statline(b)||info)+'</small>'+(id?'<small>'+stories[id].short+'</small>':'')+'<strong>'+(p.owned.includes(k)?p[type]===k&&(type!=='wear'||(p.wornCut||'f')===(data.cut||'f'))?'Équipé':'Acquis':coin(cost))+'</strong></div>','item')).join('');
  const packsHTML='<p class="box">Achats simulés. Aucune carte bancaire, aucun débit réel.</p><div class="list">'+packs.map(([n,v,c],i)=>btn('pack:'+i,coin(v)+'<b>'+n+'</b><span>'+c+' €</span>','pack')).join('')+'</div>'+small('earn','Gagner des perles')+small('ledger','Consulter mes opérations');
  return '<section class="inner">'+title('Bond Street','La boutique')+(r&&!r.end?'<div class="prompt">'+btn('resume:'+r.id,r.shopping?'Rejoindre la réception':'Reprendre avec '+stories[r.id].short,'primary')+'</div>':'')+
- chips('tab',tabs,storeTab)+(storeTab==='wear'?styleChoice():'')+(pack?packsHTML:'<p class="muted">Touchez une pièce pour l’examiner. '+(storeTab==='wear'?'Un achat débloque les deux coupes. Les bonus sont identiques.':storeTab==='bag'?'Les présents s’utilisent au fil de vos rencontres.':'L’achat équipe la pièce. Vous pouvez la ranger dans le Boudoir.')+'</p><div class="shopgrid">'+listing+'</div>')+'</section>'
+ chips('tab',tabs,storeTab)+(storeTab==='wear'?styleChoice():'')+filters+(pack?packsHTML:'<p class="muted">Touchez une pièce pour l’examiner. '+(storeTab==='wear'?'Un achat débloque les deux coupes. Les bonus sont identiques.':storeTab==='bag'?'Les présents s’utilisent au fil de vos rencontres.':'L’achat équipe la pièce. Vous pouvez la ranger dans le Boudoir.')+'</p><div class="shopgrid">'+listing+'</div>')+'</section>'
 }
 function goodsInfo(p,k,fromWardrobe=false){
  const [name,cost,type,b,info,id]=goods[k],own=p.owned.includes(k),gear=['wear','access'].includes(type),r=p.runs[data.story];
@@ -237,6 +240,7 @@ function act(action){
   case 'previous':data.page=['intro','houses','faces','talents'][['houses','faces','talents','sign'].indexOf(data.page)];break;
   case 'house':d.house=k;stay=true;break;
   case 'faces':case 'talents':case 'sign':data.page=a;break;
+  case 'gallery':d.gallery=k;stay=true;break;
   case 'face':d.face=+k;stay=true;break;
   case 'profile':d.profile=+k;d.points={...profiles[k]?.[2]};stay=k!=='6';break;
   case 'more':case 'minus': d.points[k]=(d.points[k]||0)+(a==='more'?1:-1);stay=true;break;
@@ -246,13 +250,14 @@ function act(action){
   case 'journalTab':journalTab=k;stay=true;break;
   case 'library':case 'journal':case 'shop':case 'boudoir':
    if(a==='journal'){book=data.story;journalTab='clues'}
-   if(a==='shop')storeTab=r?.shopping?'wear':'bag';
+   if(a==='shop')storeTab='wear';
    libraryTab='books';data.page=a;break;
   case 'invite':invitation(k);return;
   case 'resume':data.story=k;data.page='read';delete p.runs[k].shopping;break;
   case 'restart':pop('Rejouer cette aventure','<p>Votre progression de cette lecture sera remplacée. Vous gardez vos perles, vos achats, vos découvertes et vos fins. Les récompenses déjà obtenues ne seront pas versées une seconde fois.</p>'+main('start:'+k,'Recommencer gratuitement')+back('close','Annuler'));return;
   case 'start':data.story=k;startRun(p,k);data.page='read';break;
   case 'street':delete r.feedback;r.shopping=true;storeTab='wear';data.page='shop';break;
+  case 'filter':focusStat=k;stay=true;break;
   case 'tab':storeTab=k;stay=true;break;
   case 'wallet':data.page='shop';storeTab='pearls';break;
   case 'cut':data.cut=k;stay=true;break;

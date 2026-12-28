@@ -48,7 +48,7 @@ function boot() {
     create(name){
       this.click('begin','house:Ravenshade','faces');
       events.input({target:{id:'name',value:name}});
-      this.click('face:0','talents','profile:4','sign','seal');
+      if(name!=='Claude')this.click('gallery:classic');this.click(name==='Claude'?'face:23':'face:0','talents','profile:4','sign','seal');
       assert.equal(run('data.p.name'),name);
       assert.equal(run('data.p.coins'),100);
     },
@@ -85,6 +85,9 @@ for (const [i,name] of [[2,'Alex'],[3,'Claude']]) {
 }
 ui = boot();
 assert.equal(ui.run('data.p.name'),'Claude');
+assert.equal(ui.run('data.p.face'),23);
+ui.click('shop','filter:emp','item:lilac','buy:lilac:f','cut:m','item:lilac','equip:lilac:m','tab:access','item:fan','buy:fan:m');
+ui=boot();assert.equal(ui.run('data.p.coins'),15);assert.equal(ui.run('data.p.wornCut'),'m');assert.equal(ui.run('data.p.access'),'fan');assert.equal(ui.run('skill(data.p,null,"emp").total-data.p.base.emp'),3);
 ui.click('settings','slot:1','library','resume:E');
 assert.equal(ui.run('data.p.name'),'Camille');
 assert.equal(ui.run('data.p.coins'),85);
