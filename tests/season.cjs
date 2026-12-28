@@ -6,7 +6,7 @@ function boot(id,hash=''){
  const modal={addEventListener:noop,showModal(){this.open=true},close(){this.open=false}},app={querySelector:()=>null};
  const c=vm.createContext({window:{addEventListener:noop,scrollTo:noop},location:{hash,href:'file:///test.html'+hash,protocol:'file:'},URLSearchParams,crypto:require('crypto').webcrypto,localStorage:storage,setTimeout:noop,clearTimeout:noop,document:{querySelector:k=>k==='#app'?app:k==='#modal'?modal:{classList:{add:noop}},documentElement:{classList:{toggle:noop}},addEventListener:noop}});
  const run=s=>vm.runInContext(s,c);
- for(const name of ['eleanor','arthur','influence','game','society','season','ui'])run(fs.readFileSync('public/pilot/'+name+'.js','utf8'));
+ for(const name of ['eleanor','arthur','influence','dracula','game','society','season','ui'])run(fs.readFileSync('public/pilot/'+name+'.js','utf8'));
  return run
 }
 
@@ -32,13 +32,13 @@ act('lab','skip:3','B:0','next','cup');assert.ok(run('modal.innerHTML.includes("
 console.log('OK · Oracle, Gazette, 3 romances, 6 échanges, sauvegarde, répétition, cérémonie');
 act('exit');
 run("act('album')");
-assert.ok(run('app.innerHTML.includes("5 / 5")'));
+assert.ok(run('app.innerHTML.includes("5 / 6")'));
 const before=coins();
 act('memory:0');assert.ok(run('modal.innerHTML.includes("violette")'));
 run("act('close');daily=()=> '2027-04-03'");
 act('date','court:1','court:0');
 assert.equal(coins(),before+20);
-assert.ok(run('app.innerHTML.includes("5 / 5")'));
+assert.ok(run('app.innerHTML.includes("5 / 6")'));
 assert.ok(run('bilan({id:"B",end:{end:2},a:75,c:42,locks:[3,5]}).includes("Vulnérabilité")'));
 assert.ok(run('bilan({id:"E",end:{end:5},a:96,c:80,locks:[1,2,3,4,5,6,7]}).includes("sept serrures")'));
 console.log('OK · album, rotation, souvenir et bilan');

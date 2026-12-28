@@ -24,7 +24,7 @@ function boot() {
     crypto:{getRandomValues: arr => { draws++; return arr.fill(6) }},
     setTimeout:noop, clearTimeout:noop});
   const run = script => vm.runInContext(script,env);
-  for (const file of ['eleanor','arthur','influence','game','season','ui']) run(readFileSync(join(root,file+'.js'),'utf8'));
+  for (const file of ['eleanor','arthur','influence','dracula','game','season','ui']) run(readFileSync(join(root,file+'.js'),'utf8'));
   function screen(){
     const html = modal.open ? modal.innerHTML : app.innerHTML;
     assert.ok(html, 'Écran vide');
@@ -57,7 +57,7 @@ function boot() {
 }
 let ui = boot();
 ui.create('Camille');
-ui.click('shelf:hearts');assert.ok(ui.run('app.innerHTML.includes("0 / 5")'));ui=boot();assert.equal(ui.run('libraryTab'),'hearts');ui.click('shelf:books');
+ui.click('shelf:hearts');assert.ok(ui.run('app.innerHTML.includes("0 / 6")'));ui=boot();assert.equal(ui.run('libraryTab'),'hearts');ui.click('shelf:books');
 ui.click('shop','tab:wear','item:blue','buy:blue:f');
 assert.equal(ui.run('data.p.wear'),'blue');
 assert.equal(ui.run('data.p.coins'),45);
@@ -96,3 +96,11 @@ assert.equal(ui.run('data.p.wear'),'blue');
 assert.equal(ui.run('data.story'),'E');
 assert.ok(art.size >= 24);
 console.log('OK interface · 3 profils, 2 aventures, boutique, reprise, '+art.size+' illustrations vérifiées');
+ui.click('library','shelf:forbidden','invite:D','start:D','pick:A','continue','pick:A','continue');
+ui=boot();assert.equal(ui.run('data.p.runs.D.scene'),'D02');
+for(const c of 'BAABAC')ui.click('pick:'+c,'continue');
+ui.click('pick:D','private','epilogue','album');
+assert.ok(ui.run('data.p.earned.Dheart && data.p.owned.includes("cameo")'));
+ui.click('season:home');
+assert.ok(ui.run('data.p.season.mail.D'));
+console.log('OK Dracula · reprise, amour éternel, portrait et courrier');

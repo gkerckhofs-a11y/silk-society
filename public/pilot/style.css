@@ -259,3 +259,30 @@ a.link{text-align:center}
 .circle22 textarea{display:block;width:100%;margin:10px 0;padding:14px;background:#1a101e;color:#fff4ea;border:1px solid var(--gold);border-radius:10px;font:1rem/1.5 var(--serif);resize:vertical}
 .circle22 .ink p{white-space:pre-wrap;overflow-wrap:anywhere;font:1.16rem/1.55 var(--serif)}
 .circle22 .ink small{color:var(--gold)}.circle22 .tabs{margin:18px 0}
+.entry .backdrop{object-fit:cover;object-position:61% 28%}
+.entry .primary{display:block;margin:16px auto}
+.entry .secondary{max-width:320px;display:block;margin:8px auto}
+@media(min-width:950px){
+ .entry{justify-content:flex-start;align-items:center;padding:56px 5vw}
+ .entry section{width:43vw;max-width:610px}
+ .entry h1{font-size:clamp(2rem,4.35vw,5rem)}
+ .entry:before{background:linear-gradient(90deg,#100714 0%,#1b0e1bee 18%,#1b0f1dba 36%,transparent 59%),linear-gradient(0deg,#10071199,transparent 36%)}
+}
+@media(max-width:949px){
+ .entry{padding-top:clamp(245px,44svh,490px)}
+ .entry .backdrop{height:61%;object-position:61% 28%}
+ .entry:before{background:linear-gradient(0deg,#130b15 0%,#130b15 39%,#130b15d9 48%,transparent 72%)}
+ .entry .letter{margin:10px auto}
+}
+.forbidden{padding:24px;border:1px solid #ad7c55;border-radius:16px;margin:15px 0;background:linear-gradient(90deg,#1d0a18 20%,#2d1021dd 56%,#17061255),url(assets/D02.webp) right 35%/cover}
+.forbidden p{max-width:32ch}.forbidden+.cards{grid-template-columns:minmax(0,600px);justify-content:center}
+.thirst{color:#fac7be;margin:10px auto 16px;font-size:1rem}
+.thirst meter{display:block;width:100%;height:13px;accent-color:#c74763}
+.thirst meter::-webkit-meter-bar{background:#301e29;border:none}
+.thirst meter::-webkit-meter-optimum-value{background:#c17984}
+.thirst meter::-webkit-meter-suboptimum-value{background:#e8a65a}
+.thirst meter::-webkit-meter-even-less-good-value{background:#ee334e}
+.featured23{display:grid;gap:6px;align-content:center;color:var(--ivory);text-align:left;width:100%;margin:12px auto 16px;padding:20px 32% 20px 18px;min-height:145px;border:1px solid #b68b5c;border-radius:16px;background:linear-gradient(90deg,#240c1b 12%,#291021 48%,transparent 77%),url(assets/D00.webp) right 30%/52% auto no-repeat #210e1e}
+.featured23 strong{font:1.75rem var(--serif);color:var(--gold)}
+.featured23 .kicker{text-align:left;font-size:.8rem}
+@media(min-width:700px){.featured23{padding-left:34px;min-height:172px;background-position:center,right 32%}.featured23 strong{font-size:2.1rem}}

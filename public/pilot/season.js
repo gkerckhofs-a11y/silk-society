@@ -3,6 +3,11 @@ window.Season=(()=>{
 const day=86400000,now=()=>Math.floor(Date.parse(daily())/day);
 const date=d=>new Date(d*day).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const letters={
+ D:[
+ ['Le thé du dimanche','« La théière a survécu. Le tapis, beaucoup moins. Dois-je persévérer ? » Une auréole brune marque la lettre.','Proposer de lui apprendre.','Lui envoyer du chocolat.','« Apportez une deuxième tasse. »','« Vous avez de bien meilleures idées que mon majordome. »'],
+ ['Une portée vide','« Je me souviens de la mélodie de ma sœur. Il manque encore une mesure. »','Écrire trois notes nouvelles.','Laisser un silence.','« Voilà donc le son de votre voix lorsque vous écrivez. »','« Si je laisse ce silence, j’entends son rire. »'],
+ ['La septième fenêtre','Derrière la vitre, le comte attend que vous choisissiez le lieu du prochain rendez-vous.','Londres, un dimanche de pluie.','Le balcon, à la première neige.','Il arrive avec un parapluie immense et une minuscule théière.','Une seconde empreinte rejoint la vôtre dans la neige.']],
+
  E:[
  ['L’encre sur les doigts','Voilà trois jours que je me promets de ne pas vous écrire. Comme vous pouvez le constater, ma volonté est déplorable. Ce matin, en ouvrant mon atlas, j’ai trouvé un cheveu entre les pages du Cygne. Je refuse de vérifier s’il est à moi.','Gardez-le. Je viendrai réclamer le livre.','Je vous envoie le mien, pour comparaison.','Elle a souligné le mot « viendrai » deux fois.','Une boucle noire arrive par retour du courrier.'],
  ['La porte de service','Je n’ai jamais eu peur de la nuit. En revanche, j’ai une sainte terreur du petit déjeuner à deux. À minuit, on peut tout promettre. À huit heures, il faut savoir quoi dire au-dessus d’un œuf à la coque. Demain, quelle heure choisiriez-vous ?','Huit heures. J’apporte le café.','Minuit. Apportez deux œufs.','À huit heures, elle vous ouvre en robe de chambre. Son rire chasse la dernière gêne.','Elle a dressé une table sur le toit. Deux coquetiers d’argent vous attendent.'],
@@ -42,7 +47,7 @@ function period(){
 }
 function track(p){
  const s=state(p);
- for(const id of ['E','B'])if(p.earned[id+'heart']&&!s.mail[id])s.mail[id]={at:today()+3,answers:[]};
+ for(const id of ['E','B','D'])if(p.earned[id+'heart']&&!s.mail[id])s.mail[id]={at:today()+3,answers:[]};
 }
 function due(p){
  track(p);return Object.values(state(p).mail).filter(x=>x.answers.length<3&&today()>=x.at).length;
@@ -69,9 +74,9 @@ function summary(p){
  if(lab)html+='<div class="box">Répétition · aucune sauvegarde'+[1,3,4,7,31].map(n=>small('season:skip:'+n,'+'+n+' jours')).join('')+small('season:next','Trimestre suivant')+main('season:exit','Retour à ma partie')+'</div>';
  html+='<div class="seasonRow">'+art(t==null?'tarot':'t'+t)+'<div><div class="kicker">Oracle du jour</div>'+(t==null?main('season:draw','Tirer une carte'): '<h3>'+arcana[t]+'</h3><p>'+['Rebâtissez une alliance.','Osez une indiscrétion.','Doutez des apparences.','Écoutez les deux versions.','Suivez une promesse.','Invitez la première personne venue.','Préférez un aveu au silence.','Terminez ce que vous avez commencé.'][t]+' · +2 perles</p>')+'</div></div>';
  html+='<h2>Correspondances</h2>';
- for(const id of ['E','B']){
+ for(const id of ['E','B','D']){
  const f=s.mail[id],n=f?.answers.length;
- html+='<article class="note"><h3>'+stories[id].name+'</h3>'+(f?f.answers.map((b,j)=>'<details><summary>'+letters[id][j][0]+'</summary>'+txt(letters[id][j][1])+para(letters[id][j][2+b])+para(letters[id][j][4+b])+'</details>').join('')+(n===3?'<p>Souvenir · '+(id==='E'?'Les initiales':'Notre première œuvre')+'</p>':f.at<=d?main('season:read:'+id,letters[id][n][0]):'<p>Prochain courrier le '+date(f.at)+'</p>'):'<p>Une première lettre arrivera trois jours après la conquête de ce cœur.</p>')+'</article>';
+ html+='<article class="note"><h3>'+stories[id].name+'</h3>'+(f?f.answers.map((b,j)=>'<details><summary>'+letters[id][j][0]+'</summary>'+txt(letters[id][j][1])+para(letters[id][j][2+b])+para(letters[id][j][4+b])+'</details>').join('')+(n===3?'<p>Souvenir · '+(id==='D'?'Une valse à deux':id==='E'?'Les initiales':'Notre première œuvre')+'</p>':f.at<=d?main('season:read:'+id,letters[id][n][0]):'<p>Prochain courrier le '+date(f.at)+'</p>'):'<p>Une première lettre arrivera trois jours après la conquête de ce cœur.</p>')+'</article>';
  }
  html+='<h2>Gazette du lundi</h2>'+small('season:week',news[w%13][0]+(s.weeks[w]!=null?' · Relire':' · Enquêter'));
  html+='<h2>Invitation du mois</h2>'+art(portraits[i],a[0],'detail')+main('season:date',a[0]+(x?.won?' · Cœur conquis':' · Gratuit'))+'<p>'+[...new Set(Object.values(s.dates).filter(r=>r.won).map(r=>'♥ '+dates[r.i][0]))].join(' · ')+'</p>';
@@ -88,10 +93,10 @@ const portraits=['iris','julian','noor'];
 function collection(p){
  const {m}=period(),s=state(p);
  const won=new Set(Object.values(s.dates).filter(x=>x.won).map(x=>x.i));
- const count=won.size+['E','B'].filter(id=>p.earned[id+'heart']).length;
- const cards=['E','B'].map(id=>{
+ const count=won.size+['E','B','D'].filter(id=>p.earned[id+'heart']).length;
+ const cards=['E','B','D'].map(id=>{
   const r=p.runs[id],heart=p.earned[id+'heart'],mail=s.mail[id],n=mail?.answers.length||0;
-  const note=heart?(n===3?'Correspondance complète':n+' / 3 lettres · '+(mail&&mail.at<=today()?'Une lettre vous attend':mail?'Prochaine lettre le '+date(mail.at):'Courrier à venir')):r?.end?'Dernière fin · '+endings[r.end.end]:r?r.locks.length+' / 7 serrures':'Sept serrures à découvrir';
+  const note=heart?(n===3?'Correspondance complète':n+' / 3 lettres · '+(mail&&mail.at<=today()?'Une lettre vous attend':mail?'Prochaine lettre le '+date(mail.at):'Courrier à venir')):r?.end?'Dernière fin · '+labelsFor(id)[r.end.end]:r?r.locks.length+' / 7 serrures':'Sept serrures à découvrir';
   return medal(stories[id].portrait,stories[id].name,heart,note,
    (heart?small('season:home','Voir le courrier'):'')+
    (r?small('resume:'+id,r.end?'Retrouver ma fin':'Poursuivre'):small('invite:'+id,'Voir l’invitation'))+
@@ -105,7 +110,7 @@ function collection(p){
    (!delta?small('season:date',s.dates[m]?.won?'Revoir la fin':'Rendez-vous'):'')+
    (won.has(i)?small('season:memory:'+i,'Relire le souvenir'):''))
  }).join('');
- return '<div class="album"><h2>Mon album · '+count+' / 5</h2><p>Une fin d’amour ouvre la septième serrure. Chaque personne compte une seule fois, même après plusieurs rencontres.</p>'+cards+'<h2>Les rencontres de saison</h2>'+monthly+'</div>'
+ return '<div class="album"><h2>Mon album · '+count+' / 6</h2><p>Une fin d’amour ouvre la septième serrure. Chaque personne compte une seule fois, même après plusieurs rencontres.</p>'+cards+'<h2>Les rencontres de saison</h2>'+monthly+'</div>'
 }
 function medal(pic,name,won,note,actions){
  return '<article class="medal '+(won?'won':'')+'">'+art(pic,name)+'<div><small>'+(won?'♥ Cœur conquis':'À conquérir')+'</small><h3>'+name+'</h3><p>'+note+'</p></div><footer>'+actions+'</footer></article>'
@@ -126,7 +131,7 @@ function action(k,v,stamp){
  if(k==='exit'){lab=null;offset=0;render();refresh(data.p);return}
  if(k==='sync'){refresh(p);return}
  if(k==='draw'&&s.days[d]==null){s.days[d]=card()+3;pay(p,2,'Oracle du jour');return commit()}
- if(k==='read'||k==='E'||k==='B'){
+ if(k==='read'||k==='E'||k==='B'||k==='D'){
  const id=k==='read'?v:k,f=s.mail[id];if(!f||f.at>d||f.answers.length>=3)return;
  const n=f.answers.length,L=letters[id][n];
  if(k==='read')return pop(L[0],art(stories[id].portrait,'','wide')+(n?'<em>'+esc(letters[id][n-1][4+f.answers[n-1]])+'</em>':'')+txt(L[1])+choices(id,L.slice(2,4)));

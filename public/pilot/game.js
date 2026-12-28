@@ -20,12 +20,16 @@ const profiles=[
 const locks=['Curiosité','Passion','Confiance','Secret','Désir','Vulnérabilité','Abandon'];
 const arcana=['La Tour','Le Diable','La Lune','La Justice','L’Étoile','L’Impératrice','Le Soleil','Le Monde'];
 const endings=['','Séparation','Complicité','Nuit de passion','Amour','Amour exceptionnel'];
+const forbiddenEnds=['','La fuite','La morsure fatale','Une nuit au château','L’amour d’un immortel','L’éternité à ses côtés'];
+const labelsFor=id=>id==='D'?forbiddenEnds:endings;
 const stories={
+ D:{name:'Le comte Dracula',short:'Dracula',date:'Nuit du solstice',portrait:'D00',title:'Le Livre des absents',hint:'À chaque aube, son château dévore un souvenir. Briserez-vous le pacte avant que le comte ne succombe à la soif ?',quote:'Je vous prie de venir avant le jour. Apportez le livre. Et surtout, ne lui donnez rien à lire de vous.',note:'Librement inspiré du roman de Bram Stoker. Sang, deuil et danger mortel. À 75 de soif, un dernier rapprochement peut être fatal.'},
  E:{name:'Lady Eleanor Ravenscroft',short:'Eleanor',title:'La Veuve de minuit · Notre étoile',date:'14 novembre',portrait:'E01',hint:'Une lettre venue d’outre-tombe, un observatoire interdit et une comtesse qui en sait trop sur vous.',quote:'J’ai entendu parler de vous. Suffisamment pour être intriguée. Peut-être regretterai-je de vous avoir convié à ma réception de vendredi prochain. J’espère sincèrement que ce sera le cas.',note:'Deuil, manipulation et danger armé.'},
  B:{name:'Lord Arthur Blackwood',short:'Arthur',title:'Les Nuits de Blackwood · La seconde épreuve',date:'20 novembre',portrait:'B01',hint:'Une vente masquée, une gravure convoitée et un vicomte qui préfère dessiner les autres.',quote:'On me dit que vous avez l’œil pour les détails. Venez jeudi à neuf heures. Je porterai un masque de renard. Si nous nous ennuyons, je vous montrerai par quelle fenêtre sortir.',note:'Chantage, blessure et imposture.'}
 };
 const packs=[['La Tentation',40,'0,99'],['Le Caprice',130,'2,99'],['Le Désir',250,'4,99'],['La Passion',550,'9,99'],['La Déraison',1200,'19,99'],['La Fortune',3500,'49,99']];
 const goods={
+ cameo:['Portrait du comte',0,'access',{mys:1,emp:1},'Deux regards peints sur ivoire. Le second n’apparaît que la nuit.'],
  ivy:['Le Lierre d’émeraude',55,'wear',{rus:1,int:1},'Dans les feuilles brodées, un fil d’or dessine le plan des couloirs de service.'],
  lilac:['Violettes de Bath',60,'wear',{emp:2},'Des perles cousues à la main par les sœurs de la maison Bell. Chaque cliente leur confie un secret.'],
  bronze:['Braise de minuit',55,'wear',{aud:1,rus:1},'Le cuivre ne se révèle qu’à la lueur des bougies. De loin, on vous croit en deuil.'],
@@ -41,7 +45,7 @@ const goods={
  blue:['Bleu nuit brodé d’argent',55,'wear',{cha:1,emp:1}],velvet:['Velours noir',60,'wear',{mys:2}],ivory:['Soie ivoire',60,'wear',{cha:2}],scarlet:['Écarlate de Saint-James',60,'wear',{aud:2}],
  monocle:['Monocle d’écaille',25,'access',{int:1},'Permet un examen minutieux.'],gloves:['Gants en cuir',25,'access',{cha:1}],watch:['Montre à secret',25,'access',{rus:1}],scarf:['Foulard au santal',25,'access',{mys:1}],
  map:['Carte céleste de 1784',15,'bag',{},'Une carte annotée. +1 à son examen astronomique.','E'],roses:['Douze roses rouges',10,'bag',{},'À offrir, si le moment s’y prête.','E'],
- print:['Le Pont sous la neige',15,'bag',{},'Une épreuve d’artiste, vendue sans signature.','B'],paper:['Papier de Chine',5,'bag',{},'Assez fin pour relever une empreinte.','B'],
+ print:['Le Pont sous la neige',15,'bag',{},'Une épreuve d’artiste, vendue sans signature.','B'],paper:['Papier de Chine',5,'bag',{},'Assez fin pour relever une empreinte dans les récits d’Arthur et de Dracula.'],
  tarot:['Tarot vénitien',35,'bag',{},'Une relance gratuite par aventure.'],
  register:['Registre des Ombres',0,'proof',{},'Une preuve conservée pour les prochaines aventures.'],
  ribbon:['Ruban d’Eleanor',0,'access',{cha:1},'+1 Empathie lors d’une confidence.'],renard:['Renard d’argent',0,'access',{},'+1 Intelligence pour examiner une image.']
@@ -50,14 +54,15 @@ const rankList=[['Chevalier',1,0,0],['Baron',4,35,1],['Vicomte',7,70,3],['Comte'
 const startStats=(house,pts)=>Object.fromEntries(keys.map(k=>[k,3+(houses[house][1][k]||0)+(pts[k]||0)]));
 function profile(d){
  if(!d.name.trim()||d.name.length>24||!Number.isInteger(d.face)||d.face<0||d.face>=24||!houses[d.house]||keys.some(k=>!Number.isInteger(d.points[k]??0)||(d.points[k]||0)<0||(d.points[k]||0)>3)||keys.reduce((a,k)=>a+(d.points[k]||0),0)!==6)throw Error('Profil à compléter.');
- return {name:d.name.trim(),house:d.house,face:d.face,base:startStats(d.house,d.points),master:{},owned:[],wear:null,access:null,earned:{},xp:0,level:1,points:0,tokens:0,rep:10,scandal:0,coins:100,ledger:[['Testament',100]],runs:{},archive:{E:{},B:{}},notes:{E:[],B:[]}};
+ return {name:d.name.trim(),house:d.house,face:d.face,base:startStats(d.house,d.points),master:{},owned:[],wear:null,access:null,earned:{},xp:0,level:1,points:0,tokens:0,rep:10,scandal:0,coins:100,ledger:[['Testament',100]],runs:{},archive:{E:{},B:{},D:{}},notes:{E:[],B:[],D:[]}};
 }
-const scene=(r,p)=>r.id==='E'?eleanorScene(r,p):arthurScene(r,p);
+const scene=(r,p)=>r.id==='D'?draculaScene(r,p):r.id==='E'?eleanorScene(r,p):arthurScene(r,p);
 const rank=p=>courtRanks[thresholds.findLastIndex(n=>n<=(p.influence||0))];
-const adventureRank=p=>rankList.filter(x=>p.level>=x[1]&&p.rep>=x[2]&&['E','B'].filter(id=>p.earned[id+'heart']).length>=x[3]).at(-1)[0];
+const adventureRank=p=>rankList.filter(x=>p.level>=x[1]&&p.rep>=x[2]&&['E','B','D'].filter(id=>p.earned[id+'heart']).length>=x[3]).at(-1)[0];
 function startRun(p,id){
  const r={id,scene:id+'00',locks:[],a:0,c:0,time:null,flags:{},bag:p.owned.filter(k=>goods[k][2]==='bag'&&(!goods[k][5]||id===goods[k][5])),clues:[],history:[],spent:0,won:false};
- p.runs[id]=r;return r;
+ if(id==='D')r.thirst=20;
+ p.archive[id]??={};p.notes[id]??=[];p.runs[id]=r;return r;
 }
 function pay(p,n,why){
  if(!Number.isInteger(n)||p.coins+n<0)throw Error('Votre solde est insuffisant.');
@@ -157,6 +162,7 @@ function resolve(p,r,q,ok){
   if(!p.notes[r.id].some(x=>x.text===clue))p.notes[r.id].unshift({text:clue,src,title:story.title});
  }
  for(const k of ['a','c'])r[k]=Math.max(0,Math.min(100,r[k]+(e[k]||0)));
+ if(r.id==='D'&&e.soif){const old=r.thirst;r.thirst=Math.min(100,Math.max(0,old+e.soif));if(old!==r.thirst)msg.push('Soif '+(old<r.thirst?'+':'')+(r.thirst-old))}
  if(e.scandal&&!p.earned[src+'scandal']){p.earned[src+'scandal']=true;p.scandal+=e.scandal;msg.push('Scandale +'+e.scandal)}
  for(const k of e.locks||[]){
   if(!r.locks.includes(k)){r.locks.push(k);msg.push(locks[k-1]+' · serrure ouverte');grant('lock'+k,25,5,0,locks[k-1]);}
@@ -171,7 +177,7 @@ function resolve(p,r,q,ok){
  if(e.end){
   if(e.end>=4){
    r.locks.push(7);grant('heart',250,120,25,'Cœur de '+stories[r.id].short);
-   const item=r.id==='E'?'ribbon':'renard';
+   const item=r.id==='D'?'cameo':r.id==='E'?'ribbon':'renard';
    if(!p.owned.includes(item)){p.owned.push(item);msg.push(goods[item][0]+' rejoint votre écrin.')}
   }
   r.end=e; p.archive[r.id][e.end]=e;

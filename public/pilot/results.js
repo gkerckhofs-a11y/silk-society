@@ -12,7 +12,7 @@
     const n = Math.round(seconds);
     return Math.floor(n / 60) + ' min ' + String(n % 60).padStart(2,'0') + ' s';
   };
-  const story = row => row.story === 'E' ? 'Eleanor' : 'Arthur';
+  const story = row => row.story === 'D' ? 'Dracula' : row.story === 'E' ? 'Eleanor' : 'Arthur';
   const done = row => row.end > 0;
   const heart = row => row.end >= 4;
   const replay = row => ['Sans réponse','Oui','Non'][row.replay] || 'Sans réponse';
@@ -80,11 +80,11 @@
   }
   function entry(r) {
     const item = element('details'), head = element('summary'), portrait = element('img');
-    portrait.src = r.story === 'E' ? 'assets/E01.webp' : 'assets/B01.webp';
+    portrait.src = r.story === 'D' ? 'assets/D00.webp' : r.story === 'E' ? 'assets/E01.webp' : 'assets/B01.webp';
     portrait.alt = '';
     portrait.loading = 'lazy';
     head.append(portrait,line(story(r),'Scène '+r.scene),line(r.player,r.house),
-      line(endings[r.end],r.locks+' / 7 serrures',heart(r)?'outcome heart':'outcome'),
+      line((r.story==='D'&&r.end===2?'Morsure fatale':endings[r.end]),r.locks+' / 7 serrures',heart(r)?'outcome heart':'outcome'),
       line(time(r.seconds),r.steps+' choix'),line('Mise à jour ',dateString(r.updated),'date'));
     const panel = element('div',null,'detail'), values = element('dl');
     [
@@ -151,7 +151,7 @@
   function exportRows() {
     if (!visible.length) return;
     const columns = ['Partie','Profil','Aventure','Maison','Scène','Choix','Serrures','Attirance','Confiance','Intrigue résolue','Fin','Niveau','Secondes actives','Tirages','Échecs','Relances','Corrections','Perles dépensées','Packs simulés','Solde en perles','Parcours','Dernière mise à jour (Bruxelles)','Note sur 5','Envie de rejouer'];
-    const values = visible.map(r=>[r.id,r.player,story(r),r.house,r.scene,r.steps,r.locks,r.attraction,r.trust,r.win?'Oui':'Non',endings[r.end],r.level,r.seconds,r.draws,r.failures,r.rerolls,r.corrections,r.spent,r.packs,r.coins,r.route,dateString(r.updated),r.rating||'',replay(r)]);
+    const values = visible.map(r=>[r.id,r.player,story(r),r.house,r.scene,r.steps,r.locks,r.attraction,r.trust,r.win?'Oui':'Non',(r.story==='D'&&r.end===2?'Morsure fatale':endings[r.end]),r.level,r.seconds,r.draws,r.failures,r.rerolls,r.corrections,r.spent,r.packs,r.coins,r.route,dateString(r.updated),r.rating||'',replay(r)]);
     const csv = '\uFEFF' + [columns,...values].map(line => line.map(cell).join(';')).join('\r\n') + '\r\n';
     const link = element('a');
     link.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));

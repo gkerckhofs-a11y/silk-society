@@ -31,7 +31,7 @@ async function sync(join=false){
  if(old&&!p.member)throw Error('duplicate');
  let parent=old?.parent||'';
  if(!old&&join&&valid(data.sponsor)&&data.sponsor!==id&&rows.some(x=>x.id===data.sponsor))parent=data.sponsor;
- const done=Object.values(p.archive).filter(x=>Object.keys(x).length).length;
+ const done=Math.min(2,Object.values(p.archive).filter(x=>Object.keys(x).length).length);
  const started=old?.since?.toMillis?.()||old?.since||Date.now();
  const item={house:p.house,parent,done:Math.max(done,old?.done||0),back:!!old?.back||Date.now()-started>=2592000000,since:old?.since||(s?s.ts():started)};
  if(old&&old.house!==p.house)throw Error('duplicate');
@@ -56,7 +56,7 @@ function page(p){
  if(tab==='tree'&&me){
  if(!me.kids.length)h+='<p>Chaque protégé qui termine sa première aventure vous rapporte 100 points.</p>';
  if(local)h+='<div class="box">Essai local · '+small('soc:demo','Prévisualiser un réseau fictif')+'</div>';
- for(const id of ['E','B'])if(p.earned[id+'heart'])h+=small('soc:heart:'+id,'Carte de '+stories[id].short);
+ for(const id of ['E','B','D'])if(p.earned[id+'heart'])h+=small('soc:heart:'+id,'Carte de '+stories[id].short);
  const branch=(x,d)=>d>3?'':x.kids.map(k=>'<details open><summary>'+esc(nickname(k))+' · '+courtRanks[k.tier]+'</summary>'+branch(k,d+1)+'</details>').join('');
  h+='<p>'+me.depth.join(' · ')+' protégés sur trois générations</p>'+ (branch(me,1)||'<p>Vos protégés apparaissent après leur première aventure terminée.</p>');
  }

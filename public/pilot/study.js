@@ -80,7 +80,7 @@ window.SilkStudy=(()=>{
  }
  function ask(d){
    if(d.studyChoice!==undefined)return false;
-   pop('Participer au test ?','<p>Cette invitation est réservée aux adultes. Aidez le Ludificateur à améliorer les deux aventures.</p><p>Si vous acceptez, Firebase associe un identifiant aléatoire à vos choix de jeu, votre Maison, votre progression, vos tirages, vos dépenses fictives, votre temps actif et votre avis facultatif. La régie voit les dates de visite, les packs simulés et les parties interrompues.</p><p>Votre prénom et votre portrait ne sont pas transmis à la régie. Vous pouvez arrêter les envois dans les réglages. Le jeu reste identique si vous refusez.</p>'+main('join:yes','J’ai 18 ans ou plus · Participer')+small('join:no','J’ai 18 ans ou plus · Jouer sans transmettre')+back('close','Revenir'));
+   pop('Participer au test ?','<p>Cette invitation est réservée aux adultes. Aidez le Ludificateur à améliorer les aventures.</p><p>Si vous acceptez, Firebase associe un identifiant aléatoire à vos choix de jeu, votre Maison, votre progression, vos tirages, vos dépenses fictives, votre temps actif et votre avis facultatif. La régie voit les dates de visite, les packs simulés et les parties interrompues.</p><p>Votre prénom et votre portrait ne sont pas transmis à la régie. Vous pouvez arrêter les envois dans les réglages. Le jeu reste identique si vous refusez.</p>'+main('join:yes','J’ai 18 ans ou plus · Participer')+small('join:no','J’ai 18 ans ou plus · Jouer sans transmettre')+back('close','Revenir'));
    return true;
  }
  function tick(d){

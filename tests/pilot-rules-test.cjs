@@ -51,7 +51,7 @@ async function main(){
   assert.ok(setup.active && setup.readerKey && setup.invite && setup.readerKey!==setup.invite,'Configuration de test absente ou fermée');
   const users = await Promise.all([account(),account(),account(),account(true)]);
   const [a,b,organizer,password] = users;
-  const result = 'silkResults/'+hex(16), other = 'silkResults/'+hex(16);
+  const drac='silkResults/'+hex(16),result = 'silkResults/'+hex(16), other = 'silkResults/'+hex(16);
   const grant = 'silkReaders/'+organizer.uid, reader = {key:setup.readerKey};
   const data = {uid:a.uid,invite:setup.invite,rev:1,player:hex(5),story:'E',house:'Clairval',
     scene:'E00',steps:0,locks:0,attraction:0,trust:0,win:false,end:0,level:1,seconds:0,draws:0,
@@ -83,6 +83,7 @@ async function main(){
     delete missing.win;
     expect(await commit(result,a.token,missing),403,'Champ requis manquant');
     expect(await commit(other,b.token,{...data,uid:b.uid,story:'B',scene:'B08r',route:'B00:A B01:B+ B08r:A'}),200,'Route Arthur');
+    expect(await commit(drac,b.token,{...data,uid:b.uid,story:'D',scene:'D04b',route:'D00:A D02:B+ D04b:A'}),200,'Route Dracula');
     expect(await get(result,a.token),403,'Lecture par le joueur');
     expect(await get(result,b.token),403,'Lecture entre joueurs');
     expect(await list(a.token,10),403,'Liste par le joueur');
@@ -110,7 +111,7 @@ async function main(){
     expect(await list(organizer.token,200),403,'Lecture après déconnexion');
     console.log('OK · règles du pilote · '+checks+' assertions HTTP');
   } finally {
-    await Promise.all([result,other,grant,...(existing?[]:[cfg])].map(path=>remove(path,'owner')));
+    await Promise.all([result,other,drac,grant,...(existing?[]:[cfg])].map(path=>remove(path,'owner')));
     await Promise.all(users.map(user=>request(auth+'delete?key=demo-key',null,'POST',{idToken:user.token})));
   }
 }

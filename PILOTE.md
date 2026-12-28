@@ -1,6 +1,6 @@
 # Silk Society — The Art of Seduction
 
-Ce pilote V0.22 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
+Ce pilote V0.23 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
 
 ## Recette Firebase sur smartphone
 
@@ -28,7 +28,7 @@ Le bloc dans `pilot-additions.rules` complète les règles Firestore existantes.
 ## Préparer une partie
 
 1. Choisir une Maison et un portrait. Entrer le prénom puis sélectionner un tempérament ou répartir manuellement six points. Le total initial est de 27, soit six talents à 3, trois points de Maison et six points au choix. Le registre se signe une seule fois par profil.
-2. Choisir une invitation dans la Bibliothèque. Les deux sont offertes quel que soit le profil. Pour retrouver le premier essai, prendre Ravenshade et Tentateur puis répondre à Eleanor.
+2. Choisir une invitation dans la Bibliothèque. Les trois sont offertes quel que soit le profil. Pour retrouver le premier essai, prendre Ravenshade et Tentateur puis répondre à Eleanor.
 3. Dépenser ou garder les 100 perles du testament. Pour comparer à budget constant, la tenue bleu nuit, le monocle et la carte céleste valent 95 perles en tout. L’autre invitation et le prologue restent disponibles sans achat. Une tenue et un accessoire agissent à la fois sur les talents. Les portraits restent fixes.
 4. Essayer de résoudre le mystère et de conquérir le cœur. Le pourcentage indique la chance d’accomplir un geste. La réaction dépend aussi de la situation. Un tirage en cours reste figé après un changement de tenue. Le Cabinet du Destin permet un recours par échec et deux recours payés en perles par lecture.
 5. Le Carnet regroupe indices, décisions et fins par aventure. Rejouer renouvelle les objets d’histoire acquis, préserve les souvenirs et les gains uniques déjà crédités. Le Registre des Ombres peut éclairer le dénouement d’Arthur. Les récompenses d’une romance restent identiques avec le fondu au matin.
@@ -77,3 +77,9 @@ Dans Cour, rejoindre la Cour puis ouvrir Mon cercle privé. Pour la démo, crée
 5. Le Salon et la conversation ouverte sont actualisés en direct sur Firebase. Utiliser Actualiser pour les invitations. Aucune notification hors de l’application. La démo locale partage le stockage du navigateur et ne fournit aucune isolation réelle des comptes. Ne pas y inscrire de données personnelles.
 
 Tests depuis la racine avec node tests/circles.cjs, puis node tests/privacy.cjs dans les émulateurs du projet démo uniquement. Déployer le site avec les nouvelles règles du pilote.
+
+## V0.23 · La Bibliothèque interdite
+
+La nouvelle bannière de bal masqué apparaît à la première entrée. Pour les profils déjà créés, le portrait du comte dans Bibliothèque ouvre la collection. Le Livre des absents est un récit original inspiré du roman Dracula de Bram Stoker (1897). L’accès est gratuit pour le pilote.
+
+Neuf scènes et un détour facultatif, cinq issues. La soif commence à 20, le seuil dangereux est 75. Résoudre le pacte et conquérir le cœur sont deux objectifs distincts. Le portrait du comte, les lettres, le carnet et les récompenses suivent les règles de la saison. Le bonus social lié aux récits terminés reste plafonné à deux aventures. La régie reconnaît le code D après installation des règles. Exécuter node tests/dracula.cjs et node tests/interface.cjs public/pilot pour la recette.
