@@ -28,7 +28,16 @@ const stories={
  B:{name:'Lord Arthur Blackwood',short:'Arthur',title:'Les Nuits de Blackwood · La seconde épreuve',date:'20 novembre',portrait:'B01',hint:'Une vente masquée, une gravure convoitée et un vicomte qui préfère dessiner les autres.',quote:'On me dit que vous avez l’œil pour les détails. Venez jeudi à neuf heures. Je porterai un masque de renard. Si nous nous ennuyons, je vous montrerai par quelle fenêtre sortir.',note:'Chantage, blessure et imposture.'}
 };
 const packs=[['La Tentation',40,'0,99'],['Le Caprice',130,'2,99'],['Le Désir',250,'4,99'],['La Passion',550,'9,99'],['La Déraison',1200,'19,99'],['La Fortune',3500,'49,99']];
+const fashion={
+ city:['Ville',1],sage:['Promenade',1],blue:['Réception',1],bronze:['Réception',1],ivy:['Réception',1],
+ ivory:['Bal',1],velvet:['Bal',1],lilac:['Bal',1],scarlet:['Bal',1],frost:['Bal',1],
+ amethyst:['Grande cour',3],regalia:['Sacre',5]
+};
 const goods={
+ city:['Gris de Londres',0,'wear',{},'Laine grise et lin blanc. Votre première tenue, offerte par votre Maison.'],
+ sage:['Sauge de Hyde Park',25,'wear',{emp:1},'Un ruban vert tendre, pour les longues conversations à l’ombre des ormes.'],
+ amethyst:['Améthyste de la Cour',110,'wear',{mys:2,cha:1},'Des pierres violettes et des rinceaux d’or sur une soie couleur de vin.'],
+ regalia:['Le Sacre de soie',160,'wear',{cha:2,aud:1,emp:1},'L’hermine encadre des roses en fil d’or. Chaque perle honore une promesse tenue.'],
  cameo:['Portrait du comte',0,'access',{mys:1,emp:1},'Deux regards peints sur ivoire. Le second n’apparaît que la nuit.'],
  ivy:['Le Lierre d’émeraude',55,'wear',{rus:1,int:1},'Dans les feuilles brodées, un fil d’or dessine le plan des couloirs de service.'],
  lilac:['Violettes de Bath',60,'wear',{emp:2},'Des perles cousues à la main par les sœurs de la maison Bell. Chaque cliente leur confie un secret.'],
@@ -50,11 +59,37 @@ const goods={
  register:['Registre des Ombres',0,'proof',{},'Une preuve conservée pour les prochaines aventures.'],
  ribbon:['Ruban d’Eleanor',0,'access',{cha:1},'+1 Empathie lors d’une confidence.'],renard:['Renard d’argent',0,'access',{},'+1 Intelligence pour examiner une image.']
 };
+// Nom, niveau, prix et talents du catalogue de Bond Street.
+const collections24=[
+ ['wear','Brume de Brighton|Équipage de Windsor|Églantine|Deuil de Whitby|Pêche de mai|Paon des Indes|Lune de Bristol|Rose de sang',
+ [1,1,1,1,2,2,2,2],['int','aud','cha','mys','cha emp','rus cha','int mys','mys aud']],
+ ['wear','Soleil de cuivre|Cerf de Sherwood|Psyché|Corbeaux de la Tour|Reine des roses|Palais de glace|Dragon de l’Est|Apothéose',
+ [3,3,4,4,5,6,7,8],['aud aud cha','rus rus emp','emp emp int','mys mys rus','cha cha emp mys','int int mys rus','aud aud rus rus mys','cha cha emp emp int aud']],
+ ['jewel','Croissant de lune|Rivière d’émeraudes|Collier de rubis|Corbeau d’onyx|Étoile du matin|Laurier d’argent|Perles de la duchesse|Diadème d’azur|Couronne de minuit|Joyaux du sacre|Perles de pluie|Quartz rose|Sceau du lion|Scarabée du Nil|Solitaire bleu',
+ [1,2,3,4,6,1,2,4,6,8,1,1,2,3,5],['mys','emp','aud cha','mys int','cha cha int','int','cha','int emp','mys mys rus','cha emp aud int','emp','cha','aud','rus int','int int cha']],
+ ['access','Masque de l’oiseau noir|Bal de Venise|Éventail de jade|Dentelle écarlate|Gants de la mariée|Bottes du relais|Haut-de-forme|Capeline de violettes|Canne du lion|Ombrelle de nuit',
+ [2,3,2,4,1,1,2,3,6,5],['mys','rus mys','emp','aud cha','emp','aud','int','cha mys','aud int rus','mys emp int']],
+ ['scent','Rosée de juin|Cédrat de Sicile|Lavande du soir|Menthe sauvage|Écume salée|Poivre de Java|Iris poudré|Encre nocturne|Miel impérial|Grenade interdite|Jardin de jade|Encens noir|Givre blanc|Bleu abyssal|Orchidée de soie|Sillage solaire',
+ [1,1,1,1,2,2,2,2,3,3,4,4,5,6,7,8],['cha','int','emp','rus','aud','aud','cha','mys','cha emp','aud mys','int emp','mys rus','int int','rus rus','mys cha emp','aud cha int']]
+];
+const levels24={};
+collections24.forEach(([type,names,levels,stats],group)=>{
+ names.split('|').forEach((name,i)=>{
+  const k='line'+group+'x'+i,level=levels[i],bonus={};
+  for(const key of stats[i].split(' '))bonus[key]=(bonus[key]||0)+1;
+  const price=(type==='wear'?[0,25,70,105,130,165,200,250,320]:[0,20,35,55,75,95,115,145,185])[level];
+  levels24[k]=level;
+  if(type==='wear')fashion[k]=[['','Ville','Soirée','Grande cour','Gala','Sacre','Royauté','Empire','Légende'][level],level];
+  goods[k]=[name,price,type,bonus,{wear:'Une seule acquisition pour les deux coupes.',access:'À porter avec un bijou et un parfum.',jewel:'Une pièce de joaillerie à porter en plus de votre accessoire.',scent:'Flacon permanent. Un seul parfum porté à la fois.'}[type]]
+ })
+});
+const requiredLevel=k=>fashion[k]?.[1]||levels24[k]||1;
+
 const rankList=[['Chevalier',1,0,0],['Baron',4,35,1],['Vicomte',7,70,3],['Comte',10,120,6],['Marquis',15,200,10],['Duc',20,300,15]];
 const startStats=(house,pts)=>Object.fromEntries(keys.map(k=>[k,3+(houses[house][1][k]||0)+(pts[k]||0)]));
 function profile(d){
  if(!d.name.trim()||d.name.length>24||!Number.isInteger(d.face)||d.face<0||d.face>=24||!houses[d.house]||keys.some(k=>!Number.isInteger(d.points[k]??0)||(d.points[k]||0)<0||(d.points[k]||0)>3)||keys.reduce((a,k)=>a+(d.points[k]||0),0)!==6)throw Error('Profil à compléter.');
- return {name:d.name.trim(),house:d.house,face:d.face,base:startStats(d.house,d.points),master:{},owned:[],wear:null,access:null,earned:{},xp:0,level:1,points:0,tokens:0,rep:10,scandal:0,coins:100,ledger:[['Testament',100]],runs:{},archive:{E:{},B:{},D:{}},notes:{E:[],B:[],D:[]}};
+ return {name:d.name.trim(),house:d.house,face:d.face,base:startStats(d.house,d.points),master:{},archive24:true,owned:[],wear:null,access:null,earned:{},xp:0,level:1,points:0,tokens:0,rep:10,scandal:0,coins:100,ledger:[['Testament',100]],runs:{},archive:{E:{},B:{},D:{}},notes:{E:[],B:[],D:[]}};
 }
 const scene=(r,p)=>r.id==='D'?draculaScene(r,p):r.id==='E'?eleanorScene(r,p):arthurScene(r,p);
 const rank=p=>courtRanks[thresholds.findLastIndex(n=>n<=(p.influence||0))];
@@ -70,12 +105,13 @@ function pay(p,n,why){
 }
 function equip(p,k){
  const slot=goods[k][2];
- if(!p.owned.includes(k)||!['access','wear'].includes(slot))return;
+ if(!p.owned.includes(k)||!['access','wear','jewel','scent'].includes(slot))return;
  p[slot]=p[slot]===k?null:k;
 }
 function buy(p,k){
  const [title,price,type,,,id]=goods[k];
  if(p.owned.includes(k)||!price)return;
+ if(p.level<requiredLevel(k))throw Error('Niveau insuffisant.');
  pay(p,-price,title);p.owned.push(k);
  if(type==='bag'){
   for(const r of Object.values(p.runs))if(!r.end&&(!id||r.id===id))r.bag.push(k);
@@ -85,7 +121,7 @@ function nextXP(p){return 50*(p.level+1)}
 function improve(p,k){if(p.points>0&&keys.includes(k)&&p.base[k]<10){p.base[k]++;p.points--}}
 function skill(p,r,k,q={}){
  const b=[['Base',p.base[k]]];
- for(const item of [p.wear,p.access]){
+ for(const item of [p.wear,p.access,p.jewel,p.scent]){
   if(item&&goods[item][3][k])b.push([goods[item][0],goods[item][3][k]]);
  }
  const mid=r&&(r.scene.slice(1,3)>=(r.id==='E'?'11':'07'));
@@ -180,12 +216,25 @@ function resolve(p,r,q,ok){
    const item=r.id==='D'?'cameo':r.id==='E'?'ribbon':'renard';
    if(!p.owned.includes(item)){p.owned.push(item);msg.push(goods[item][0]+' rejoint votre écrin.')}
   }
+  if(Object.keys(p.archive[r.id]).length&&!p.archive[r.id][e.end])grant('alternate'+e.end,50,0,0,'Nouvelle fin');
   r.end=e; p.archive[r.id][e.end]=e;
  }
+ advanceLevels(p,msg);
+ if(!e.end)r.scene=e.next;
+ r.feedback={src,art:story.art||src,title:story.title,text:e.text,ok,test:!!q.stat,msg,clues:e.clues||[],a:e.a,c:e.c};
+}
+
+function advanceLevels(p,msg){
  while(p.xp>=nextXP(p)){
   p.xp-=nextXP(p);p.level++;p.points++;p.tokens++;pay(p,25,'Niveau '+p.level);
   msg.push('Niveau '+p.level+' · 1 point, 1 jeton et 25 perles');
  }
- if(!e.end)r.scene=e.next;
- r.feedback={src,art:story.art||src,title:story.title,text:e.text,ok,test:!!q.stat,msg,clues:e.clues||[],a:e.a,c:e.c};
+}
+// Une seule reprise des fins déjà présentes dans une sauvegarde antérieure.
+function creditArchive(p){
+ if(p.archive24)return 0;
+ p.archive24=true;
+ const count=['E','B','D'].reduce((n,id)=>n+Math.max(0,Object.keys(p.archive[id]||{}).length-1),0);
+ if(count){p.xp+=50*count;advanceLevels(p,[])}
+ return count*50;
 }

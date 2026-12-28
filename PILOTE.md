@@ -1,10 +1,10 @@
 # Silk Society — The Art of Seduction
 
-Ce pilote V0.23 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
+Ce pilote V0.24 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
 
 ## Recette Firebase sur smartphone
 
-Le pilote peut être hébergé séparément, à la racine du site Firebase dédié. Le pilote propose un coffre privé, un tableau de résultats et une invitation pour collecter les résultats. Les huit tenues comportent chacune une robe et un habit. Acheter une coupe débloque la seconde sans supplément. La coupe choisie et la coupe équipée restent distinctes jusqu’à la confirmation dans la fiche de la tenue.
+Le pilote peut être hébergé séparément, à la racine du site Firebase dédié. Le pilote propose un coffre privé, un tableau de résultats et une invitation pour collecter les résultats. Les 28 tenues comportent chacune une robe et un habit. Acheter une coupe débloque la seconde sans supplément. La coupe choisie et la coupe équipée restent distinctes jusqu’à la confirmation dans la fiche de la tenue.
 
 ### Publication depuis Google Cloud Shell
 
@@ -83,3 +83,11 @@ Tests depuis la racine avec node tests/circles.cjs, puis node tests/privacy.cjs 
 La nouvelle bannière de bal masqué apparaît à la première entrée. Pour les profils déjà créés, le portrait du comte dans Bibliothèque ouvre la collection. Le Livre des absents est un récit original inspiré du roman Dracula de Bram Stoker (1897). L’accès est gratuit pour le pilote.
 
 Neuf scènes et un détour facultatif, cinq issues. La soif commence à 20, le seuil dangereux est 75. Résoudre le pacte et conquérir le cœur sont deux objectifs distincts. Le portrait du comte, les lettres, le carnet et les récompenses suivent les règles de la saison. Le bonus social lié aux récits terminés reste plafonné à deux aventures. La régie reconnaît le code D après installation des règles. Exécuter node tests/dracula.cjs et node tests/interface.cjs public/pilot pour la recette.
+
+## V0.24 · Bond Street
+
+Balayez les tenues ou utilisez les flèches et les raccourcis N1 à N8. Une tenue est offerte. L’essayage reste libre à tous les niveaux. Les 27 autres modèles coûtent de 25 à 320 perles. Les huit modèles historiques restent disponibles dès le niveau 1. Les achats de perles restent fictifs.
+
+Les 22 accessoires, 15 bijoux et 16 parfums ont des emplacements distincts par rayon. Les bonus s’ajoutent à ceux de la tenue avec un plafond de 10 par talent. Cinq curiosités servent en aventure.
+
+Après la première fin de chaque aventure, chaque autre fin découverte pour la première fois rapporte 50 XP. Les fins alternatives des anciennes sauvegardes sont créditées une seule fois à la reprise. Le niveau 8 demande 1 750 XP cumulés. Test du catalogue et des récompenses avec `node tests/bond-street.cjs`.

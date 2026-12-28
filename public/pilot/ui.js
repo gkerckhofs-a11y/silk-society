@@ -53,7 +53,7 @@ function intro(){
  '<p class="letter">Sept serrures pour un cœur.<br>Le comte Dracula vous attend.</p>'+main('begin','Entrer dans le monde')+
  (window.Vault?small('vault:open','Mon compte et mes sauvegardes'):'')+
  ([1,2,3].some(n=>n!==slot&&readSlot(n)?.p)?back('settings','Retrouver un personnage'):'')+
- '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.23 · Aucun paiement réel</div></section></main>';
+ '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.24 · Aucun paiement réel</div></section></main>';
 }
 function creator(d,page){
  const step=['houses','faces','talents','sign'].indexOf(page),house=houses[d.house],choice=profiles[d.profile];
@@ -121,28 +121,75 @@ function invitation(id){
 function styleChoice(){
  return '<div class="cuts"><b>Coupe</b>'+chips('cut',{f:'Féminin',m:'Masculin'},data.cut||'f')+'</div>';
 }
-const cutArt=(k,cut)=>({ivy:'f',bronze:'f',frost:'f',lilac:'f',blue:'f',ivory:'f',velvet:'m',scarlet:'m'})[k]===cut?k:k+'-'+cut;
+const cutArt=(k,cut)=>(({city:'f',sage:'f',amethyst:'f',regalia:'f',ivy:'f',bronze:'f',frost:'f',lilac:'f',blue:'f',ivory:'f',velvet:'m',scarlet:'m'})[k]||'f')===cut?k:k+'-'+cut;
+function promenade(p){
+ const pieces=Object.keys(fashion).sort((a,b)=>requiredLevel(a)-requiredLevel(b)||goods[a][1]-goods[b][1]).filter(k=>focusStat==='all'||goods[k][3][focusStat]);
+ const cut=data.cut||'f';
+ if(!pieces.length)return small('filter:all','Afficher toutes les tenues');
+ const cards=pieces.map((k,i)=>{
+  const [name,price,,stats]=goods[k], [tier,level]=fashion[k];
+  const worn=(p.wear||'city')===k&&(p.wornCut||'f')===cut;
+  const status=worn?'Portée':k==='city'?'Offerte':p.owned.includes(k)?'Acquise':coin(price);
+  const locked=p.level<level&&!p.owned.includes(k);
+  return btn('item:'+k,'<span class="rank24">'+tier+' · '+(i+1)+' / '+pieces.length+'</span>'+art(cutArt(k,cut),name)+'<strong>'+name+'</strong><span>'+(statline(stats)||'Sans bonus')+'</span><span class="tag24">'+(locked?ico('lock')+' Niveau '+level+' · ':'')+status+'</span><span class="try24">Essayer</span>','look24',false,'data-look="'+k+'"')
+ }).join('');
+ const dots=pieces.map((k,i)=>i&&requiredLevel(k)===requiredLevel(pieces[i-1])?'':btn('jump:'+i,'N'+requiredLevel(k),'pin24',false,'aria-label="Niveau '+requiredLevel(k)+'" data-start="'+i+'"')).join('');
+ return '<section class="fashion24" aria-label="Défilé de tenues"><div class="rail24">'+cards+'</div>'+
+ (pieces.length>1?btn('step:-1','‹','prev24',false,'aria-label="Tenue précédente"')+btn('step:1','›','next24',false,'aria-label="Tenue suivante"')+'<div class="pins24">'+dots+'</div>':'')+
+ '<p class="muted center">'+(pieces.length>1?'Balayez pour défiler ou touchez un niveau. ':'')+'Les deux coupes sont comprises. Chaque nouvelle fin après la première rapporte 50 XP.</p></section>'
+}
+function showLook(index,instant=false){
+ const rail=app.querySelector('.rail24');
+ if(!rail)return;
+ const i=Math.max(0,Math.min(index,rail.children.length-1));
+ rail.scrollTo({left:i*rail.clientWidth,behavior:instant||window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+function initLooks(){
+ const rail=app.querySelector('.rail24');
+ if(!rail?.children)return;
+ const items=[...rail.children],prev=app.querySelector('.prev24'),next=app.querySelector('.next24');
+ const pins=Array.from(rail.parentElement.querySelectorAll('.pin24'));
+ const update=()=>{
+  if(!rail.isConnected||!rail.clientWidth)return;
+  const n=Math.max(0,Math.min(items.length-1,Math.round(rail.scrollLeft/rail.clientWidth)));
+  data.look=items[n].dataset.look;
+  if(prev){prev.disabled=n===0;next.disabled=n===items.length-1}
+  const active=pins.filter(b=>Number(b.dataset.start)<=n).at(-1);
+  pins.forEach(b=>b.setAttribute('aria-current',String(b===active)));
+  if(active){const bar=active.parentElement;bar.scrollLeft=active.offsetLeft-(bar.clientWidth-active.offsetWidth)/2}
+ };
+ showLook(items.findIndex(el=>el.dataset.look===(data.look||data.p.wear||'city')),true);
+ update();rail.addEventListener('scroll',update,{passive:true});
+ rail.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();
+  const i=items.findIndex(el=>el.dataset.look===data.look)+(e.key==='ArrowRight'?1:-1);
+  if(items[i]){items[i].focus({preventScroll:true});showLook(i)}
+ })
+}
 function shop(p){
- const tabs={wear:'Tenues',access:'Accessoires',bag:'Curiosités',pearls:'Perles'};
+ const tabs={wear:'Tenues',access:'Accessoires',jewel:'Bijoux',scent:'Parfums',bag:'Curiosités',pearls:'Perles'};
  let pack=storeTab==='pearls',r=p.runs[data.story];
- const gear=['wear','access'].includes(storeTab);
+ const gear=['wear','access','jewel','scent'].includes(storeTab);
  const filters=gear?'<details class="filter"><summary>Talent recherché · '+(STATS[focusStat]||'Tous')+'</summary>'+chips('filter',{all:'Tous',...STATS},focusStat)+'</details>':'';
- const listing=Object.entries(goods).filter(([,v])=>v[1]&&v[2]===storeTab&&(!gear||focusStat==='all'||v[3][focusStat])).map(([k,[name,cost,type,b,info,id]])=>btn('item:'+k,art(type==='wear'?cutArt(k,data.cut||'f'):k)+'<div><b>'+name+'</b><small>'+(statline(b)||info)+'</small>'+(id?'<small>'+stories[id].short+'</small>':'')+'<strong>'+(p.owned.includes(k)?p[type]===k&&(type!=='wear'||(p.wornCut||'f')===(data.cut||'f'))?'Équipé':'Acquis':coin(cost))+'</strong></div>','item')).join('');
+ const listing=Object.entries(goods).sort(([a],[b])=>requiredLevel(a)-requiredLevel(b)||goods[a][1]-goods[b][1]).filter(([,v])=>v[1]&&v[2]===storeTab&&(!gear||focusStat==='all'||v[3][focusStat])).map(([k,[name,cost,type,b,info,id]])=>btn('item:'+k,art(type==='wear'?cutArt(k,data.cut||'f'):k)+'<div>'+(p.level<requiredLevel(k)?'<small>Disponible au niveau '+requiredLevel(k)+'</small>':'')+'<b>'+name+'</b><small>'+(statline(b)||info)+'</small>'+(id?'<small>'+stories[id].short+'</small>':'')+'<strong>'+(p.owned.includes(k)?p[type]===k&&(type!=='wear'||(p.wornCut||'f')===(data.cut||'f'))?'Équipé':'Acquis':coin(cost))+'</strong></div>','item')).join('');
  const packsHTML='<p class="box">Achats simulés. Aucune carte bancaire, aucun débit réel.</p><div class="list">'+packs.map(([n,v,c],i)=>btn('pack:'+i,coin(v)+'<b>'+n+'</b><span>'+c+' €</span>','pack')).join('')+'</div>'+small('earn','Gagner des perles')+small('ledger','Consulter mes opérations');
- return '<section class="inner">'+title('Bond Street','La boutique')+(r&&!r.end?'<div class="prompt">'+btn('resume:'+r.id,r.shopping?'Rejoindre la réception':'Reprendre avec '+stories[r.id].short,'primary')+'</div>':'')+
- chips('tab',tabs,storeTab)+(storeTab==='wear'?styleChoice():'')+filters+(pack?packsHTML:'<p class="muted">Touchez une pièce pour l’examiner. '+(storeTab==='wear'?'Un achat débloque les deux coupes. Les bonus sont identiques.':storeTab==='bag'?'Les présents s’utilisent au fil de vos rencontres.':'L’achat équipe la pièce. Vous pouvez la ranger dans le Boudoir.')+'</p><div class="shopgrid">'+listing+'</div>')+'</section>'
+ return '<section class="inner shop24"><div class="split"><h2>Bond Street</h2><span>Niveau '+p.level+'</span></div>'+(r&&!r.end?'<div class="prompt">'+btn('resume:'+r.id,r.shopping?'Rejoindre la réception':'Reprendre avec '+stories[r.id].short,'primary')+'</div>':'')+
+ chips('tab',tabs,storeTab)+'<div class="controls24">'+(storeTab==='wear'?styleChoice():'')+filters+'</div>'+(storeTab==='wear'?promenade(p):pack?packsHTML:'<p class="muted">Touchez une pièce pour l’examiner. '+(storeTab==='wear'?'Un achat débloque les deux coupes. Les bonus sont identiques.':storeTab==='bag'?'Les présents s’utilisent au fil de vos rencontres.':'L’achat équipe la pièce. Vous pouvez la ranger dans le Boudoir.')+'</p><div class="shopgrid">'+(listing||small('filter:all','Aucun résultat · Voir tout'))+'</div>')+'</section>'
 }
 function goodsInfo(p,k,fromWardrobe=false){
- const [name,cost,type,b,info,id]=goods[k],own=p.owned.includes(k),gear=['wear','access'].includes(type),r=p.runs[data.story];
- const cut=fromWardrobe&&p.wear===k?p.wornCut||'f':data.cut||'f';
+ const [name,cost,type,b,info,id]=goods[k],own=p.owned.includes(k),gear=['wear','access','jewel','scent'].includes(type),r=p.runs[data.story];
+ const cut=fromWardrobe&&(p.wear||'city')===k?p.wornCut||'f':data.cut||'f';
  const changeCut=type==='wear'&&p.wear===k&&(p.wornCut||'f')!==cut;
  let h=art(type==='wear'?cutArt(k,cut):k,'','detail')+(type==='wear'?'<p class="center">'+(cut==='m'?'Habit de soirée':'Robe de bal')+' · '+btn('viewcut:'+k+':'+(cut==='m'?'f':'m'),'Voir l’autre coupe','link')+'</p>':'')+'<p class="gold">'+statline(b)+'</p><p>'+esc(info)+'</p>'+(id?'<p>Objet de l’aventure de '+stories[id].short+'. Un exemplaire par nouvelle lecture.</p>':'');
  if(gear){
-  const next={...p,[type]:p[type]===k&&!changeCut?null:k};
+  const next={...p,[type]:k==='city'||p[type]===k&&!changeCut?null:k};
   h+='<h3>'+(p[type]===k&&!changeCut?'Si vous rangez cette pièce':'Essayage sur votre fiche')+'</h3><div class="preview">'+keys.map(s=>{const before=skill(p,r,s).total,after=skill(next,r,s).total;return '<span>'+STATS[s]+' '+before+(before===after?'':' <b> → '+after+'</b>')+'</span>'}).join('')+'</div>';
   if(p[type]&&p[type]!==k)h+='<p>Remplace '+goods[p[type]][0]+'.</p>';
  }
- if(!own)h+='<p>Solde après achat · '+(p.coins>=cost?coin(p.coins-cost):'il manque '+(cost-p.coins)+' perles')+'</p>'+ (p.coins>=cost?main('buy:'+k+':'+cut,(gear?'Acheter et équiper · ':'Acheter · ')+cost+' perles'):main('wallet','Voir les écrins de perles'));
+ if(k==='city')h+=main('city:'+cut,'Porter la tenue offerte');
+ else if(!own&&p.level<requiredLevel(k))h+='<div class="note">Achat au niveau '+requiredLevel(k)+' · '+coin(cost)+'<p>Votre niveau · '+p.level+' · '+(nextXP(p)-p.xp)+' XP avant le niveau suivant.</p></div>'+small('library','Gagner de l’expérience');
+ else if(!own)h+='<p>Solde après achat · '+(p.coins>=cost?coin(p.coins-cost):'il manque '+(cost-p.coins)+' perles')+'</p>'+ (p.coins>=cost?main('buy:'+k+':'+cut,(gear?'Acheter et équiper · ':'Acheter · ')+cost+' perles'):main('wallet','Voir les écrins de perles'));
  else if(gear)h+=main('equip:'+k+':'+cut,changeCut?'Porter cette coupe · Gratuit':p[type]===k?'Ranger dans mon écrin':'Équiper');
  else h+='<p>Dans votre collection.</p>';
  pop(name,h+back('close','Fermer'))
@@ -150,7 +197,7 @@ function goodsInfo(p,k,fromWardrobe=false){
 function boudoir(p,r){
  return '<section class="inner narrow">'+title('Mon personnage','Boudoir')+identity(p,(data.titleStyle===2?'':(data.titleStyle===1?({Chevalier:'Chevalière',Baron:'Baronne',Vicomte:'Vicomtesse',Comte:'Comtesse',Marquis:'Marquise',Duc:'Duchesse',Prince:'Princesse',Roi:'Reine'})[rank(p)]:rank(p))+' · ')+'Niveau '+p.level+' · '+p.xp+' / '+nextXP(p)+' XP')+'<p>Réputation '+p.rep+' &nbsp; · &nbsp; Scandale '+p.scandal+' &nbsp; · &nbsp; Jetons '+p.tokens+'</p>'+
  (p.points?'<div class="box">'+p.points+' point(s) à attribuer</div>':'')+stats(p,r,true)+'<h2>Mon héritage</h2><p>'+houses[p.house][2]+' · '+houses[p.house][3]+'</p>'+
- ['wear','access','bag','proof'].map((type,i)=>{const a=p.owned.filter(k=>goods[k][2]===type);return '<h3>'+['Garde-robe','Accessoires et souvenirs','Objets d’aventure','Preuves conservées'][i]+'</h3>'+(a.length?'<div class="icons">'+a.map(k=>btn('wardrobe:'+k,art(type==='wear'?cutArt(k,p.wear===k?p.wornCut||'f':data.cut||'f'):k)+'<span>'+goods[k][0]+(p[type]===k?' · Équipé':r&&goods[k][5]===r.id&&!r.bag.includes(k)?' · Utilisé':'')+'</span>',p[type]===k?'chosen':'')).join('')+'</div>':'<p class="muted">'+(i===0?'Tenue de ville · Équipée, sans bonus.':'Aucune pièce pour le moment.')+'</p>')}).join('')+small('shop','Visiter Bond Street')+'</section>'
+ ['wear','access','jewel','scent','bag','proof'].map((type,i)=>{const a=p.owned.filter(k=>goods[k][2]===type);if(type==='wear')a.unshift('city');return '<h3>'+['Garde-robe','Accessoires et souvenirs','Bijoux','Parfums','Objets d’aventure','Preuves conservées'][i]+'</h3>'+(a.length?'<div class="icons">'+a.map(k=>btn('wardrobe:'+k,art(type==='wear'?cutArt(k,(p.wear||'city')===k?p.wornCut||'f':data.cut||'f'):k)+'<span>'+goods[k][0]+((p[type]===k||k==='city'&&!p.wear)?' · Équipé':r&&goods[k][5]===r.id&&!r.bag.includes(k)?' · Utilisé':'')+'</span>',(p[type]===k||k==='city'&&!p.wear)?'chosen':'')).join('')+'</div>':'<p class="muted">'+(i===0?'Tenue de ville · Équipée, sans bonus.':'Aucune pièce pour le moment.')+'</p>')}).join('')+small('shop','Visiter Bond Street')+'</section>'
 }
 function journal(p){
  const r=p.runs[book];
@@ -201,12 +248,14 @@ function storyView(p,r){
  return '<main class="reader '+(r.private&&!data.quiet?'intimate':'')+'"><aside class="stage">'+art(artwork,'','cover')+'</aside><section class="page">'+progress(r)+(r.id==='D'?'<div class="thirst"><label for="blood">Soif du comte · '+r.thirst+'/100'+(r.thirst>=75?' · Danger':'')+'</label><meter id="blood" max="100" low="45" high="75" optimum="0" value="'+r.thirst+'"></meter></div>':'')+panel+'</section></main>'
 }
 function render(stay=false){
+ if(data.p&&!data.p.archive24){const xp=creditArchive(data.p);persist();if(xp)toast("Fins déjà découvertes · +"+xp+" XP")}
  const p=data.p,r=p?.runs[data.story],page=data.page;if(page!=='circle')window.Circles?.stop();
  document.documentElement.classList.toggle('large',!!data.large);
  let view=page==='season'&&window.Season?.testing()?'<main>'+window.Season.view(p)+'</main>':!p?page==='intro'?intro():creator(data.draft,page):header(p)+
   (page==='read'&&r?storyView(p,r):'<main>'+(page==='season'?window.Season.view(p):page==='circle'?window.Circles.draw(p):page==='court'?window.Society.page(p):page==='shop'?shop(p):page==='journal'?journal(p):page==='boudoir'?boudoir(p,r):library(p))+'</main>')+
   (page!=='season'&&page!=='read'&&r&&!r.end&&page!=='library'&&page!=='shop'?'<div class="resume">'+btn('resume:'+r.id,ico('book')+' Reprendre avec '+stories[r.id].short,'bare')+'</div>':'')+nav(page);
  app.innerHTML=(unavailable?'<div class="error">Sauvegarde locale indisponible sur ce navigateur.</div>':'')+view;
+ if(page==='shop'&&storeTab==='wear')initLooks();
  if(!stay)window.scrollTo(0,0);study?.status();
 }
 function advance(p,r){delete r.feedback;delete r.shopping;data.page='read'}
@@ -273,13 +322,16 @@ function act(action){
   case 'restart':pop('Rejouer cette aventure','<p>Votre progression de cette lecture sera remplacée. Vous gardez vos perles, vos achats, vos découvertes et vos fins. Les récompenses déjà obtenues ne seront pas versées une seconde fois.</p>'+main('start:'+k,'Recommencer gratuitement')+back('close','Annuler'));return;
   case 'start':data.story=k;startRun(p,k);data.page='read';break;
   case 'street':delete r.feedback;r.shopping=true;storeTab='wear';data.page='shop';break;
+  case 'step':{const rail=app.querySelector('.rail24');showLook(Math.round(rail.scrollLeft/rail.clientWidth)+Number(k));return}
+  case 'jump':showLook(+k,true);return;
+  case 'city':p.wear=null;p.wornCut=k;stay=true;break;
   case 'filter':focusStat=k;stay=true;break;
-  case 'tab':storeTab=k;stay=true;break;
+  case 'tab':if(k!==storeTab)focusStat='all';storeTab=k;stay=true;break;
   case 'wallet':data.page='shop';storeTab='pearls';break;
   case 'cut':data.cut=k;stay=true;break;
   case 'viewcut':data.cut=n;persist();render(true);goodsInfo(p,k);return;
   case 'wardrobe':goodsInfo(p,k,true);return;
-  case 'item':goodsInfo(p,k);return;
+  case 'item':if(goods[k][2]==='wear')data.look=k;goodsInfo(p,k);return;
   case 'buy':buy(p,k);if(goods[k][2]==='wear')p.wornCut=n||data.cut||'f';toast(goods[k][0]+' · '+(goods[k][2]==='bag'?'ajouté à vos objets':'équipement mis à jour'));stay=true;break;
   case 'equip':if(goods[k][2]==='wear'){if(p.wear!==k||(p.wornCut||'f')===n)equip(p,k);p.wornCut=n||'f'}else equip(p,k);toast('Équipement modifié');stay=true;break;
   case 'pack':pop('Achat simulé','<p>'+packs[k][0]+' · '+packs[k][2]+' € fictifs</p><p>Solde après simulation : '+coin(p.coins+packs[k][1])+'</p>'+main('packYes:'+k,'Simuler l’achat · '+packs[k][1]+' perles')+back('close','Annuler'));return;
@@ -315,7 +367,7 @@ function act(action){
   case 'improveYes':improve(p,k);stay=true;break;
   case 'settings':settings();study?.status();return;
   case 'titleStyle':case 'quiet':case 'large':data[a]=a==='titleStyle'?((data[a]||0)+1)%3:!data[a];if(data.quiet&&r)delete r.private;persist();render(true);settings();study?.status();return;
-  case 'slot':if(unavailable){toast('Stockage local indisponible. Gardez cette partie ouverte.');return}slot=+k;data=readSlot(slot)||initial();book=data.story;libraryTab=data.shelf||'books';try{localStorage.setItem((study?storeKey+'.selected':'silk.selected'),k)}catch{}break;
+  case 'slot':focusStat='all';if(unavailable){toast('Stockage local indisponible. Gardez cette partie ouverte.');return}slot=+k;data=readSlot(slot)||initial();book=data.story;libraryTab=data.shelf||'books';try{localStorage.setItem((study?storeKey+'.selected':'silk.selected'),k)}catch{}break;
   case 'reset':pop('Effacer ce profil ?','<p>Les personnages, souvenirs, perles et parties de la place '+slot+' seront perdus dans ce navigateur. Les autres places ne changeront pas.</p>'+main('wipe','Effacer cette place')+back('close','Annuler'));return;
   case 'wipe':{const v=data.version;data=initial();data.version=v;libraryTab='books';break}
   default:return;

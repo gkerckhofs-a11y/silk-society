@@ -286,3 +286,27 @@ a.link{text-align:center}
 .featured23 strong{font:1.75rem var(--serif);color:var(--gold)}
 .featured23 .kicker{text-align:left;font-size:.8rem}
 @media(min-width:700px){.featured23{padding-left:34px;min-height:172px;background-position:center,right 32%}.featured23 strong{font-size:2.1rem}}
+.shop24{max-width:900px;padding-top:12px}
+.shop24 .split h2{margin:0 0 8px}
+.shop24>.tabs{gap:4px;margin:6px 0}
+.shop24>.tabs button{flex:1 0 26%;padding:5px;font-size:.92rem;min-height:38px}
+.controls24{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;margin:12px 0}
+.controls24 .cuts b{display:none}.controls24 .filter{margin:0;padding:0;background:none;border:0}
+.controls24 .filter summary{font-size:.87rem;padding:10px 0}.controls24 .filter[open]{width:100%}
+.fashion24{position:relative;max-width:520px;margin:auto}
+.rail24{width:100%;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;box-shadow:0 15px 35px #0e051777}
+.rail24::-webkit-scrollbar,.pins24::-webkit-scrollbar{display:none}
+.look24{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border-radius:19px;border:1px solid #906942;padding:12px 8px 14px;background:linear-gradient(145deg,#321d2d,#120914 56%,#321523);font-size:.96rem}
+.look24:focus-visible{outline-offset:-4px}
+.look24 img{height:clamp(170px,27svh,345px);max-width:78%;width:auto;object-fit:contain;pointer-events:none;border-radius:14px;mask-image:radial-gradient(ellipse,#000 61%,transparent 99%)}
+.look24 strong{font:1.55rem/1.1 var(--serif);color:var(--gold)}
+.rank24{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:#edd0ad}
+.try24{background:linear-gradient(115deg,#c59a69,#ffdfb4);color:#28121b;border-radius:28px;min-width:50%;padding:10px;font-weight:bold}
+.tag24{display:flex;align-items:center;gap:5px;min-height:22px;color:var(--gold)}
+.tag24 svg{width:16px;height:16px}
+.prev24,.next24{position:absolute;top:31%;height:46px;width:42px;font:2rem/1 var(--serif);border-radius:50%;background:#160b17dd;border:1px solid #b78a5d;color:var(--gold)}
+.prev24{left:6px}.next24{right:6px}
+.pins24{position:relative;display:flex;overflow:auto;scrollbar-width:none;gap:3px;margin:8px 0}
+.pin24{flex:1 0 32px;padding:0;min-height:44px;font-size:.87rem;border-bottom:2px solid #553041;color:var(--quiet)}
+.pin24[aria-current=true]{border-color:var(--gold);color:var(--gold);background:#d892671c}
+@media(min-width:730px){.shop24>.tabs button{flex:1 0 12%}}
