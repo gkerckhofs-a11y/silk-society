@@ -1,6 +1,6 @@
 # Silk Society — The Art of Seduction
 
-Ce pilote V0.25 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
+Ce pilote V0.26 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
 
 ## Recette Firebase sur smartphone
 
@@ -28,8 +28,8 @@ Le bloc dans `pilot-additions.rules` complète les règles Firestore existantes.
 ## Préparer une partie
 
 1. Choisir une Maison et un portrait. Entrer le prénom puis sélectionner un tempérament ou répartir manuellement six points. Le total initial est de 27, soit six talents à 3, trois points de Maison et six points au choix. Le registre se signe une seule fois par profil.
-2. Choisir une invitation dans la Bibliothèque. Les trois sont offertes quel que soit le profil. Pour retrouver le premier essai, prendre Ravenshade et Tentateur puis répondre à Eleanor.
-3. Dépenser ou garder les 100 perles du testament. Pour comparer à budget constant, la tenue bleu nuit, le monocle et la carte céleste valent 95 perles en tout. L’autre invitation et le prologue restent disponibles sans achat. Une tenue et un accessoire agissent à la fois sur les talents. Les portraits restent fixes.
+2. Choisir une invitation dans la Bibliothèque. Six aventures sont offertes dès la création du profil. Cécilia vous écrit après une première conquête. Pour retrouver le premier essai, prendre Ravenshade et Tentateur puis répondre à Eleanor.
+3. Dépenser ou garder les 100 perles du testament. Pour comparer à budget constant, la tenue bleu nuit, le monocle et la carte céleste valent 95 perles en tout. Les autres invitations et le prologue restent disponibles sans achat. Une tenue et un accessoire agissent à la fois sur les talents. Les portraits restent fixes.
 4. Essayer de résoudre le mystère et de conquérir le cœur. Le pourcentage indique la chance d’accomplir un geste. La réaction dépend aussi de la situation. Un tirage en cours reste figé après un changement de tenue. Le Cabinet du Destin permet un recours par échec et deux recours payés en perles par lecture.
 5. Le Carnet regroupe indices, décisions et fins par aventure. Rejouer renouvelle les objets d’histoire acquis, préserve les souvenirs et les gains uniques déjà crédités. Le Registre des Ombres peut éclairer le dénouement d’Arthur. Les récompenses d’une romance restent identiques avec le fondu au matin.
 
@@ -99,3 +99,11 @@ Après une première fin 4 ou 5 avec Eleanor, Arthur ou Dracula, une lettre de L
 Le tableau de résultats utilise les parties des volontaires. Le dénominateur compte les identifiants de participation ayant enregistré leur toute première conquête principale à partir de cette version. Le numérateur compte parmi eux les profils ayant démarré Cécilia, en dédoublonnant les relectures. Les fins et les cœurs sont aussi dédoublonnés. Il n’y a pas de fenêtre temporelle fixe. Les anciens profils déjà victorieux, les parties hors collecte et les simples ouvertures de la lettre ne mesurent pas cette transition.
 
 Pour les prochaines histoires, conserver les sept serrures et les mêmes règles de tarot. Vérifier les lieux de départ et d’arrivée, les indices réellement obtenus, la propriété des objets, la différence entre victoire narrative et sentimentale, et les effets d’un refus. Garder les identifiants de scènes stables pour les sauvegardes. Une partie déjà enregistrée conserve ses souvenirs et son historique tels que lus.
+
+## V0.26 · Les grands séducteurs
+
+Dans la Bibliothèque, la collection offre trois voyages indépendants avec le même profil. Edmond Dantès vous reçoit à Marseille dans *Le Prix d’un dimanche*. Heathcliff vous écrit du Yorkshire dans *La Chambre au levant*. Giacomo Casanova vous défie au carnaval dans *Le Pari de Venise* (expert). Ces variations romanesques se déroulent à des époques différentes. L’album réunit sept aventures et trois invitations mensuelles.
+
+Chaque nouveau récit comporte quinze scènes possibles, sept serrures et cinq issues. Les souvenirs de conquête ouvrent des choix supplémentaires. Aucun achat ni recours au Cabinet du Destin n’est indispensable. Les résultats des volontaires distinguent les trois récits. Le tableau est réservé à l’organisateur. Les achats sont simulés.
+
+Depuis la racine du dépôt, exécuter `node tests/legends.cjs` pour parcourir les fins avec les six Maisons, vérifier les objets et simuler mille itinéraires par aventure. Ces simulations vérifient le fonctionnement. Pour évaluer la difficulté, demander aux testeurs quel détail a changé leur décision et à quel moment ils ont compris pourquoi ils avaient gagné ou perdu le cœur.

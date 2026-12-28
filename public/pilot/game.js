@@ -22,13 +22,27 @@ const arcana=['La Tour','Le Diable','La Lune','La Justice','L’Étoile','L’Im
 const endings=['','Séparation','Complicité','Nuit de passion','Amour','Amour exceptionnel'];
 const forbiddenEnds=['','La fuite','La morsure fatale','Une nuit au château','L’amour d’un immortel','L’éternité à ses côtés'];
 const labelsFor=id=>id==='D'?forbiddenEnds:endings;
-const canMeetC=p=>!!(p.earned.Eheart||p.earned.Bheart||p.earned.Dheart||p.earned.Cheart||p.runs.C);
+const canMeetC=p=>!!p.runs.C||storyIds.some(id=>p.earned[id+'heart']);
+const storyIds=['E','B','D','C','M','H','G'];
 const stories={
+ M:{name:'Edmond Dantès',short:'Edmond',date:'Marseille, 1838',portrait:'M00',shelf:'legends',gift:'skiff',title:'Le Prix d’un dimanche',
+  hint:'Il vous offre cent mille francs pour une montre qui ne marche plus. Vous avez jusqu’à l’aube pour découvrir ce qu’elle vaut vraiment.',
+  quote:'J’aimerais recevoir à souper la personne qui a mis en vente la montre de mon père. Je vous prie d’apporter la montre. Je fournirai le reste.',
+  note:'Une aventure originale librement inspirée du Comte de Monte-Cristo d’Alexandre Dumas. Captivité, deuil et vengeance.'},
+ H:{name:'Heathcliff',short:'Heathcliff',date:'Yorkshire, automne 1801',portrait:'H00',shelf:'legends',gift:'heather',title:'La Chambre au levant',
+  hint:'Une lettre signée Catherine vous invite à passer la nuit aux Hauts de Hurlevent. Catherine est morte depuis dix-sept ans.',
+  quote:'À qui dormira après moi dans la chambre au levant. Je vous invite à passer une nuit dans mon lit. Si vous entendez frapper deux coups, je vous en prie, rendez sa liberté au prisonnier avant le lever du soleil.',
+  note:'Fiction librement inspirée des Hauts de Hurlevent d’Emily Brontë. Deuil et phénomènes troublants.'},
+ G:{name:'Giacomo Casanova',short:'Casanova',date:'Venise, carnaval de 1776',portrait:'G00',shelf:'legends',gift:'die',title:'Le Pari de Venise',expert:true,
+  hint:'Saurez-vous séduire le plus grand séducteur de tous les temps ?',
+  quote:'Venez jouer chez moi ce soir. Giacomo Casanova prétend n’avoir jamais perdu. J’aimerais beaucoup vous voir lui donner tort. — La comtesse Ottavia',
+  note:'Fiction originale mettant en scène une figure historique. Réussir vos tirages ne garantit pas la conquête de Casanova. Les indices du carnet peuvent vous aider à comprendre ce qui lui plaît.'},
  C:{name:'Lady Cécilia Vale',short:'Cécilia',date:'Soir de première',portrait:'C00',title:'La Cinquième Note',hint:'Elle vous a réservé une loge pour la première de son opéra. Votre mission ? Empêcher le spectacle.',quote:'Il paraît que vous savez écouter. Ce bruit court depuis votre dernière conquête. Ce soir, j’ai besoin que vous entendiez un silence. Venez sans fleurs.',note:'Deuil et secret de famille. Sept serrures, cinq fins. Invitation gratuite.'},
- D:{name:'Le comte Dracula',short:'Dracula',date:'Nuit du solstice',portrait:'D00',title:'Le Livre des absents',hint:'À chaque aube, son château dévore un souvenir. Briserez-vous le pacte avant que le comte ne succombe à la soif ?',quote:'Je vous prie de venir avant le jour. Apportez le livre. Et surtout, ne lui donnez rien à lire de vous.',note:'Librement inspiré du roman de Bram Stoker. Sang, deuil et danger mortel. À 75 de soif, un dernier rapprochement peut être fatal.'},
+ D:{shelf:'forbidden',name:'Le comte Dracula',short:'Dracula',date:'Nuit du solstice',portrait:'D00',title:'Le Livre des absents',hint:'À chaque aube, son château dévore un souvenir. Briserez-vous le pacte avant que le comte ne succombe à la soif ?',quote:'Je vous prie de venir avant le jour. Apportez le livre. Et surtout, ne lui donnez rien à lire de vous.',note:'Librement inspiré du roman de Bram Stoker. Sang, deuil et danger mortel. À 75 de soif, un dernier rapprochement peut être fatal.'},
  E:{name:'Lady Eleanor Ravenscroft',short:'Eleanor',title:'La Veuve de minuit · Notre étoile',date:'14 novembre',portrait:'E01',hint:'Une lettre venue d’outre-tombe, un observatoire interdit et une comtesse qui en sait trop sur vous.',quote:'J’ai entendu parler de vous. Suffisamment pour être intriguée. Peut-être regretterai-je de vous avoir convié à ma réception de vendredi prochain. J’espère sincèrement que ce sera le cas.',note:'Deuil, manipulation et danger armé.'},
  B:{name:'Lord Arthur Blackwood',short:'Arthur',title:'Les Nuits de Blackwood · La seconde épreuve',date:'20 novembre',portrait:'B01',hint:'Une vente masquée, une gravure convoitée et un vicomte qui préfère dessiner les autres.',quote:'On me dit que vous avez l’œil pour les détails. Venez jeudi à neuf heures. Je porterai un masque de renard. Si nous nous ennuyons, je vous montrerai par quelle fenêtre sortir.',note:'Chantage, blessure et imposture.'}
 };
+const storyShelf=id=>stories[id]?.shelf||'books';
 const packs=[['La Tentation',40,'0,99'],['Le Caprice',130,'2,99'],['Le Désir',250,'4,99'],['La Passion',550,'9,99'],['La Déraison',1200,'19,99'],['La Fortune',3500,'49,99']];
 const fashion={
  city:['Ville',1],sage:['Promenade',1],blue:['Réception',1],bronze:['Réception',1],ivy:['Réception',1],
@@ -36,6 +50,9 @@ const fashion={
  amethyst:['Grande cour',3],regalia:['Sacre',5]
 };
 const goods={
+ skiff:['Le bateau d’argent',0,'access',{emp:1,mys:1},'Le petit bateau d’Edmond. Il peut aussi vous servir aux Hauts de Hurlevent.'],
+ heather:['La branche de bruyère',0,'access',{aud:1,emp:1},'Un brin des landes du Yorkshire à emporter jusqu’à Venise.'],
+ die:['Le dé de nacre',0,'access',{cha:1,rus:1},'Un souvenir du carnaval de Venise.'],
  nightingale:['Rossignol de Cécilia',0,'access',{cha:1,emp:1},'Le petit oiseau qui attend votre réponse.'],
  city:['Gris de Londres',0,'wear',{},'Laine grise et lin blanc. Votre première tenue, offerte par votre Maison.'],
  sage:['Sauge de Hyde Park',25,'wear',{emp:1},'Un ruban vert tendre, pour les longues conversations à l’ombre des ormes.'],
@@ -94,9 +111,20 @@ function profile(d){
  if(!d.name.trim()||d.name.length>24||!Number.isInteger(d.face)||d.face<0||d.face>=24||!houses[d.house]||keys.some(k=>!Number.isInteger(d.points[k]??0)||(d.points[k]||0)<0||(d.points[k]||0)>3)||keys.reduce((a,k)=>a+(d.points[k]||0),0)!==6)throw Error('Profil à compléter.');
  return {name:d.name.trim(),house:d.house,face:d.face,base:startStats(d.house,d.points),master:{},archive24:true,owned:[],wear:null,access:null,earned:{},xp:0,level:1,points:0,tokens:0,rep:10,scandal:0,coins:100,ledger:[['Testament',100]],runs:{},archive:{E:{},B:{},D:{}},notes:{E:[],B:[],D:[]}};
 }
-const scene=(r,p)=>r.id==='C'?ceciliaScene(r,p):r.id==='D'?draculaScene(r,p):r.id==='E'?eleanorScene(r,p):arthurScene(r,p);
+function scene(r,p){
+ switch(r.id){
+  case 'E':return eleanorScene(r,p);
+  case 'B':return arthurScene(r,p);
+  case 'C':return ceciliaScene(r,p);
+  case 'D':return draculaScene(r,p);
+  case 'M':return dantesScene(r,p);
+  case 'H':return heathcliffScene(r,p);
+  case 'G':return casanovaScene(r,p);
+  default:throw Error('Rencontre inconnue.');
+ }
+}
 const rank=p=>courtRanks[thresholds.findLastIndex(n=>n<=(p.influence||0))];
-const adventureRank=p=>rankList.filter(x=>p.level>=x[1]&&p.rep>=x[2]&&['E','B','D','C'].filter(id=>p.earned[id+'heart']).length>=x[3]).at(-1)[0];
+const adventureRank=p=>rankList.filter(x=>p.level>=x[1]&&p.rep>=x[2]&&storyIds.filter(id=>p.earned[id+'heart']).length>=x[3]).at(-1)[0];
 function startRun(p,id){
  if(id==='C'&&!canMeetC(p))throw Error('Conquérez d’abord un premier cœur.');
  const r={id,scene:id+'00',locks:[],a:0,c:0,time:null,flags:{},bag:p.owned.filter(k=>goods[k][2]==='bag'&&(!goods[k][5]||id===goods[k][5])),clues:[],history:[],spent:0,won:false};
@@ -217,7 +245,7 @@ function resolve(p,r,q,ok){
  if(e.end){
   if(e.end>=4){
    r.locks.push(7);grant('heart',250,120,25,'Cœur de '+stories[r.id].short);
-   const item=r.id==='C'?'nightingale':r.id==='D'?'cameo':r.id==='E'?'ribbon':'renard';
+   const item=stories[r.id].gift||({C:'nightingale',D:'cameo',E:'ribbon',B:'renard'})[r.id];
    if(!p.owned.includes(item)){p.owned.push(item);msg.push(goods[item][0]+' rejoint votre écrin.')}
   }
   if(Object.keys(p.archive[r.id]).length&&!p.archive[r.id][e.end])grant('alternate'+e.end,50,0,0,'Nouvelle fin');

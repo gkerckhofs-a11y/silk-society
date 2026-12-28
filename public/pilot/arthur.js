@@ -17,7 +17,7 @@ function arthurScene(r, p) {
   const secret = 'L’Hirondelle — Arthur grave les paysages. Nell dessine les figures. Chacun a gravé une aile de l’oiseau.';
   const signal = 'Une marque de la Confrérie — Le valet de pique noir ferme le pli de Vale.';
   const known = f.RECEIPT || f.FIBRE || f.WITNESS;
-  const kiss = "Il a le goût du thé fumé. Sur votre joue, le contact de sa main est si léger que vous en devinez chaque hésitation. Puis il sourit contre votre bouche. « Vous venez de me mettre du bleu sur le nez. » Il y en a sur vous aussi.";
+  const kiss = "Il a le goût du thé fumé. Sur votre joue, le contact de sa main est si léger que vous en devinez chaque hésitation. Puis il sourit contre votre bouche. « Vous avez de l’encre sur le nez. » Vous y portez la main. « Laissez. Je préfère m’en charger. »";
 
   // Direct rescue and late rescue share the same one-time plot award.
   function rescue(text, c, witness = false) {
@@ -47,25 +47,25 @@ function arthurScene(r, p) {
         ? 'Pour tout geste de coquetterie, il ouvre la main droite et la laisse reposer bien en vue sur son genou.'
         : 'Il tourne un peu la tête et garde les mains hors du cadre.'),
         'Le trait dérape. Vous allez chercher la gomme quand Arthur murmure « Laissez. C’est très exactement là que j’ai une ride. »',
-        'À la fin du dessin il n’y a plus dans la pièce un seul endroit où vous puissiez poser le fusain sans retrouver sa main. « Écrivez au dos que c’est à moi. J’ai beaucoup trop attendu. »')
+        'Vous achevez le dessin. Au moment où vous posez le fusain, ses doigts effleurent les vôtres. « Écrivez au dos que c’est à moi. J’ai beaucoup trop attendu. »')
     };
     const morning = {
-      3: 'Au matin il vous raccompagne à la voiture, pose les lèvres sur vos doigts et s’écarte le premier. Aucune promesse entre vous.',
-      4: 'Un billet glissé dans votre gant vous prie de venir dès neuf heures.',
+      3: 'Au matin, il vous raccompagne à la voiture, pose les lèvres sur vos doigts et s’écarte le premier. Aucune promesse entre vous.',
+      4: 'Dans votre gant, au matin, un billet. « Dimanche, neuf heures. Huit, si vous avez aussi peu de patience que moi. »',
       5: 'Dans le cadre, le lendemain, vous découvrez un deuxième feuillet. Il y a dessiné vos deux chaises vides, si proches que les pieds se touchent.'
     };
     const register = p.owned.includes('register');
     const epilogue = join(morning[end],
-      f.TORN && 'Vous ne retrouvez jamais votre visage dans ses cartons. Arthur a tenu parole.',
+      f.TORN && 'Du portrait que vous lui aviez demandé de déchirer, Arthur n’a gardé aucune copie.',
       (f.PLATE ? 'En décembre, six signatures ornent le premier tirage de l’atelier.' :
         'En décembre, Nell fait circuler six portraits pour financer un nouveau cuivre.') +
-      (known ? ' Devant les preuves, le comité révoque Silas Vale.' :
+      (known ? ' Au vu des pièces remises par Nell, le comité révoque Silas Vale.' :
         ' Silas Vale s’enfuit à Venise avec ses livres de comptes.'),
       'Sur la dernière page du catalogue, un valet de pique est imprimé à l’envers.',
       register && 'Vous reconnaissez la marque du Registre des Ombres. Placée sur le dos de la page, la grille d’Agatha révèle une adresse. « Venise, quai des verriers. »');
     const result = {
       end, endTitle:title, epilogue,
-      text:join(answer === 'STOP' && 'Arthur rouvre la porte et propose du thé. « Avec un nuage de lait ? »',
+      text:join(answer === 'STOP' && (end===2 ? 'Arthur rouvre la porte. « Dans ce cas, prendriez-vous un thé avec moi ? »' : 'Il s’écarte aussitôt et rouvre la porte.'),
         portrait && end>=4 && f.MODEL && 'Arthur sourit. « Vous l’avez donc deviné. »',
         end <= 2 && answer === 'D' && '« Merci de me l’avoir demandé. J’aime mieux que la porte reste ouverte. »',
         response[end]),
@@ -103,7 +103,7 @@ function arthurScene(r, p) {
       const after = (line, outcome) => go('B02', join(line, "Arthur congédie les derniers admirateurs. « J’ai un petit service à vous demander. Vous le voyez, là-bas, le grand miroir au cadre doré ? Dites-moi, sans tricher, ce qui le rend si précieux. »"),
         {...outcome, flags:['BROOCH'], clues:['Broche-clé — Elle ouvre les portes de l’exposition. À rendre au départ.']});
       return scene("Le seul renard de la salle", '20 novembre · 21 h', join("Un violon s’élève au-dessus du brouhaha. Sous les lustres de Blackwood House, des invitées vêtues de plumes se disputent les derniers numéros de la vente. Un domestique fixe à votre habit une petite broche en forme de clé. « Elle ouvre les portes de l’exposition. À rendre en sortant. »",
-      "À vingt pas de vous, le renard d’argent subit un éloge interminable. Derrière son dos, sa main dessine dans l’air la silhouette du baronnet qui fait son éloge. Une bedaine, une perruque, deux oreilles écartées.",
+      "À vingt pas, vous reconnaissez le masque de renard promis par Arthur. Un baronnet célèbre à grand bruit les vertus du vicomte. Une main derrière le dos, Arthur dessine dans l’air la silhouette de son admirateur. Une bedaine, une perruque, deux oreilles écartées.",
       "Il s’aperçoit que vous le regardez. Un doigt sur les lèvres, il vous conjure de ne rien dire."), [
         free('A', "Compléter discrètement le dessin d’une petite queue de cochon.", after('Il étouffe un éclat de rire. Le baronnet suspend son discours et Arthur en profite pour vous rejoindre.', {locks:[1], a:15})),
         test('B', "« Au secours, Lord Blackwood, la fenêtre promise est verrouillée ! »", 'aud', 6,
@@ -114,16 +114,16 @@ function arthurScene(r, p) {
     }
 
     case 'B02': {
-      const after = (line, outcome = {}) => go('B03', join(line, "Il retire de sa poche un carnet grand comme une paume. La femme en deuil y figure déjà, en trois traits à peine. À la page suivante, vous reconnaissez votre propre expression quelques secondes plus tôt.",
+      const after = (line, outcome = {}) => go('B03', join(line, "Il retire de sa poche un carnet grand comme une paume. La femme en deuil y figure déjà, en trois traits à peine. Sur la page en regard, il a commencé un second portrait. Vous en reconnaissez les yeux. Avant que vous ayez pu voir la bouche, il referme le carnet.",
       "« Le premier dessin est toujours le meilleur. Après, je commence à vouloir faire plaisir. C’est généralement là que je gâche tout. »"),
         {...outcome, clues:[...(outcome.clues || []), first]});
-      return scene("Le miroir de Venise", 'Galerie des glaces', join("Le reflet est somptueux. Le baronnet qui vient de parler rajuste sa perruque. Deux sœurs grimacent derrière son dos. Une femme en deuil s’exerce à sourire avant de rentrer dans la salle.",
+      return scene("Le miroir de Venise", 'Galerie des glaces', join("Sur le cadre, une plaque annonce « Venise ». Dans la glace, le baronnet rajuste sa perruque. Deux sœurs grimacent derrière son dos. Une femme en deuil s’exerce à sourire avant de rentrer dans la salle.",
       "Arthur observe votre visage, avec cette attention légèrement insolente de quelqu’un qui a tout son temps."), [
         test('A', "Chercher la marque de l’atelier vénitien.", 'int', 5,
           after('Un « London » minuscule se devine sous le vernis. « Vous l’avez vu ! Mon grand-père a traversé l’Europe pour acheter ce miroir à deux rues de chez lui. »',
             {c:10, flags:['FAKE'], clues:['Faux — La marque du miroir de Venise est anglaise.']}),
           after('Arthur vous montre une signature anglaise. « Moi aussi, j’ai cherché le lion de Venise. »'), {imageTest:true}),
-        test('B', "Retourner le compliment et décrire la façon dont il vous regarde.", 'cha', 6,
+        test('B', "Soutenir son regard dans le miroir et lui décrire sa propre expression.", 'cha', 6,
           after('« Il faudra que j’apprenne à vous mentir. » Ses yeux vous cherchent à nouveau dans la glace.', {locks:[1], a:15}),
           after('Il détourne les yeux en souriant. « C’est la première fois qu’on me prend sur le fait. »', {a:5})),
         free('C', "« Personne ne pense à prendre la pose pour un miroir qu’on regarde de côté. »", after('« Voilà. C’est le seul endroit où je peux les voir au repos. »', {locks:[1,2], a:10}))
@@ -132,9 +132,9 @@ function arthurScene(r, p) {
 
     case 'B03': {
       const after = (line, outcome) => go('B04', join(line, "Arthur vous fait signe de le suivre derrière une tenture. « Je vais vous scandaliser. J’ai envie de me débarrasser de ce masque et de danser sans aucune autorisation. Dans cet ordre, si cela vous convient. »"), outcome);
-      return scene("Un enfant dans la neige", 'La collection', join("Dans la galerie, Le Pont sous la neige occupe tout un panneau. Nell Reed, la jeune femme de Bond Street, s’efforce de redresser le cadre. Le catalogue annonce la vente de la dernière épreuve de la série d’hiver, tirée de la plaque de cuivre avant son retour à l’atelier.",
+      return scene("Un enfant dans la neige", 'La collection', join("Dans la galerie, Le Pont sous la neige occupe tout un panneau. Nell Reed, la jeune femme de Bond Street, s’efforce de redresser le cadre. Dans l’angle, un minuscule oiseau tient lieu de signature. Le catalogue annonce la vente de la dernière épreuve de la série d’hiver, tirée de la plaque de cuivre avant son retour à l’atelier.",
       "« Beaucoup de gens paieraient pour connaître le vrai nom de L’Hirondelle », murmure Arthur. « Voyez-vous ce qui me plaît le plus dans cette image ? »"), [
-        free('A', "« J’ai peur que ce petit patineur ne se casse le nez. »", after('Arthur rit. « Nell l’a esquissé une seconde trop tard. »',
+        free('A', "« Le petit va se casser le nez. Moi aussi, j’ai retenu mon souffle. »", after('Arthur rit. « Nell l’a esquissé une seconde trop tard. »',
           {locks:[2], a:10, flags:['SKATERS'], clues:[skaters]})),
         free('B', "Sortir l’épreuve achetée et la tendre à Nell pour qu’elle la signe.", after('Nell ajoute un petit patin dans la marge. « Un jour, ça vaudra très cher », dit Arthur. Elle lui donne un coup de coude.',
           {locks:[2], a:10, c:10, flags:['SKATERS','SIGNED'], clues:[skaters, 'Nell a signé votre épreuve du Pont sous la neige.']}),
@@ -156,7 +156,7 @@ function arthurScene(r, p) {
       "« Oui. Et elle sait écrire. Regardez. »"), outcome);
       return scene("Un tour sans musique", 'Derrière la tenture', join("Au revers de la tenture, la musique se réduit à une basse sourde. Arthur retire le masque. Ses cheveux ont gardé la trace du ruban. Il offre sa main droite puis se ravise et vous tend la gauche.",
       "« J’ai perdu un duel avec une presse. La presse, elle, se porte à merveille. »",
-      "Sa main blessée peine à défaire le dernier nœud du gant. Vous apercevez une longue cicatrice. De l’autre côté du rideau, quelqu’un demande où se cache le vicomte."), [
+      "Du pouce gauche, il tente de dénouer le lacet de son gant droit. L’étoffe glisse, découvrant une longue cicatrice au poignet. De l’autre côté du rideau, quelqu’un demande où se cache le vicomte."), [
         test('A', "Passer un bras autour de sa taille pour guider la danse à sa place.", 'aud', 6,
           after('« Vous devinez toujours ce qu’on va demander ? » Au premier tour il regarde ses pieds. Au deuxième, il ne regarde plus que vous.', {locks:[3], a:20,c:10}),
           after('Il vous fait signe de ralentir. « Je vous assure que nous ne sommes pas si pressés. »', {a:5}), {higher:true}),
@@ -167,21 +167,21 @@ function arthurScene(r, p) {
 
     case 'B05': {
       const after = (line, outcome) => go('B06', join(line,
-        f.FAKE && 'Arthur glisse à votre oreille « Une belle signature anglaise. Comme votre miroir. »', "« Nous avons jusqu’au coup de marteau », dit Nell. « Et je sais ce que Vale va répondre si je l’accuse. Qui donc prendrait la parole d’une employée contre celle d’un trésorier ? »",
+        f.FAKE && 'Arthur vous glisse à l’oreille « Je préférais encore le faux miroir. »', "« Nous avons jusqu’au coup de marteau », dit Nell. « Et je sais ce que Vale va répondre si je l’accuse. Qui donc prendrait la parole d’une employée contre celle d’un trésorier ? »",
       "« Allons à l’atelier, dit Arthur. Je dois vous montrer pourquoi Nell a autant à perdre que moi. » Il ouvre une porte basse avec sa broche. Une odeur d’huile et de bois chaud vous enveloppe."), outcome);
       const receipt = {flags:['RECEIPT'], c:15, clues:['Reçu — Vale a signé le double de la facture du livreur.']};
-      return scene("Deux catalogues", 'Lot dix-sept', join("Nell ouvre son exemplaire. Lot dix-sept, « Une épreuve encadrée ». Dans le vôtre, la ligne est identique. Un feuillet supplémentaire trouvé sur le pupitre du commissaire-priseur précise cependant « avec le cuivre original, à livrer ce soir ». Il porte un paraphe de Blackwood.",
-      "Arthur secoue la tête. « J’ai autorisé la vente d’une seule estampe. Celui qui prend le cuivre peut en tirer des milliers. Et les six femmes de l’atelier, elles, ne pourront plus en imprimer une seule. »",
-      "Dans l’embrasure, un homme aux favoris blancs vous salue de loin. « Silas Vale, mon trésorier. Il a fait relier les catalogues. Il me connaît depuis que je porte des culottes courtes. »"), [
+      return scene("Deux catalogues", 'Lot dix-sept', join("Nell ouvre son exemplaire. Lot dix-sept, « Une épreuve encadrée ». Dans le vôtre, la ligne est identique. Un feuillet supplémentaire trouvé sur le pupitre du commissaire-priseur précise cependant « avec le cuivre original, à livrer ce soir ». Au bas du feuillet, le paraphe de Blackwood.",
+      "Arthur secoue la tête. « Je n’ai jamais signé cela. J’ai autorisé la vente d’une seule estampe. Celui qui prend le cuivre peut en tirer des milliers. Et les six femmes de l’atelier, elles, ne pourront plus en imprimer une seule. »",
+      "Dans l’embrasure, un homme aux favoris blancs vous salue de loin. « Silas Vale, mon trésorier. Il a fait relier les catalogues. Il me connaît depuis que je porte des culottes courtes. Le grand livre à tranche verte, sur le pupitre, c’est le sien. »"), [
         p.house === 'Vesper'
           ? free('A', 'Ouvrir le tiroir du livreur avec la clé d’or.', after('Le pêne cède au premier tour. Au fond du tiroir, un double signé par Vale.', receipt), {hint:'Héritage de Vesper'})
           : test('A', "Faire croire au livreur que vous avez perdu sa facture.", 'rus', 6,
-            after('« Le double vous suffira ? » Vous reconnaissez la signature de Silas Vale au bas du document.', receipt),
-            after('« Il vaut mieux en parler au trésorier. » Le livreur file chez Vale avant que vous puissiez le retenir.',
+            after('« Le double vous suffira ? » Au bas du document, un nom bien lisible. Silas Vale.', receipt),
+            after('« Il vaut mieux en parler au trésorier. » Le livreur disparaît à la suite de Vale avant que vous puissiez le retenir.',
               {flags:['ALERT'],clues:['Alerte — Vale sait que vous recherchez la facture. Le livreur a quitté la salle.']})),
         free('B', p.house === 'Bellamy' ? 'Examiner le feuillet à la lunette de cristal.' : "Examiner le feuillet à la loupe du monocle équipé.",
-          after('Au bord des lettres, un fin bourrelet d’encre. Le paraphe est imprimé ! Une fibre verte dépasse du papier.',
-            {flags:['COPY','FIBRE'],c:10, clues:['Copie — Le paraphe est imprimé.', 'Fibre — Un fil vert est pris dans le papier du faux.']}),
+          after('Le paraphe porte la marque d’une presse. Le bord déchiré du feuillet s’ajuste exactement à la souche d’une page arrachée au livre de Vale. Une fibre verte dépasse encore.',
+            {flags:['COPY','FIBRE'],c:10, clues:['Copie — Le paraphe est imprimé.', 'Fibre — Le faux est arraché au livre de comptes de Vale.']}),
           p.house === 'Bellamy' || p.access === 'monocle' ? {} : {locked:'Monocle à équiper'}),
         free('C', "Relever au fusain l’empreinte sur le verso avec du papier de Chine.", after('Le feuillet porte l’empreinte d’un ordre de livraison. « Remettre à M. Vale. »',
           {flags:['RECEIPT'],c:10,consume:'paper',clues:['Reçu — L’ordre de livraison désigne Vale comme destinataire.']}),
@@ -212,7 +212,7 @@ function arthurScene(r, p) {
       const after = (line, outcome) => go('B08', join(line, "Il extirpe enfin une page couverte de signatures. « Nous avons donné la plaque aux six femmes de l’atelier. Toutes les six ont signé. Moi aussi. Voilà qui devrait arrêter Vale. »",
       "La cloche retentit. Arthur vous confie l’acte. Vous regagnez la salle juste à temps pour la vente du lot dix-sept."),
         {...outcome, flags:[...(outcome.flags || []),'DEED'], clues:[...(outcome.clues || []),deed]});
-      return scene("Votre portrait", 'Minuit', join("Minuit vient de sonner. Nell retourne à la vente. Arthur fouille dans un portefeuille de cuir pour retrouver leur accord d’origine. Un croquis glisse à vos pieds.",
+      return scene("Votre portrait", 'Minuit', join("Minuit vient de sonner. Nell retourne à la vente. Arthur fouille dans un portefeuille de cuir pour retrouver leur accord d’origine. Le feuillet qui dépassait tout à l’heure de son carnet glisse à vos pieds.",
       "C’est vous. Le dessin s’arrête au bord de la bouche.",
       "« J’aurais dû vous demander la permission. Que voulez-vous que j’en fasse ? »",
       "Il vous tend le dessin, prêt à le déchirer. Un charbon roule sur la table. Le bout de ses doigts laisse sur votre peau une trace sombre qu’il regarde avec bien trop d’intérêt."), [
@@ -223,7 +223,7 @@ function arthurScene(r, p) {
           p.house === 'Valrose' ? {bonus:1,reason:'Rose de Damas'} : {}),
         free('B', "« Gardez-le. À mon tour. » Dessiner Arthur sur le dos du catalogue.", after('Il prend la pose et ne tient pas trois secondes. « Personne ne m’avait encore demandé de poser. »',
           {a:15,c:10,flags:['MODEL'],clues:[drawing]})),
-        free('C', "« Déchirez-le, je vous prie. »", after('Il le déchire immédiatement. « Voilà. Il n’y en a jamais eu qu’un. »', {c:10,flags:['TORN']})),
+        free('C', "« Déchirez-le, je vous prie. »", after('Il le déchire aussitôt. « Voilà. Il n’y en avait qu’un. »', {c:10,flags:['TORN']})),
         free('D', "Lui demander le dessin et l’abriter dans le portefeuille.", after('Il vous laisse choisir la meilleure feuille de protection. « Surtout, n’appuyez pas. Le fusain ne pardonne rien. »',
           {locks:[3],c:15,flags:['KEPT']}))
       ]);
@@ -236,16 +236,16 @@ function arthurScene(r, p) {
       "Nell se poste près du pupitre. « Je connais mon métier », vous glisse-t-elle. « Donnez-moi la parole et je tiendrai le reste. »"), [
         free('A', "« Une démonstration avant le marteau ! » Laisser Nell expliquer la différence entre le cuivre et l’épreuve, acte en main.", f.ACCORD
           ? rescue('Arthur s’incline. « Miss Nell Reed, graveuse. » Le commissaire lui cède la place.',15)
-          : delay('Le commissaire exige l’autorisation d’Arthur. Le marteau tombe avant sa réponse.')),
+          : delay('Le commissaire exige l’autorisation d’Arthur. Il lève déjà le marteau.')),
         free('B', "Montrer le faux paraphe ou le reçu devant les témoins.", rescue(f.RECEIPT ? 'Le nom de Vale fait le tour de la salle. L’additif est retiré de la vente.' :
-          'Le commissaire compare les deux paraphes et froisse le feuillet supplémentaire. « Nous ne vendrons que ce qui figure au catalogue. »',15),
+          f.FIBRE ? 'Le commissaire rapproche le feuillet du livre de Vale. « Je retire le cuivre de la vente. »' : 'Le commissaire compare les deux paraphes et repousse le faux. « Nous ne vendrons que ce qui figure au catalogue. »',15),
           f.COPY || f.RECEIPT ? {} : {locked:'Copie ou reçu requis'}),
         test('C', "Chercher le livreur dans les coulisses.", 'rus', 6,
           rescue('Acculé devant la caisse, le livreur désigne Vale du bout de sa cravache. « C’est lui qui m’a engagé. »',20,true),
           delay('Quelqu’un a tiré le verrou de la porte de service. Vous entendez le cocher ranger sa voiture contre la porte.'),
           f.ALERT ? {locked:'Le livreur a disparu'} : {}),
         test('D', "Enchérir au nom de la Maison de votre propre chef.", 'aud', 7,
-          rescue('Le commissaire baisse le marteau. « Votre Maison garantit cette offre ? » La question donne à Nell le temps d’avancer.',10),
+          rescue('Le commissaire suspend son geste. « Votre Maison garantit cette offre ? » La question donne à Nell le temps d’avancer.',10),
           delay('Le commissaire vous réclame un mandat signé. L’homme du fond en profite pour lever la main.'), {hint:'Aucune perle débitée'})
       ]);
     }
@@ -256,8 +256,8 @@ function arthurScene(r, p) {
       return {...scene('Le dernier coup de marteau', 'La porte du quai',
         'Le marteau tombe. Deux porteurs font rouler la caisse par la porte du quai. Les six signataires se précipitent dans l’escalier. Vous avez l’acte de donation.\n\nDerrière les vitres de la galerie, Arthur vous cherche du regard.',
         [
-          free('A','Renoncer au rendez-vous pour rattraper la voiture avec les six signataires.',
-            go('B09','Elles présentent l’acte au cocher, qui refuse la livraison et décharge la plaque. La voiture s’éloigne à vide. Au bout du quai, une chemise blanche dans l’obscurité.',
+          free('A','Laisser Arthur attendre et rattraper la voiture avec les six signataires.',
+            go('B09','Elles présentent l’acte au cocher, qui refuse la livraison et décharge la plaque. La voiture s’éloigne à vide. Au bout du quai, vous reconnaissez la silhouette d’Arthur.',
               {win:true,c:10,flags:['PLATE','LATE'],clues:[...clues,'Retour tardif — Vous avez sauvé la plaque sur le quai.']})),
           free('B','Rejoindre Arthur dans la galerie.',
             go('B09','Le temps d’atteindre la galerie, la voiture a disparu. « Il nous reste les dessins », dit Nell. « Nous referons le cuivre. »',
@@ -269,21 +269,21 @@ function arthurScene(r, p) {
       const after = (line, outcome) => go('B10',join(line, "Nell reprend le pli pour le remettre au comité. Arthur vous raccompagne à l’atelier. Il s’arrête devant une étagère couverte de portraits. « J’ai dessiné toutes les personnes que j’aime, même les mortes, même les fâchées. Il y a tout de même un grand absent dans le lot. »"),{...outcome,
         clues:[signal,'Le grand absent — « J’ai dessiné toutes les personnes que j’aime. Il y a tout de même un grand absent dans le lot. »']});
       const gesture = {locks:[6],a:10,c:15,flags:['GESTURE']};
-      return scene("La seule main", f.LATE ? 'Sur le quai' : 'La galerie', join(f.LATE?"Nell vous rejoint sur le quai, une enveloppe à la main. « C’était sous le pupitre de Vale. »":"Dans la salle qui se vide, Nell ramasse une enveloppe sous le pupitre de Vale et vous la tend.", "Un valet de pique noir en ferme le rabat. À l’intérieur, une promesse de paiement de la Confrérie des Ombres à Silas Vale contre livraison du cuivre. Les six femmes prévoyaient cinquante estampes en décembre. Les Ombres en promettaient cinq mille à leurs clients. La porte de service bat dans le vent. Vale a disparu.",
+      return scene("La seule main", f.LATE ? 'Sur le quai' : 'La galerie', join(f.LATE?"Nell vous rejoint sur le quai, une enveloppe à la main. « C’était sous le pupitre de Vale. »":"Nell vous rejoint à l’entrée de la galerie. « Regardez ce que je viens de trouver sous le pupitre de Vale. » Elle vous tend une enveloppe.", "Un valet de pique noir en ferme le rabat. À l’intérieur, une promesse de paiement de la Confrérie des Ombres à Silas Vale contre livraison du cuivre. Les six femmes prévoyaient cinquante estampes en décembre. Les Ombres en promettaient cinq mille à leurs clients. La porte de service bat dans le vent. Vale a disparu.",
         known ? 'Le comité a de quoi établir la participation de Vale.' : 'Sans un autre témoignage, Vale pourra prétendre qu’il n’a jamais reçu l’offre.',
-        f.LATE ? "Arthur vous a suivis jusqu’au quai. Il ôte son gilet pour couvrir vos épaules, puis enveloppe vos mains froides dans les siennes. « J’ai voulu vous attendre là-haut. J’ai tenu vingt secondes. »" : "Vous le retrouvez dans la galerie, derrière le même rideau. « Cette fois, la fenêtre est ouverte », dit-il. Une pluie d’automne crépite sur la pierre. « Je n’ai jamais eu aussi peu envie de partir. »", "La main blessée tremble. Arthur tente de la remettre dans son gant. « Le chirurgien dit que je retrouverai probablement le mouvement. Il dit cela depuis avril. Si je ne peux plus tracer une seule ligne droite, que reste-t-il de L’Hirondelle ? »",
+        f.LATE ? "Arthur vous a suivis jusqu’au quai. Il vous passe son habit sur les épaules, puis prend vos mains froides entre les siennes. « J’ai voulu vous attendre là-haut. J’ai tenu vingt secondes. »" : "Vous le retrouvez dans la galerie, derrière le même rideau. « Cette fois, la fenêtre est ouverte », dit-il. Une pluie d’automne crépite sur la pierre. « Je n’ai jamais eu aussi peu envie de partir. »", "La main blessée tremble. Arthur tente de la remettre dans son gant. « Le chirurgien dit que je retrouverai probablement le mouvement. Il dit cela depuis avril. Si je ne peux plus tracer une seule ligne droite, que reste-t-il de L’Hirondelle ? »",
       "Il vous regarde. « Ne me dites surtout pas que j’ai toujours une fort belle propriété. »"), [
         test('A', "« Je vous assure que vous guérirez. »", 'emp', 6,
           after('« Ce soir, j’ai presque envie de vous croire. »', {a:5,c:10}),
           after('« Vous ne pouvez pas le savoir. » Il s’acharne sur le gant jusqu’à ce que le bouton saute.', {c:-5}),
           {confidence:true}),
-        free('B', "« Tout à l’heure, quand vous dessiniez dans l’air, j’ai reconnu le baronnet. »", after('« Même sans les oreilles ? » Ses doigts retrouvent dans le vide la courbe familière de la perruque.', gesture)),
+        free('B', "« Tout à l’heure, quand vous dessiniez dans l’air, j’ai reconnu le baronnet. »", after('« J’ai exagéré les oreilles, vous croyez ? » Ses doigts retrouvent dans le vide la courbe familière de la perruque.', gesture)),
         free('C', "« Dites-moi ce que je peux faire quand la douleur revient. »", after('« Tenez ma main ouverte. Comme ça. » Ses doigts se détendent un à un.', gesture))
       ]);
     }
 
     case 'B10':
-      return scene("À la distance d’un visage", 'L’atelier', join("Arthur ferme la porte sur les derniers bruits du bal. La lueur de la lampe souligne sur sa tempe une petite tache d’encre. Son masque pend au dossier d’une chaise et le premier bouton de sa chemise a cédé.",
+      return scene("À la distance d’un visage", 'L’atelier', join("Arthur ferme la porte sur les derniers bruits du bal. À la lueur de la lampe, vous remarquez sur sa tempe une petite tache d’encre bleue. Son masque pend au dossier d’une chaise et le premier bouton de sa chemise a cédé.",
       "« J’aimerais vous embrasser. » Il cherche votre regard. « C’était nettement plus facile à dire devant mon miroir. »"), [
         free('A', "« J’en ai envie. J’aimerais aller doucement. »", go('B11','Il tire deux chaises l’une contre l’autre. « Nous avons tout le temps. » Vos genoux se touchent. Il ne vous demande rien de plus.', {locks:[5],a:20})),
         free('B', "« Essayez encore. Plus près. »", go('B11',join('Il se rapproche à votre invitation.',kiss), {locks:[5],a:20})),

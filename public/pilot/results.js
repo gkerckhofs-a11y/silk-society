@@ -12,7 +12,7 @@
     const n = Math.round(seconds);
     return Math.floor(n / 60) + ' min ' + String(n % 60).padStart(2,'0') + ' s';
   };
-  const story = row => row.story === 'C' ? 'Cécilia' : row.story === 'D' ? 'Dracula' : row.story === 'E' ? 'Eleanor' : 'Arthur';
+  const story = row => row.story==='M'?'Edmond':row.story==='H'?'Heathcliff':row.story==='G'?'Casanova':row.story === 'C' ? 'Cécilia' : row.story === 'D' ? 'Dracula' : row.story === 'E' ? 'Eleanor' : 'Arthur';
   const done = row => row.end > 0;
   const heart = row => row.end >= 4;
   const replay = row => ['Sans réponse','Oui','Non'][row.replay] || 'Sans réponse';
@@ -85,7 +85,7 @@
   }
   function entry(r) {
     const item = element('details'), head = element('summary'), portrait = element('img');
-    portrait.src = r.story==='C'?'assets/C00.webp':r.story === 'D' ? 'assets/D00.webp' : r.story === 'E' ? 'assets/E01.webp' : 'assets/B01.webp';
+    portrait.src = ['M','H','G'].includes(r.story)?'assets/'+r.story+'00.webp':r.story==='C'?'assets/C00.webp':r.story === 'D' ? 'assets/D00.webp' : r.story === 'E' ? 'assets/E01.webp' : 'assets/B01.webp';
     portrait.alt = '';
     portrait.loading = 'lazy';
     head.append(portrait,line(story(r),'Scène '+r.scene),line(r.player,r.house),

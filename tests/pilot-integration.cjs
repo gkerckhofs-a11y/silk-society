@@ -18,7 +18,7 @@ async function test(){
  const patch=await fetch(cfg,{method:'PATCH',headers,body:JSON.stringify({fields:{active:{booleanValue:true},readerKey:{stringValue:readerKey},invite:{stringValue:invite}}})});
  assert.equal(patch.status,200);
  const window={scrollTo:noop,addEventListener:noop,innerWidth:390,firebase};
- const program=['eleanor','arthur','influence','dracula','cecilia','game','firebase-session','study','circles','society','season','cloud','ui'].map(file=>fs.readFileSync(path.join(root,file+'.js'),'utf8')).join('\n;\n');
+ const program=['eleanor','arthur','influence','dracula','cecilia','dantes','heathcliff','casanova','game','firebase-session','study','circles','society','season','cloud','ui'].map(file=>fs.readFileSync(path.join(root,file+'.js'),'utf8')).join('\n;\n');
  const run=Function('document','window','firebase','location','localStorage',program+'\n;return code=>eval(code)')(dom,window,firebase,{hash:'#test='+invite,hostname:'127.0.0.1'},localStorage);
  const click=(...actions)=>actions.forEach(a=>run('act('+JSON.stringify(a)+')'));
  const create=agree=>{
@@ -61,9 +61,15 @@ async function test(){
  for(const c of 'ABBABAAAAAAD'){click('pick:'+c);if(!run('data.p.runs.C.end'))click('continue')}
  await waits(async()=>(await items()).find(d=>d.story==='C'&&d.end===5&&d.locks===7));
  assert.equal((await items()).filter(d=>d.first25).length,1);
+ for(const [id,path] of Object.entries({M:'ACABBBBBABBBAE',H:'BAABCAABBBAD',G:'CBDABCABDABCADC'})){
+   click('start:'+id);
+   for(const c of path){click('pick:'+c);if(run('data.p.runs.'+id+'.draw'))click('reveal','settle:accept');if(!run('data.p.runs.'+id+'.end'))click('continue')}
+   await waits(async()=>(await items()).find(d=>d.story===id&&d.end===5&&d.locks===7));
+ }
+ assert.equal((await items()).filter(d=>d.first25).length,1);
  click('stopConfirmed','start:E');
  assert.equal(run('data.studyChoice'),false);
- assert.equal((await items()).length,5);
+ assert.equal((await items()).length,8);
  const vault=window.Vault,app=await vault.connect();
  const email='player'+Date.now()+'@example.com',pass='DemoOnlyAccount!';
  const user=(await app.auth().createUserWithEmailAndPassword(email,pass)).user;
@@ -81,6 +87,6 @@ async function test(){
  assert.equal(run('data.p.runs.E.report'),undefined);
  await vault.action('save');assert.equal((await doc.get()).data().rev,2);
  console.log('OK · coffre, isolation, reprise, visites, packs');
- console.log('OK · session Firebase, refus, anonymat du nom, 2 récits, 7 serrures, avis, achat, relecture et retrait.');
+ console.log('OK · session Firebase, refus, anonymat du nom, 7 récits, 7 serrures, avis, achat, relecture et retrait.');
 }
 test().then(()=>process.exit(0),err=>{console.error(err);process.exit(1)});

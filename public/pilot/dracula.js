@@ -7,19 +7,19 @@ function draculaScene(r,p){
  const test=(id,label,stat,dc,ok,fail)=>q(id,label,ok,{stat,dc,fail,confidence:stat==='emp',imageTest:stat==='int'});
  const sc=(title,body,...choices)=>({title,body,art:i===0?'D01':i===1?'D00':'D0'+i,choices:choices.filter(Boolean)});
  const clue=(flag,text)=>({flags:[flag],clues:[text]});
- if(r.scene==='D04b')return {...sc('La boîte à musique',`Sur le palier, votre regard accroche une petite boîte à musique. ${f.GOLD?'La clé d’or ouvre la boîte comme elle a ouvert la crypte.':'Le visage gravé sur son couvercle est celui de votre frottage. Une pression sur le menton ouvre le tiroir.'}
+ if(r.scene==='D04b')return {...sc('La boîte à musique',`Sur le palier, votre regard accroche une petite boîte à musique. ${f.GOLD?'La clé d’or ouvre la boîte comme elle a ouvert la crypte.':'Sur le couvercle, un visage au sourcil fendu. Vous appuyez sur la fossette du menton. Un petit tiroir s’ouvre.'}
 
-Deux figurines tournent ensemble. Vous reconnaissez le comte à son sourcil fendu. Sa cavalière lui ressemble comme une sœur. Entre les bras de la jeune femme, un rouleau de papier porte une phrase de la main de sa sœur.
+Deux figurines tournent ensemble. Vous reconnaissez le comte à son sourcil fendu. La cavalière a la même fossette au menton. Entre ses bras, un rouleau de papier. Vous le dépliez.
 
 « Mon frère, rappelle-toi ce que tu réclamais à la fin de chaque valse. »
 
-Dracula se penche à son tour sur la boîte. « Je ne reconnais plus son visage. Puis-je le regarder encore un peu ? »`,
+Dracula se penche à son tour sur la boîte. « C’est son écriture. Mais son visage… Puis-je le regarder encore un peu ? »`,
  q('A','Remonter le mécanisme pour lui.',go('Il répète le même mot à chaque tour. « Encore. » À la sixième répétition, il se met à chanter. Sur le socle, une dédicace : « À mon frère, Monsieur Encore. »',6,6,-6,0,{next:'D05',...clue('WORD','La sœur de Dracula l’appelait Monsieur Encore.')})),
  q('B','Détacher la cavalière et la glisser dans sa main.',go('« Comme elle est légère. » Il la range près de son cœur. Vous sentez contre vous le ressort frémir sous son gilet.',10,5,8,0,{next:'D05',flags:['DOLL']}))),art:'D03'};
  switch(i){
  case 0:return sc('Le voyage sans billet',`À Londres, la bibliothèque de votre Maison possède six fenêtres. Ce soir, il y en a sept. Derrière la dernière, il neige sur les Carpates.
 
-Un volume relié de rouge bat contre la vitre. Sur la page de garde, une main a écrit votre prénom. Vous tournez la page. Sous vos pieds, le tapis du salon crisse comme de la neige.
+Un volume relié de cuir rouge bat contre la vitre. Vous ouvrez le battant. Le livre tombe dans vos mains. Sur la page de garde, une main a écrit votre prénom. Vous tournez la page. Sous vos pieds, le tapis de la bibliothèque se met à crisser. Vous baissez les yeux. De la neige jusqu’aux chevilles.
 
 Un homme attend dans l’embrasure d’une porte noire.
 
@@ -29,33 +29,33 @@ Sur le seuil, les traces de bottes vont toutes dans le même sens.`,
  q('A','« Le chemin du retour. Ensuite, nous verrons. »',go('Il sourit. Une petite clé de cuivre passe de sa paume à la vôtre. « La porte reste à vous. »',8,12,-5,1,clue('KEY','La clé de cuivre ouvre le passage vers Londres.'))),
  q('B','« L’homme qui a écrit mon prénom. »',go('Il répète votre prénom très bas. « J’aurais aimé en être capable. » Un frisson vous court le long de la nuque.',15,5,12,1)),
  q('C','Lui tendre le livre sans franchir le seuil.',go('Il recule brusquement. Le fermoir a laissé une brûlure sur son gant. Il vous invite à examiner la reliure au chaud.',0,6,0,0,clue('BURN','Le fermoir brûle le comte.'))));
- case 1:return sc('Une place à table',`Vous passez le seuil. Derrière vous, la fenêtre de Londres se réduit à un rectangle de lumière. Dans la salle voisine, le couvert est mis pour deux. Le comte verse du vin dans votre verre et de l’eau dans le sien. Un filet rouge descend de votre pouce. La tranche du livre vous a coupé.
+ case 1:return sc('Une place à table',`Vous passez le seuil, le livre sous le bras. Derrière vous, la fenêtre de Londres se réduit à un rectangle de lumière. Dans la salle voisine, le couvert est mis pour deux. Le comte verse du vin dans votre verre et de l’eau dans le sien. Un filet rouge descend de votre pouce. Le bord d’une page vous a entaillé la peau.
 
 La conversation s’arrête. Sa main se crispe sur la carafe.
 
 — Un instant. Je ne voudrais pas gâcher la première conversation intéressante de ces trente dernières années.`,
- q('A','Envelopper votre main et lui demander ce qu’il lisait hier.',go('« La même lettre. Tous les soirs. » Il déplie une feuille blanche. « Je sais seulement qu’elle me faisait rire. »',8,14,-12,0,clue('LETTER','Une lettre a perdu toutes ses phrases.'))),
+ q('A','Envelopper votre main et lui demander ce qu’il lisait hier.',go('« La même lettre. Tous les soirs. » Il tire de sa poche une feuille blanche et la déplie devant vous. « Tout ce qu’il m’en reste, c’est le souvenir d’avoir ri. »',8,14,-12,0,clue('LETTER','Une lettre a perdu toutes ses phrases.'))),
  q('B','Lui demander de nouer votre mouchoir.',go('Il accepte. Ses doigts s’attardent au creux de votre poignet. Il y pose la bouche, à travers le tissu, puis se lève pour ouvrir une fenêtre.',20,4,25)),
  test('C','Observer son reflet dans le verre.', 'int',7,go('Le verre ne reflète que votre visage et, derrière vous, un mot suspendu dans le vide. « Encore. »',5,9,3,0,clue('WORD','Le mot « Encore » survit dans les reflets.')),go('Le verre se renverse. Le comte détourne la tête pour ne pas regarder votre main.',0,0,10)));
- case 2:return sc('La bibliothèque des absents',`Le comte vous conduit de la salle à manger à sa bibliothèque. Il pose le livre rouge sur un lutrin, loin de votre main blessée. Un rayon entier porte des dates à la place des titres. Dans le livre rouge, des centaines de prénoms ont été rayés. Sous le vôtre, la date de demain est déjà inscrite.
+ case 2:return sc('La bibliothèque des absents',`Le comte vous conduit dans sa bibliothèque. Sur son indication, vous posez le volume sur un lutrin. Un rayon entier porte des dates à la place des titres. Dans le livre rouge, des centaines de prénoms ont été rayés. Sous le vôtre, la date de demain est déjà inscrite.
 
 — À chaque aube, dit Dracula, le château garde un souvenir de mon invité. Au bout de quelques jours, on oublie pourquoi on voulait partir.
 
 Il vous regarde enfin.
 
-— J’ai fait venir ce livre à Londres pour que quelqu’un me débarrasse de lui. Il a choisi qui l’apporterait.`,
+— J’ai envoyé ce livre à Londres pour que quelqu’un me débarrasse de lui. Il a choisi qui l’apporterait.`,
  test('A','Étudier les sillons sous la dernière rature.','int',7,go('Sous la cire, vous déchiffrez une consigne. « Rendez au premier invité le dernier mot qu’il prononça. » Dracula approche sa lampe de la vôtre.',10,10,0,0,clue('RULE','Le premier invité doit retrouver son dernier mot.')),go('Vous percez la feuille. Une portée musicale apparaît au verso. Le comte reconnaît les premières notes.',4,3,5)),
  q('B','« Quel souvenir craignez-vous de perdre ? »',go('« Celui de ma voix, avant que je n’apprenne à donner des ordres. » Il vous confie qu’il chantait autrefois dans la chapelle.',10,16,-4,0,clue('SONG','Le comte chantait autrefois à la chapelle.'))),
  q('C','Appuyer le papier de Chine contre la page.',go('Le frottage révèle un profil familier et une date vieille de quatre siècles. Le premier invité avait le visage de votre hôte.',8,10,0,0,{...clue('FIRST','Dracula fut le premier invité du livre.'),consume:'paper'}),{locked:r.bag.includes('paper')?false:'Papier de Chine · Curiosités'}));
- case 3:return sc('Une mesure de trop',`Le comte s’éclipse. Une musique monte bientôt du salon voisin. Vous l’y rejoignez, le livre sous le bras. Il joue une valse boiteuse. Chaque fois que la mélodie devrait se résoudre, il reprend les mêmes trois mesures.
+ case 3:return sc('Une mesure de trop',`Le comte s’éclipse. Bientôt, quelques notes de piano vous parviennent du salon voisin. Vous l’y rejoignez, le livre sous le bras. Il joue une valse boiteuse. Chaque fois que la mélodie devrait se résoudre, il reprend les mêmes trois mesures.
 
 — J’ai oublié la fin. Voilà qui rend les bals interminables.
 
 Vous riez. Il rate une note. Pour la première fois depuis votre arrivée, il paraît parfaitement heureux.`,
  q('A','« Encore. » Puis lui tendre la main pour une danse.',go('À votre premier mot, une touche s’enfonce toute seule. Sa main trouve votre taille. Cette fois, la valse va jusqu’au bout.',18,9,10,2,clue('WORD','« Encore » achève la valse.'))),
  test('B','Improviser une fin à quatre mains.','cha',6,go('Vos épaules se touchent. Il reprend votre mélodie et murmure « Encore ». Une clé d’or tombe du piano.',18,12,8,2,{...clue('WORD','Le comte prononce « Encore » à la fin de la valse.'),flags:['WORD','GOLD']}),go('Deux accords se heurtent. Il rit, vous aussi. Pour ce soir, il en a assez du piano.',7,6,-3)),
- q('C','Chercher une date sur la partition.',go('La date correspond au plus ancien volume. Votre hôte attend encore, la main tendue. Puis il referme le clavier.',0,4,-8,0,clue('FIRST','La valse du comte date de la première visite.'))));
- case 4:return sc('Sous les marches',`Le comte écarte le tapis devant le piano. Un escalier descend vers une porte de fer. ${f.GOLD?'Il passe un ruban noir dans l’anneau de la clé tombée du piano et le noue à son poignet.':'Une clé d’or pend à son poignet, au bout d’un ruban noir.'} Il tourne la clé. La porte de la crypte s’entrouvre.
+ q('C','Chercher une date sur la partition.',go('C’est la date inscrite sur le dos du plus ancien volume de la bibliothèque. Quand vous relevez les yeux, le comte a déjà rabattu le couvercle du piano.',0,4,-8,0,clue('FIRST','La valse du comte date de la première visite.'))));
+ case 4:return sc('Sous les marches',`Le comte écarte le tapis devant le piano. Sous le tapis, une trappe. Vous descendez derrière lui un escalier de pierre jusqu’à une porte de fer. ${f.GOLD?'Il passe un ruban noir dans l’anneau de la clé tombée du piano et le noue à son poignet.':'Une clé d’or pend à son poignet, au bout d’un ruban noir.'} Il tourne la clé. La porte de la crypte s’entrouvre. Vous vous glissez à sa suite sur le palier.
 
 — Derrière cette porte, tout ce dont j’ai honte. Si vous voulez la vérité, demandez-moi de rester. Si vous voulez des preuves, demandez-moi de sortir.`,
  q('A','« Restez. Et montrez-moi ce que je risque. »',go('« Chaque fois que le livre prend un souvenir, j’ai moins faim. » Il vous donne la clé. « C’est pour cela que je l’ai laissé faire. »',10,20,-8,3,clue('DEBT','Le livre nourrit le comte avec les souvenirs volés.'))),
@@ -69,11 +69,11 @@ ${f.WORD?'Un mot vous revient. Encore.':f.SONG?'Un refrain remonte des dalles.':
 
 ${f.DOLL?'Dans sa poche, le mécanisme s’arrête. ':''}Une plume attend sur l’autel. « Quel fut son dernier mot d’homme libre ? »`,
  q('A','Écrire « Adieu ».',go('L’encre disparaît. « J’aurais dû lui dire cela », souffle le comte. Une cloche sonne sous vos pieds.',0,5,12)),
- q('B','Écrire « Encore ».',go('La chapelle résonne d’un éclat de rire. Une lettre se déplie sur l’autel. Une phrase réapparaît. « Tu chantes toujours aussi faux. » Il rit avec elle, les yeux pleins de larmes.',8,14,5,4,{win:true,...clue('FREE','Les souvenirs sont rendus. La faim demeure.')})),
+ q('B','Écrire « Encore ».',go('La chapelle résonne d’un éclat de rire. Une lettre glisse de la poche de Dracula. Sur la feuille blanche, des mots reparaissent. « Tu chantes toujours aussi faux. » Il rit avec elle, les yeux pleins de larmes.',8,14,5,4,{win:true,...clue('FREE','Les souvenirs sont rendus. La faim demeure.')})),
  q('C','Écrire « Toujours ».',go('Le livre claque comme une mâchoire. Pour la première fois, le mot « enfance » ne vous évoque rien. Puis les images reviennent. Il vous reste jusqu’à l’aube. Le comte arrache la plume.',5,-6,20)));
- case 6:return sc('Ce que la faim réclame',`${f.FREE?'Toutes les pages se vident. Libéré de son pacte, Dracula doit affronter sa faim.':'Le fermoir claque. Dracula repousse le livre au fond de l’autel avec le revers de sa manche.'}
+ case 6:return sc('Ce que la faim réclame',`${f.FREE?'Les prénoms s’effacent un à un. Le vôtre aussi. Le comte presse la lettre contre son cœur. « Je me souviens de tout. » Vous refermez le livre et le reprenez sous le bras.':'Le fermoir claque. Du revers de sa manche, Dracula repousse le livre à l’autre bout de l’autel.'}
 
-Il baisse les yeux vers votre bouche. « J’ai faim. » ${f.PACT?'Il tient parole.':''} Il s’arrête à une longueur de bras.
+Il s’arrête à une longueur de bras. ${f.PACT?'« Je vous ai promis de vous prévenir. » ':''}Son regard descend vers votre bouche. « J’ai faim. »
 
 — Dites-moi si vous voulez que je m’approche.`,
  q('A','L’inviter à vous embrasser, une seule fois.',go('Il vous embrasse avec une lenteur presque douloureuse. Quand sa bouche quitte la vôtre, le marbre est fendu sous sa main.',24,8,32,5)),
@@ -83,7 +83,7 @@ Il baisse les yeux vers votre bouche. « J’ai faim. » ${f.PACT?'Il tient paro
 
 ${f.FREE?'« Ma sœur est morte depuis quatre cents ans. Ce matin, pour la première fois, elle me manque. »':'« À l’aube, vous oublierez quelque chose de moi. Je ne supporterais pas de vous voir chercher mon nom. »'}
 
-Il vous tend son manteau. « Faites-moi une promesse vraie. Même si elle doit me déplaire. »`,
+Il vous tend son manteau. « Dites-moi quelque chose de vrai. Même si cela doit me déplaire. »`,
  q('A','« J’ai peur de ce que je désire ici. »',go('Il enveloppe vos épaules de velours. « Alors nous sommes deux. » Sa joue froide se pose contre la vôtre.',12,16,-10,6)),
  q('B','« Je ne vous quitterai jamais. »',go('« Jamais est un mot dont je connais le prix. » Il serre votre main un peu trop fort.',15,-8,18)),
  q('C','Lui montrer la clé de cuivre. « Si je suis ici, c’est par choix. »',go('Il referme vos doigts sur la clé. « Gardez-la toujours. Même si vous revenez demain. »',15,18,-20,6),{locked:f.KEY?false:'Clé du seuil'}));
@@ -91,18 +91,18 @@ Il vous tend son manteau. « Faites-moi une promesse vraie. Même si elle doit m
  const love=r.a>=70&&r.c>=60&&[3,5,6].every(n=>r.locks.includes(n))&&t<75;
  const eternity=love&&r.locks.length===6&&f.FREE&&t<=45;
  const end=(n,endTitle,text,epilogue,privateText)=>({end:n,endTitle,text,epilogue,privateText});
- const leave=end(1,'La septième fenêtre','Vous reprenez le passage. Il tient la porte jusqu’au dernier instant.','À Londres, la pendule avance d’une minute. Une poignée de neige fond au creux de votre main.');
- const bite=end(2,'La morsure fatale','La soif prend le dessus. Dans le verre de la fenêtre, vous voyez votre reflet pâlir, puis disparaître.','Le volume se referme sur une page noire. Au matin, un domestique trouve la bibliothèque vide.');
- const night=end(3,'Le temps d’une nuit','« Jusqu’au premier rayon », murmure-t-il. Vous fermez les rideaux ensemble.','Vous rentrez avec une mèche argentée dans les cheveux. Au piano, vous connaissez désormais la fin de la valse.','Dans la pénombre, vous défaites sa cravate. Il vous demande la permission d’ôter vos gants. À chaque doigt délivré, un baiser. Lorsque le dernier bouton cède, le jour peut bien attendre.');
- const bond=end(4,'Les dimanches du comte','« Revenez dimanche. Je vais apprendre à faire du thé. » Il a l’air terrifié par la perspective.','Le dimanche suivant, le thé est exécrable. Vous en reprenez trois fois.','Il relève doucement votre menton. « Vous reviendrez ? » Vous lui répondez contre les lèvres. Ses mains glissent lentement dans votre dos et vous sentez enfin son cœur battre.');
- const star=end(5,'Un matin sans fin','Vous ouvrez le livre à sa dernière page. À deux, vous y écrivez une nouvelle règle. Désormais, chaque matin, chacun pourra choisir de rester.','Cent ans plus tard, il vous pose encore la question au réveil. Ce matin, vous prenez la plume. « Encore. »','Vous laissez tomber le manteau. Il défait l’épingle qui retenait son col et vous la confie. Dans la lumière, vous découvrez une cicatrice sur son épaule. Vous y posez vos lèvres. Il ferme les yeux et vous attire à lui.');
- return sc('Le choix de l’aube',`${f.KEY?'Vous tournez la petite clé de cuivre dans le battant.':'Le comte lève le loquet.'} La septième fenêtre s’ouvre sur Londres. Dracula en libère le passage.
+ const leave=end(1,'La septième fenêtre','Vous repassez la fenêtre. Il retient le battant jusqu’à ce que vos pieds touchent le tapis.','À Londres, la pendule avance d’une minute. Une poignée de neige fond au creux de votre main.');
+ const bite=end(2,'La morsure fatale','Vous faites un pas de danse. Il essaie de vous lâcher. Trop tard. Une douleur aiguë au creux du cou. Dans la vitre, vous voyez votre reflet pâlir, puis disparaître.',f.FREE?'Le livre vous échappe. Ses pages blanches volent au vent. Au matin, un domestique trouve la bibliothèque vide.':'Sur l’autel, une ligne d’encre barre votre prénom. Au matin, un domestique trouve la bibliothèque vide.');
+ const night=end(3,'Le temps d’une nuit','« Une danse. Jusqu’au premier rayon », murmure-t-il. Vous fermez les rideaux ensemble.','Vous rentrez à Londres avec une mèche argentée dans les cheveux. Dès que vos doigts se posent sur les touches du piano, vous retrouvez la fin de la valse.','Dans la pénombre, vous défaites sa cravate. Il vous demande la permission d’ôter vos gants. À chaque doigt délivré, un baiser. Lorsque le dernier bouton cède, le jour peut bien attendre.');
+ const bond=end(4,'Les dimanches du comte','« Revenez dimanche. Entre chien et loup. Je vais apprendre à faire du thé. » Il a l’air terrifié par la perspective.','Vous franchissez le seuil avant l’aube. Le dimanche suivant, le thé est exécrable. Vous en reprenez trois fois.','Il relève doucement votre menton. « Vous reviendrez ? » Vous lui répondez contre les lèvres. Ses mains glissent lentement dans votre dos et vous sentez enfin son cœur battre.');
+ const star=end(5,'Un matin sans fin','Vous ouvrez le livre à la dernière page. Il vous tend sa plume. Vous écrivez « Chaque matin, je te demanderai si tu veux rester. » Il ajoute au-dessous « Moi aussi. »','Cent ans plus tard, il vous pose encore la question au réveil. Ce matin, vous prenez la plume. « Encore. »','Vous laissez tomber le manteau. Il défait l’épingle qui retenait son col et vous la confie. Dans la lumière, vous découvrez une cicatrice sur son épaule. Vous y posez vos lèvres. Il ferme les yeux et vous attire à lui.');
+ return sc('Le choix de l’aube',`${f.KEY?'Vous tournez la petite clé de cuivre dans la serrure.':'Le comte lève le loquet.'} La septième fenêtre s’ouvre sur Londres. Dracula en libère le passage.
 
 ${t>=75?'Ses yeux ont viré au rouge. « Si vous vous approchez maintenant, je ne pourrai plus vous protéger. »':'« Je ne veux plus rien obtenir de vous par magie. Qu’aimeriez-vous que je vous offre ? »'}`,
  q('A','Rentrer à Londres.',leave),
  q('B','S’approcher pour une dernière danse.',t>=75?bite:r.a>=45?night:leave),
- q('C','« Un autre rendez-vous, si vous le voulez aussi. »',love?bond:leave),
- q('D','Lui proposer de réécrire ensemble la dernière page.',eternity?star:love?bond:leave,{locked:f.FREE?false:'Le pacte lie toujours le livre'}))
+ q('C','« Un autre rendez-vous, si vous le voulez aussi. »',love?bond:{...leave,text:'« C’est déjà trop me demander. » Il se range pour vous laisser passer. '+leave.text}),
+ q('D','Lui proposer de réécrire ensemble la dernière page.',eternity?star:love?{...bond,text:'« J’ai peur de ce que je pourrais écrire. Commençons par une date. » '+bond.text}:{...leave,text:'« Laissons-la blanche. » Il ne vous regarde pas refermer le livre. '+leave.text},{locked:f.FREE?false:'Le pacte lie toujours le livre'}))
  }
  }
 }

@@ -310,3 +310,20 @@ a.link{text-align:center}
 .pin24{flex:1 0 32px;padding:0;min-height:44px;font-size:.87rem;border-bottom:2px solid #553041;color:var(--quiet)}
 .pin24[aria-current=true]{border-color:var(--gold);color:var(--gold);background:#d892671c}
 @media(min-width:730px){.shop24>.tabs button{flex:1 0 12%}}
+
+/* V0.26 · Les grands séducteurs */
+.featured26{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px auto 16px}
+.featured26 .featured23{margin:0;min-height:145px;font-size:.95rem;background-size:cover,auto 130%;background-position:center,right 30%;padding:16px 38% 16px 17px}
+.featured26 .featured23 strong{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.13}
+.featured26 .featured23 .kicker{font-size:.72rem;letter-spacing:.1em;line-height:1.45}
+.featured26 .featured23.legends26{background-image:linear-gradient(90deg,#1d1420 15%,#231724 54%,transparent 84%),url(assets/M00.webp)}
+.featurelink{font-weight:bold;color:var(--gold)}
+.legendintro{border-left:2px solid var(--gold);padding:3px 15px;margin-bottom:20px}
+.legendintro h2,.legendintro p{margin:0 0 6px}
+.legendintro p{color:var(--quiet);font-size:.98rem}
+@media(min-width:1000px){.legendintro+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){
+ .featured26{grid-template-columns:1fr;gap:10px}
+ .featured26 .featured23{min-height:108px;padding:13px 35% 13px 15px;gap:4px;font-size:.9rem}
+ .featured26 .featured23 strong{font-size:1.37rem}
+}

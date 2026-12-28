@@ -24,7 +24,7 @@ function boot() {
     crypto:{getRandomValues: arr => { draws++; return arr.fill(6) }},
     setTimeout:noop, clearTimeout:noop});
   const run = script => vm.runInContext(script,env);
-  for (const file of ['eleanor','arthur','influence','dracula','cecilia','game','season','ui']) run(readFileSync(join(root,file+'.js'),'utf8'));
+  for (const file of ['eleanor','arthur','influence','dracula','cecilia','dantes','heathcliff','casanova','game','season','ui']) run(readFileSync(join(root,file+'.js'),'utf8'));
   function screen(){
     const html = modal.open ? modal.innerHTML : app.innerHTML;
     assert.ok(html, 'Écran vide');
@@ -57,7 +57,7 @@ function boot() {
 }
 let ui = boot();
 ui.create('Camille');
-ui.click('shelf:hearts');assert.ok(ui.run('app.innerHTML.includes("0 / 7")'));ui=boot();assert.equal(ui.run('libraryTab'),'hearts');ui.click('shelf:books');
+ui.click('shelf:hearts');assert.ok(ui.run('app.innerHTML.includes("0 / 10")'));ui=boot();assert.equal(ui.run('libraryTab'),'hearts');ui.click('shelf:books');
 ui.click('shop','tab:wear','item:blue','buy:blue:f');
 assert.equal(ui.run('data.p.wear'),'blue');
 assert.equal(ui.run('data.p.coins'),45);

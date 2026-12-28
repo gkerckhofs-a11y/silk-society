@@ -27,8 +27,8 @@ window.Vault=(()=>{
  }
  function decode(raw){
   const v=JSON.parse(raw),p=v.p;
-  if(!p||!Object.hasOwn(houses,p.house)||!['E','B','D','C'].includes(v.story)||!Number.isInteger(p.face)||p.face<0||p.face>=24||!p.owned.every(k=>Object.hasOwn(goods,k))||JSON.stringify(p).includes('<'))throw Error('format');
-  return {...initial(),...JSON.parse(snapshot(v)),page:'library'}
+  if(!p||!Object.hasOwn(houses,p.house)||!storyIds.includes(v.story)||!Number.isInteger(p.face)||p.face<0||p.face>=24||!p.owned.every(k=>Object.hasOwn(goods,k))||JSON.stringify(p).includes('<'))throw Error('format');
+  return {...initial(),...JSON.parse(snapshot(v)),page:'library',shelf:storyShelf(v.story)}
  }
  const ref=()=>app.firestore().collection('vault21').doc(app.auth().currentUser.uid);
  async function menu(note=''){

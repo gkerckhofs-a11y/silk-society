@@ -3,6 +3,21 @@ window.Season=(()=>{
 const day=86400000,now=()=>Math.floor(Date.parse(daily())/day);
 const date=d=>new Date(d*day).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const letters={
+ M:[
+ ['Un retard volontaire','« Sur la montre de mon père, j’arrivais toujours à l’heure. Sur toutes les autres, j’avais quatre minutes de retard. J’ai acheté une pendule pour le salon. Bérard, à qui j’ai demandé de la régler, exige votre avis. »','La faire retarder de quatre minutes.','La mettre à l’heure et venir en avance.','« Très bien. Je pourrai enfin vous attendre sans avoir à l’avouer. »','« Je viendrai donc cinq minutes plus tôt. Vous ne gagnerez pas si facilement. »'],
+ ['Le bateau sans nom','Un esquif d’argent se cache dans les plis de la lettre. « Je viens de perdre une régate contre la cuisinière. Il me faut un nom terrible pour mon prochain navire. »','L’appeler Le Citron.','Proposer Le Sous-lieutenant du beurre.','« Elle vient de me demander si je le voulais avec mes huîtres. »','« Le nouveau sous-lieutenant a sombré dans la soupière. Il est mort en héros. »'],
+ ['Ce dimanche','« La table est mise. Les domestiques ont congé. Je sais encore faire du café, je crois. Qu’apporterez-vous ? »','Du pain encore chaud.','Un autre bateau.','Il ouvre lui-même, les manches roulées. « Cette fois, laissez-moi le temps de beurrer votre pain. »','Dans le bassin, deux bouées jaunes vous attendent. « Toute la journée, s’il le faut. »']
+ ],
+ H:[
+ ['La barrière basse','« J’ai fait réparer le loquet. Vous n’aurez plus à descendre de cheval. Comme vous allez prétendre que j’avais hâte de vous revoir, je tiens à préciser que c’était pour la jument. »','Signer la réponse du nom de la jument.','Demander s’il a réparé le chemin aussi.','« Madame, je vous attendrai près de la barrière avec deux pommes. Vous pouvez amener qui vous voulez. »','« Il reste trois ornières. Je vous en laisse le choix. »'],
+ ['Une chose fragile','Un carré de papier brun contient des pétales de bruyère. « Tout s’est écrasé dans ma poche. Les autres sont encore sur la lande. »','Presser les pétales dans un livre.','Lui donner rendez-vous sur la lande.','Il vous envoie le lendemain un volume entier, dont il a coupé toutes les pages. « Vous aurez de la place. »','Vous le trouvez à genoux dans les herbes. « Je les compte. J’en suis à neuf pour vous et une pour moi. »'],
+ ['Au lever du jour','« J’ai regardé le soleil entrer par la fenêtre ce matin. Pour une fois, j’ai eu envie de réveiller quelqu’un. »','Lui prêter un peu de votre sommeil.','Proposer une course avant le déjeuner.','Au matin vous trouvez sa main, immobile, à deux doigts de la vôtre. « J’ai attendu que vous ouvriez les yeux. »','Il a sellé les deux chevaux. « Si je gagne, demain on fait la grasse matinée. »']
+ ],
+ G:[
+ ['Un mot de trop','« J’ai écrit trois pages et les ai brûlées. Il me reste un mot. Devinez lequel. » Il y a de la cendre sur le papier.','Proposer « Revenez ».','Lui rendre une feuille blanche.','« C’était “quand”. Mais j’aime assez votre version. »','« Vous me battez d’un mot. J’enrage. »'],
+ ['Le masque oublié','« Un masque attend sur ma cheminée. Je n’ai pas encore décidé si je vous le rendrais en personne, ou si j’aurais le plaisir de vous le voir réclamer. »','Lui écrire le nom d’un pont.','Glisser un second masque dans le paquet.','Vous le trouvez sur le pont avant l’heure, sans masque. « Je voulais être certain que vous me reconnaîtriez. »','« Voilà donc deux bonnes raisons de venir me voir. »'],
+ ['Le dernier pari','« Jeudi, huit heures, chez moi. Je vous offre le chocolat si vous passez une heure à mes côtés sans parler de séduction. »','Le mettre au défi d’en faire autant.','Mettre la vaisselle en jeu.','Vous passez deux heures à discuter des règles. Sur la nappe, sa main a rejoint la vôtre.','Au fond de l’évier, deux tasses à l’envers. « J’ai triché, dit-il. Je voulais vous revoir jeudi prochain. »']
+ ],
  C:[
  ['Le billet plié','« J’ai trouvé votre bouton dans la tirelire de mon neveu. Que donnez-vous pour sa rançon ? »','Une leçon de sifflet.','Mon autre bouton.','« Il siffle depuis cinq heures du matin. »','« Vous avez ruiné mon dernier argument pour vous faire revenir. »'],
  ['Une répétition','« On réclame une nouvelle fin. J’en ai écrit deux. Où vous placer pour guetter votre réaction ? »','À côté du souffleur.','Dans notre loge.','« Le souffleur vous trouve trop bavard. »','« J’y ai laissé les rideaux fermés. »'],
@@ -38,9 +53,9 @@ const news=[
  ['La montre arrêtée','Le témoin jure avoir entendu la montre sonner. Elle n’a aucun mécanisme de sonnerie.','Remonter le ressort','Demander une démonstration','Le témoin se rétracte devant la reine.'],
  ['Le dernier toast','Tous lèvent leur verre. Le serviteur a changé deux fois celui de la reine.','Interrompre le toast','Boire le premier','Le serviteur avoue avoir dissimulé une bague dans la coupe.']];
 const dates=[
- ['Lady Iris Vale','Valrose','La botaniste du palais collectionne des fleurs fanées. « Toutes mes préférées ont déjà vécu. »','Offrir la rose de votre boutonnière','Ouvrir votre herbier','Entre deux pages, Iris retrouve la violette du jardin de son enfance. Elle vous indique une serre interdite.','La serre est promise à la démolition. Elle vous tend les clés. « Si je vous offre une nuit ici, que sauverez-vous ? »','Des graines pour un autre printemps','Le portrait du propriétaire','En avril, une violette éclot sur votre appui de fenêtre. Iris est sur le perron.'],
- ['Lord Julian Ash','Bellamy','Ce compositeur sourd pose la paume sur le piano. « Les invités crient pour me parler. Je préfère ce que vous faites de vos mains. »','Battre un rythme sur le bois','Faire venir le ténor','Il répond à votre rythme. Deux notes brèves, une longue. Un code pour vous retrouver au milieu du bal.','La salle réclame une dernière valse. Julian vous fait signe. Quel message lui adresser ?','Trois coups égaux','Deux coups brefs, un long','Il vous rejoint derrière le rideau et guide vos doigts sur son cœur. Vous reconnaissez le rythme.'],
- ['Lady Noor Grey','Vesper','La cartographe vous montre une île absente des cartes officielles. « Mon père voulait la baptiser de son nom. Je préfère écouter ceux qui y vivent. »','Proposer le nom de la reine','Demander le nom local','Noor écrit quatre syllabes sur votre poignet. « Gardez-les tant que je n’aurai pas obtenu audience. »','Un éditeur propose une fortune pour la carte à condition de changer le nom de l’île. Noor vous regarde.','Lire les quatre syllabes à la Cour','Accepter le marché','Dans le premier exemplaire imprimé, une dédicace vous invite à partager la prochaine traversée.']
+ ['Lady Iris Vale','Valrose','La botaniste du palais collectionne des fleurs fanées. « Toutes mes préférées ont déjà vécu. »','Offrir la rose de votre boutonnière','Ouvrir votre herbier','Entre deux pages, Iris reconnaît la violette blanche de son enfance. « Je sais où il en reste un pied. Venez ce soir, après le départ des jardiniers. »','Au fond du parc, une serre doit être démolie demain. Iris vous en tend les clés. « Si je vous offre une nuit ici, que sauverez-vous ? »','Des graines pour un autre printemps','Le portrait du propriétaire','Le matin où la première violette blanche fleurit à votre fenêtre, vous trouvez Iris sur le perron. « Vous voyez, murmure-t-elle, j’ai tenu tout un hiver pour vous laisser le plaisir de me l’offrir. »'],
+ ['Lord Julian Ash','Bellamy','Ce compositeur sourd pose la paume sur le piano. « Les invités crient pour me parler. Je préfère ce que vous faites de vos mains. »','Battre un rythme sur le bois','Faire venir le ténor','Il répond à votre rythme. Deux notes brèves, une longue. Un code pour vous retrouver au milieu du bal.','Pour la dernière valse, Julian vous cherche des yeux. Le rideau vous sépare, mais, sous le velours, sa main repose encore sur le piano. Quel signal lui adresser ?','Trois coups égaux','Deux coups brefs, un long','Il vous rejoint derrière le rideau et guide vos doigts sur son cœur. Vous reconnaissez le rythme.'],
+ ['Lady Noor Grey','Vesper','La cartographe vous montre une île absente des cartes officielles. « Mon père voulait la baptiser de son nom. Je préfère écouter ceux qui y vivent. »','Proposer le nom de la reine','Demander le nom local','Noor écrit quatre syllabes sur votre poignet. « Si je perds mes moyens devant la reine demain, soufflez-les-moi. »','À l’audience, l’éditeur offre de payer le voyage si l’île porte le nom de la reine. « Et ses habitants, comment l’appellent-ils ? » demande la souveraine. Noor vous cherche du regard.','Lire les quatre syllabes à la Cour','Accepter le marché','Sur la première carte imprimée, les quatre syllabes ont trouvé leur place. Au dos, Noor a ajouté de sa main « J’ai retenu une cabine pour deux. »']
 ];
 const paths=[[1,0],[0,1],[1,0]];
 let lab=null,offset=0,board={},notice='';
@@ -52,7 +67,7 @@ function period(){
 }
 function track(p){
  const s=state(p);
- for(const id of ['E','B','D','C'])if(p.earned[id+'heart']&&!s.mail[id])s.mail[id]={at:today()+3,answers:[]};
+ for(const id of storyIds)if(p.earned[id+'heart']&&!s.mail[id])s.mail[id]={at:today()+3,answers:[]};
 }
 function due(p){
  track(p);return Object.values(state(p).mail).filter(x=>x.answers.length<3&&today()>=x.at).length;
@@ -79,9 +94,9 @@ function summary(p){
  if(lab)html+='<div class="box">Répétition · aucune sauvegarde'+[1,3,4,7,31].map(n=>small('season:skip:'+n,'+'+n+' jours')).join('')+small('season:next','Trimestre suivant')+main('season:exit','Retour à ma partie')+'</div>';
  html+='<div class="seasonRow">'+art(t==null?'tarot':'t'+t)+'<div><div class="kicker">Oracle du jour</div>'+(t==null?main('season:draw','Tirer une carte'): '<h3>'+arcana[t]+'</h3><p>'+['Rebâtissez une alliance.','Osez une indiscrétion.','Doutez des apparences.','Écoutez les deux versions.','Suivez une promesse.','Invitez la première personne venue.','Préférez un aveu au silence.','Terminez ce que vous avez commencé.'][t]+' · +2 perles</p>')+'</div></div>';
  html+='<h2>Correspondances</h2>';
- for(const id of ['E','B','D','C']){
+ for(const id of storyIds){
  const f=s.mail[id],n=f?.answers.length;
- html+='<article class="note"><h3>'+stories[id].name+'</h3>'+(f?f.answers.map((b,j)=>'<details><summary>'+letters[id][j][0]+'</summary>'+txt(letters[id][j][1])+para(letters[id][j][2+b])+para(letters[id][j][4+b])+'</details>').join('')+(n===3?'<p>Souvenir · '+(id==='D'?'Une valse à deux':id==='E'?'Les initiales':'Notre première œuvre')+'</p>':f.at<=d?main('season:read:'+id,letters[id][n][0]):'<p>Prochain courrier le '+date(f.at)+'</p>'):'<p>Une première lettre arrivera trois jours après la conquête de ce cœur.</p>')+'</article>';
+ html+='<article class="note"><h3>'+stories[id].name+'</h3>'+(f?f.answers.map((b,j)=>'<details><summary>'+letters[id][j][0]+'</summary>'+txt(letters[id][j][1])+para(letters[id][j][2+b])+para(letters[id][j][4+b])+'</details>').join('')+(n===3?'<p>Souvenir · '+({D:'Une valse à deux',E:'Les initiales',B:'Notre première œuvre',C:'La dédicace',M:'Le café du dimanche',H:'Au lever du jour',G:'Le souper du pari'})[id]+'</p>':f.at<=d?main('season:read:'+id,letters[id][n][0]):'<p>Prochain courrier le '+date(f.at)+'</p>'):'<p>Une première lettre arrivera trois jours après la conquête de ce cœur.</p>')+'</article>';
  }
  html+='<h2>Gazette du lundi</h2>'+small('season:week',news[w%13][0]+(s.weeks[w]!=null?' · Relire':' · Enquêter'));
  html+='<h2>Invitation du mois</h2>'+art(portraits[i],a[0],'detail')+main('season:date',a[0]+(x?.won?' · Cœur conquis':' · Gratuit'))+'<p>'+[...new Set(Object.values(s.dates).filter(r=>r.won).map(r=>'♥ '+dates[r.i][0]))].join(' · ')+'</p>';
@@ -98,10 +113,10 @@ const portraits=['iris','julian','noor'];
 function collection(p){
  const {m}=period(),s=state(p);
  const won=new Set(Object.values(s.dates).filter(x=>x.won).map(x=>x.i));
- const count=won.size+['E','B','D','C'].filter(id=>p.earned[id+'heart']).length;
- const cards=['E','B','D','C'].map(id=>{
+ const count=won.size+storyIds.filter(id=>p.earned[id+'heart']).length;
+ const cards=storyIds.map(id=>{
   const r=p.runs[id],heart=p.earned[id+'heart'],mail=s.mail[id],n=mail?.answers.length||0;
-  const note=id==='C'&&!canMeetC(p)?'Après un premier cœur parmi Eleanor, Arthur ou Dracula':heart?(n===3?'Correspondance complète':n+' / 3 lettres · '+(mail&&mail.at<=today()?'Une lettre vous attend':mail?'Prochaine lettre le '+date(mail.at):'Courrier à venir')):r?.end?'Dernière fin · '+labelsFor(id)[r.end.end]:r?r.locks.length+' / 7 serrures':'Sept serrures à découvrir';
+  const note=id==='C'&&!canMeetC(p)?'Après un premier cœur dans une grande aventure':heart?(n===3?'Correspondance complète':n+' / 3 lettres · '+(mail&&mail.at<=today()?'Une lettre vous attend':mail?'Prochaine lettre le '+date(mail.at):'Courrier à venir')):r?.end?'Dernière fin · '+labelsFor(id)[r.end.end]:r?r.locks.length+' / 7 serrures':'Sept serrures à découvrir';
   return medal(stories[id].portrait,stories[id].name,heart,note,
    (heart?small('season:home','Voir le courrier'):'')+
    (r?small('resume:'+id,r.end?'Retrouver ma fin':'Poursuivre'):small('invite:'+id,'Voir l’invitation'))+
@@ -115,7 +130,7 @@ function collection(p){
    (!delta?small('season:date',s.dates[m]?.won?'Revoir la fin':'Rendez-vous'):'')+
    (won.has(i)?small('season:memory:'+i,'Relire le souvenir'):''))
  }).join('');
- return '<div class="album"><h2>Mon album · '+count+' / 7</h2><p>Une fin d’amour ouvre la septième serrure. Chaque personne compte une seule fois, même après plusieurs rencontres.</p>'+cards+'<h2>Les rencontres de saison</h2>'+monthly+'</div>'
+ return '<div class="album"><h2>Mon album · '+count+' / '+(storyIds.length+dates.length)+'</h2><p>Une fin d’amour ouvre la septième serrure. Chaque personne compte une seule fois, même après plusieurs rencontres.</p>'+cards+'<h2>Les rencontres de saison</h2>'+monthly+'</div>'
 }
 function medal(pic,name,won,note,actions){
  return '<article class="medal '+(won?'won':'')+'">'+art(pic,name)+'<div><small>'+(won?'♥ Cœur conquis':'À conquérir')+'</small><h3>'+name+'</h3><p>'+note+'</p></div><footer>'+actions+'</footer></article>'
@@ -136,7 +151,7 @@ function action(k,v,stamp){
  if(k==='exit'){lab=null;offset=0;render();refresh(data.p);return}
  if(k==='sync'){refresh(p);return}
  if(k==='draw'&&s.days[d]==null){s.days[d]=card()+3;pay(p,2,'Oracle du jour');return commit()}
- if(k==='read'||k==='E'||k==='B'||k==='D'||k==='C'){
+ if(k==='read'||storyIds.includes(k)){
  const id=k==='read'?v:k,f=s.mail[id];if(!f||f.at>d||f.answers.length>=3)return;
  const n=f.answers.length,L=letters[id][n];
  if(k==='read')return pop(L[0],art(stories[id].portrait,'','wide')+(n?'<em>'+esc(letters[id][n-1][4+f.answers[n-1]])+'</em>':'')+txt(L[1])+choices(id,L.slice(2,4)));
