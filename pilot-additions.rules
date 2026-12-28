@@ -127,3 +127,30 @@
       allow create: if validScore18(request.resource.data);
       allow update: if validScore18(request.resource.data) && request.resource.data.points >= resource.data.points;
     }
+    match /vault21/{uid} {
+      function ownVault(){
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'password';
+      }
+      function validVault(d){
+        return ownVault() && d.keys().hasOnly(['payload','updated','rev'])
+          && d.payload is string && d.payload.size() <= 500000
+          && d.updated == request.time && d.rev is int;
+      }
+      allow get, delete: if ownVault();
+      allow create: if validVault(request.resource.data) && request.resource.data.rev == 1;
+      allow update: if validVault(request.resource.data) && request.resource.data.rev == resource.data.rev+1;
+    }
+    match /visits21/{id} {
+      function visit(d){
+        return pilotOwner(d.uid) && d.keys().hasOnly(['uid','player','invite','day','at','packs'])
+          && d.player.matches('[0-9a-f]{10}') && d.day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && id == d.uid + '_' + d.player + '_' + d.day
+          && pilotConfig().active == true && pilotConfig().invite == d.invite
+          && d.at == request.time && pilotCount(d.packs,10000);
+      }
+      allow create: if visit(request.resource.data);
+      allow update: if visit(request.resource.data) && request.resource.data.packs >= resource.data.packs
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['at','packs']);
+      allow list: if pilotCanRead() && request.query.limit <= 200;
+    }

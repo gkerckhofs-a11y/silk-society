@@ -30,20 +30,46 @@
     pair.append(element('dt',label),content);
     return pair;
   }
+  function retention(records,today){
+    const groups=new Map(),day=s=>Date.parse(s)/86400000;
+    for(const x of records){
+      const n=day(x.day);
+      if(!Number.isInteger(n)||n>day(today))continue;
+      if(!groups.has(x.player))groups.set(x.player,new Set());
+      groups.get(x.player).add(n)
+    }
+    return [1,7,30].map(delay=>{
+      let eligible=0,back=0;
+      for(const set of groups.values()){
+        const target=Math.min(...set)+delay;
+        if(target>=day(today))continue;
+        eligible++;if(set.has(target))back++
+      }
+      return {delay,eligible,back}
+    })
+  }
+  let visits=[];
   function summary() {
+    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Brussels'}).format(new Date());
+    const profiles=new Set(visible.map(r=>r.player));
+    const selected=book.value||progress.value?visits.filter(x=>profiles.has(x.player)):visits;
+    const stale=visible.filter(r=>!done(r)&&Date.now()-r.updated>=604800000);
     const finished = visible.filter(done), completed = finished.length;
     const durations = finished.map(r => r.seconds).sort((a,b) => a-b);
     const median = completed ? (durations[Math.floor(completed/2)]+durations[Math.floor((completed-1)/2)])/2 : null;
     const ratings = visible.filter(r => r.rating > 0);
     const replayCount = visible.filter(r => r.replay > 0).length;
     byId('totals').replaceChildren(
+      ...retention(selected,today).map(({delay,eligible,back})=>metric('Retour J+'+delay,eligible?Math.round(100*back/eligible)+' %':'—',back+' / '+eligible+' profils · jours révolus')),
+      metric('Packs simulés',sum(selected,'packs'),'Toutes les visites des profils sélectionnés'),
+      metric('En pause ≥ 7 jours',stale.length,'Parties sans progression enregistrée'),
       metric('Parties', visible.length, 'Profils distincts · ' + new Set(visible.map(r=>r.player)).size),
       metric('Terminées', completed, 'En cours · ' + (visible.length-completed)),
       metric('Cœurs conquis', finished.filter(heart).length,'Intrigues résolues · '+finished.filter(r=>r.win).length),
       metric('Durée médiane', median == null ? '—' : time(median), 'Parties terminées'),
       metric('Note moyenne', ratings.length ? number.format(sum(ratings,'rating')/ratings.length) + ' / 5' : '—', 'Avis · ' + ratings.length),
       metric('Envie de rejouer', replayCount ? visible.filter(r=>r.replay===1).length+' / '+replayCount : '—', 'Oui sur les réponses reçues'),
-      metric('Perles dépensées',number.format(sum(visible,'spent')), 'Packs simulés · '+sum(visible,'packs')),
+      metric('Perles dépensées',number.format(sum(visible,'spent')), 'Sur les parties sélectionnées'),
       metric('Corrections',sum(visible,'corrections'),'Relances · '+sum(visible,'rerolls'))
     );
   }
@@ -84,7 +110,7 @@
   }
   function clear() {
     request++;
-    rows = [];
+    rows = [];visits=[];
     visible = [];
     entries.replaceChildren();
     byId('totals').replaceChildren();
@@ -102,8 +128,8 @@
     try {
       const results = await window.loadResults();
       if (current !== request) return;
-      if (!Array.isArray(results)) throw new Error('Résultats indisponibles.');
-      rows = results.slice().sort((a,b)=>b.updated-a.updated);
+      if (!Array.isArray(results.rows)) throw new Error('Résultats indisponibles.');
+      visits=results.visits;rows = results.rows.slice().sort((a,b)=>b.updated-a.updated);
       filter();
       report.hidden = false;
       state.textContent = 'Dernière consultation le ' + dateString(Date.now()) + ' · Bruxelles';

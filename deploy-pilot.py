@@ -84,7 +84,7 @@ def files():
         blobs[digest] = binary
     for name in ('/index.html','/resultats.html','/ui.js','/game.js','/eleanor.js','/arthur.js',
                  '/results.js','/results-source.js','/firebase-session.js','/study.js',
-                 '/season.js','/society.js','/influence.js','/assets/iris.webp','/assets/julian.webp','/assets/noor.webp','/style.css','/results.css','/vendor/firebase-app-compat.js',
+                 '/cloud.js','/season.js','/society.js','/influence.js','/assets/iris.webp','/assets/julian.webp','/assets/noor.webp','/style.css','/results.css','/vendor/firebase-app-compat.js',
                  '/vendor/firebase-auth-compat.js','/vendor/firebase-firestore-compat.js'):
         require(name in paths, 'Fichier manquant dans public/pilot : ' + name)
     require(len(paths) >= 70, 'Illustrations manquantes')
@@ -167,6 +167,10 @@ def init_auth():
         if not (config or {}).get('signIn',{}).get('anonymous',{}).get('enabled'):
             api(AUTH + '?updateMask=signIn.anonymous.enabled', 'PATCH', {'signIn':{'anonymous':{'enabled':True}}})
             require(api(AUTH)['signIn']['anonymous']['enabled'], 'Connexion anonyme inactive.')
+        email = api(AUTH).get('signIn',{}).get('email',{})
+        require(not email.get('enabled') or email.get('passwordRequired'), 'Connexion sans mot de passe déjà configurée. Vérifier les fournisseurs.')
+        if not email.get('enabled'):
+            api(AUTH + '?updateMask=signIn.email.enabled,signIn.email.passwordRequired','PATCH',{'signIn':{'email':{'enabled':True,'passwordRequired':True}}})
     except RuntimeError as err:
         raise RuntimeError(f'{err}\nActiver la connexion Anonyme sous {CONSOLE}/authentication/providers puis relancer le script. Aucun passage à Identity Platform payant.') from None
 

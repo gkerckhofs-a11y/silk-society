@@ -51,8 +51,9 @@ function pop(name,body){
 function intro(){
  return '<main class="entry">'+art('ball','','backdrop')+'<section><div class="kicker">Londres &nbsp; · &nbsp; 1817</div><h1>Silk Society</h1><div class="sub">The Art of Seduction</div>'+flower+
  '<p class="letter">Deux invitations. Sept serrures.<br>Quel cœur saurez-vous conquérir ?</p>'+main('begin','Entrer dans le monde')+
+ (window.Vault?small('vault:open','Mon compte et mes sauvegardes'):'')+
  ([1,2,3].some(n=>n!==slot&&readSlot(n)?.p)?back('settings','Retrouver un personnage'):'')+
- '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.20 · Aucun paiement réel</div></section></main>';
+ '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.21 · Aucun paiement réel</div></section></main>';
 }
 function creator(d,page){
  const step=['houses','faces','talents','sign'].indexOf(page),house=houses[d.house],choice=profiles[d.profile];
@@ -229,8 +230,8 @@ function checkMission(p,r){
  b.clues=[...new Set([...b.clues,...f.clues])];
 }
 function settings(){
- pop('Préférences','<p>Partie enregistrée dans ce navigateur uniquement. Tous les achats sont simulés.</p>'+
- (study?.settings(data)||'')+small('quiet',data.quiet?'Réactiver les scènes privées':'Masquer les scènes privées')+small('large',data.large?'Taille de texte normale':'Agrandir le texte')+
+ pop('Préférences','<p>Sauvegarde automatique sur cet appareil. Pour changer d’appareil, déposez une copie dans le coffre. Tous les achats sont simulés.</p>'+
+ (window.Vault?small('vault:open','Mon compte et mes sauvegardes'):'')+(study?.settings(data)||'')+small('quiet',data.quiet?'Réactiver les scènes privées':'Masquer les scènes privées')+small('large',data.large?'Taille de texte normale':'Agrandir le texte')+
  small('titleStyle','Titre affiché · '+['Chevalier','Chevalière','Masqué'][data.titleStyle||0])+
  '<h3>Changer de personnage</h3><p>Trois places indépendantes pour vos essais. La partie en cours reste disponible.</p>'+[1,2,3].map(n=>btn('slot:'+n,'Profil '+n+' · '+esc((n===slot?data:readSlot(n))?.p?.name||'À créer'),'secondary',n===slot)).join('')+
  '<h3>Aide</h3><p>Les objets modifient vos chances avant le choix. Les pourcentages indiquent si votre action réussit. La réaction de l’autre dépend de ce que vous avez compris.</p>'+small('reset','Effacer ce profil de test'))
@@ -242,6 +243,7 @@ function act(action){
  if(study?.handle(data,a,k))return;
  switch(a){
   case 'close':modal.close();return;
+  case 'vault':window.Vault.action(k);return;
   case 'season':window.Season.action(k,n,stamp);return;
   case 'socstyle':window.Society.act('style',k);return;
   case 'soc':window.Society.act(k,n);return;

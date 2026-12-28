@@ -18,7 +18,7 @@ async function test(){
  const patch=await fetch(cfg,{method:'PATCH',headers,body:JSON.stringify({fields:{active:{booleanValue:true},readerKey:{stringValue:readerKey},invite:{stringValue:invite}}})});
  assert.equal(patch.status,200);
  const window={scrollTo:noop,addEventListener:noop,innerWidth:390,firebase};
- const program=['eleanor','arthur','influence','game','firebase-session','study','society','season','ui'].map(file=>fs.readFileSync(path.join(root,file+'.js'),'utf8')).join('\n;\n');
+ const program=['eleanor','arthur','influence','game','firebase-session','study','society','season','cloud','ui'].map(file=>fs.readFileSync(path.join(root,file+'.js'),'utf8')).join('\n;\n');
  const run=Function('document','window','firebase','location','localStorage',program+'\n;return code=>eval(code)')(dom,window,firebase,{hash:'#test='+invite,hostname:'127.0.0.1'},localStorage);
  const click=(...actions)=>actions.forEach(a=>run('act('+JSON.stringify(a)+')'));
  const create=agree=>{
@@ -51,9 +51,28 @@ async function test(){
  await waits(async()=>(await items()).find(d=>d.story==='E'&&d.steps===1));
  click('start:B');
  await waits(async()=>(await items()).length===3);
+ click('packYes:0');
+ const visits=r.db.collection('visits21').limit(200);await waits(async()=> (await visits.get()).docs.some(d=>d.data().packs===1));
  click('stopConfirmed','start:E');
  assert.equal(run('data.studyChoice'),false);
  assert.equal((await items()).length,3);
+ const vault=window.Vault,app=await vault.connect();
+ const email='player'+Date.now()+'@example.com',pass='DemoOnlyAccount!';
+ const user=(await app.auth().createUserWithEmailAndPassword(email,pass)).user;
+ const doc=app.firestore().collection('vault21').doc(user.uid);
+ const payload=run('window.Vault.snapshot(data)');
+ assert(!payload.includes('"report"'));
+ await doc.set({payload,rev:1,updated:r.ts()});
+ await assert.rejects(r.db.collection('vault21').doc(user.uid).get(),e=>e.code==='permission-denied');
+ await assert.rejects(doc.set({payload,rev:1,updated:r.ts()}),e=>e.code==='permission-denied');
+ await app.auth().signOut();
+ await app.auth().signInWithEmailAndPassword(email,pass);
+ await vault.action('open');await vault.action('load');
+ assert.equal(run('slot'),3);assert.equal(run('data.p.name'),'NomPrive');
+ assert.equal(run('data.studyChoice'),undefined);
+ assert.equal(run('data.p.runs.E.report'),undefined);
+ await vault.action('save');assert.equal((await doc.get()).data().rev,2);
+ console.log('OK · coffre, isolation, reprise, visites, packs');
  console.log('OK · session Firebase, refus, anonymat du nom, 2 récits, 7 serrures, avis, achat, relecture et retrait.');
 }
 test().then(()=>process.exit(0),err=>{console.error(err);process.exit(1)});

@@ -43,7 +43,23 @@ window.SilkStudy=(()=>{
    }catch(e){if(location.hostname==='127.0.0.1')console.error(e.message);failed=true}
    finally{sending=false;status();if(!failed&&pending.size)setTimeout(flush,150)}
  }
+ const sent=new Map();
+ async function visit(d,pack=false){
+   if(!d.studyChoice||!d.participant||document.hidden)return;
+   const day=daily(),id=d.participant+'_'+day;
+   if(pack)d.visitPacks={day,count:(d.visitPacks?.day===day?d.visitPacks.count:0)+1};
+   const packs=d.visitPacks?.day===day?d.visitPacks.count:0;
+   if(sent.get(id)>=packs)return;
+   sent.set(id,packs);
+   try{
+    const s=await window.SilkSession();
+    if(!d.studyChoice)return;
+    await s.db.collection('visits21').doc(s.uid+'_'+id).set({uid:s.uid,invite,player:d.participant,day,packs,at:s.ts()})
+   }catch{sent.delete(id)}
+ }
  function init(){
+   visit(data);
+   window.addEventListener('online',()=>visit(data));
    try{
      for(let i=0;i<localStorage.length;i++){
        const k=localStorage.key(i);
@@ -58,13 +74,13 @@ window.SilkStudy=(()=>{
    // Temps de lecture visible, avec une limite de 90 secondes entre deux gestes.
    document.addEventListener('visibilitychange',()=>{
      tick(data);then=document.hidden?0:Date.now();
-     if(!document.hidden)flush();
+     if(!document.hidden){flush();visit(data)}
    });
    window.addEventListener('pageshow',()=>{then=Date.now();flush()});
  }
  function ask(d){
    if(d.studyChoice!==undefined)return false;
-   pop('Participer au test ?','<p>Cette invitation est réservée aux adultes. Aidez le Ludificateur à améliorer les deux aventures.</p><p>Si vous acceptez, Firebase associe un identifiant aléatoire à vos choix de jeu, votre Maison, votre progression, vos tirages, vos dépenses fictives, votre temps actif et votre avis facultatif. La régie voit aussi les parties interrompues.</p><p>Votre prénom et votre portrait restent sur cet appareil. Vous pouvez arrêter les envois dans les réglages. Le jeu reste identique si vous refusez.</p>'+main('join:yes','J’ai 18 ans ou plus · Participer')+small('join:no','J’ai 18 ans ou plus · Jouer sans transmettre')+back('close','Revenir'));
+   pop('Participer au test ?','<p>Cette invitation est réservée aux adultes. Aidez le Ludificateur à améliorer les deux aventures.</p><p>Si vous acceptez, Firebase associe un identifiant aléatoire à vos choix de jeu, votre Maison, votre progression, vos tirages, vos dépenses fictives, votre temps actif et votre avis facultatif. La régie voit les dates de visite, les packs simulés et les parties interrompues.</p><p>Votre prénom et votre portrait ne sont pas transmis à la régie. Vous pouvez arrêter les envois dans les réglages. Le jeu reste identique si vous refusez.</p>'+main('join:yes','J’ai 18 ans ou plus · Participer')+small('join:no','J’ai 18 ans ou plus · Jouer sans transmettre')+back('close','Revenir'));
    return true;
  }
  function tick(d){
@@ -73,7 +89,7 @@ window.SilkStudy=(()=>{
    then=document.hidden?0:now;
  }
  function before(d,a,k){
-   tick(d);
+   tick(d);visit(d);
    if(!d.studyChoice||!d.p)return;
    const r=d.p.runs[d.story];
    return {coins:d.p.coins,feedback:r?.feedback,attempt:r?.report?.id,choice:r?.draw?.q.id||k};
@@ -90,6 +106,7 @@ window.SilkStudy=(()=>{
    });flush()
  }
  function after(d,a,k,b){
+   if(a==='packYes'||a==='slot')visit(d,a==='packYes');
    if(!d.studyChoice||!d.p||!b||a==='slot'||a==='wipe')return;
    const r=d.p.runs[d.story];
    if(a==='start'){
@@ -134,7 +151,7 @@ window.SilkStudy=(()=>{
  function handle(d,a,k){
    if(a==='join'){
      d.studyChoice=k==='yes';if(d.studyChoice)d.participant=hex(5);
-     d.page='houses';modal.close();persist();render();return true;
+     visit(d);d.page=d.p?'library':'houses';modal.close();persist();render();return true;
    }
    if(a==='sendNow'){flush();status();return true}
    if(a==='stopStudy'){

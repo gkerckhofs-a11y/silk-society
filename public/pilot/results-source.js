@@ -44,7 +44,15 @@
        }
        next=page.size===200?page.docs.at(-1):null;
      }while(next);
-     signedIn(s);return rows;
+     const visits=[];next=null;
+     do{
+       let query=s.db.collection('visits21').orderBy(firebase.firestore.FieldPath.documentId()).limit(200);
+       if(next)query=query.startAfter(next);
+       const page=await query.get({source:'server'});
+       for(const doc of page.docs){const {player,day,packs}=doc.data();visits.push({player,day,packs})}
+       next=page.size===200?page.docs.at(-1):null;
+     }while(next);
+     signedIn(s);return {rows,visits};
    }catch(e){
      signIn();
      throw Error(e.code==='permission-denied'?'Accès réservé à la régie.':'Résultats indisponibles. Vérifiez la connexion à Firebase.');
