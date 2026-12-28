@@ -52,7 +52,7 @@ function intro(){
  return '<main class="entry">'+art('ball','','backdrop')+'<section><div class="kicker">Londres &nbsp; · &nbsp; 1817</div><h1>Silk Society</h1><div class="sub">The Art of Seduction</div>'+flower+
  '<p class="letter">Deux invitations. Sept serrures.<br>Quel cœur saurez-vous conquérir ?</p>'+main('begin','Entrer dans le monde')+
  ([1,2,3].some(n=>n!==slot&&readSlot(n)?.p)?back('settings','Retrouver un personnage'):'')+
- '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.18 · Aucun paiement réel</div></section></main>';
+ '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.20 · Aucun paiement réel</div></section></main>';
 }
 function creator(d,page){
  const step=['houses','faces','talents','sign'].indexOf(page),house=houses[d.house],choice=profiles[d.profile];
@@ -92,6 +92,15 @@ function reminder(r){
  const clue=r.clues[0],last=r.history[0];
  return (r.time!==null?'<small>Minuit dans '+r.time+' min</small>':'')+(last?'<details><summary>Me rappeler les faits</summary>'+para(last.label)+para(last.text)+(clue?'<b>Dernier indice</b>'+para(clue):'')+'</details>':'')
 }
+function bilan(r){
+ const id=r.id,star=r.end.end===5,love=r.end.end>=4;
+ const missing=(love?[1,2,3,4,5,6]:[3,5,6]).filter(n=>!r.locks.includes(n));
+ const a=love?90:70,c=love?75:60;
+ const tip=id==='E'?['La prochaine fois, laissez Eleanor décider de ce qu’elle veut confier.','Cherchez ce qui la passionne dans le ciel, au-delà de l’enquête.','Elle vous parle de demain. Imaginez un moment ordinaire à deux.','Pour aller plus loin, protégez son secret et gardez un lien avec les étoiles.']:['Arthur observe ce que vous faites des secrets des autres.','Prenez le temps de regarder son travail avec lui.','Donnez-lui une raison de vous revoir après la vente.','Cherchez à préserver la plaque et demandez-vous qui mérite de figurer sur le portrait.'];
+ const hint=star?'Les sept serrures sont ouvertes. Votre correspondance se poursuit dans le courrier de la Cour.':(missing.length?'Serrures à retrouver · '+missing.map(n=>locks[n-1]).join(', ')+'. ':'')+
+ (r.c<c?'Confiance · '+r.c+' sur '+c+'. '+tip[0]:r.a<a?'Attirance · '+r.a+' sur '+a+'. '+tip[1]:tip[love?3:2]);
+ return '<details class="review"><summary>'+(star?'Votre souvenir':love?'Viser l’amour exceptionnel':'Une piste pour rejouer')+'</summary><p>'+hint+'</p>'+small('reviewlog','Relire mes décisions')+'</details>'
+}
 function library(p){
  const cards=Object.entries(stories).map(([id,s])=>{
   const r=p.runs[id],stars=Object.keys(p.archive[id]).length;
@@ -99,8 +108,8 @@ function library(p){
    (r?main('resume:'+id,r.end?'Retrouver ma fin':'Reprendre l’aventure')+small('restart:'+id,'Rejouer · '+stars+' / 5 fins'):main('invite:'+id,'Lire son invitation'))+'</div></article>'
  }).join('');
  const after=Object.entries(p.archive).map(([id,a])=>Object.values(a).filter(x=>x.end>=3).map(e=>btn('kept:'+id+':'+e.end,art(id+(data.quiet?'01':'tendre'))+'<h3>'+e.endTitle+'</h3>'+stories[id].name,'souvenir')).join('')).join('');
- return '<section class="inner">'+title('La saison de 1817','Bibliothèque')+(window.Season?.banner(p)||'')+chips('shelf',{books:'Mes invitations',after:'After Midnight'},libraryTab)+
- (libraryTab==='after'?'<div class="cards">'+(after||'<p class="muted">Les souvenirs intimes de vos rencontres apparaîtront ici. Ils se débloquent avec les fins de passion ou d’amour.</p>')+'</div>':'<div class="cards">'+cards+'</div>')+'</section>'
+ return '<section class="inner">'+title('La saison de 1817','Bibliothèque')+(window.Season?.banner(p)||'')+chips('shelf',{books:'Invitations',hearts:'Mes cœurs',after:'After Midnight'},libraryTab)+
+ (libraryTab==='hearts'?window.Season.collection(p):libraryTab==='after'?'<div class="cards">'+(after||'<p class="muted">Les souvenirs intimes de vos rencontres apparaîtront ici. Ils se débloquent avec les fins de passion ou d’amour.</p>')+'</div>':'<div class="cards">'+cards+'</div>')+'</section>'
 }
 function invitation(id){
  const s=stories[id];
@@ -181,7 +190,7 @@ function storyView(p,r){
  else if(r.feedback){artwork=r.feedback.art;panel=outcome(p,r)}
  else if(end){
   if(r.private&&!data.quiet){artwork=r.id+'tendre';panel=title('After Midnight',end.endTitle)+txt(end.privateText)+main('epilogue','À l’aube')}
-  else{artwork=r.id==='E'?'E12':'B11';panel=title('Épilogue · '+endings[end.end],end.endTitle)+txt(end.epilogue)+relation(r)+(study?.feedback(data,r)||'')+'<p>'+(r.won?'Intrigue résolue':'Intrigue inachevée')+(end.end>=4?' · Cœur rare obtenu':'')+'</p>'+(end.end>=4?(p.member?main('soc:heart:'+r.id,'Partager ma conquête'):small('soc:enter','Rejoindre la Cour pour partager')):'')+main('library','Retourner à la Bibliothèque')+small('restart:'+r.id,'Rejouer cette rencontre')}
+  else{artwork=r.id==='E'?'E12':'B11';panel=title('Épilogue · '+endings[end.end],end.endTitle)+txt(end.epilogue)+relation(r)+bilan(r)+small('album','Voir mes cœurs')+(study?.feedback(data,r)||'')+'<p>'+(r.won?'Intrigue résolue':'Intrigue inachevée')+(end.end>=4?' · Cœur rare obtenu':'')+'</p>'+(end.end>=4?(p.member?main('soc:heart:'+r.id,'Partager ma conquête'):small('soc:enter','Rejoindre la Cour pour partager')):'')+main('library','Retourner à la Bibliothèque')+small('restart:'+r.id,'Rejouer cette rencontre')}
  }else{
   const sc=scene(r,p); artwork=sc.art||r.scene;
   panel=title(stories[r.id].short+(sc.timeLabel?' · '+sc.timeLabel:''),sc.title)+txt(sc.body)+flower+(p.member&&sc.choices.length>1?small('soc:ask','Demander conseil à une amie'):'')+options(p,r,sc)
@@ -227,13 +236,13 @@ function settings(){
  '<h3>Aide</h3><p>Les objets modifient vos chances avant le choix. Les pourcentages indiquent si votre action réussit. La réaction de l’autre dépend de ce que vous avez compris.</p>'+small('reset','Effacer ce profil de test'))
 }
 function act(action){
- const [a,k,n]=action.split(':'),d=data.draft,p=data.p,r=p?.runs[data.story];
+ const [a,k,n,stamp]=action.split(':'),d=data.draft,p=data.p,r=p?.runs[data.story];
  let stay=false,feedback=r?.feedback;
  const before=study?.before(data,a,k);
  if(study?.handle(data,a,k))return;
  switch(a){
   case 'close':modal.close();return;
-  case 'season':window.Season.action(k,n);return;
+  case 'season':window.Season.action(k,n,stamp);return;
   case 'socstyle':window.Society.act('style',k);return;
   case 'soc':window.Society.act(k,n);return;
   case 'begin':if(study?.ask(data))return;data.page='houses';break;
@@ -245,13 +254,15 @@ function act(action){
   case 'profile':d.profile=+k;d.points={...profiles[k]?.[2]};stay=k!=='6';break;
   case 'more':case 'minus': d.points[k]=(d.points[k]||0)+(a==='more'?1:-1);stay=true;break;
   case 'seal':if(!p){data.p=profile(d);data.page='library'}break;
-  case 'shelf':libraryTab=k;break;
+  case 'reviewlog':book=data.story;journalTab='log';data.page='journal';break;
+  case 'album':data.page='library';data.shelf=libraryTab='hearts';break;
+  case 'shelf':data.shelf=libraryTab=k;break;
   case 'book':book=k;break;
   case 'journalTab':journalTab=k;stay=true;break;
   case 'library':case 'journal':case 'shop':case 'boudoir':
    if(a==='journal'){book=data.story;journalTab='clues'}
    if(a==='shop')storeTab='wear';
-   libraryTab='books';data.page=a;break;
+   data.shelf=libraryTab='books';data.page=a;break;
   case 'invite':invitation(k);return;
   case 'resume':data.story=k;data.page='read';delete p.runs[k].shopping;break;
   case 'restart':pop('Rejouer cette aventure','<p>Votre progression de cette lecture sera remplacée. Vous gardez vos perles, vos achats, vos découvertes et vos fins. Les récompenses déjà obtenues ne seront pas versées une seconde fois.</p>'+main('start:'+k,'Recommencer gratuitement')+back('close','Annuler'));return;
@@ -299,7 +310,7 @@ function act(action){
   case 'improveYes':improve(p,k);stay=true;break;
   case 'settings':settings();study?.status();return;
   case 'titleStyle':case 'quiet':case 'large':data[a]=a==='titleStyle'?((data[a]||0)+1)%3:!data[a];if(data.quiet&&r)delete r.private;persist();render(true);settings();study?.status();return;
-  case 'slot':if(unavailable){toast('Stockage local indisponible. Gardez cette partie ouverte.');return}slot=+k;data=readSlot(slot)||initial();book=data.story;libraryTab='books';try{localStorage.setItem((study?storeKey+'.selected':'silk.selected'),k)}catch{}break;
+  case 'slot':if(unavailable){toast('Stockage local indisponible. Gardez cette partie ouverte.');return}slot=+k;data=readSlot(slot)||initial();book=data.story;libraryTab=data.shelf||'books';try{localStorage.setItem((study?storeKey+'.selected':'silk.selected'),k)}catch{}break;
   case 'reset':pop('Effacer ce profil ?','<p>Les personnages, souvenirs, perles et parties de la place '+slot+' seront perdus dans ce navigateur. Les autres places ne changeront pas.</p>'+main('wipe','Effacer cette place')+back('close','Annuler'));return;
   case 'wipe':{const v=data.version;data=initial();data.version=v;libraryTab='books';break}
   default:return;
@@ -322,4 +333,4 @@ document.addEventListener('input',e=>{
  persist()
 });
 book=data.story;
-if(data.p&&window.Season){window.Season.track(data.p);persist()}render();study?.init();window.Society?.init();
+libraryTab=data.shelf||'books';if(data.p&&window.Season){window.Season.track(data.p);persist()}render();study?.init();window.Society?.init();

@@ -84,7 +84,7 @@ def files():
         blobs[digest] = binary
     for name in ('/index.html','/resultats.html','/ui.js','/game.js','/eleanor.js','/arthur.js',
                  '/results.js','/results-source.js','/firebase-session.js','/study.js',
-                 '/style.css','/results.css','/vendor/firebase-app-compat.js',
+                 '/season.js','/society.js','/influence.js','/assets/iris.webp','/assets/julian.webp','/assets/noor.webp','/style.css','/results.css','/vendor/firebase-app-compat.js',
                  '/vendor/firebase-auth-compat.js','/vendor/firebase-firestore-compat.js'):
         require(name in paths, 'Fichier manquant dans public/pilot : ' + name)
     require(len(paths) >= 70, 'Illustrations manquantes')

@@ -251,3 +251,7 @@ a.link{text-align:center}
 .chosenFace img{width:100px;border-radius:10px}
 .filter{margin:14px 0}.filter .tabs{margin:10px}
 .shopgrid .item img{aspect-ratio:1;object-fit:contain;background:#140917}
+.album{max-width:620px;margin:auto}.medal{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:12px;padding:14px;margin:14px 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(125deg,#2c1a28,#160e18)}
+.medal.won{border-color:var(--gold);background:linear-gradient(125deg,#4c1c32,#190e1c)}
+.medal img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:48%;border:1px solid var(--gold)}
+.medal h3,.medal p{margin:5px 0}.medal small{color:var(--gold);font-size:.92rem}.medal footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.medal footer button{margin:0;flex:1 1 124px}.review{margin:18px 0}

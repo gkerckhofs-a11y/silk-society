@@ -74,7 +74,7 @@ function summary(p){
  html+='<article class="note"><h3>'+stories[id].name+'</h3>'+(f?f.answers.map((b,j)=>'<details><summary>'+letters[id][j][0]+'</summary>'+txt(letters[id][j][1])+para(letters[id][j][2+b])+para(letters[id][j][4+b])+'</details>').join('')+(n===3?'<p>Souvenir · '+(id==='E'?'Les initiales':'Notre première œuvre')+'</p>':f.at<=d?main('season:read:'+id,letters[id][n][0]):'<p>Prochain courrier le '+date(f.at)+'</p>'):'<p>Une première lettre arrivera trois jours après la conquête de ce cœur.</p>')+'</article>';
  }
  html+='<h2>Gazette du lundi</h2>'+small('season:week',news[w%13][0]+(s.weeks[w]!=null?' · Relire':' · Enquêter'));
- html+='<h2>Invitation du mois</h2>'+art(a[1],'','detail')+main('season:date',a[0]+(x?.won?' · Cœur conquis':' · Gratuit'))+'<p>'+[...new Set(Object.values(s.dates).filter(r=>r.won).map(r=>'♥ '+dates[r.i][0]))].join(' · ')+'</p>';
+ html+='<h2>Invitation du mois</h2>'+art(portraits[i],a[0],'detail')+main('season:date',a[0]+(x?.won?' · Cœur conquis':' · Gratuit'))+'<p>'+[...new Set(Object.values(s.dates).filter(r=>r.won).map(r=>'♥ '+dates[r.i][0]))].join(' · ')+'</p>';
  html+='<details><summary>Archives de la Gazette</summary>'+Object.entries(s.weeks).reverse().map(([key,b])=>{const l=news[key%13];return '<h3>'+l[0]+'</h3>'+para(l[1])+para('Votre choix · '+l[2+b])+para(l[4])}).join('')+'</details>';
  if(!lab&&p.member)html+=small('soc:letter','Inviter une amie à la Cour');
  html+='<h2>Coupe des Maisons</h2><p>Trimestre '+(q%4+1)+' · Votre contribution '+(s.points[q]||0)+' pts</p>'+list.map(([k,v])=>'<div class="split"><span>'+k+'</span><b>'+v+'</b></div>').join('')+'<small>Chronique résolue +5 · Lettre +5 · Cœur mensuel +20</small>';
@@ -84,11 +84,41 @@ function summary(p){
  if(!lab)html+='<details><summary>Essayer la saison en accéléré</summary><p>Copie temporaire avec deux cœurs conquis. Aucun gain ne sera conservé.</p>'+small('season:lab','Ouvrir la répétition')+'</details>';
  return '<section class="inner narrow">'+html+'</section>'
 }
-function action(k,v){
+const portraits=['iris','julian','noor'];
+function collection(p){
+ const {m}=period(),s=state(p);
+ const won=new Set(Object.values(s.dates).filter(x=>x.won).map(x=>x.i));
+ const count=won.size+['E','B'].filter(id=>p.earned[id+'heart']).length;
+ const cards=['E','B'].map(id=>{
+  const r=p.runs[id],heart=p.earned[id+'heart'],mail=s.mail[id],n=mail?.answers.length||0;
+  const note=heart?(n===3?'Correspondance complète':n+' / 3 lettres · '+(mail&&mail.at<=today()?'Une lettre vous attend':mail?'Prochaine lettre le '+date(mail.at):'Courrier à venir')):r?.end?'Dernière fin · '+endings[r.end.end]:r?r.locks.length+' / 7 serrures':'Sept serrures à découvrir';
+  return medal(stories[id].portrait,stories[id].name,heart,note,
+   (heart?small('season:home','Voir le courrier'):'')+
+   (r?small('resume:'+id,r.end?'Retrouver ma fin':'Poursuivre'):small('invite:'+id,'Voir l’invitation'))+
+   (r?.end?small('restart:'+id,'Rejouer'):''))
+ }).join('');
+ const monthly=dates.map((a,i)=>{
+  const delta=(i-m%3+3)%3;
+  const next=new Date(Date.UTC(Math.floor((m+delta)/12),(m+delta)%12,1)).toLocaleDateString('fr-BE',{month:'long',year:'numeric',timeZone:'UTC'});
+  const note=!delta?s.dates[m]?.won?'Rencontre achevée ce mois-ci':s.dates[m]?.step?'Second rendez-vous':'Invitation du mois · gratuite':'Retour en '+next;
+  return medal(portraits[i],a[0],won.has(i),note,
+   (!delta?small('season:date',s.dates[m]?.won?'Revoir la fin':'Rendez-vous'):'')+
+   (won.has(i)?small('season:memory:'+i,'Relire le souvenir'):''))
+ }).join('');
+ return '<div class="album"><h2>Mon album · '+count+' / 5</h2><p>Une fin d’amour ouvre la septième serrure. Chaque personne compte une seule fois, même après plusieurs rencontres.</p>'+cards+'<h2>Les rencontres de saison</h2>'+monthly+'</div>'
+}
+function medal(pic,name,won,note,actions){
+ return '<article class="medal '+(won?'won':'')+'">'+art(pic,name)+'<div><small>'+(won?'♥ Cœur conquis':'À conquérir')+'</small><h3>'+name+'</h3><p>'+note+'</p></div><footer>'+actions+'</footer></article>'
+}
+function action(k,v,stamp){
  const p=lab||data.p,s=state(p),{d,m,w,q}=period(),i=m%3,a=dates[i];
  function commit(){modal.close();if(!lab){persist();refresh(p)}render(true)}
  function finish(name,t){commit();pop(name,txt(t)+main('close','Refermer'))}
- function choices(type,items){return items.map((x,j)=>small('season:'+type+':'+j,esc(x))).join('')}
+ const stampFor=type=>type==='court'?m+'-'+(s.dates[m]?.step||0):type==='answer'?String(w):String(s.mail[type]?.answers.length);
+ if(stamp!==undefined&&stamp!==stampFor(k)){
+   modal.close();render(true);return toast('Cette invitation a changé. Ouvrez-la à nouveau pour continuer.')
+ }
+ function choices(type,items){return items.map((x,j)=>small('season:'+type+':'+j+':'+stampFor(type),esc(x))).join('')}
  if(k==='home'){data.page='season';track(p);commit();return}
  if(k==='lab'){lab=JSON.parse(JSON.stringify(p));lab.season=undefined;lab.earned.Eheart=lab.earned.Bheart=true;board={};track(lab);render();return}
  if(k==='skip'&&lab){offset+=+v;render(true);return}
@@ -109,6 +139,10 @@ function action(k,v){
  if(k==='answer'&&s.weeks[w]==null){s.weeks[w]=+v;if(+v===correct){score(p,5);pay(p,5,'La Gazette')}commit()}
  return pop(l[0],txt(l[1])+(s.weeks[w]==null?choices('answer',l.slice(2,4)):txt((s.weeks[w]===correct?'Résolu · +5 perles':'La piste vous échappe.')+'\n'+l[4])+main('close','Fermer')))
  }
+ if(k==='memory'&&Object.values(s.dates).some(x=>x.won&&x.i===+v)){
+ const j=+v,t=dates[j];
+ return pop(t[0],art(portraits[j],t[0],'detail')+[t[2],t[3+paths[j][0]],t[5],t[6],t[7+paths[j][1]],t[9]].map(x=>txt(x)).join('')+main('close','Refermer'))
+ }
  if(k==='date'||k==='court'){
  const x=s.dates[m]??={i,step:0};
  if(k==='court'&&!x.won){
@@ -116,7 +150,7 @@ function action(k,v){
  if(++x.step===2){x.won=true;score(p,20);pay(p,20,a[0]);return finish(a[0],a[9]+'\nCœur conquis · +20 perles')}
  commit()
  }
- return pop(a[0],art(a[1],'','detail')+(x.won?txt(a[9])+main('close','Refermer'):txt(x.step?a[5]+'\n'+a[6]:a[2])+choices('court',x.step?a.slice(7,9):a.slice(3,5))))
+ return pop(a[0],art(portraits[i],a[0],'detail')+(x.won?txt(a[9])+main('close','Refermer'):txt(x.step?a[5]+'\n'+a[6]:a[2])+choices('court',x.step?a.slice(7,9):a.slice(3,5))))
  }
  if(k==='cup'&&s.points[q-1]){
  if(!lab&&(!p.member||!board[q-1]))return toast('Rejoignez la Cour et actualisez le classement.');
@@ -125,5 +159,5 @@ function action(k,v){
  return pop('Le bal des lauréats',art(names[0],'','detail')+txt('La reine se lève. Les six bannières s’inclinent. La salle acclame '+names.join(' et ')+'.\n'+(won?'Votre Maison remporte la coupe. 30 perles.':'Distinction de participation · 10 perles.'))+main('close','Saluer la Cour'))
  }
 }
-return {action,track,banner,view:p=>summary(lab||p),testing:()=>!!lab};
+return {collection,action,track,banner,view:p=>summary(lab||p),testing:()=>!!lab};
 })();
