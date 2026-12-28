@@ -3,7 +3,7 @@ window.Society=(()=>{
 const args=new URLSearchParams(location.hash.slice(1)),ref=args.get('cour'),poll=args.get('avis');
 const valid=s=>/^[\w-]{10,128}$/.test(s||'');
 window.addEventListener('hashchange',()=>location.reload());
-const local=location.protocol==='file:'||location.hostname.endsWith('chatgpt.site');
+const local=window.localCourt||location.protocol==='file:'||location.hostname.endsWith('chatgpt.site');
 const key='ss17-world';
 const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
 let world=new Map(),tab='tree',busy=false,guest=null;
@@ -40,7 +40,9 @@ async function sync(join=false){
  else{let w=dbLocal();w.members[id]={...item,id};setLocal(w)}
  }
  if(p!==data.p)return;
- world=tally([...rows.filter(x=>x.id!==id),{...item,id}]);
+ const combined=[...rows.filter(x=>x.id!==id),{...item,id}];
+ const linked=window.Circles?window.Circles.links(combined,await window.Circles.roster(s)):combined;
+ if(p!==data.p)return;world=tally(linked);
  const prev=p.influence||0;p.member=id;p.influence=world.get(id).score;
  persist();if(data.page==='court')render(true);
  if(p.influence>prev)toast('Influence +'+(p.influence-prev)+' · '+rank(p));
@@ -50,7 +52,7 @@ function page(p){
  let head=title('Saison I · Londres','La Cour');
  if(!p.member)return '<section class="inner narrow">'+head+art(p.house,'','detail')+'<p>Faites entrer vos proches à la Cour. Votre premier titre exige 200 points d’influence.</p><p>'+(local?'Essai local entre les profils de ce navigateur.':'Sur invitation ou librement, la Cour utilise une connexion Firebase anonyme. Votre identifiant, Maison, parrain, date d’entrée, nombre de récits terminés et retour à 30 jours sont visibles par les participants. Un membre par navigateur.')+'</p>'+(valid(data.sponsor)?'<p>Votre lettre d’introduction sera prise en compte à l’entrée.</p>':'')+main('soc:join','Rejoindre la Cour')+back('library','Continuer en solo')+'</section>';
  let me=world.get(p.member),tier=courtRanks.indexOf(rank(p)),n=p.influence||0,next=thresholds[tier+1];
- let h=head+'<div class="identity">'+art(p.house)+'<div><b>'+rank(p)+' · '+n+' pts</b><p>'+esc(nickname({id:p.member,house:p.house}))+'</p></div></div>'+(next?'<p>Encore '+(next-n)+' points pour devenir '+courtRanks[tier+1]+'.</p><div class="meter"><div style="width:'+100*n/next+'%"></div></div>':'')+main('soc:letter','Écrire une lettre d’introduction')+(window.SilkStudy&&data.studyChoice?small('soc:pilot','Parrainer un testeur adulte'):'')+small('soc:refresh','Actualiser la Cour')+chips('soc',{tree:'Mon arbre',league:'Maisons',mail:'Conseils'},tab);
+ let h=head+'<div class="identity">'+art(p.house)+'<div><b>'+rank(p)+' · '+n+' pts</b><p>'+esc(nickname({id:p.member,house:p.house}))+'</p></div></div>'+(next?'<p>Encore '+(next-n)+' points pour devenir '+courtRanks[tier+1]+'.</p><div class="meter"><div style="width:'+100*n/next+'%"></div></div>':'')+main('circle:open','Mon cercle privé · Salon et missives')+small('soc:letter','Écrire une lettre d’introduction')+(window.SilkStudy&&data.studyChoice?small('soc:pilot','Parrainer un testeur adulte'):'')+small('soc:refresh','Actualiser la Cour')+chips('soc',{tree:'Mon arbre',league:'Maisons',mail:'Conseils'},tab);
  if(tab==='tree'&&me){
  if(!me.kids.length)h+='<p>Chaque protégé qui termine sa première aventure vous rapporte 100 points.</p>';
  if(local)h+='<div class="box">Essai local · '+small('soc:demo','Prévisualiser un réseau fictif')+'</div>';

@@ -1,10 +1,10 @@
 # Silk Society — The Art of Seduction
 
-Ce pilote V0.21 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
+Ce pilote V0.22 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
 
 ## Recette Firebase sur smartphone
 
-Le pilote peut être hébergé séparément, à la racine du site Firebase dédié. Le pilote propose un coffre privé et un tableau de résultats et une invitation pour collecter les résultats. Les huit tenues comportent chacune une robe et un habit. Acheter une coupe débloque la seconde sans supplément. La coupe choisie et la coupe équipée restent distinctes jusqu’à la confirmation dans la fiche de la tenue.
+Le pilote peut être hébergé séparément, à la racine du site Firebase dédié. Le pilote propose un coffre privé, un tableau de résultats et une invitation pour collecter les résultats. Les huit tenues comportent chacune une robe et un habit. Acheter une coupe débloque la seconde sans supplément. La coupe choisie et la coupe équipée restent distinctes jusqu’à la confirmation dans la fiche de la tenue.
 
 ### Publication depuis Google Cloud Shell
 
@@ -65,3 +65,15 @@ Le premier test exerce les règles, des routes gratuites vers les dix dénouemen
 - Dans la Cour, « Parrainer un testeur adulte » combine le lien de test et le parrainage. La lettre ordinaire ne contient pas la clé du test. La personne invitée doit rejoindre la Cour. Envoyer les invitations de test en privé.
 - La régie mesure les retours à J+1, 7 et 30 après la première visite consentie enregistrée depuis cette version, tous profils ou profils des parties filtrées. Le jour cible doit être terminé à Bruxelles. Un profil revenu exactement ce jour compte une fois. Le nombre de packs par jour vient de visits21. La suppression des résultats d’un profil implique aussi ses documents visits21. Les droits de lecteur ne donnent pas accès au coffre.
 - Les mesures sont déclaratives et peuvent être incomplètes en cas de perte réseau. Les profils ne sont pas des personnes uniques. La pause de sept jours mesure la dernière mise à jour de la tentative. Le CSV contient les tentatives, les visites restent agrégées à l’écran. Aucun paiement réel.
+
+## V0.22 · Cercles privés
+
+Dans Cour, rejoindre la Cour puis ouvrir Mon cercle privé. Pour la démo, créer trois personnages dans trois places du même navigateur et faire entrer chacun à la Cour. En ligne, utiliser trois sessions Firebase indépendantes. Les identités sociales sont anonymes et liées au navigateur. Le coffre conserve le personnage, sans transférer ses droits de membre.
+
+1. A et C fondent chacun un cercle. Dans Allégeance, A propose sa protection à B. B actualise ses invitations et accepte.
+2. A publie au Salon et écrit à B via Missives. Vérifier depuis B puis C. Les 50 derniers messages du Salon sont visibles des membres actuels, y compris les nouveaux. Une missive exige deux membres actuels du même cercle. Quitter ferme les accès, sans effacer les messages déjà lus ou conservés. Une réadmission peut rouvrir l’historique.
+3. C invite B. B peut examiner et accepter cette offre sans accord de A. Le parrain dans court17 reste inchangé. Le premier transfert est libre. Les suivants exigent 30 jours écoulés depuis la dernière entrée. Quitter immédiatement reste possible. Les protégés restent sur place sans protecteur actif si leur protecteur part. L’influence est actualisée à la synchronisation de la Cour, les anciens profils sans serment gardent le lien historique jusqu’à leur première entrée.
+4. Bloquer interdit les missives dans les deux sens et masque localement les publications de la personne bloquée. Les signalements déposent une référence dans reports22 pour revue manuelle dans la console. Prévoir une procédure de modération et de suppression avant toute ouverture publique. Les messages ne sont pas chiffrés de bout en bout.
+5. Le Salon et la conversation ouverte sont actualisés en direct sur Firebase. Utiliser Actualiser pour les invitations. Aucune notification hors de l’application. La démo locale partage le stockage du navigateur et ne fournit aucune isolation réelle des comptes. Ne pas y inscrire de données personnelles.
+
+Tests depuis la racine avec node tests/circles.cjs, puis node tests/privacy.cjs dans les émulateurs du projet démo uniquement. Déployer le site avec les nouvelles règles du pilote.

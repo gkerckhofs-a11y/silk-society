@@ -84,7 +84,7 @@ def files():
         blobs[digest] = binary
     for name in ('/index.html','/resultats.html','/ui.js','/game.js','/eleanor.js','/arthur.js',
                  '/results.js','/results-source.js','/firebase-session.js','/study.js',
-                 '/cloud.js','/season.js','/society.js','/influence.js','/assets/iris.webp','/assets/julian.webp','/assets/noor.webp','/style.css','/results.css','/vendor/firebase-app-compat.js',
+                 '/circles.js','/cloud.js','/season.js','/society.js','/influence.js','/assets/iris.webp','/assets/julian.webp','/assets/noor.webp','/style.css','/results.css','/vendor/firebase-app-compat.js',
                  '/vendor/firebase-auth-compat.js','/vendor/firebase-firestore-compat.js'):
         require(name in paths, 'Fichier manquant dans public/pilot : ' + name)
     require(len(paths) >= 70, 'Illustrations manquantes')
@@ -115,7 +115,7 @@ def merge_rules(old, snippet):
             'Vérifier manuellement la syntaxe des règles existantes. Version 2 attendue.')
     matches = list(re.finditer(r'match\s+/databases/\{database\}/documents\s*\{', visible))
     require(len(matches)==1, 'Déclaration Firestore ambiguë.')
-    require(not re.search(r'\b(?:silkConfig|silkReaders|silkResults)\b', visible), 'Collision de collections.')
+    require(not re.search(r'\b(?:silkConfig|silkReaders|silkResults|rooms22|seats22|blocks22|reports22|offers22|visits21|vault21)\b', visible), 'Collision de collections.')
     start = matches[0].end()
     # Bloquer les règles génériques, sauf refus inconditionnel ou test déjà expiré.
     # Les règles propres à des collections nominatives restent intactes.

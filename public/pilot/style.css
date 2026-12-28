@@ -256,3 +256,6 @@ a.link{text-align:center}
 .medal img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:48%;border:1px solid var(--gold)}
 .medal h3,.medal p{margin:5px 0}.medal small{color:var(--gold);font-size:.92rem}.medal footer{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.medal footer button{margin:0;flex:1 1 124px}.review{margin:18px 0}
 #mail21,#pass21{display:block;width:100%;margin:6px 0 16px;padding:12px;background:#1a101e;color:white;border:1px solid var(--gold);border-radius:8px;font-size:1rem}
+.circle22 textarea{display:block;width:100%;margin:10px 0;padding:14px;background:#1a101e;color:#fff4ea;border:1px solid var(--gold);border-radius:10px;font:1rem/1.5 var(--serif);resize:vertical}
+.circle22 .ink p{white-space:pre-wrap;overflow-wrap:anywhere;font:1.16rem/1.55 var(--serif)}
+.circle22 .ink small{color:var(--gold)}.circle22 .tabs{margin:18px 0}

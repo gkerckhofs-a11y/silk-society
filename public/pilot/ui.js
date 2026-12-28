@@ -53,7 +53,7 @@ function intro(){
  '<p class="letter">Deux invitations. Sept serrures.<br>Quel cœur saurez-vous conquérir ?</p>'+main('begin','Entrer dans le monde')+
  (window.Vault?small('vault:open','Mon compte et mes sauvegardes'):'')+
  ([1,2,3].some(n=>n!==slot&&readSlot(n)?.p)?back('settings','Retrouver un personnage'):'')+
- '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.21 · Aucun paiement réel</div></section></main>';
+ '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.22 · Aucun paiement réel</div></section></main>';
 }
 function creator(d,page){
  const step=['houses','faces','talents','sign'].indexOf(page),house=houses[d.house],choice=profiles[d.profile];
@@ -199,10 +199,10 @@ function storyView(p,r){
  return '<main class="reader '+(r.private&&!data.quiet?'intimate':'')+'"><aside class="stage">'+art(artwork,'','cover')+'</aside><section class="page">'+progress(r)+panel+'</section></main>'
 }
 function render(stay=false){
- const p=data.p,r=p?.runs[data.story],page=data.page;
+ const p=data.p,r=p?.runs[data.story],page=data.page;if(page!=='circle')window.Circles?.stop();
  document.documentElement.classList.toggle('large',!!data.large);
  let view=page==='season'&&window.Season?.testing()?'<main>'+window.Season.view(p)+'</main>':!p?page==='intro'?intro():creator(data.draft,page):header(p)+
-  (page==='read'&&r?storyView(p,r):'<main>'+(page==='season'?window.Season.view(p):page==='court'?window.Society.page(p):page==='shop'?shop(p):page==='journal'?journal(p):page==='boudoir'?boudoir(p,r):library(p))+'</main>')+
+  (page==='read'&&r?storyView(p,r):'<main>'+(page==='season'?window.Season.view(p):page==='circle'?window.Circles.draw(p):page==='court'?window.Society.page(p):page==='shop'?shop(p):page==='journal'?journal(p):page==='boudoir'?boudoir(p,r):library(p))+'</main>')+
   (page!=='season'&&page!=='read'&&r&&!r.end&&page!=='library'&&page!=='shop'?'<div class="resume">'+btn('resume:'+r.id,ico('book')+' Reprendre avec '+stories[r.id].short,'bare')+'</div>':'')+nav(page);
  app.innerHTML=(unavailable?'<div class="error">Sauvegarde locale indisponible sur ce navigateur.</div>':'')+view;
  if(!stay)window.scrollTo(0,0);study?.status();
@@ -245,6 +245,7 @@ function act(action){
   case 'close':modal.close();return;
   case 'vault':window.Vault.action(k);return;
   case 'season':window.Season.action(k,n,stamp);return;
+  case 'circle':return window.Circles.act(k,n);
   case 'socstyle':window.Society.act('style',k);return;
   case 'soc':window.Society.act(k,n);return;
   case 'begin':if(study?.ask(data))return;data.page='houses';break;

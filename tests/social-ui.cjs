@@ -6,7 +6,7 @@ function boot(id,hash=''){
  const modal={addEventListener:noop,showModal(){this.open=true},close(){this.open=false}},app={querySelector:()=>null};
  const c=vm.createContext({window:{addEventListener:noop,scrollTo:noop},location:{hash,href:'file:///test.html'+hash,protocol:'file:'},URLSearchParams,crypto:require('crypto').webcrypto,localStorage:storage,setTimeout:noop,clearTimeout:noop,document:{querySelector:k=>k==='#app'?app:k==='#modal'?modal:{classList:{add:noop}},documentElement:{classList:{toggle:noop}},addEventListener:noop}});
  const run=s=>vm.runInContext(s,c);
- for(const name of ['eleanor','arthur','influence','game','society','season','ui'])run(fs.readFileSync('public/pilot/'+name+'.js','utf8'));
+ for(const name of ['eleanor','arthur','influence','game','circles','society','season','ui'])run(fs.readFileSync('public/pilot/'+name+'.js','utf8'));
  return run
 }
 async function test(){

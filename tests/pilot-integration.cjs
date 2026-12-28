@@ -18,7 +18,7 @@ async function test(){
  const patch=await fetch(cfg,{method:'PATCH',headers,body:JSON.stringify({fields:{active:{booleanValue:true},readerKey:{stringValue:readerKey},invite:{stringValue:invite}}})});
  assert.equal(patch.status,200);
  const window={scrollTo:noop,addEventListener:noop,innerWidth:390,firebase};
- const program=['eleanor','arthur','influence','game','firebase-session','study','society','season','cloud','ui'].map(file=>fs.readFileSync(path.join(root,file+'.js'),'utf8')).join('\n;\n');
+ const program=['eleanor','arthur','influence','game','firebase-session','study','circles','society','season','cloud','ui'].map(file=>fs.readFileSync(path.join(root,file+'.js'),'utf8')).join('\n;\n');
  const run=Function('document','window','firebase','location','localStorage',program+'\n;return code=>eval(code)')(dom,window,firebase,{hash:'#test='+invite,hostname:'127.0.0.1'},localStorage);
  const click=(...actions)=>actions.forEach(a=>run('act('+JSON.stringify(a)+')'));
  const create=agree=>{
