@@ -241,3 +241,7 @@ dialog .detail{width:47%;border-radius:14px;margin:10px auto}
 .scores button.chosen{color:#160f1a;background:var(--gold)}
 .sync{display:block;color:var(--quiet);font-size:.91rem;margin:10px 0}
 .sync.wait{color:#fbba9d}
+nav button{width:20%;font-size:clamp(.68rem,3.1vw,.875rem);padding-inline:1px}
+.inner>.detail{max-width:145px;margin:12px auto;border-radius:50%}
+textarea{background:#160f1a;color:var(--ivory);font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}
+a.link{text-align:center}

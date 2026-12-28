@@ -41,7 +41,8 @@ function profile(d){
  return {name:d.name.trim(),house:d.house,face:d.face,base:startStats(d.house,d.points),master:{},owned:[],wear:null,access:null,earned:{},xp:0,level:1,points:0,tokens:0,rep:10,scandal:0,coins:100,ledger:[['Testament',100]],runs:{},archive:{E:{},B:{}},notes:{E:[],B:[]}};
 }
 const scene=(r,p)=>r.id==='E'?eleanorScene(r,p):arthurScene(r,p);
-const rank=p=>rankList.filter(x=>p.level>=x[1]&&p.rep>=x[2]&&['E','B'].filter(id=>p.earned[id+'heart']).length>=x[3]).at(-1)[0];
+const rank=p=>courtRanks[thresholds.findLastIndex(n=>n<=(p.influence||0))];
+const adventureRank=p=>rankList.filter(x=>p.level>=x[1]&&p.rep>=x[2]&&['E','B'].filter(id=>p.earned[id+'heart']).length>=x[3]).at(-1)[0];
 function startRun(p,id){
  const r={id,scene:id+'00',locks:[],a:0,c:0,time:null,flags:{},bag:p.owned.filter(k=>goods[k][2]==='bag'&&(!goods[k][5]||id===goods[k][5])),clues:[],history:[],spent:0,won:false};
  p.runs[id]=r;return r;
@@ -72,7 +73,7 @@ function skill(p,r,k,q={}){
  }
  const mid=r&&(r.scene.slice(1,3)>=(r.id==='E'?'11':'07'));
  if(k==='mys'&&mid&&p.house==='Ravenshade')b.push(['Perle de minuit',1]);
- if(k==='aud'&&q.higher&&p.house==='Montclair'&&rankList.findIndex(a=>a[0]===rank(p))<(r?.id==='E'?3:2))b.push(['Chevalière',1]);
+ if(k==='aud'&&q.higher&&p.house==='Montclair'&&rankList.findIndex(a=>a[0]===adventureRank(p))<(r?.id==='E'?3:2))b.push(['Chevalière',1]);
  if(k==='int'&&q.imageTest&&p.access==='renard')b.push(['Renard',1]);
  if(k==='emp'&&q.confidence&&p.access==='ribbon')b.push(['Ruban',1]);
  if(q.bonus)b.push([q.reason||'Circonstances',q.bonus]);

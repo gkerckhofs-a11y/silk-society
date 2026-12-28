@@ -24,7 +24,7 @@ function boot() {
     crypto:{getRandomValues: arr => { draws++; return arr.fill(6) }},
     setTimeout:noop, clearTimeout:noop});
   const run = script => vm.runInContext(script,env);
-  for (const file of ['eleanor','arthur','game','ui']) run(readFileSync(join(root,file+'.js'),'utf8'));
+  for (const file of ['eleanor','arthur','influence','game','ui']) run(readFileSync(join(root,file+'.js'),'utf8'));
   function screen(){
     const html = modal.open ? modal.innerHTML : app.innerHTML;
     assert.ok(html, 'Écran vide');

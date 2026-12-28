@@ -51,7 +51,7 @@ function intro(){
  return '<main class="entry">'+art('ball','','backdrop')+'<section><div class="kicker">Londres &nbsp; · &nbsp; 1817</div><h1>Silk Society</h1><div class="sub">The Art of Seduction</div>'+flower+
  '<p class="letter">Deux invitations. Sept serrures.<br>Quel cœur saurez-vous conquérir ?</p>'+main('begin','Entrer dans le monde')+
  ([1,2,3].some(n=>n!==slot&&readSlot(n)?.p)?back('settings','Retrouver un personnage'):'')+
- '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>Version d’essai · Aucun paiement réel</div></section></main>';
+ '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.17 · Aucun paiement réel</div></section></main>';
 }
 function creator(d,page){
  const step=['houses','faces','talents','sign'].indexOf(page),house=houses[d.house],choice=profiles[d.profile];
@@ -85,7 +85,7 @@ function header(p){
  return '<header class="bar"><div>'+btn('library','Silk Society','logo')+'<div class="tools">'+btn('wallet',coin(p.coins),'money',false,'aria-label="'+p.coins+' perles, voir les écrins"')+btn('boudoir',art('face'+p.face,'Mon personnage'),'miniFace')+btn('settings',ico('setting'),'bare',false,'aria-label="Réglages"')+'</div></div></header>'
 }
 function nav(pg){
- return '<nav>'+[['library','book','Bibliothèque'],['boudoir','mirror','Boudoir'],['shop','bag','Boutique'],['journal','note','Carnet']].map(([key,icon,label])=>btn(key,ico(icon)+label,key===pg?'active':'')).join('')+'</nav>'
+ return '<nav>'+[['library','book','Bibliothèque'],['boudoir','mirror','Boudoir'],['shop','bag','Boutique'],['journal','note','Carnet'],['soc:enter','star','Cour']].map(([key,icon,label])=>btn(key,ico(icon)+label,(key===pg||key==='soc:enter'&&pg==='court')?'active':'')).join('')+'</nav>'
 }
 function reminder(r){
  const clue=r.clues[0],last=r.history[0];
@@ -133,7 +133,7 @@ function goodsInfo(p,k,fromWardrobe=false){
  pop(name,h+back('close','Fermer'))
 }
 function boudoir(p,r){
- return '<section class="inner narrow">'+title('Mon personnage','Boudoir')+identity(p,(data.titleStyle===2?'':(data.titleStyle===1?({Chevalier:'Chevalière',Baron:'Baronne',Vicomte:'Vicomtesse',Comte:'Comtesse',Marquis:'Marquise',Duc:'Duchesse'})[rank(p)]:rank(p))+' · ')+'Niveau '+p.level+' · '+p.xp+' / '+nextXP(p)+' XP')+'<p>Réputation '+p.rep+' &nbsp; · &nbsp; Scandale '+p.scandal+' &nbsp; · &nbsp; Jetons '+p.tokens+'</p>'+
+ return '<section class="inner narrow">'+title('Mon personnage','Boudoir')+identity(p,(data.titleStyle===2?'':(data.titleStyle===1?({Chevalier:'Chevalière',Baron:'Baronne',Vicomte:'Vicomtesse',Comte:'Comtesse',Marquis:'Marquise',Duc:'Duchesse',Prince:'Princesse',Roi:'Reine'})[rank(p)]:rank(p))+' · ')+'Niveau '+p.level+' · '+p.xp+' / '+nextXP(p)+' XP')+'<p>Réputation '+p.rep+' &nbsp; · &nbsp; Scandale '+p.scandal+' &nbsp; · &nbsp; Jetons '+p.tokens+'</p>'+
  (p.points?'<div class="box">'+p.points+' point(s) à attribuer</div>':'')+stats(p,r,true)+'<h2>Mon héritage</h2><p>'+houses[p.house][2]+' · '+houses[p.house][3]+'</p>'+
  ['wear','access','bag','proof'].map((type,i)=>{const a=p.owned.filter(k=>goods[k][2]===type);return '<h3>'+['Garde-robe','Accessoires et souvenirs','Objets d’aventure','Preuves conservées'][i]+'</h3>'+(a.length?'<div class="icons">'+a.map(k=>btn('wardrobe:'+k,art(type==='wear'?cutArt(k,p.wear===k?p.wornCut||'f':data.cut||'f'):k)+'<span>'+goods[k][0]+(p[type]===k?' · Équipé':r&&goods[k][5]===r.id&&!r.bag.includes(k)?' · Utilisé':'')+'</span>',p[type]===k?'chosen':'')).join('')+'</div>':'<p class="muted">'+(i===0?'Tenue de ville · Équipée, sans bonus.':'Aucune pièce pour le moment.')+'</p>')}).join('')+small('shop','Visiter Bond Street')+'</section>'
 }
@@ -178,10 +178,10 @@ function storyView(p,r){
  else if(r.feedback){artwork=r.feedback.art;panel=outcome(p,r)}
  else if(end){
   if(r.private&&!data.quiet){artwork=r.id+'tendre';panel=title('After Midnight',end.endTitle)+txt(end.privateText)+main('epilogue','À l’aube')}
-  else{artwork=r.id==='E'?'E12':'B11';panel=title('Épilogue · '+endings[end.end],end.endTitle)+txt(end.epilogue)+relation(r)+(study?.feedback(data,r)||'')+'<p>'+(r.won?'Intrigue résolue':'Intrigue inachevée')+(end.end>=4?' · Cœur rare obtenu':'')+'</p>'+main('library','Retourner à la Bibliothèque')+small('restart:'+r.id,'Rejouer cette rencontre')}
+  else{artwork=r.id==='E'?'E12':'B11';panel=title('Épilogue · '+endings[end.end],end.endTitle)+txt(end.epilogue)+relation(r)+(study?.feedback(data,r)||'')+'<p>'+(r.won?'Intrigue résolue':'Intrigue inachevée')+(end.end>=4?' · Cœur rare obtenu':'')+'</p>'+(end.end>=4?(p.member?main('soc:heart:'+r.id,'Partager ma conquête'):small('soc:enter','Rejoindre la Cour pour partager')):'')+main('library','Retourner à la Bibliothèque')+small('restart:'+r.id,'Rejouer cette rencontre')}
  }else{
   const sc=scene(r,p); artwork=sc.art||r.scene;
-  panel=title(stories[r.id].short+(sc.timeLabel?' · '+sc.timeLabel:''),sc.title)+txt(sc.body)+flower+options(p,r,sc)
+  panel=title(stories[r.id].short+(sc.timeLabel?' · '+sc.timeLabel:''),sc.title)+txt(sc.body)+flower+(p.member&&sc.choices.length>1?small('soc:ask','Demander conseil à une amie'):'')+options(p,r,sc)
  }
  return '<main class="reader '+(r.private&&!data.quiet?'intimate':'')+'"><aside class="stage">'+art(artwork,'','cover')+'</aside><section class="page">'+progress(r)+panel+'</section></main>'
 }
@@ -189,7 +189,7 @@ function render(stay=false){
  const p=data.p,r=p?.runs[data.story],page=data.page;
  document.documentElement.classList.toggle('large',!!data.large);
  let view=!p?page==='intro'?intro():creator(data.draft,page):header(p)+
-  (page==='read'&&r?storyView(p,r):'<main>'+(page==='shop'?shop(p):page==='journal'?journal(p):page==='boudoir'?boudoir(p,r):library(p))+'</main>')+
+  (page==='read'&&r?storyView(p,r):'<main>'+(page==='court'?window.Society.page(p):page==='shop'?shop(p):page==='journal'?journal(p):page==='boudoir'?boudoir(p,r):library(p))+'</main>')+
   (page!=='read'&&r&&!r.end&&page!=='library'&&page!=='shop'?'<div class="resume">'+btn('resume:'+r.id,ico('book')+' Reprendre avec '+stories[r.id].short,'bare')+'</div>':'')+nav(page);
  app.innerHTML=(unavailable?'<div class="error">Sauvegarde locale indisponible sur ce navigateur.</div>':'')+view;
  if(!stay)window.scrollTo(0,0);study?.status();
@@ -230,6 +230,8 @@ function act(action){
  if(study?.handle(data,a,k))return;
  switch(a){
   case 'close':modal.close();return;
+  case 'socstyle':window.Society.act('style',k);return;
+  case 'soc':window.Society.act(k,n);return;
   case 'begin':if(study?.ask(data))return;data.page='houses';break;
   case 'previous':data.page=['intro','houses','faces','talents'][['houses','faces','talents','sign'].indexOf(data.page)];break;
   case 'house':d.house=k;stay=true;break;
@@ -297,7 +299,7 @@ function act(action){
   default:return;
  }
  if(r&&!feedback&&r.feedback)checkMission(p,r);
- study?.after(data,a,k,before);modal.close();persist();render(stay);
+ study?.after(data,a,k,before);if(p?.member&&r?.end&&!feedback&&r.feedback)window.Society?.sync();modal.close();persist();render(stay);
  if(a==='profile'&&k==='6')app.querySelector('.attr')?.scrollIntoView({block:'center'});
  if(a==='house'&&window.innerWidth<650)app.querySelector('.inherit')?.scrollIntoView({block:'nearest'});
 }
@@ -314,4 +316,4 @@ document.addEventListener('input',e=>{
  persist()
 });
 book=data.story;
-render();study?.init();
+render();study?.init();window.Society?.init();

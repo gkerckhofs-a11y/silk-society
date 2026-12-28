@@ -75,3 +75,42 @@
       allow get: if pilotCanRead();
       allow list: if pilotCanRead() && request.query.limit <= 200;
     }
+    // Saison sociale. Documents publics limités aux identifiants pseudonymes.
+    match /court17/{id} {
+      function member17(d) {
+        return pilotOwner(id) && d.keys().hasOnly(['house','parent','done','since','back'])
+          && d.house in ['Valrose','Vesper','Montclair','Bellamy','Clairval','Ravenshade']
+          && pilotCount(d.done,2) && d.back is bool;
+      }
+      allow list: if pilotAnonymous() && request.query.limit <= 200;
+      allow get: if pilotAnonymous();
+      allow create: if member17(request.resource.data) && request.resource.data.since == request.time
+        && request.resource.data.back == false && (request.resource.data.parent == '' ||
+          (request.resource.data.parent.matches('[a-zA-Z0-9_-]{10,128}') && request.resource.data.parent != id
+          && exists(/databases/$(database)/documents/court17/$(request.resource.data.parent))));
+      allow update: if member17(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done','back'])
+        && request.resource.data.done >= resource.data.done
+        && (!resource.data.back || request.resource.data.back)
+        && (!request.resource.data.back || request.time >= resource.data.since + duration.value(30,'d'));
+    }
+    match /advice17/{question} {
+      function option17(v){return v is string && v.size()<=600;}
+      function question17(d){
+        return d.keys().hasOnly(['owner','title','story','body','options'])
+          && pilotOwner(d.owner) && exists(/databases/$(database)/documents/court17/$(d.owner))
+          && question.matches('[a-f0-9]{24}') && d.story in ['E','B']
+          && option17(d.title) && d.body is string && d.body.size()<=2000
+          && d.options is list && d.options.size() in [2,3] && option17(d.options[0])
+          && option17(d.options[1]) && (d.options.size()==2 || option17(d.options[2]));
+      }
+      allow create: if question17(request.resource.data);
+      allow get: if pilotAnonymous();
+      match /votes/{voter} {
+        function info17(){return get(/databases/$(database)/documents/advice17/$(question)).data;}
+        allow create: if pilotOwner(voter) && info17().owner != voter
+          && request.resource.data.keys().hasOnly(['choice'])
+          && pilotCount(request.resource.data.choice,info17().options.size()-1);
+        allow list: if pilotOwner(info17().owner) && request.query.limit<=100;
+      }
+    }

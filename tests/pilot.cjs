@@ -10,7 +10,7 @@ const root = process.argv[2] ? absolute(process.argv[2]) :
   [__dirname, join(__dirname, '..'), join(__dirname, '../pilot'), join(__dirname, '../public/pilot')].find(d => existsSync(join(d, 'game.js')));
 assert.ok(root, 'Indiquer le répertoire où se trouvent les trois sources.');
 const context = vm.createContext({ crypto: webcrypto });
-for (const name of ['game.js','eleanor.js','arthur.js']) {
+for (const name of ['influence.js','game.js','eleanor.js','arthur.js']) {
   vm.runInContext(readFileSync(join(root, name), 'utf8'), context, {filename: name});
 }
 const g = vm.runInContext(`({profile, profiles, houses, startRun, buy, equip, improve, skill, odds,
@@ -147,7 +147,7 @@ function ravenshade() {
   ended(p,r,5);assert.equal(r.a,90);assert.equal(r.c,80);
   assert.equal(r.time,null);assert.ok(r.won);
   assert.equal(p.coins,200);assert.equal(p.level,4);assert.equal(p.xp,0);
-  assert.equal(p.rep,45);assert.equal(g.rank(p),'Baron');
+  assert.equal(p.rep,45);assert.equal(g.rank(p),'Chevalier');
   assert.ok(p.owned.includes('register') && p.owned.includes('ribbon'));
   const replay=g.startRun(p,'E');
   assert.ok(replay.bag.includes('map'));
