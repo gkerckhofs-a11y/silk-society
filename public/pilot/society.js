@@ -141,5 +141,22 @@ function init(){
  else if(valid(ref))pop('Une place vous attend','<p class="letter">'+(stories[args.get('heart')]?.name||'La Cour de Londres')+' vous attend. Rejoignez la Cour après création pour accepter le parrainage.</p>'+main('close','Découvrir la saison'));
  if(data.p?.member)sync()
 }
-return {page,init,sync,act:(a,k)=>handle(a,k).catch(()=>toast('Action indisponible ou vote déjà enregistré.'))};
+async function cup(p,q,points){
+ const id=p.member,item={id,house:p.house,points},out={};
+ if(local){
+ let w=dbLocal();w.cups??={};w.cups[q]??={};w.cups[q][id]=item;setLocal(w);
+ return {[q]:w.cups[q],[q-1]:w.cups[q-1]||{}}
+ }
+ const s=await session();if(id!==s.uid)throw Error('session');
+ for(const k of [q,q-1]){
+ const ref=s.db.collection('season18').doc(String(k)).collection('scores');
+ if(k===q&&points)await ref.doc(id).set(item);
+ out[k]={};let last;
+ do{let query=ref.orderBy(firebase.firestore.FieldPath.documentId()).limit(200);
+ if(last)query=query.startAfter(last);
+ const rows=await query.get({source:'server'});rows.forEach(x=>out[k][x.id]=x.data());last=rows.size===200?rows.docs.at(-1):null}while(last)
+ }
+ return out
+}
+return {cup,page,init,sync,act:(a,k)=>handle(a,k).catch(()=>toast('Action indisponible ou vote déjà enregistré.'))};
 })();

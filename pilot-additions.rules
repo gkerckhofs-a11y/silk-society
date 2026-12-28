@@ -114,3 +114,16 @@
         allow list: if pilotOwner(info17().owner) && request.query.limit<=100;
       }
     }
+    match /season18/{quarter}/scores/{uid} {
+      function validScore18(d) {
+        let m = request.time.month();
+        let q = request.time.year() * 4 + (m <= 3 ? 0 : m <= 6 ? 1 : m <= 9 ? 2 : 3);
+        return pilotOwner(uid) && quarter == string(q)
+          && d.keys().hasOnly(['house','points','id']) && d.id == uid
+          && d.house == get(/databases/$(database)/documents/court17/$(uid)).data.house
+          && pilotCount(d.points,165) && d.points % 5 == 0;
+      }
+      allow list: if pilotAnonymous() && request.query.limit <= 200;
+      allow create: if validScore18(request.resource.data);
+      allow update: if validScore18(request.resource.data) && request.resource.data.points >= resource.data.points;
+    }

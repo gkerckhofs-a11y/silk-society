@@ -245,3 +245,5 @@ nav button{width:20%;font-size:clamp(.68rem,3.1vw,.875rem);padding-inline:1px}
 .inner>.detail{max-width:145px;margin:12px auto;border-radius:50%}
 textarea{background:#160f1a;color:var(--ivory);font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}
 a.link{text-align:center}
+.courrier,.seasonRow{display:flex;align-items:center;gap:18px;text-align:left;width:100%;margin:16px 0 24px;padding:18px;border:1px solid #aa866e;border-radius:12px;background:linear-gradient(120deg,#502538,#261525);color:var(--gold)}
+.courrier svg{width:34px;height:34px}.courrier b{font:1.2rem Silk,serif}.seasonRow img{width:30%;border-radius:8px}.seasonRow div{flex:1}

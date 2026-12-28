@@ -21,6 +21,14 @@ async function member(parent=''){
  assert.equal(tally(rows).get(a.id).tier,1);
  const deny=p=>assert.rejects(p,e=>e.code==='permission-denied');
  await deny(b.doc.update({parent:''}));await deny(b.doc.update({back:true}));await deny(b.doc.update({done:0}));
+ const today=new Date(),quarter=today.getUTCFullYear()*4+Math.floor(today.getUTCMonth()/3);
+ const scores=a.db.collection('season18/'+quarter+'/scores'),row={id:a.id,house:'Vesper',points:10};
+ await scores.doc(a.id).set(row);
+ await deny(scores.doc(a.id).set({...row,points:5}));
+ await deny(scores.doc(a.id).set({...row,points:999}));
+ await deny(scores.doc(a.id).set({...row,house:'Bellamy'}));
+ await deny(scores.doc(b.id).set({...row,id:b.id}));
+ assert.equal((await scores.limit(200).get()).size,1);
  const q='advice17/123456789012345678901234';
  await a.db.doc(q).set({owner:a.id,title:'Bal',story:'B',body:'Test',options:['A','B']});
  const vote=x=>x.db.doc(q+'/votes/'+x.id);

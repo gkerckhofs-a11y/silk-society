@@ -51,7 +51,7 @@ function intro(){
  return '<main class="entry">'+art('ball','','backdrop')+'<section><div class="kicker">Londres &nbsp; · &nbsp; 1817</div><h1>Silk Society</h1><div class="sub">The Art of Seduction</div>'+flower+
  '<p class="letter">Deux invitations. Sept serrures.<br>Quel cœur saurez-vous conquérir ?</p>'+main('begin','Entrer dans le monde')+
  ([1,2,3].some(n=>n!==slot&&readSlot(n)?.p)?back('settings','Retrouver un personnage'):'')+
- '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.17 · Aucun paiement réel</div></section></main>';
+ '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.18 · Aucun paiement réel</div></section></main>';
 }
 function creator(d,page){
  const step=['houses','faces','talents','sign'].indexOf(page),house=houses[d.house],choice=profiles[d.profile];
@@ -98,7 +98,7 @@ function library(p){
    (r?main('resume:'+id,r.end?'Retrouver ma fin':'Reprendre l’aventure')+small('restart:'+id,'Rejouer · '+stars+' / 5 fins'):main('invite:'+id,'Lire son invitation'))+'</div></article>'
  }).join('');
  const after=Object.entries(p.archive).map(([id,a])=>Object.values(a).filter(x=>x.end>=3).map(e=>btn('kept:'+id+':'+e.end,art(id+(data.quiet?'01':'tendre'))+'<h3>'+e.endTitle+'</h3>'+stories[id].name,'souvenir')).join('')).join('');
- return '<section class="inner">'+title('La saison de 1817','Bibliothèque')+chips('shelf',{books:'Mes invitations',after:'After Midnight'},libraryTab)+
+ return '<section class="inner">'+title('La saison de 1817','Bibliothèque')+(window.Season?.banner(p)||'')+chips('shelf',{books:'Mes invitations',after:'After Midnight'},libraryTab)+
  (libraryTab==='after'?'<div class="cards">'+(after||'<p class="muted">Les souvenirs intimes de vos rencontres apparaîtront ici. Ils se débloquent avec les fins de passion ou d’amour.</p>')+'</div>':'<div class="cards">'+cards+'</div>')+'</section>'
 }
 function invitation(id){
@@ -188,9 +188,9 @@ function storyView(p,r){
 function render(stay=false){
  const p=data.p,r=p?.runs[data.story],page=data.page;
  document.documentElement.classList.toggle('large',!!data.large);
- let view=!p?page==='intro'?intro():creator(data.draft,page):header(p)+
-  (page==='read'&&r?storyView(p,r):'<main>'+(page==='court'?window.Society.page(p):page==='shop'?shop(p):page==='journal'?journal(p):page==='boudoir'?boudoir(p,r):library(p))+'</main>')+
-  (page!=='read'&&r&&!r.end&&page!=='library'&&page!=='shop'?'<div class="resume">'+btn('resume:'+r.id,ico('book')+' Reprendre avec '+stories[r.id].short,'bare')+'</div>':'')+nav(page);
+ let view=page==='season'&&window.Season?.testing()?'<main>'+window.Season.view(p)+'</main>':!p?page==='intro'?intro():creator(data.draft,page):header(p)+
+  (page==='read'&&r?storyView(p,r):'<main>'+(page==='season'?window.Season.view(p):page==='court'?window.Society.page(p):page==='shop'?shop(p):page==='journal'?journal(p):page==='boudoir'?boudoir(p,r):library(p))+'</main>')+
+  (page!=='season'&&page!=='read'&&r&&!r.end&&page!=='library'&&page!=='shop'?'<div class="resume">'+btn('resume:'+r.id,ico('book')+' Reprendre avec '+stories[r.id].short,'bare')+'</div>':'')+nav(page);
  app.innerHTML=(unavailable?'<div class="error">Sauvegarde locale indisponible sur ce navigateur.</div>':'')+view;
  if(!stay)window.scrollTo(0,0);study?.status();
 }
@@ -230,6 +230,7 @@ function act(action){
  if(study?.handle(data,a,k))return;
  switch(a){
   case 'close':modal.close();return;
+  case 'season':window.Season.action(k,n);return;
   case 'socstyle':window.Society.act('style',k);return;
   case 'soc':window.Society.act(k,n);return;
   case 'begin':if(study?.ask(data))return;data.page='houses';break;
@@ -299,7 +300,7 @@ function act(action){
   default:return;
  }
  if(r&&!feedback&&r.feedback)checkMission(p,r);
- study?.after(data,a,k,before);if(p?.member&&r?.end&&!feedback&&r.feedback)window.Society?.sync();modal.close();persist();render(stay);
+ if(data.p)window.Season?.track(data.p);study?.after(data,a,k,before);if(p?.member&&r?.end&&!feedback&&r.feedback)window.Society?.sync();modal.close();persist();render(stay);
  if(a==='profile'&&k==='6')app.querySelector('.attr')?.scrollIntoView({block:'center'});
  if(a==='house'&&window.innerWidth<650)app.querySelector('.inherit')?.scrollIntoView({block:'nearest'});
 }
@@ -316,4 +317,4 @@ document.addEventListener('input',e=>{
  persist()
 });
 book=data.story;
-render();study?.init();window.Society?.init();
+if(data.p&&window.Season){window.Season.track(data.p);persist()}render();study?.init();window.Society?.init();
