@@ -3,6 +3,11 @@ window.Season=(()=>{
 const day=86400000,now=()=>Math.floor(Date.parse(daily())/day);
 const date=d=>new Date(d*day).toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const letters={
+ C:[
+ ['Le billet plié','« J’ai trouvé votre bouton dans la tirelire de mon neveu. Que donnez-vous pour sa rançon ? »','Une leçon de sifflet.','Mon autre bouton.','« Il siffle depuis cinq heures du matin. »','« Vous avez ruiné mon dernier argument pour vous faire revenir. »'],
+ ['Une répétition','« On réclame une nouvelle fin. J’en ai écrit deux. Où vous placer pour guetter votre réaction ? »','À côté du souffleur.','Dans notre loge.','« Le souffleur vous trouve trop bavard. »','« J’y ai laissé les rideaux fermés. »'],
+ ['La dédicace','« Il reste une ligne en bas de la page. »','Y dessiner un oiseau.','La laisser vide.','Elle ajoute une main ouverte sous le dessin.','Elle y dépose un baiser en guise de signature.']
+ ],
  D:[
  ['Le thé du dimanche','« La théière a survécu. Le tapis, beaucoup moins. Dois-je persévérer ? » Une auréole brune marque la lettre.','Proposer de lui apprendre.','Lui envoyer du chocolat.','« Apportez une deuxième tasse. »','« Vous avez de bien meilleures idées que mon majordome. »'],
  ['Une portée vide','« Je me souviens de la mélodie de ma sœur. Il manque encore une mesure. »','Écrire trois notes nouvelles.','Laisser un silence.','« Voilà donc le son de votre voix lorsque vous écrivez. »','« Si je laisse ce silence, j’entends son rire. »'],
@@ -47,7 +52,7 @@ function period(){
 }
 function track(p){
  const s=state(p);
- for(const id of ['E','B','D'])if(p.earned[id+'heart']&&!s.mail[id])s.mail[id]={at:today()+3,answers:[]};
+ for(const id of ['E','B','D','C'])if(p.earned[id+'heart']&&!s.mail[id])s.mail[id]={at:today()+3,answers:[]};
 }
 function due(p){
  track(p);return Object.values(state(p).mail).filter(x=>x.answers.length<3&&today()>=x.at).length;
@@ -74,7 +79,7 @@ function summary(p){
  if(lab)html+='<div class="box">Répétition · aucune sauvegarde'+[1,3,4,7,31].map(n=>small('season:skip:'+n,'+'+n+' jours')).join('')+small('season:next','Trimestre suivant')+main('season:exit','Retour à ma partie')+'</div>';
  html+='<div class="seasonRow">'+art(t==null?'tarot':'t'+t)+'<div><div class="kicker">Oracle du jour</div>'+(t==null?main('season:draw','Tirer une carte'): '<h3>'+arcana[t]+'</h3><p>'+['Rebâtissez une alliance.','Osez une indiscrétion.','Doutez des apparences.','Écoutez les deux versions.','Suivez une promesse.','Invitez la première personne venue.','Préférez un aveu au silence.','Terminez ce que vous avez commencé.'][t]+' · +2 perles</p>')+'</div></div>';
  html+='<h2>Correspondances</h2>';
- for(const id of ['E','B','D']){
+ for(const id of ['E','B','D','C']){
  const f=s.mail[id],n=f?.answers.length;
  html+='<article class="note"><h3>'+stories[id].name+'</h3>'+(f?f.answers.map((b,j)=>'<details><summary>'+letters[id][j][0]+'</summary>'+txt(letters[id][j][1])+para(letters[id][j][2+b])+para(letters[id][j][4+b])+'</details>').join('')+(n===3?'<p>Souvenir · '+(id==='D'?'Une valse à deux':id==='E'?'Les initiales':'Notre première œuvre')+'</p>':f.at<=d?main('season:read:'+id,letters[id][n][0]):'<p>Prochain courrier le '+date(f.at)+'</p>'):'<p>Une première lettre arrivera trois jours après la conquête de ce cœur.</p>')+'</article>';
  }
@@ -93,10 +98,10 @@ const portraits=['iris','julian','noor'];
 function collection(p){
  const {m}=period(),s=state(p);
  const won=new Set(Object.values(s.dates).filter(x=>x.won).map(x=>x.i));
- const count=won.size+['E','B','D'].filter(id=>p.earned[id+'heart']).length;
- const cards=['E','B','D'].map(id=>{
+ const count=won.size+['E','B','D','C'].filter(id=>p.earned[id+'heart']).length;
+ const cards=['E','B','D','C'].map(id=>{
   const r=p.runs[id],heart=p.earned[id+'heart'],mail=s.mail[id],n=mail?.answers.length||0;
-  const note=heart?(n===3?'Correspondance complète':n+' / 3 lettres · '+(mail&&mail.at<=today()?'Une lettre vous attend':mail?'Prochaine lettre le '+date(mail.at):'Courrier à venir')):r?.end?'Dernière fin · '+labelsFor(id)[r.end.end]:r?r.locks.length+' / 7 serrures':'Sept serrures à découvrir';
+  const note=id==='C'&&!canMeetC(p)?'Après un premier cœur parmi Eleanor, Arthur ou Dracula':heart?(n===3?'Correspondance complète':n+' / 3 lettres · '+(mail&&mail.at<=today()?'Une lettre vous attend':mail?'Prochaine lettre le '+date(mail.at):'Courrier à venir')):r?.end?'Dernière fin · '+labelsFor(id)[r.end.end]:r?r.locks.length+' / 7 serrures':'Sept serrures à découvrir';
   return medal(stories[id].portrait,stories[id].name,heart,note,
    (heart?small('season:home','Voir le courrier'):'')+
    (r?small('resume:'+id,r.end?'Retrouver ma fin':'Poursuivre'):small('invite:'+id,'Voir l’invitation'))+
@@ -110,7 +115,7 @@ function collection(p){
    (!delta?small('season:date',s.dates[m]?.won?'Revoir la fin':'Rendez-vous'):'')+
    (won.has(i)?small('season:memory:'+i,'Relire le souvenir'):''))
  }).join('');
- return '<div class="album"><h2>Mon album · '+count+' / 6</h2><p>Une fin d’amour ouvre la septième serrure. Chaque personne compte une seule fois, même après plusieurs rencontres.</p>'+cards+'<h2>Les rencontres de saison</h2>'+monthly+'</div>'
+ return '<div class="album"><h2>Mon album · '+count+' / 7</h2><p>Une fin d’amour ouvre la septième serrure. Chaque personne compte une seule fois, même après plusieurs rencontres.</p>'+cards+'<h2>Les rencontres de saison</h2>'+monthly+'</div>'
 }
 function medal(pic,name,won,note,actions){
  return '<article class="medal '+(won?'won':'')+'">'+art(pic,name)+'<div><small>'+(won?'♥ Cœur conquis':'À conquérir')+'</small><h3>'+name+'</h3><p>'+note+'</p></div><footer>'+actions+'</footer></article>'
@@ -131,7 +136,7 @@ function action(k,v,stamp){
  if(k==='exit'){lab=null;offset=0;render();refresh(data.p);return}
  if(k==='sync'){refresh(p);return}
  if(k==='draw'&&s.days[d]==null){s.days[d]=card()+3;pay(p,2,'Oracle du jour');return commit()}
- if(k==='read'||k==='E'||k==='B'||k==='D'){
+ if(k==='read'||k==='E'||k==='B'||k==='D'||k==='C'){
  const id=k==='read'?v:k,f=s.mail[id];if(!f||f.at>d||f.answers.length>=3)return;
  const n=f.answers.length,L=letters[id][n];
  if(k==='read')return pop(L[0],art(stories[id].portrait,'','wide')+(n?'<em>'+esc(letters[id][n-1][4+f.answers[n-1]])+'</em>':'')+txt(L[1])+choices(id,L.slice(2,4)));

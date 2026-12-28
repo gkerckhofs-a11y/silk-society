@@ -92,7 +92,7 @@ window.SilkStudy=(()=>{
    tick(d);visit(d);
    if(!d.studyChoice||!d.p)return;
    const r=d.p.runs[d.story];
-   return {coins:d.p.coins,feedback:r?.feedback,attempt:r?.report?.id,choice:r?.draw?.q.id||k};
+   return {eligible:canMeetC(d.p),coins:d.p.coins,feedback:r?.feedback,attempt:r?.report?.id,choice:r?.draw?.q.id||k};
  }
  function record(d,r){
    const p=d.p,m=r.report;
@@ -102,7 +102,7 @@ window.SilkStudy=(()=>{
      win:r.won,end:r.end?.end||0,level:p.level,seconds:Math.min(2592000,Math.floor(m.ms/1000)),
      draws:m.draws,failures:m.failures,rerolls:m.rerolls,corrections:m.corrections,
      spent:m.spent,packs:m.packs,coins:p.coins,route:m.route.join(' '),
-     rating:m.rating,replay:m.replay
+     rating:m.rating,replay:m.replay,...(m.first25?{first25:true}:{})
    });flush()
  }
  function after(d,a,k,b){
@@ -133,6 +133,7 @@ window.SilkStudy=(()=>{
      if(k==='correct')m.corrections++;else m.rerolls++;
    }
    if(r.feedback&&!b.feedback){
+     if(!b.eligible&&r.id!=='C'&&r.end?.end>=4)m.first25=true;
      const f=r.feedback;
      m.route.push(f.src+':'+b.choice+(f.test?f.ok?'+':'-':''));
    }

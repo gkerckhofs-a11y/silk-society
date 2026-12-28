@@ -12,7 +12,7 @@
     const n = Math.round(seconds);
     return Math.floor(n / 60) + ' min ' + String(n % 60).padStart(2,'0') + ' s';
   };
-  const story = row => row.story === 'D' ? 'Dracula' : row.story === 'E' ? 'Eleanor' : 'Arthur';
+  const story = row => row.story === 'C' ? 'Cécilia' : row.story === 'D' ? 'Dracula' : row.story === 'E' ? 'Eleanor' : 'Arthur';
   const done = row => row.end > 0;
   const heart = row => row.end >= 4;
   const replay = row => ['Sans réponse','Oui','Non'][row.replay] || 'Sans réponse';
@@ -59,7 +59,12 @@
     const median = completed ? (durations[Math.floor(completed/2)]+durations[Math.floor((completed-1)/2)])/2 : null;
     const ratings = visible.filter(r => r.rating > 0);
     const replayCount = visible.filter(r => r.replay > 0).length;
+    const eligible=new Set(rows.filter(r=>r.first25===true&&heart(r)).map(r=>r.player));
+    const follow=rows.filter(r=>r.story==='C'&&eligible.has(r.player));
+    const unique=list=>new Set(list.map(r=>r.player)).size;
     byId('totals').replaceChildren(
+      metric('Après un cœur · Cécilia',unique(follow)+' / '+eligible.size,'Rencontre commencée / premier cœur gagné depuis la V0.25, hors filtres.'),
+      metric('Cécilia · progression',unique(follow.filter(done))+' fins · '+unique(follow.filter(heart))+' cœurs','Profils distincts de cette cohorte, hors filtres.'),
       ...retention(selected,today).map(({delay,eligible,back})=>metric('Retour J+'+delay,eligible?Math.round(100*back/eligible)+' %':'—',back+' / '+eligible+' profils · jours révolus')),
       metric('Packs simulés',sum(selected,'packs'),'Toutes les visites des profils sélectionnés'),
       metric('En pause ≥ 7 jours',stale.length,'Parties sans progression enregistrée'),
@@ -80,7 +85,7 @@
   }
   function entry(r) {
     const item = element('details'), head = element('summary'), portrait = element('img');
-    portrait.src = r.story === 'D' ? 'assets/D00.webp' : r.story === 'E' ? 'assets/E01.webp' : 'assets/B01.webp';
+    portrait.src = r.story==='C'?'assets/C00.webp':r.story === 'D' ? 'assets/D00.webp' : r.story === 'E' ? 'assets/E01.webp' : 'assets/B01.webp';
     portrait.alt = '';
     portrait.loading = 'lazy';
     head.append(portrait,line(story(r),'Scène '+r.scene),line(r.player,r.house),

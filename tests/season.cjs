@@ -32,13 +32,13 @@ act('lab','skip:3','B:0','next','cup');assert.ok(run('modal.innerHTML.includes("
 console.log('OK · Oracle, Gazette, 3 romances, 6 échanges, sauvegarde, répétition, cérémonie');
 act('exit');
 run("act('album')");
-assert.ok(run('app.innerHTML.includes("5 / 6")'));
+assert.ok(run('app.innerHTML.includes("5 / 7")'));
 const before=coins();
 act('memory:0');assert.ok(run('modal.innerHTML.includes("violette")'));
 run("act('close');daily=()=> '2027-04-03'");
 act('date','court:1','court:0');
 assert.equal(coins(),before+20);
-assert.ok(run('app.innerHTML.includes("5 / 6")'));
+assert.ok(run('app.innerHTML.includes("5 / 7")'));
 assert.ok(run('bilan({id:"B",end:{end:2},a:75,c:42,locks:[3,5]}).includes("Vulnérabilité")'));
 assert.ok(run('bilan({id:"E",end:{end:5},a:96,c:80,locks:[1,2,3,4,5,6,7]}).includes("sept serrures")'));
 console.log('OK · album, rotation, souvenir et bilan');

@@ -53,7 +53,7 @@ function intro(){
  '<p class="letter">Sept serrures pour un cœur.<br>Le comte Dracula vous attend.</p>'+main('begin','Entrer dans le monde')+
  (window.Vault?small('vault:open','Mon compte et mes sauvegardes'):'')+
  ([1,2,3].some(n=>n!==slot&&readSlot(n)?.p)?back('settings','Retrouver un personnage'):'')+
- '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.24 · Aucun paiement réel</div></section></main>';
+ '<div class="fine">Roman interactif pour adultes · 18 ans et plus<br>The Social Season · V0.25 · Aucun paiement réel</div></section></main>';
 }
 function creator(d,page){
  const step=['houses','faces','talents','sign'].indexOf(page),house=houses[d.house],choice=profiles[d.profile];
@@ -94,6 +94,7 @@ function reminder(r){
  return (r.time!==null?'<small>Minuit dans '+r.time+' min</small>':'')+(last?'<details><summary>Me rappeler les faits</summary>'+para(last.label)+para(last.text)+(clue?'<b>Dernier indice</b>'+para(clue):'')+'</details>':'')
 }
 function bilan(r){
+ if(r.id==='C')return '<details class="review"><summary>Le secret de Cécilia</summary>'+para(r.end.end===5?'Vous avez entendu la place qu’elle vous laissait dans son air.':!r.locks.includes(3)?'Au piano, laissez-lui choisir le moment de parler.':!r.locks.includes(5)?'Une danse peut être aussi intime qu’un baiser.':!r.locks.includes(6)?'Quand elle vous parle du vide à côté d’elle, confiez-lui une peur.':!r.won?'Suivez les oiseaux brodés pour retrouver une preuve.':'Une réponse au rossignol et quatre mesures reconnues à leur juste valeur peuvent tout changer.')+'</details>';
  if(r.id==='D')return '<details class="review"><summary>Le secret du comte</summary>'+para(r.end.end===5?'Vous avez délié le livre et ouvert les sept serrures. Une lettre viendra dans trois jours.':r.thirst>=75?'La soif a atteint le seuil critique. Cherchez une façon de vous rapprocher sans nourrir sa faim.':!r.won?'Écoutez la valse. Un mot peut défaire le pacte.':r.end.end===4?'Pour écrire votre avenir, ouvrez les six premières serrures et gardez la soif à 45 ou moins.':'Il faut 70 en attirance, 60 en confiance et trois serrures précises pour le retrouver dimanche. Confiance, Désir et Vulnérabilité.')+small('reviewlog','Relire mes décisions')+'</details>';
 
  const id=r.id,star=r.end.end===5,love=r.end.end>=4;
@@ -106,6 +107,7 @@ function bilan(r){
 }
 function library(p){
  const cards=Object.entries(stories).filter(([id])=>(id==="D")===(libraryTab==="forbidden")).map(([id,s])=>{
+  if(id==='C'&&!canMeetC(p))return '';
   const r=p.runs[id],stars=Object.keys(p.archive[id]||{}).length;
   return '<article class="invite"><div class="banner">'+art(s.portrait,s.name)+'<span>'+ (p.earned[id+'heart']?'Cœur conquis':r&&!r.end?'En cours':'Invitation offerte')+'</span></div><div class="inside"><div class="kicker">'+s.date+(id==='D'?' · Carpates':' · Londres')+'</div><h2>'+s.name+'</h2><i>'+s.title+'</i><p>'+(r&&!r.end?'<b>'+esc(r.feedback?.title||scene(r,p).title)+'</b><br>'+r.locks.length+' / 7 serrures ouvertes':s.hint)+'</p>'+(r&&!r.end?reminder(r):'')+
    (r?main('resume:'+id,r.end?'Retrouver ma fin':'Reprendre l’aventure')+small('restart:'+id,'Rejouer · '+stars+' / 5 fins'):main('invite:'+id,'Lire son invitation'))+'</div></article>'
@@ -115,6 +117,7 @@ function library(p){
  (libraryTab==='hearts'?window.Season.collection(p):libraryTab==='after'?'<div class="cards">'+(after||'<p class="muted">Les souvenirs intimes de vos rencontres apparaîtront ici. Ils se débloquent avec les fins de passion ou d’amour.</p>')+'</div>':(libraryTab==='forbidden'?'<section class="forbidden"><div class="kicker">The Forbidden Library · I</div><h2>La septième fenêtre</h2><p>Certains livres vous laissent entrer. Celui-ci demande un souvenir pour vous laisser sortir.</p></section>':'')+'<div class="cards">'+cards+'</div>')+'</section>'
 }
 function invitation(id){
+ if(id==='C'&&!canMeetC(data.p))return pop('La Cinquième Note',art('C00','','wide')+'<p>Gagnez le cœur d’Eleanor, d’Arthur ou de Dracula pour recevoir l’invitation de Cécilia.</p>'+back('close','Fermer'));
  const s=stories[id];
  pop(s.short,art(s.portrait,'','wide')+'<div class="kicker">'+s.date+(id==='D'?' · Carpates':' · Londres')+', 1817</div><p class="letter">« '+s.quote+' »</p><h3>'+s.title+'</h3><p>'+s.note+' Romance pour adultes. Scènes intimes facultatives.</p>'+main('start:'+id,'Accepter l’invitation')+back('close','Plus tard'))
 }
@@ -201,7 +204,7 @@ function boudoir(p,r){
 }
 function journal(p){
  const r=p.runs[book];
- return '<section class="inner narrow">'+title('Votre mémoire','Carnet')+chips('book',{E:'Eleanor',B:'Arthur',D:'Dracula'},book)+(r?relation(r)+chips('journalTab',{clues:'Indices',log:'Décisions',ends:'Fins'},journalTab)+
+ return '<section class="inner narrow">'+title('Votre mémoire','Carnet')+chips('book',{E:'Eleanor',B:'Arthur',D:'Dracula',C:'Cécilia'},book)+(r?relation(r)+chips('journalTab',{clues:'Indices',log:'Décisions',ends:'Fins'},journalTab)+
  (journalTab==='clues'?p.notes[book].map(n=>'<article class="note"><strong>'+esc(n.title)+'</strong>'+para(n.text)+(r.clues.includes(n.text)?'':'<small>Lecture précédente</small>')+'</article>').join('')||'<p>Vous n’avez pas encore recueilli d’indice.</p>':journalTab==='log'?r.history.map(h=>'<details><summary>'+esc(h.title)+'</summary>'+para(h.label)+para(h.text)+'</details>').join('')||'<p>Votre première décision apparaîtra ici.</p>':labelsFor(book).slice(1).map((name,i)=>btn('kept:'+book+':'+(i+1),name+' · '+(p.archive[book][i+1]?.endTitle||'À découvrir'),'secondary',!p.archive[book][i+1])).join(''))+small('resume:'+book,r.end?'Voir ma fin':'Reprendre'):'<p>Acceptez votre invitation pour ouvrir cette page.</p>'+main('invite:'+book,'Voir son invitation'))+'</section>'
 }
 function relation(r){
@@ -230,17 +233,17 @@ function outcome(p,r){
  return title(e?labelsFor(r.id)[e.end]:f.test?f.ok?'Épreuve réussie':'Épreuve manquée':'Votre décision',e?.endTitle||f.title)+txt(f.text)+
  (f.clues.length?'<div class="note"><b>Dans votre carnet</b>'+f.clues.map(x=>para(x)).join('')+'</div>':'')+
  '<div class="reward">'+[f.a?'Attirance '+plus(f.a):'',f.c?'Confiance '+plus(f.c):'',...f.msg].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+
- (e?endOptions(e):r.id!=='D'&&f.src.endsWith('00')?main('street','Flâner à Bond Street')+small('continue','Aller directement à la réception')+(!f.test?back('demo','Essayer le tarot sans enjeu'):''):main('continue','Poursuivre'))+
+ (e?endOptions(e):r.id!=='C'&&r.id!=='D'&&f.src.endsWith('00')?main('street','Flâner à Bond Street')+small('continue','Aller directement à la réception')+(!f.test?back('demo','Essayer le tarot sans enjeu'):''):main('continue','Poursuivre'))+
  (p.points&&!e?small('boudoir','Attribuer mes points · '+p.points):'')
 }
 function endOptions(e){return e.privateText&&!data.quiet?main('private','Voir la scène intime')+small('epilogue','Fondu au matin'):main('epilogue','Lire l’épilogue')}
 function storyView(p,r){
  let artwork,panel; const end=r.end;
- if(r.draw){artwork=r.id==='D'?scene(r,p).art:r.scene.slice(0,3);panel=drawPanel(p,r)}
+ if(r.draw){artwork=['C','D'].includes(r.id)?scene(r,p).art:r.scene.slice(0,3);panel=drawPanel(p,r)}
  else if(r.feedback){artwork=r.feedback.art;panel=outcome(p,r)}
  else if(end){
   if(r.private&&!data.quiet){artwork=r.id+'tendre';panel=title('After Midnight',end.endTitle)+txt(end.privateText)+main('epilogue','À l’aube')}
-  else{artwork=r.id==='D'?(end.end===2?'D06':end.end===1?'D01':'D08'):r.id==='E'?'E12':'B11';panel=title('Épilogue · '+labelsFor(r.id)[end.end],end.endTitle)+txt(end.epilogue)+relation(r)+bilan(r)+small('album','Voir mes cœurs')+(study?.feedback(data,r)||'')+'<p>'+(r.won?'Intrigue résolue':'Intrigue inachevée')+(end.end>=4?' · Cœur rare obtenu':'')+'</p>'+(end.end>=4?(p.member?main('soc:heart:'+r.id,'Partager ma conquête'):small('soc:enter','Rejoindre la Cour pour partager')):'')+main('library','Retourner à la Bibliothèque')+small('restart:'+r.id,'Rejouer cette rencontre')}
+  else{artwork=r.id==='C'?(end.end===1?'C13':'C12'):r.id==='D'?(end.end===2?'D06':end.end===1?'D01':'D08'):r.id==='E'?'E12':'B11';panel=title('Épilogue · '+labelsFor(r.id)[end.end],end.endTitle)+txt(end.epilogue)+relation(r)+bilan(r)+(r.id!=='C'&&end.end>=4&&!p.runs.C?'<article class="invite">'+art('C00','Lady Cécilia Vale','wide')+'<div class="inside"><div class="kicker">Nouvelle invitation · Offerte</div><h2>La Cinquième Note</h2><p>« On dit que vous savez faire perdre la tête à quelqu’un. Pourriez-vous retourner une salle entière ? »</p>'+main('invite:C','Lire la lettre de Cécilia')+'</div></article>':'')+small('album','Voir mes cœurs')+(study?.feedback(data,r)||'')+'<p>'+(r.won?'Intrigue résolue':'Intrigue inachevée')+(end.end>=4?' · Cœur rare obtenu':'')+'</p>'+(end.end>=4?(p.member?main('soc:heart:'+r.id,'Partager ma conquête'):small('soc:enter','Rejoindre la Cour pour partager')):'')+main('library','Retourner à la Bibliothèque')+small('restart:'+r.id,'Rejouer cette rencontre')}
  }else{
   const sc=scene(r,p); artwork=sc.art||r.scene;
   panel=title(stories[r.id].short+(sc.timeLabel?' · '+sc.timeLabel:''),sc.title)+txt(sc.body)+flower+(p.member&&sc.choices.length>1?small('soc:ask','Demander conseil à une amie'):'')+options(p,r,sc)

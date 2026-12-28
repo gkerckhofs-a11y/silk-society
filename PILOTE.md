@@ -1,6 +1,6 @@
 # Silk Society — The Art of Seduction
 
-Ce pilote V0.24 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
+Ce pilote V0.25 est indépendant du parcours V0.15. Les fichiers de jeu sont dans `public/pilot/`. Sur la branche du pilote, exécuter `python3 -m http.server 8080 --directory public` depuis la racine du dépôt puis ouvrir [la réception](http://localhost:8080/pilot/). Il n’y a aucune dépendance à installer dans le jeu.
 
 ## Recette Firebase sur smartphone
 
@@ -91,3 +91,11 @@ Balayez les tenues ou utilisez les flèches et les raccourcis N1 à N8. Une tenu
 Les 22 accessoires, 15 bijoux et 16 parfums ont des emplacements distincts par rayon. Les bonus s’ajoutent à ceux de la tenue avec un plafond de 10 par talent. Cinq curiosités servent en aventure.
 
 Après la première fin de chaque aventure, chaque autre fin découverte pour la première fois rapporte 50 XP. Les fins alternatives des anciennes sauvegardes sont créditées une seule fois à la reprise. Le niveau 8 demande 1 750 XP cumulés. Test du catalogue et des récompenses avec `node tests/bond-street.cjs`.
+
+## V0.25 · La Cinquième Note
+
+Après une première fin 4 ou 5 avec Eleanor, Arthur ou Dracula, une lettre de Lady Cécilia Vale apparaît dans l’épilogue et sa carte rejoint les invitations. Les profils ayant déjà un cœur y accèdent aussi. Le rossignol et les trois lettres prolongent la rencontre. Les trophées antérieurs sont prêtés sans être consommés.
+
+Le tableau de résultats utilise les parties des volontaires. Le dénominateur compte les identifiants de participation ayant enregistré leur toute première conquête principale à partir de cette version. Le numérateur compte parmi eux les profils ayant démarré Cécilia, en dédoublonnant les relectures. Les fins et les cœurs sont aussi dédoublonnés. Il n’y a pas de fenêtre temporelle fixe. Les anciens profils déjà victorieux, les parties hors collecte et les simples ouvertures de la lettre ne mesurent pas cette transition.
+
+Pour les prochaines histoires, conserver les sept serrures et les mêmes règles de tarot. Vérifier les lieux de départ et d’arrivée, les indices réellement obtenus, la propriété des objets, la différence entre victoire narrative et sentimentale, et les effets d’un refus. Garder les identifiants de scènes stables pour les sauvegardes. Une partie déjà enregistrée conserve ses souvenirs et son historique tels que lus.

@@ -29,13 +29,13 @@ function eleanorScene(r, p) {
 
 — Si vous portez des roses à Eleanor, prenez la précaution d’en retirer les épines. Elles pourraient bien vous revenir à la figure.
 
-Lady Margaret Ashford referme son parapluie. Une goutte pend au bout de son nez. Elle attend que vous lui proposiez un thé.`, [
+Lady Margaret Ashford, la marraine d’Eleanor, referme son parapluie. Une goutte pend au bout de son nez. Elle attend que vous lui proposiez un thé.`, [
         test('A', 'Lui offrir un thé. « À condition que vous me racontiez la dernière catastrophe. »', 'emp', 5, tea, miss),
         free('B', '« Pourquoi des roses en particulier ? »',
           result('E01', roses, { flags: ['ROSES'], clues: [beware] })),
         test('D', '« Une indiscrétion contre une autre. Qui sortait du carrosse de la duchesse à l’aube ? »', 'mys', 8,
           { ...tea, scandal: 2 }, { ...miss, scandal: 2 }, { hint: 'Risque de scandale' }),
-        free('E', 'Ramasser le cygne et en étudier les plis.',
+        free('E', 'Demander à l’antiquaire de vous laisser examiner le cygne.',
           result('E01', 'Vous retournez le cygne. Au verso, le dessin d’une constellation et les initiales E. R. L’antiquaire a plié la feuille d’essai d’une vieille carte.', {
             flags: ['CIEL'], clues: ['Une constellation signée E. R. se cache dans les plis d’un cygne de papier.']
           }))
@@ -43,9 +43,11 @@ Lady Margaret Ashford referme son parapluie. Une goutte pend au bout de son nez.
     }
     case 'E01': {
       const miss = result('E02', '— Agatha vous aurait fait répéter votre entrée.\n\nEleanor rejoint les danseurs. Il faut attendre la dernière mesure pour la retrouver.');
-      return scene('La veuve de minuit', `— La Maison ${p.house} !
+      return scene('La veuve de minuit', `Ce soir-là, au pied de l’escalier de Ravenscroft House, le majordome déplie votre carton.
 
-Un violon manque une note. Au pied du grand escalier, une femme en satin noir s’excuse auprès d’un officier qui n’a visiblement pas terminé son anecdote. Une étoile à huit branches brille au creux de sa gorge.
+— La Maison ${p.house} !
+
+Un violon manque une note. Sur la première marche, Lady Eleanor, en satin noir, s’excuse auprès d’un officier qui n’a visiblement pas terminé son anecdote. Une étoile à huit branches brille au creux de sa gorge.
 
 — Enfin. J’ai connu votre grand-mère. Une femme absolument épouvantable.
 
@@ -55,7 +57,7 @@ Elle vous tend la main.
         free('A', '« Elle me faisait parier sur les couples qui s’éclipseraient avant le dessert. Vous jouez ? »',
           result('E02', 'Eleanor désigne deux convives du regard. « Eux, avant le potage. Un autre pari pour le dessert ? »', { locks: [1], a: 15 })),
         test('B', '« Elle m’a laissé son excellent goût en matière de fréquentations. »', 'cha', 7,
-          result('E02', 'Elle vous présente à l’orchestre. « Jouez la valse d’Agatha. Je voudrais voir si les pieds ont hérité de cette même délicatesse. »', { locks: [1], a: 10, c: 5 }), miss),
+          result('E02', 'Elle vous entraîne jusqu’au premier violon. « Jouez la valse d’Agatha. Je voudrais voir si les pieds ont hérité de cette même délicatesse. »', { locks: [1], a: 10, c: 5 }), miss),
         test('C', '« Elle m’avait mis en garde contre trois femmes. Je comprends pourquoi votre nom figurait sur sa liste. »', 'mys', 8,
           result('E02', '— Trois ? Voilà qui est terriblement vexant. J’aurais espéré être la seule.\n\nVous refusez de nommer ses rivales. Son rire fait tourner trois têtes.', { locks: [1], a: 15 }), miss),
         free('D', '« Qui était-elle, quand elle ne jouait pas les grands-mères ? »',
@@ -118,7 +120,7 @@ ${map ? 'Eleanor examine les bords de votre carte.' : 'Elle vous montre une esqu
         free('C', '« Je vous demanderai seulement la prochaine valse. »',
           result('E05', '« Si nous redescendons avant le départ des musiciens… » Eleanor fait trois pas de danse autour de la lunette.', { a: 10, c: 5 })),
         free('D', 'Lui tendre les douze roses rouges.',
-          result('E05', '« James, voulez-vous bien les emporter ? » Elle attend que le bouquet disparaisse pour respirer de nouveau.', {
+          result('E05', 'Eleanor sonne. Quand le majordome paraît, elle lui tend le bouquet. « James, voulez-vous bien les emporter ? » Elle attend que le bouquet disparaisse pour respirer de nouveau.', {
             consume: 'roses', c: -10, clues: ['Eleanor a fait emporter les roses.']
           }), { locked: r.bag.includes('roses') ? '' : 'Douze roses rouges', hint: 'Offrir le bouquet' }),
         free('E', '« Certaines choses méritent de retrouver leur propriétaire. »',
@@ -141,7 +143,9 @@ Au bas du registre, sous des colonnes de chiffres, un nom vous est familier. Aga
         clues: ['Edmund a laissé un registre chiffré. Harrington et le mari d’Eleanor dépouillaient des veuves.', ...(effect.clues || [])]
       });
       const plan = { locks: [4], flags: ['PASSAGE'], clues: ['Un plan de la maison indique les accès au sous-sol.'] };
-      return scene('Deux lettres, deux écritures', `— Mon père est mort il y a onze ans. Et, ce matin, j’ai reçu ceci.
+      return scene('Deux lettres, deux écritures', `Eleanor ressort le pli tombé dans le salon. Sous le sceau étoilé, les lettres tremblent un peu.
+
+— Mon père est mort il y a onze ans. Ce matin, j’ai reçu ceci.
 
 « Ma petite étoile, le valet de pique est revenu. Ce qu’Edmund nous a laissé repose sous les ailes du Cygne. Trouve-le avant minuit. Ne dis rien à William. »
 
@@ -162,7 +166,9 @@ Elle retourne son pendentif. Une minuscule clé est sertie dans l’étoile.`, [
     case 'E06': {
       const trust = { locks: [6], clues: ['Elle redoute surtout le moment où l’on cesse de s’intéresser à elle.'] };
       const miss = result('E07', '— Vous savez tenir un salon. Et une main ?', { c: -5, setTime: 35 });
-      return scene('Quand elle baisse la garde', `— Pendant cinq ans, il m’a fait croire que ses maîtresses avaient toutes quelque chose qui me manquerait toujours.
+      return scene('Quand elle baisse la garde', `Eleanor referme le registre. Son alliance heurte la couverture.
+
+— Pendant cinq ans, mon mari m’a fait croire que ses maîtresses avaient toutes quelque chose qui me manquerait toujours.
 
 Elle ramasse son gant et le lisse sur le bois. Un doigt après l’autre. Le même geste trois fois.
 
@@ -186,7 +192,7 @@ Elle ramasse son gant et le lisse sur le bois. Un doigt après l’autre. Le mê
 
 — Charles ? William m’a annoncé sa mort en mer il y a huit ans.
 
-La pendule marque 23 h 25. Eleanor connaît un raccourci par l’aile ouest. Par la fenêtre, vous apercevez James, assis maintenant, un linge rouge à l’épaule. Il s’efforce de vous faire signe.
+La pendule marque 23 h 25. « Avant de descendre à la bibliothèque, il faut que je vous montre pourquoi William tient tant à ces comptes. Mon cabinet est dans l’aile ouest. » Par la fenêtre, vous apercevez James, assis maintenant, un linge rouge à l’épaule. Il s’efforce de vous faire signe.
 
 Seules vos actions font avancer la pendule. Vous pouvez prendre le temps de réfléchir.`, [
         free('A', 'Descendre écouter James pendant qu’on le soigne.',
@@ -207,7 +213,7 @@ Seules vos actions font avancer la pendule. Vous pouvez prendre le temps de réf
         ? '« Attendez ici, je dois ranger quelques papiers. » Vous comptez cinq longues minutes de plus derrière la porte.'
         : 'Eleanor décroche une clé derrière la tenture. « Même James ne sait pas ce que j’ai réuni ici. »') + `
 
-Derrière la tenture, une pièce couverte de portraits et d’articles découpés. Une carte de la Tamise piquée d’épingles. Trois ans d’enquête sur la mort d’un mari qu’Eleanor avait cessé d’aimer. Sous le portrait de William, le valet de pique trouvé dans la selle du défunt.
+Quand Eleanor vous fait entrer, vous découvrez une pièce couverte de portraits et d’articles découpés. Une carte de la Tamise piquée d’épingles. Trois ans d’enquête sur la mort d’un mari qu’Eleanor avait cessé d’aimer. Sous le portrait de William, le valet de pique trouvé dans la selle du défunt.
 
 Voilà ce que collectionne la comtesse.
 
@@ -229,14 +235,16 @@ Le papier est plus mince, la trame identique. Sous les petites fenêtres appara�
 
 Eleanor appuie l’index sur « ce matin ».
 
-— Voilà pourquoi James surveillait les cuisines. Elles communiquent avec la crypte.`,
+— Les cuisines donnent sur la crypte. Si Charles y est encore, mes gens pourront nous aider.`,
           { flags: ['GRILLE'], clues: ['Le registre désigne Agatha comme « Fondatrice ».', 'La grille révèle l’ordre de transfert de Charles. Accès à la crypte par la bibliothèque.'] }
         ), { minutes: delay ? 15 : 10, hint: delay ? 'Trajet et déchiffrement, attente de 5 min incluse' : 'Trajet et déchiffrement' })
       ]);
     }
     case 'E09': {
       const valrose = p.house === 'Valrose';
-      return scene('La dernière ligne', `— Je voulais ce que vous portiez, avoue Eleanor. Puis, là-haut, vous avez regardé dans le télescope. Vous avez fermé le mauvais œil. Et j’ai souhaité que cette soirée ne finisse jamais.
+      return scene('La dernière ligne', `Eleanor replie l’ordre de transfert. Au moment de ranger la grille, elle s’arrête devant votre dossier resté ouvert.
+
+— Je voulais ce que vous portiez, avoue-t-elle. Puis, là-haut, vous avez regardé dans le télescope. Vous avez fermé le mauvais œil. Et j’ai souhaité que cette soirée ne finisse jamais.
 
 Elle prend la plume, la tient au-dessus du dossier.
 
@@ -258,7 +266,7 @@ Elle prend la plume, la tient au-dessus du dossier.
     }
     case 'E09b':
       return scene('Une seconde suspendue', 'Ses yeux gris ne quittent plus les vôtres. Eleanor attend un signe de votre part.', [
-        free('A', '« Délicieusement. » Accepter le baiser.',
+        free('A', 'Faire un pas vers elle et accepter le baiser.',
           result('E10', 'Elle vous attire par les revers de votre veste. Quelque chose de métallique tombe entre vous. Elle interrompt son baiser, cherche à vos pieds, puis rit contre votre joue. « Une épingle. Je craignais que ce ne soit encore une clé. »', { flags: ['BAISER'] })),
         free('B', '« Après minuit. »',
           result('E10', '« J’y compte bien. » Elle glisse le dossier dans un tiroir et vous prend la main.', { flags: ['REPORT'] }))
@@ -269,7 +277,7 @@ Elle prend la plume, la tient au-dessus du dossier.
         win: true, flags: ['SAUVE'], c: 25, setTime: null,
         clues: ['Charles est libre. Les invités ont retenu William Harrington.']
       });
-      const kitchen = saved('Au troisième coup, le salon se remplit de témoins. Le cuisinier étend son tablier sur les épaules de Charles. « M. Charles, vous me devez toujours trois shillings. » Le prisonnier fond en larmes.');
+      const kitchen = saved('Au troisième coup, la porte des cuisines s’ouvre. Des domestiques surgissent dans la galerie, suivis des invités. Le cuisinier étend son tablier sur les épaules de Charles. « M. Charles, vous me devez toujours trois shillings. » Le prisonnier fond en larmes.');
       const fall = saved('Eleanor vise la corde. Le cristal éclate entre les gardes et leur maître. Vous tirez Charles à couvert. Harrington cherche son arme. Une chaussure de satin noir se pose dessus. « William, pour la trente-septième et dernière fois, ma réponse est non. »');
       const debt = result('E11', 'Vous cédez le registre. William repart avec son otage vivant et le livre. Vous courez jusqu’à la fenêtre, juste à temps pour voir la voiture s’éloigner vers la Tamise.', {
         flags: ['DETTE'], setTime: null, clues: ['William a emmené Charles et le registre vers les quais.']
@@ -283,7 +291,7 @@ Elle prend la plume, la tient au-dessus du dossier.
           free('T', 'Tendre le registre à William pour qu’il épargne Charles.', debt)
         ], null, 'E10');
       }
-      return scene('Le marché', `Deux hommes gardent Charles au pied de la galerie. Un troisième frotte nerveusement le bord de sa montre. Harrington.
+      return scene('Le marché', `Vous traversez la bibliothèque. Derrière une rangée de livres, quelques marches descendent jusqu’à une galerie voûtée. Deux hommes gardent Charles au pied des marches. Un troisième frotte nerveusement le bord de sa montre. Harrington.
 
 — À minuit, dit-il, je veux le registre, la grille et votre main, Madame.
 
@@ -324,14 +332,14 @@ Eleanor lui montre le petit p fendu. « Tu n’as jamais su faire les minuscules
         }
         choices.push(free('B', 'Lui proposer un peu de compagnie.', next('Elle vous indique le fauteuil voisin du sien. « Je comptais vous le demander. »')));
       } else if (f.REPORT) {
-        body += '\n\nEleanor s’arrête sur la dernière marche. « Vous savez qu’il est minuit passé ? Je crois que vous m’avez laissé un mot à écrire. » Elle vous tend un vieux carton d’invitation au dos duquel elle vient de tracer trois lettres. OUI.';
+        body += '\n\nEleanor s’arrête sur la dernière marche. « Vous aviez dit après minuit. » Elle vous tend un carton d’invitation. Au dos, elle a dessiné une pendule dont les aiguilles indiquent minuit une.';
         choices.push(
           free('A', 'L’embrasser.', next('Son visage s’éclaire. Sa main se pose sur votre joue, puis ses lèvres sur les vôtres.')),
           free('B', 'Prendre sa main.', next('Ses doigts s’entrelacent aux vôtres. « Voilà qui me va très bien. »')),
           free('C', 'Lui demander d’attendre encore.', next('« Nous avons tout le temps. » Elle replie le carton et vous le confie.'))
         );
       } else {
-        if (f.SAUVE) body += '\n\nEleanor retrouve dans votre revers la petite épingle de sa coiffure. « Vous aviez un trésor de famille en arrivant et vous repartirez avec une épingle à cheveux. Je doute que mon notaire approuve l’échange. »';
+        if (f.SAUVE && f.BAISER) body += '\n\nEleanor retrouve dans votre revers la petite épingle de sa coiffure. « Vous aviez un trésor de famille en arrivant et vous repartirez avec une épingle à cheveux. Je doute que mon notaire approuve l’échange. »';
         choices.push(free('A', 'La rejoindre devant la verrière.', next('Les dernières gouttes de pluie glissent sur les vitres. La maison est enfin silencieuse.')));
       }
       return scene('Après les douze coups', body, choices, 'Après minuit');
@@ -359,7 +367,7 @@ Vous acquiescez. Dans le noir, sa voix se rapproche. « Demain matin, promettez-
         'La lumière du matin découpe sur le parquet la silhouette des deux fauteuils vides. Un mot vous attend. « Gardons de cette nuit le souvenir exact. Ce sera assez. »');
       const love = ending(4, 'Le déjeuner', '— Je ris très fort. Et je trempe mes tartines dans le chocolat. Il vaut mieux que vous sachiez tout avant de vous engager.\n\nElle rapproche le second fauteuil. « Restez. Vous allez voir. »',
         f.DETTE ? 'Un messager arrive à l’aube. Vous partez à deux pour les quais.' : 'Au matin, Eleanor ajoute un couvert et vous présente à son frère.');
-      const star = ending(5, 'Notre étoile', `— Je viens de vous demander si vous partirez demain matin et vous me donnez rendez-vous demain soir ?
+      const star = ending(5, 'Notre étoile', `— Je vous demande si vous voudrez encore de mes secrets et vous me donnez rendez-vous sous les étoiles ?
 
 — Et après-demain, si vous avez du temps.
 
@@ -367,7 +375,7 @@ Elle vous regarde enfin. « Je suis libre. » Elle prononce les mots une seconde
         'Un billet repose sur votre oreiller. « J’ai corrigé votre dossier. Charme, dangereusement efficace. Intelligence, perfectible. Aptitude à tenir parole, à vérifier ce soir. Dépêchez-vous, je vais manger tous les croissants. Votre Eleanor. » Au bas de la page, une étoile à huit branches.');
       const ordinary = [3, 5, 6].every(has) && r.a >= 70 && r.c >= 60 ? love : friend;
       const perfect = [1, 2, 3, 4, 5, 6].every(has) && f.SAUVE && r.a >= 90 && r.c >= 75;
-      return scene('Une question pour demain', `Eleanor vous retrouve dans l’observatoire. Une tasse de thé refroidit entre ses mains. Le reflet du jour commence à effacer les étoiles sur les vitres.
+      return scene('Une question pour demain', `Eleanor vous retrouve dans l’observatoire. Une tasse de thé refroidit entre ses mains. La lune blanchit le bord de sa soucoupe. ${f.DETTE?'De la verrière, on voit toute la rue. Aucun messager ne peut arriver sans qu’elle le sache.':'En bas, vous entendez Charles rire pour la première fois.'}
 
 — Il y a quelque chose que j’aimerais savoir. Demain, quand vous saurez enfin tout ce que je cache, aurez-vous encore envie de me connaître ?`, [
         free('A', '« Je veux vous épouser. Nous en ferons l’annonce à déjeuner. »', rejection),

@@ -56,7 +56,7 @@ function page(p){
  if(tab==='tree'&&me){
  if(!me.kids.length)h+='<p>Chaque protégé qui termine sa première aventure vous rapporte 100 points.</p>';
  if(local)h+='<div class="box">Essai local · '+small('soc:demo','Prévisualiser un réseau fictif')+'</div>';
- for(const id of ['E','B','D'])if(p.earned[id+'heart'])h+=small('soc:heart:'+id,'Carte de '+stories[id].short);
+ for(const id of ['E','B','D','C'])if(p.earned[id+'heart'])h+=small('soc:heart:'+id,'Carte de '+stories[id].short);
  const branch=(x,d)=>d>3?'':x.kids.map(k=>'<details open><summary>'+esc(nickname(k))+' · '+courtRanks[k.tier]+'</summary>'+branch(k,d+1)+'</details>').join('');
  h+='<p>'+me.depth.join(' · ')+' protégés sur trois générations</p>'+ (branch(me,1)||'<p>Vos protégés apparaissent après leur première aventure terminée.</p>');
  }
