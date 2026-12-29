@@ -44,7 +44,7 @@ Les mentions « première sélection » désignent les récits à relire en prio
 
 ## Sélection pour les stores
 
-Le réglage de discrétion du pilote est un choix de lecture. Il n’isole pas les fichiers. Pour une édition de boutique, constituer un paquet autonome à partir des seuls textes et images retenus. Écarter initialement les 91 variantes de portraits de fin et du soir (suffixes amour, passion, tendre, soir), les textes privés et leurs traductions, y compris les archives et les liens de partage. Revoir séparément les autres visuels, dont la gravure G11 et le bandeau L07. Ne pas réintégrer ces contenus par une sauvegarde web, une URL distante ou un réglage caché.
+Décision pour le test Android V0.43 du 29 décembre 2026. Conserver les 21 aventures, y compris Sade et Dracula, et les 585 illustrations. La recommandation initiale de retirer 91 variantes en bloc est abandonnée. Les suggestions du tableau servent à orienter la relecture. Le mode discret reste une préférence de lecture. Examiner chaque scène en contexte, avec ses dialogues et son dénouement. Documenter précisément les réserves avant toute modification. Voir [le protocole Android](ANDROID-V043.md).
 
 Pour Google Play, examiner l’intention et la mise en avant des éléments suggestifs, le hasard, les achats et les échanges entre joueurs. Pour Apple, vérifier les scènes, les métadonnées et les mécanismes de modération. Répondre aux questionnaires à partir de chaque paquet final. L’indication 18+ du pilote ne préjuge ni de la classification ni de l’acceptation.
 

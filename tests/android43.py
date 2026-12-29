@@ -4,16 +4,24 @@ def adb(*args):
     return subprocess.check_output(['adb','shell',*args],text=True,timeout=20)
 def wait_for(*labels,timeout=55):
     start=time.monotonic()
+    seen=[]
+    scrolled=False
     while time.monotonic()-start<timeout:
         try:
             adb('uiautomator','dump','/data/local/tmp/silk.xml')
             tree=ET.fromstring(adb('cat','/data/local/tmp/silk.xml'))
+            seen=[]
             for node in tree.iter('node'):
                 text=(node.get('text','')+' '+node.get('content-desc','')).lower()
+                if text.strip():seen.append(text.strip()[:55])
                 if any(label.lower() in text for label in labels):
                     return node
         except (ET.ParseError,subprocess.CalledProcessError,subprocess.TimeoutExpired):pass
+        if not scrolled and time.monotonic()-start>10 and 'create my character' in seen:
+            adb('input','swipe','500','1500','500','900','400')
+            scrolled=True
         time.sleep(1)
+    print('Dernier écran',seen[:24])
     raise RuntimeError('Écran introuvable '+str(labels))
 def tap(*labels):
     el=wait_for(*labels)
