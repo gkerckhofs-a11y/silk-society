@@ -2,7 +2,7 @@ name: Android Silk Society
 on:
   pull_request:
     branches: [main]
-    paths: ['android/**', 'tools/android43.py', 'tests/android43.py', 'tests/bundle43.py', '.github/workflows/android43.yml']
+    paths: ['android/**', 'tests/library44.py', 'tools/android43.py', 'tests/android43.py', 'tests/bundle43.py', '.github/workflows/android43.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +30,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/ss43"
           "$RUNNER_TEMP/ss43/bin/pip" install --disable-pip-version-check playwright==1.52.0
           "$RUNNER_TEMP/ss43/bin/python" tests/bundle43.py
+          "$RUNNER_TEMP/ss43/bin/python" tests/library44.py
       - name: Démarrage hors ligne sur Android 35
         run: |
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
@@ -52,6 +53,9 @@ jobs:
           sleep 5
           kill -0 "$pid" || { tail -40 "$RUNNER_TEMP/emulator.log"; exit 1; }
           timeout 240 bash -c 'adb wait-for-device; until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done' || { tail -40 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          adb shell wm size 720x1600
+          adb shell wm density 260
+          sleep 12
           adb shell wm dismiss-keyguard
           adb shell input keyevent 82
           adb shell settings put global window_animation_scale 0

@@ -17,13 +17,14 @@ with sync_playwright() as pw:
   def serve(route):
    url=route.request.url
    path=root/urlparse(url).path.lstrip('/')
+   if path.name=="index.json":route.fulfill(path=Path(__file__).resolve().parents[1]/"editions/v1/index.json");return
    if url.startswith(origin+'/') and path.is_file():route.fulfill(path=path)
    else:errors.append(url);route.abort()
   p.route('**/*',serve)
   p.add_init_script('window.SilkDevice={laboratory:()=>false,reminders:l=>window.reminded=l}')
   p.goto(origin+'/index.html')
   assert not errors,errors
-  assert 'V0.43' in p.inner_text('.fine')
+  assert 'V0.44' in p.inner_text('.fine')
   assert p.evaluate("!window.Wallet41 && SilkEnvironment.enabled && !Mobile43.backPress()")
   def pick(action):p.locator('[data-do="'+action+'"]').first.click()
   pick('browse')

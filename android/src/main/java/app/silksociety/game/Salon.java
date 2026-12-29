@@ -60,6 +60,15 @@ public final class Salon extends Activity {
                 String path=u.getEncodedPath();
                 boolean local="https".equals(u.getScheme()) && "silk-society.web.app".equals(u.getEncodedAuthority());
                 if(local && "GET".equals(r.getMethod())){
+                    if(!r.isForMainFrame() && path!=null && path.startsWith("/editions/") && u.getQuery()==null){
+                        try {
+                            byte[] bytes=Source44.read(path.substring("/editions/".length()));
+                            return new WebResourceResponse("application/octet-stream",null,200,"OK",
+                                java.util.Collections.singletonMap("Cache-Control","no-store"),new ByteArrayInputStream(bytes));
+                        } catch(IOException e) {
+                            return new WebResourceResponse("text/plain","UTF-8",503,"Offline",null,new ByteArrayInputStream(new byte[0]));
+                        }
+                    }
                     if(!r.isForMainFrame() && "/__/firebase/init.json".equals(path))return null;
                     if(path!=null && (r.isForMainFrame()?"/index.html".equals(path):
                         path.matches("/(assets/|vendor/)?[a-zA-Z0-9_.-]+[.](js|css|webp|woff)"))){
