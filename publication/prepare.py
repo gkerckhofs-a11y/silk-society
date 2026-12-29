@@ -29,4 +29,6 @@ with zipfile.ZipFile(archive) as z:
 for file in sorted((base/'tests').glob('*.cjs')):
     (target/'tests').mkdir(exist_ok=True)
     shutil.copyfile(file,target/'tests'/file.name)
+(target/'Audit').mkdir(exist_ok=True)
+shutil.copyfile(base/'Audit'/'acces.txt',target/'Audit'/'acces.txt')
 print('Paquet vérifié',manifest['version'],len(names),'fichiers')
