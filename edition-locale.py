@@ -1,4 +1,4 @@
-"""Construit un exemplaire autonome de la V0.39 pour la lecture hors ligne."""
+"""Construit un exemplaire autonome de la V0.40 pour la lecture hors ligne."""
 from pathlib import Path
 import base64, json, re
 base=Path(__file__).resolve().parent
@@ -27,7 +27,7 @@ def inline(m):
         code=rep(code,'silk.season16.v1','silk.portable.v27')
         code=code.replace('silk.selected','silk.portable.selected')
         code=rep(code,'Pour changer d’appareil, déposez une copie dans le coffre.', 'Cette édition hors ligne conserve votre progression dans ce navigateur uniquement.')
-        code=rep(code,'The Social Season · V0.39 · Aucun paiement réel','Édition hors ligne · V0.39 · Aucun paiement réel')
+        code=rep(code,'The Social Season · V0.40 · Aucun paiement réel','Édition hors ligne · V0.40 · Aucun paiement réel')
     if name=='society':
         code=rep(code,"'assets/'+stories[k].portrait+'.webp'","localArt[stories[k].portrait]")
     assert '</script' not in code.lower()

@@ -154,7 +154,7 @@
       }
       function validVault(d){
         return ownVault() && d.keys().hasOnly(['payload','updated','rev'])
-          && d.payload is string && d.payload.size() <= 500000
+          && d.payload is string && d.payload.size() > 0 && d.payload.size() <= 500000
           && d.updated == request.time && d.rev is int;
       }
       allow get, delete: if ownVault();
@@ -180,6 +180,16 @@
     function clear22(a,b) {
       return !exists(/databases/$(database)/documents/blocks22/$(a)/people/$(b)) &&
         !exists(/databases/$(database)/documents/blocks22/$(b)/people/$(a));
+    }
+    // Suspensions individuelles gérées uniquement par un opérateur habilité.
+    function canPost40(uid) {
+      return !exists(/databases/$(database)/documents/suspended40/$(uid));
+    }
+    function inThread40(room,a,b){
+      let u=request.auth.uid;
+      return pilotAnonymous() && room.matches('[0-9a-f]{24}') && seat22(u).room==room
+        && ((a=='salon' && b=='salon') ||
+        (a!=b && u in [a,b] && seat22(a).room==room && seat22(b).room==room && clear22(a,b)));
     }
     match /rooms22/{room} {
       allow create: if pilotOwner(request.resource.data.founder)
@@ -208,7 +218,7 @@
           && valid22(request.resource.data,resource.data.joins+1)));
     }
     match /offers22/{u}/from/{v} {
-      allow create: if pilotOwner(v) && v!=u && clear22(u,v)
+      allow create: if pilotOwner(v) && canPost40(v) && v!=u && clear22(u,v)
         && exists(/databases/$(database)/documents/court17/$(u))
         && request.resource.data.keys().hasOnly(['room']) && request.resource.data.room!=''
         && request.resource.data.room==seat22(v).room;
@@ -216,24 +226,27 @@
       allow list: if pilotOwner(u) && request.query.limit<=100;
     }
     match /blocks22/{u}/people/{v} {
-      allow create,update: if pilotOwner(u) && request.resource.data.keys().hasOnly(['blocked']) && request.resource.data.blocked==true;
+      allow create,update: if pilotOwner(u) && u!=v && v.matches('[a-zA-Z0-9_-]{10,128}') && request.resource.data.keys().hasOnly(['blocked']) && request.resource.data.blocked==true;
       allow delete: if pilotOwner(u);
       allow list: if pilotOwner(u) && request.query.limit<=200;
     }
     match /rooms22/{room}/threads/{a}/with/{b}/posts/{id} {
-      function inside(){
-        let u=request.auth.uid;
-        return pilotAnonymous() && room.matches('[0-9a-f]{24}') && seat22(u).room==room
-          && ((a=='salon' && b=='salon') ||
-          (a!=b && u in [a,b] && seat22(a).room==room && seat22(b).room==room && clear22(a,b)));
-      }
-      allow list: if inside() && request.query.limit<=50;
-      allow create: if inside() && request.resource.data.keys().hasOnly(['author','text','at'])
+      allow list: if inThread40(room,a,b) && request.query.limit<=50;
+      allow create: if inThread40(room,a,b) && canPost40(request.auth.uid)
+        && id.matches('[0-9a-f]{24}') && request.resource.data.keys().hasOnly(['author','text','at'])
         && request.resource.data.author==request.auth.uid && request.resource.data.at==request.time
         && request.resource.data.text is string && request.resource.data.text.size()>0 && request.resource.data.text.size()<=600;
     }
     match /reports22/{id} {
-      allow create: if pilotOwner(request.resource.data.by)
+      function report40(d){
+        let parts=d.path.split('/');
+        return parts.size()==8 && parts[0]=='rooms22' && parts[2]=='threads' && parts[4]=='with'
+          && parts[6]=='posts' && parts[7].matches('[0-9a-f]{24}')
+          && inThread40(parts[1],parts[3],parts[5])
+          && get(/databases/$(database)/documents/rooms22/$(parts[1])/threads/$(parts[3])/with/$(parts[5])/posts/$(parts[7])).data.author != d.by;
+      }
+      allow create: if pilotOwner(request.resource.data.by) && id.matches('[0-9a-f]{24}')
         && request.resource.data.keys().hasOnly(['by','path','at'])
-        && request.resource.data.path is string && request.resource.data.path.size()<=600 && request.resource.data.at==request.time;
+        && request.resource.data.path is string && request.resource.data.path.size()<=600
+        && request.resource.data.at==request.time && report40(request.resource.data);
     }

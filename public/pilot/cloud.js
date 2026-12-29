@@ -2,6 +2,68 @@
 // Un coffre par identifiant Firebase. Les secrets saisis ne font jamais partie du profil local.
 window.Vault=(()=>{
  let app,opening,busy=false,restoring=false,current,after=null,screen='',ack=null;
+ let auto=null, timer, writing=null, syncNote='';
+ function pause(note=''){
+  clearTimeout(timer);auto=null;syncNote=note
+ }
+ function indicator(){
+  return (auto||syncNote)?'<p class="sync40" role="status">'+esc(syncNote||'Sauvegarde automatique active')+'</p>':''
+ }
+ function live(a){
+  return a===auto&&a.profile===data.p&&a.slot===slot&&app?.auth().currentUser?.uid===a.uid
+ }
+ function changed(){
+  const a=auto;if(!a)return;
+  if(!live(a))return pause();
+  clearTimeout(timer);syncNote='Sauvegarde en attente…';
+  timer=setTimeout(()=>flush(),1200)
+ }
+ async function flush(){
+  const a=auto;if(!a||!live(a)||writing)return;
+  clearTimeout(timer);
+  if(busy){changed();return}
+  writing=(async()=>{
+   try{
+    if(!sameCopy(current,a.base))throw Error('conflict');
+    const receipt=receiptOf(a.base);if(!receipt)throw Error('consent');
+    const payload=pack(receipt);
+    if(payload!==a.base.payload){
+     const result=await store(payload,a.base.rev,a.base,()=>live(a));
+     if(!live(a))return;
+     current=a.base=result
+    }
+    if(!live(a))return;
+    if(pack(receipt)!==payload)changed();
+    else syncNote='Sauvegarde automatique à jour.'
+   }catch(e){
+    if(!live(a))return;
+    pause(e.message==='conflict'?'Copie modifiée sur un autre appareil. Ouvrez le coffre pour comparer les versions.':'Sauvegarde automatique suspendue. La partie reste sur cet appareil. Vérifiez le coffre.');
+    toast(syncNote)
+   }
+  })();
+  try{await writing}finally{writing=null}
+ }
+ function autoOption(){
+  return box('auto40','Sauvegarder automatiquement ce personnage pendant cette session. La synchronisation s’arrête à la déconnexion, au changement de profil ou au rechargement.')
+ }
+ function bind(copy,enable){
+  pause();current=copy;
+  if(enable){
+   auto={profile:data.p,slot,uid:app.auth().currentUser.uid,base:copy};
+   syncNote='Sauvegarde automatique activée pour cette session.'
+  }
+ }
+ function conflict(){
+  pause('Synchronisation suspendue. Les deux versions sont conservées.');
+  show('conflict','Copie modifiée','<p>Le coffre a changé sur un autre appareil. Votre partie locale est conservée. Rouvrez le coffre pour consulter la dernière copie et la restaurer dans une place libre ou choisir de la remplacer.</p>'+button('open','Rouvrir mon coffre')+back('vault:later','Garder ma partie locale'))
+ }
+ function download(user,copy){
+  const file={game:'Silk Society',schema:1,exportedAt:new Date().toISOString(),email:user.email,
+    revision:copy.rev,updatedAt:copy.updated.toDate().toISOString(),save:JSON.parse(copy.payload)};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='Silk-Society-coffre.json';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ }
  const el=id=>document.querySelector('#'+id);
  const button=(k,label)=>small('vault:'+k,label);
  const submit=(k,label)=>btn('vault:'+k,label,'primary',false,'data-submit38');
@@ -35,6 +97,7 @@ window.Vault=(()=>{
  const status='<p id="status38" role="status" aria-live="polite"></p>';
  function lock(){
   if(restoring)return;
+  pause();
   current=undefined;
   if(!app?.auth().currentUser)return;
   busy=true;
@@ -97,8 +160,8 @@ window.Vault=(()=>{
  }
  function register(email=''){
   if(!data.p)return login(email);
-  show('register','Créer mon compte','<p>Le coffre enregistrera <b>'+esc(data.p.name)+'</b> dès l’inscription. Pour actualiser cette copie, utilisez ensuite « Mon compte et mes sauvegardes ».</p>'+
-    fieldMail(email)+password(true)+agreements()+status+submit('create','Créer mon compte et sauvegarder')+button('open','J’ai déjà un compte')+leave())
+  show('register','Créer mon compte','<p>Le coffre enregistrera <b>'+esc(data.p.name)+'</b> dès l’inscription. Vous pourrez gérer les sauvegardes dans « Mon compte et mes sauvegardes ».</p>'+
+    fieldMail(email)+password(true)+agreements()+autoOption()+status+submit('create','Créer mon compte et sauvegarder')+button('open','J’ai déjà un compte')+leave())
  }
  function forgot(email){
   show('forgot','Mot de passe oublié','<p>Indiquez l’adresse de votre compte pour recevoir un lien qui vous permettra de choisir un nouveau mot de passe.</p>'+
@@ -118,7 +181,15 @@ window.Vault=(()=>{
   return JSON.stringify({p,...(receipt?{receipt}:{}),story:d.story,quiet:d.quiet,large:d.large,cut:d.cut,titleStyle:d.titleStyle})
  }
  function decode(raw){
-  const v=JSON.parse(raw),p=v.p;
+  const v=JSON.parse(raw,(key,x)=>{
+   if(['__proto__','prototype','constructor'].includes(key))throw Error('format');
+   return x
+  }),p=v.p;
+  if(!p||typeof p.runs!=='object'||Array.isArray(p.runs)||!p.archive||!p.base||
+     !Number.isSafeInteger(p.level)||p.level<1||!Number.isSafeInteger(p.coins)||p.coins<0||
+     !Object.entries(p.runs||{}).every(([id,r])=>storyIds.includes(id)&&r?.id===id&&Array.isArray(r.history)&&Array.isArray(r.locks))||
+     ![undefined,'f','m'].includes(v.cut)||![undefined,0,1,2].includes(v.titleStyle))throw Error('format');
+  v.quiet=v.quiet===true;v.large=v.large===true;
   if(!p||typeof p.name!=='string'||!p.runs||!Array.isArray(p.owned)||!Object.hasOwn(houses,p.house)||!storyIds.includes(v.story)||!Number.isInteger(p.face)||p.face<0||p.face>=24||!p.owned.every(k=>Object.hasOwn(goods,k))||JSON.stringify(p).includes('<'))throw Error('format');
   if(!['women','men'].includes(p.gender))delete p.gender;
   return {...initial(),...JSON.parse(snapshot(v)),page:'library',shelf:'books'}
@@ -127,13 +198,16 @@ window.Vault=(()=>{
  function receiptOf(doc){
   try{const x=JSON.parse(doc?.payload||'{}').receipt;return x?.version===window.SilkNotices.version&&x.adult===true&&x.save===true&&x.at?x:null}catch{return null}
  }
- async function store(payload,rev){
-  const doc=ref(),expected=current;
+ async function store(payload,rev,expected=current,active=()=>true){
+  const doc=ref();
   await app.firestore().runTransaction(async t=>{
    const prior=await t.get(doc);
-   if((prior.data()?.rev||0)!==rev||!sameCopy(prior.data(),expected))throw Error('conflict');
+   if(!active()||(prior.data()?.rev||0)!==rev||!sameCopy(prior.data(),expected))throw Error('conflict');
    t.set(doc,{payload,rev:rev+1,updated:firebase.firestore.FieldValue.serverTimestamp()})
-  })
+  });
+  const result=(await doc.get({source:'server'})).data();
+  if(!result||result.rev!==rev+1||result.payload!==payload)throw Error('conflict');
+  return result
  }
  function pack(receipt){
   const payload=snapshot(data,receipt);decode(payload);
@@ -141,29 +215,37 @@ window.Vault=(()=>{
   return payload
  }
  function done(message){
-  show('saved','Personnage sauvegardé','<p role="status">'+esc(message)+'</p><p>'+(unavailable?'Le stockage local est indisponible. ':'Votre partie continue de s’enregistrer sur cet appareil. ')+'Pour mettre la copie en ligne à jour, ouvrez « Mon compte et mes sauvegardes » dans les préférences.</p><p>Le coffre se ferme au rechargement et si vous changez de profil dans les préférences. Sur un appareil partagé, déconnectez-vous après usage.</p>'+main('vault:later',finishLabel())+button('out','Déconnexion')+button('open','Voir mon coffre'))
+  show('saved','Personnage sauvegardé','<p role="status">'+esc(message)+'</p>'+indicator()+'<p>'+(unavailable?'Le stockage local est indisponible. ':'Votre partie continue de s’enregistrer sur cet appareil. ')+'Pour mettre la copie en ligne à jour, ouvrez « Mon compte et mes sauvegardes » dans les préférences.</p><p>Le coffre se ferme au rechargement et si vous changez de profil dans les préférences. Sur un appareil partagé, déconnectez-vous après usage.</p>'+main('vault:later',finishLabel())+button('out','Déconnexion')+button('open','Voir mon coffre'))
  }
  async function menu(note=''){
-  current=undefined;
   const doc=await ref().get({source:'server'});current=doc.data();
+  if(auto&&!sameCopy(current,auto.base))pause('Copie modifiée sur un autre appareil. Synchronisation suspendue.');
+  const user=app.auth().currentUser;
   let copy='<p>Aucune copie en ligne.</p>';
   if(current){
    try{copy='<h3>'+esc(decode(current.payload).p.name)+'</h3><p>Copie du '+esc(current.updated.toDate().toLocaleString('fr-BE'))+'</p>'+button('load','Restaurer dans une place libre')}
    catch{copy='<p>Cette copie ne peut pas être ouverte dans cette version du jeu.</p>'}
   }
-  show('menu','Mon coffre privé','<p>'+esc(app.auth().currentUser.email)+'</p><p role="status">'+esc(note)+'</p>'+copy+
-   (data.p?main('vault:confirm','Sauvegarder '+esc(data.p.name)):'')+'<p>Une copie par compte. La sauvegarde en ligne est manuelle après la première copie. Les profils locaux restent sur cet appareil quand vous fermez le coffre.</p>'+
+  const identity=user.emailVerified?'<small>Adresse vérifiée</small>':button('verify','Envoyer un lien de vérification')+back('vault:refreshEmail','J’ai vérifié mon adresse');
+  show('menu','Mon coffre privé','<p>'+esc(user.email)+'</p>'+(note?'<p role="status">'+esc(note)+'</p>':'')+indicator()+
+   (data.p?'<div class="local40"><small>Sur cet appareil · Profil '+slot+'</small><b>'+esc(data.p.name)+'</b> · Niveau '+esc(data.p.level)+'</div>':'')+
+   '<div class="remote40"><small>En ligne</small>'+copy+'</div>'+
+   (data.p?main('vault:confirm','Sauvegarder '+esc(data.p.name)):'')+(auto?button('pause','Arrêter la sauvegarde automatique'):'')+
+   '<p>Une copie en ligne par compte. Les profils locaux restent sur cet appareil. Pour activer la sauvegarde automatique, cochez l’option en sauvegardant.</p>'+
+   '<details class="notice38"><summary>Adresse et données personnelles</summary>'+identity+
+   (current?button('exportAsk','Exporter ma copie en ligne'):'')+
+   '<a class="link" href="suppression.html" target="_blank" rel="noopener noreferrer">Demander un effacement hors du jeu</a></details>'+
    (after?main('vault:later',finishLabel()):'')+button('out','Déconnexion')+legal()+
    (current?back('vault:eraseAsk','Retirer mon accord et effacer la copie'):'')+back('vault:deleteAsk','Supprimer mon compte'))
  }
  function confirmSave(){
   const warn=current?'Cette action remplacera la copie en ligne du '+esc(current.updated.toDate().toLocaleString('fr-BE'))+'.':'Votre personnage et sa progression seront enregistrés en ligne.';
-  show('save','Sauvegarder '+data.p.name+' ?','<p>'+esc(app.auth().currentUser.email)+'</p><p>'+warn+'</p>'+(receiptOf(current)?'':agreements())+status+main('vault:save','Confirmer la sauvegarde')+button('open','Annuler'))
+  show('save','Sauvegarder '+data.p.name+' ?','<p>'+esc(app.auth().currentUser.email)+'</p><p>'+warn+'</p>'+(receiptOf(current)?'':agreements())+autoOption()+status+main('vault:save','Confirmer la sauvegarde')+button('open','Annuler'))
  }
  function confirmErase(all){
   show(all?'delete':'erase',all?'Supprimer mon compte':'Effacer ma copie',
    '<p>'+(all?'Le compte de jeu et sa copie en ligne seront supprimés définitivement. Saisissez votre mot de passe pour confirmer.':'Vous retirez votre accord. La copie en ligne sera supprimée définitivement. Votre compte restera ouvert.')+
-   ' Votre partie sur cet appareil sera conservée.</p>'+(all?password():'')+status+submit(all?'delete':'erase',all?'Supprimer définitivement mon compte':'Effacer ma copie en ligne')+button('open','Annuler'))
+   ' Votre partie sur cet appareil sera conservée. Les données de la Cour et du test ont des identifiants distincts.</p><a class="link" href="suppression.html" target="_blank" rel="noopener noreferrer">Demander aussi leur effacement</a>'+(all?password():'')+status+submit(all?'delete':'erase',all?'Supprimer définitivement mon compte':'Effacer ma copie en ligne')+button('open','Annuler'))
  }
  function sameCopy(found,expected){
   if(!found||!expected)return !found&&!expected;
@@ -187,6 +269,8 @@ window.Vault=(()=>{
   toast('Personnage restauré dans le profil '+free+'.')
  }
  async function action(k){
+  if(k==='pause'){pause('Sauvegarde automatique arrêtée.');return action('open')}
+  if(k==='exportAsk'&&current)return show('export','Exporter ma copie','<p>Le fichier JSON contient votre adresse, vos choix, votre progression et vos confirmations. Il est lisible en clair. Conservez-le sur un appareil privé.</p>'+main('vault:export','Télécharger mon fichier')+button('open','Annuler'));
   if(k==='localReload'&&busy&&!unavailable){location.reload();return}
   if(busy)return toast('Le coffre termine une opération.');
   const email=el('mail21')?.value?.trim()||'';
@@ -227,6 +311,8 @@ window.Vault=(()=>{
    receipt=(k==='save'&&receiptOf(current))||checkReceipt();if(!receipt)return;
    try{payload=pack(receipt)}catch(e){return error(e.message==='too-large'?'La partie est trop volumineuse pour le coffre. Votre progression reste sur cet appareil.':'Cette copie ne peut pas être enregistrée. Votre partie reste sur cet appareil.')}
   }
+  const enable=el('auto40')?.checked===true;
+  if(['out','erase','delete','load','save'].includes(k))pause();
   busy=true;mask();const root=modal.querySelector?.('.vault38');
   const caution=setTimeout(()=>{
    if(!busy)return;
@@ -238,6 +324,7 @@ window.Vault=(()=>{
   root?.setAttribute('aria-busy','true');
   if(el('status38'))el('status38').textContent='Connexion en cours…';
   try{
+   if(writing)await writing;
    await connect();const auth=app.auth();
    if(k==='reset'){
     try{await auth.sendPasswordResetEmail(email)}catch(e){if(e.code!=='auth/user-not-found')throw e}
@@ -248,16 +335,29 @@ window.Vault=(()=>{
     await auth[k==='create'?'createUserWithEmailAndPassword':'signInWithEmailAndPassword'](email,pass);
     current=undefined;wipe();
     if(k==='create'){
-     created=true;await store(payload,0);saved=true;
+     created=true;bind(await store(payload,0),enable);saved=true;
      return done('Votre compte est créé. La première copie de '+data.p.name+' est enregistrée.')
     }
    }
    if(!auth.currentUser)return login();
    if(k==='save'){
-    await store(payload,current?.rev||0);saved=true;
+    bind(await store(payload,current?.rev||0),enable);saved=true;
     return done('La copie de '+data.p.name+' est à jour.')
    }
-   if(k==='load')return restore();
+   if(k==='verify'){
+    await auth.currentUser.sendEmailVerification();
+    return await menu('Lien envoyé. Après avoir ouvert le lien, choisissez « J’ai vérifié mon adresse ».')
+   }
+   if(k==='refreshEmail'){
+    await auth.currentUser.reload();await auth.currentUser.getIdToken(true);
+    return await menu(auth.currentUser.emailVerified?'Adresse vérifiée.':'Adresse encore non vérifiée. Vérifiez vos e-mails.')
+   }
+   if(k==='load'||(k==='export'&&screen==='export')){
+    const latest=(await ref().get({source:'server'})).data();
+    if(!current||!sameCopy(latest,current))return conflict();
+    if(k==='load')return restore();
+    download(auth.currentUser,latest);return await menu('Export préparé. Vérifiez vos téléchargements.')
+   }
    if(k==='erase'&&screen==='erase'){await eraseCurrent();return await menu('Accord retiré et copie en ligne effacée.')}
    if(k==='delete'&&screen==='delete'){
     const u=auth.currentUser;
@@ -269,7 +369,7 @@ window.Vault=(()=>{
    return await menu()
   }catch(e){
    if(created&&!saved)return show('partial','Compte créé','<p>La première sauvegarde n’a pas été confirmée. Votre partie reste sur cet appareil. Vérifiez le contenu du coffre avant de refaire une copie.</p>'+button('open','Vérifier mon coffre')+back('vault:later',finishLabel()));
-   if(e.message==='conflict')return show('conflict','Copie modifiée','<p>Le coffre a changé depuis son ouverture. Nous avons conservé la copie la plus récente.</p>'+button('open','Rouvrir mon coffre'));
+   if(e.message==='conflict')return conflict();
    if(k==='delete'&&e.code?.startsWith('auth/'))return error('Vérifiez votre mot de passe. Le compte n’a pas été supprimé.');
    if(app?.auth().currentUser)return show('failure','Coffre indisponible','<p>Vérifiez la connexion et la copie en ligne. Votre partie locale est conservée.</p>'+button('open','Réessayer')+button('out','Déconnexion'));
    if(e.code==='auth/too-many-requests')return error('Trop de tentatives. Réessayez un peu plus tard.');
@@ -278,5 +378,6 @@ window.Vault=(()=>{
    error('Accès impossible. Vérifiez votre connexion, votre adresse et votre mot de passe.')
   }finally{clearTimeout(caution);busy=false;root?.removeAttribute('aria-busy')}
  }
- return {action,snapshot,decode,connect,offer,dismiss,mask,lock}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto)flush()});
+ return {action,snapshot,decode,connect,offer,dismiss,mask,lock,changed,flush,pause,indicator}
 })();
