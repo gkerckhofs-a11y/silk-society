@@ -36,6 +36,11 @@ with tempfile.TemporaryDirectory() as td:
         shutil.copyfile(src/name,dest/name)
     change('index.html','<script src="ui.js">','<script src="schema44.js"></script><script src="cache44.js"></script><script src="shelf44.js"></script><script src="ui.js">')
     def ui(a,b):change('ui.js',a,b)
+    # Les filtres indiquent l’échelle. Les fiches donnent un conseil adapté à la rencontre.
+    old_note=next(line for line in (dest/'ui.js').read_text().splitlines() if line.startswith('const difficultyNote34='))
+    ui(old_note, '')
+    ui("difficulties34)+difficultyNote34+", "difficulties34)+Mobile43.difficultyGuide()+")
+    change('ui.js', '+difficultyNote34+', '+Mobile43.difficultyGuide(s)+', 2)
     change('game.js','function scene(r,p){','function scene(r,p){return Shelf44.patch(r,originalScene44(r,p))}\nfunction originalScene44(r,p){')
     change('game.js',"['nacre','deck','report']","['nacre','deck','report','edition44']")
     change('game.js',"const canMeetC=p=>!!p.runs.C||","const canMeetC=p=>!!p.runs.C||Object.keys(p.serial44||{}).some(k=>Shelf44.serial(k)&&p.earned[k+'heart'])||")
