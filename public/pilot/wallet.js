@@ -17,7 +17,7 @@ window.Wallet41=(()=>{
   const [type,key]=sku.split('.');
   if(type==='item')return art(key,'','detail')+'<p>'+esc(goods[key][4]||goods[key][0])+'</p>';
   const src=key.slice(1),s=secrets35[src[0]];
-  return para(key[0]==='L'?s.lettre:key[0]==='C'?conseils34[src[0]][src][1]:s.scenes[src][1])
+  return txt(key[0]==='L'?s.lettre:key[0]==='C'?conseils34[src[0]][src][1]:s.scenes[src][1])
  }
  function show(w,note){
   let h='<p class="box">Recette locale · Aucun paiement réel. Les perles et les collections de ce test restent séparées du personnage.</p>'+
