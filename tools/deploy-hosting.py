@@ -39,12 +39,17 @@ class Hosting:
             b=gzip.compress(f.read_bytes(),compresslevel=9,mtime=0)
             sha=hashlib.sha256(b).hexdigest();paths['/'+name]=sha;blobs[sha]=b
         opts={'config':{'headers':[{'glob':'**','headers':{'Cache-Control':'no-cache','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}]},'labels':{'silk':'v042'}}
+        return self.upload_paths(opts,paths,blobs)
+    def upload_paths(self,opts,paths,blobs):
         version=self.api(self.endpoint+'/versions','POST',opts)['name']
         assert re.fullmatch(r'(?:projects/[\w-]+/)?sites/'+re.escape(self.site)+r'/versions/[\w-]+',version)
-        todo=self.api(self.base+version+':populateFiles','POST',{'files':paths})
-        needed=todo.get('uploadRequiredHashes',[])
-        assert all(h in blobs for h in needed)
-        with ThreadPoolExecutor(max_workers=6) as pool:list(pool.map(lambda h:self.api(todo['uploadUrl'].rstrip('/')+'/'+h,'POST',blobs[h],retry=True),needed))
+        items=sorted(paths.items())
+        for start in range(0,len(items),1000):
+            group=dict(items[start:start+1000])
+            todo=self.api(self.base+version+':populateFiles','POST',{'files':group})
+            needed=todo.get('uploadRequiredHashes',[])
+            assert all(h in blobs for h in needed),'Contenu à conserver indisponible sur Hosting'
+            with ThreadPoolExecutor(max_workers=6) as pool:list(pool.map(lambda h:self.api(todo['uploadUrl'].rstrip('/')+'/'+h,'POST',blobs[h],retry=True),needed))
         self.api(self.base+version+'?updateMask=status','PATCH',{'status':'FINALIZED'})
         return version
     def before_release(self):
