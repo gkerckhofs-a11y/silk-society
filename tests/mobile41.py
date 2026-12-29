@@ -12,7 +12,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  for width in (320,390,1280):
-  page=b.new_page(viewport={'width':width,'height':800})
+  page=b.new_page(locale='fr-BE',viewport={'width':width,'height':800})
   page.set_default_timeout(12000)
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))

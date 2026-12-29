@@ -65,7 +65,7 @@ const character28={T:'Capitaine Nemo',O:'Othello',A:'Adèle Baptiste',Y:'Lazare 
 const order28=['T','A','O','Y','V','F','X','L','P','R','K','J','N','M','S','B','E','H','G','D','C'];
 const mini28=()=>'<span class="mini28">'+['T','A','O'].map(k=>art(stories[k].portrait)).join('')+'</span>';
 function legalMode38(){return !window.Vault?'offline':window.localCourt?'private':'firebase'}
-function legalLink38(){return window.SilkNotices?btn('notices:fr','Mentions légales et confidentialité','link info38'):''}
+function legalLink38(){return window.SilkNotices?btn('notices:'+(window.SilkLanguage?.current()||'fr'),'Mentions légales et confidentialité','link info38'):''}
 function legal38(lang){
  const en=lang==='en';
  pop(en?'Legal notice and privacy':'Mentions légales et confidentialité',
@@ -81,7 +81,7 @@ function intro(){
  btn('browse',mini28()+'Découvrir les 21 cœurs'+ico('next'),'browse28')+
  (other?btn('settings','Retrouver un personnage','link'):'')+
  (window.Vault?btn('vault:open',ico('key')+'Mon compte et mes sauvegardes','vault28'):'')+
- legalLink38()+'</div><div class="fine">Roman interactif · 18 ans et plus<br>The Social Season · V0.41 · Aucun paiement réel</div></section></main>'
+ legalLink38()+'</div>'+(window.SilkLanguage?.controls()||'')+'<div class="fine">Roman interactif · 18 ans et plus<br>The Social Season · V0.42 · Aucun paiement réel</div></section></main>'
 }
 // Les préférences de la galerie restent dans cet emplacement local de sauvegarde.
 const genres29={all:'Tous',women:'Femmes',men:'Hommes'};
@@ -198,7 +198,7 @@ function creator(d,page){
  }
  return '<main class="onboard">'+left+'<section class="create">'+top+html+'</section></main>';
 }
-function identity(p,line){return '<div class="identity">'+art('face'+p.face)+'<div><b>'+esc(p.name)+' de '+p.house+'</b><p>'+esc(line)+'</p></div>'+art(p.house)+'</div>'}
+function identity(p,line){return '<div class="identity">'+art('face'+p.face)+'<div><b translate="no">'+esc(p.name)+' de '+p.house+'</b><p>'+esc(line)+'</p></div>'+art(p.house)+'</div>'}
 function stats(p,r,edit=false){
  return '<div class="stats">'+keys.map(k=>{
   const n=skill(p,r,k).total;
@@ -428,10 +428,22 @@ function library(p){
  }).join('')+'</div>':'<div class="box empty29">'+ico('heart')+'<p>'+empty+'</p>'+small('clearFilters','Voir tous les cœurs')+'</div>')+
  '<div class="endLinks28">'+small('shelf:hearts','Mes cœurs')+small('shelf:after','After Midnight')+'</div></section>'
 }
+function readingOptions42(id){
+ const themes={
+  X:'Jeu de pouvoir entre adultes. « Assez » met fin aux ordres.',
+  P:'Captivité temporaire. Votre liberté ne dépend pas de la séduction.',
+  Y:'La morsure se choisit séparément du baiser.',
+  D:'Sang et danger mortel. La morsure peut être fatale.',
+  G:'Les dés font partie du récit. Aucune mise d’argent réel.'
+ };
+ return (themes[id]?'<p class="muted">'+themes[id]+'</p>':'')+
+  (data.quiet?'<p role="status">Les scènes privées sont masquées.</p>':'')+
+  small('privacy42:'+id,data.quiet?'Réactiver les scènes privées':'Masquer les scènes privées')
+}
 function invitation(id){
  if(id==='C'&&!canMeetC(data.p))return pop('La Cinquième Note',art('C00','','wide')+'<div class="kicker">'+settingOf('C')+'</div><p>Conquérez un premier cœur pour recevoir l’invitation de Cécilia. Le bal ne compte pas comme une conquête.</p>'+back('close','Fermer'));
  const s=stories[id];
- pop(character28[id],art(s.portrait,'','wide storyPic28')+'<div class="kicker">'+settingOf(id)+'</div><p class="letter">« '+s.quote+' »</p><h3>'+s.title+'</h3>'+(['N','J','R','K','L','P','V','F','X','Y','T','O','A'].includes(id)?'<p class="facts30">15 scènes · 7 serrures · 5 fins</p>':'')+'<p>'+s.note+' Romance pour adultes. Scènes intimes facultatives.</p>'+difficultyNote34+(s.grade==='Facile'?'<p class="muted">Pour bien débuter · Aucun achat ni tirage de tarot.</p>':s.shelf==='legends'?'<p class="muted">Votre équipement actuel vous accompagne. Vous pouvez aussi visiter la boutique au fil de votre lecture.</p>':'')+main('start:'+id,'Séduire '+s.short)+back('close','Plus tard'))
+ pop(character28[id],art(s.portrait,'','wide storyPic28')+'<div class="kicker">'+settingOf(id)+'</div><p class="letter">« '+s.quote+' »</p><h3>'+s.title+'</h3>'+(['N','J','R','K','L','P','V','F','X','Y','T','O','A'].includes(id)?'<p class="facts30">15 scènes · 7 serrures · 5 fins</p>':'')+'<p>'+s.note+' Romance pour adultes. Scènes intimes facultatives.</p>'+difficultyNote34+(s.grade==='Facile'?'<p class="muted">Pour bien débuter · Aucun achat ni tirage de tarot.</p>':s.shelf==='legends'?'<p class="muted">Votre équipement actuel vous accompagne. Vous pouvez aussi visiter la boutique au fil de votre lecture.</p>':'')+main('start:'+id,'Séduire '+s.short)+readingOptions42(id)+back('close','Plus tard'))
 }
 function styleChoice(){
  return '<div class="cuts"><b>Coupe</b>'+chips('cut',{f:'Féminin',m:'Masculin'},data.cut||'f')+'</div>';
@@ -482,13 +494,17 @@ function initLooks(){
   if(items[i]){items[i].focus({preventScroll:true});showLook(i)}
  })
 }
+function price42(price){
+ if(window.SilkLanguage?.current()!=='en')return price+' €';
+ return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(Number(price.replace(',','.')))
+}
 function shop(p){
  const tabs={wear:'Tenues',access:'Accessoires',jewel:'Bijoux',scent:'Parfums',bag:'Curiosités',pearls:'Perles'};
  let pack=storeTab==='pearls',r=p.runs[nextRead28(p)];
  const gear=['wear','access','jewel','scent'].includes(storeTab);
  const filters=gear?'<details class="filter"><summary>Talent recherché · '+(STATS[focusStat]||'Tous')+'</summary>'+chips('filter',{all:'Tous',...STATS},focusStat)+'</details>':'';
  const listing=Object.entries(goods).sort(([a],[b])=>requiredLevel(a)-requiredLevel(b)||goods[a][1]-goods[b][1]).filter(([,v])=>v[1]&&v[2]===storeTab&&(!gear||focusStat==='all'||v[3][focusStat])).map(([k,[name,cost,type,b,info,id]])=>btn('item:'+k,art(type==='wear'?cutArt(k,data.cut||'f'):k)+'<div>'+(p.level<requiredLevel(k)?'<small>Disponible au niveau '+requiredLevel(k)+'</small>':'')+'<b>'+name+'</b><small>'+(statline(b)||info)+'</small>'+(id?'<small>'+stories[id].short+'</small>':'')+'<strong>'+(p.owned.includes(k)?p[type]===k&&(type!=='wear'||(p.wornCut||'f')===(data.cut||'f'))?'Équipé':'Acquis':coin(cost))+'</strong></div>','item')).join('');
- const packsHTML='<p class="box">Achats simulés. Aucune carte bancaire, aucun débit réel. Ces perles restent fictives et ne seront pas converties en crédits payants.</p><div class="list">'+packs.map(([n,v,c],i)=>btn('pack:'+i,coin(v)+'<b>'+n+'</b><span>'+c+' €</span>','pack')).join('')+'</div>'+small('earn','Gagner des perles')+small('ledger','Consulter mes opérations');
+ const packsHTML='<p class="box">Achats simulés. Aucune carte bancaire, aucun débit réel. Ces perles restent fictives et ne seront pas converties en crédits payants.</p><div class="list">'+packs.map(([n,v,c],i)=>btn('pack:'+i,coin(v)+'<b>'+n+'</b><span>'+price42(c)+'</span>','pack')).join('')+'</div>'+small('earn','Gagner des perles')+small('ledger','Consulter mes opérations');
  return '<section class="inner shop24"><div class="split"><h2>Bond Street</h2><span>Niveau '+p.level+'</span></div>'+(r?'<div class="prompt">'+btn('resume:'+r.id,r.shopping&&['E','B'].includes(r.id)?'Rejoindre la réception':'Reprendre avec '+stories[r.id].short,'primary')+'</div>':'')+
  chips('tab',tabs,storeTab)+'<div class="controls24">'+(storeTab==='wear'?styleChoice():'')+filters+'</div>'+(storeTab==='wear'?promenade(p):pack?packsHTML:'<p class="muted">Touchez une pièce pour l’examiner. '+(storeTab==='wear'?'Un achat débloque les deux coupes. Les bonus sont identiques.':storeTab==='bag'?'Les présents s’utilisent au fil de vos rencontres.':'L’achat équipe la pièce. Vous pouvez la ranger dans le Boudoir.')+'</p><div class="shopgrid">'+(listing||small('filter:all','Aucun résultat · Voir tout'))+'</div>')+'</section>'
 }
@@ -605,13 +621,13 @@ function options(p,r,sc){
  return '<div class="list">'+sc.choices.map(q=>{
   const n=q.stat?skill(p,r,q.stat,q):null,ch=n?odds(n.total,q.dc):100;
   const meta=[q.locked||q.hint,n&&!q.locked?STATS[q.stat]+' '+n.total+' / seuil '+q.dc:'',q.minutes?q.minutes+' min':''].filter(Boolean).join(' · ');
-  return btn('pick:'+q.id,'<span class="circle">'+q.id+'</span><span>'+esc(q.label)+(meta?'<small>'+esc(meta)+'</small>':'')+'</span>'+(q.locked?ico('lock'):n?'<strong>'+ch.toLocaleString('fr-FR')+' %</strong>':''),'choice',!available(r,q)||!ch)
+  return btn('pick:'+q.id,'<span class="circle">'+q.id+'</span><span>'+esc(q.label)+(meta?'<small>'+esc(meta)+'</small>':'')+'</span>'+(q.locked?ico('lock'):n?'<strong>'+ch.toLocaleString(window.SilkLanguage?.locale()||'fr-FR')+' %</strong>':''),'choice',!available(r,q)||!ch)
  }).join('')+'</div>'
 }
 function progress(r){return '<div class="progressbar">'+btn('bonds','<span class="duo34"><span>Attirance <b>'+r.a+'</b></span><span>Confiance <b>'+r.c+'</b></span></span>'+ico('lock')+r.locks.length+'/7','bare lien34',false,'aria-label="Attirance '+r.a+', confiance '+r.c+', '+r.locks.length+' serrures sur 7. Voir le lien"')+(r.time!==null?'<b>Minuit dans '+r.time+' min</b>':'')+btn('journal',ico('note')+' Carnet','bare')+'</div>'}
 function drawPanel(p,r){
  const d=r.draw,m=d.q.dc-d.total-d.value-(d.adjust||0),ok=m<=0;
- let h=title(stories[r.id].short+' · Tarot',STATS[d.q.stat]+' contre '+d.q.dc)+'<p class="letter">'+esc(d.q.label)+'</p><p>'+esc(d.detail)+' · '+d.chance.toLocaleString('fr-FR')+' %</p>';
+ let h=title(stories[r.id].short+' · Tarot',STATS[d.q.stat]+' contre '+d.q.dc)+'<p class="letter">'+esc(d.q.label)+'</p><p>'+esc(d.detail)+' · '+d.chance.toLocaleString(window.SilkLanguage?.locale()||'fr-FR')+' %</p>';
  h+='<details><summary>Comment lire le tarot ?</summary><p>Votre talent et vos objets valent '+d.total+'. Il faut atteindre '+d.q.dc+' avec la carte. Chacune des huit cartes a une chance sur huit de sortir. Une réussite ne garantit pas que votre geste plaise.</p>'+arcana.map((name,i)=>'<div class="split">'+name+'<b>'+plus(i-3)+'</b></div>').join('')+'</details>';
  if(!d.revealed)return '<div class="draw">'+h+btn('reveal',ico('star')+'<span>Silk Society</span>','backcard')+main('reveal',d.used?'Retourner ma seconde carte':'Retourner la carte')+'</div>';
  if(d.replayed)h+='<p>Seconde chance · Vous retrouvez la carte de cette scène.</p>';
@@ -793,7 +809,7 @@ function checkMission(p,r){
  b.clues=[...new Set([...b.clues,...f.clues])];
 }
 function settings(){
- pop('Préférences','<p>Sauvegarde automatique sur cet appareil. Pour changer d’appareil, déposez une copie dans le coffre. Tous les achats sont simulés.</p>'+
+ pop('Préférences',(window.SilkLanguage?.controls()||'')+'<p>Sauvegarde automatique sur cet appareil. Pour changer d’appareil, déposez une copie dans le coffre. Tous les achats sont simulés.</p>'+
  (window.Vault?small('vault:open','Mon compte et mes sauvegardes')+(window.Vault?.indicator?.()||'')+
  ((data.p?.member||data.participant)?'<details class="notice38"><summary>Mes références pour l’effacement</summary>'+
  (data.p?.member?'<p>Cour · '+esc(data.p.member)+'</p>':'')+(data.participant?'<p>Test · '+esc(data.participant)+'</p>':'')+
@@ -878,6 +894,11 @@ function act(action){
    }
    if(a==='shop')storeTab='wear';
    data.shelf=libraryTab='books';data.page=a;break;
+  case 'privacy42':
+   if(!p||!storyIds.includes(k))return;
+   data.quiet=!data.quiet;
+   if(data.quiet)for(const run of Object.values(p.runs))delete run.private;
+   persist();render(true);invitation(k);return;
   case 'invite':invitation(k);return;
   case 'resume':if(!p.runs[k])return;data.story=k;data.page='read';delete p.runs[k].shopping;break;
   case 'restart':pop('Rejouer cette aventure','<p>Votre progression de cette lecture sera remplacée. Vous gardez vos perles, vos achats, vos découvertes et vos fins. Les récompenses déjà obtenues ne seront pas versées une seconde fois.</p>'+main('start:'+k,'Recommencer gratuitement')+back('close','Annuler'));return;
@@ -895,7 +916,7 @@ function act(action){
   case 'item':if(goods[k][2]==='wear')data.look=k;goodsInfo(p,k);return;
   case 'buy':buy(p,k);if(goods[k][2]==='wear')p.wornCut=n||data.cut||'f';toast(goods[k][0]+' · '+(goods[k][2]==='bag'?'ajouté à vos objets':'équipement mis à jour'));stay=true;break;
   case 'equip':if(goods[k][2]==='wear'){if(p.wear!==k||(p.wornCut||'f')===n)equip(p,k);p.wornCut=n||'f'}else equip(p,k);toast('Équipement modifié');stay=true;break;
-  case 'pack':pop('Achat simulé','<p>'+packs[k][0]+' · '+packs[k][2]+' € fictifs</p><p>Solde après simulation : '+coin(p.coins+packs[k][1])+'</p>'+main('packYes:'+k,'Simuler l’achat · '+packs[k][1]+' perles')+back('close','Annuler'));return;
+  case 'pack':pop('Achat simulé','<p>'+packs[k][0]+' · '+price42(packs[k][2])+' fictifs</p><p>Solde après simulation : '+coin(p.coins+packs[k][1])+'</p>'+main('packYes:'+k,'Simuler l’achat · '+packs[k][1]+' perles')+back('close','Annuler'));return;
   case 'packYes':pay(p,packs[k][1],'Simulation · '+packs[k][0]);toast('Simulation réussie · Aucun débit réel');stay=true;break;
   case 'earn':showEarnings(p);return;
   case 'claim':{const m=missions(p).find(x=>x[0]===k);if(m&&!p.earned[k]&&m[3]>=m[4]){pay(p,m[2],m[1]);p.earned[k]=true;persist();render(true);showEarnings(p)}return}

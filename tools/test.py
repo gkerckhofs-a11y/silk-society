@@ -3,7 +3,7 @@
 from pathlib import Path
 import tempfile,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
-SUITES='pilot bond-street esmeralda legends cecilia dracula julian lazare leyla louise merteuil noor officier pirate sade sultan navigation conquetes interface secrets35 aides34 portraits retention social-ui season acces nemo othello adele circles lectures36 ouvertures37 galerie38 coffre38 carnet38 environment39'.split()
+SUITES='pilot bond-street esmeralda legends cecilia dracula julian lazare leyla louise merteuil noor officier pirate sade sultan navigation conquetes interface secrets35 aides34 portraits retention social-ui season acces nemo othello adele circles lectures36 ouvertures37 galerie38 coffre38 carnet38 environment39 language42'.split()
 def run(*args):
  subprocess.run(args,cwd=ROOT,check=True)
 if __name__=='__main__':
