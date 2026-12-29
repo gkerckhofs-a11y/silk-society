@@ -52,7 +52,7 @@ window.Circles=(()=>{
    h+=Object.keys(rows).filter(u=>u!==id&&seats[u]?.room===room).map(u=>'<article class="note">'+name(u)+(blocks[u]?action('allow',u,'Débloquer'):action('dm',u,'Lire et écrire')+action('block',u,'Bloquer'))+'</article>').join('')||'<p>Invitez votre premier membre dans Allégeance.</p>'
   }else{
    h+='<h3>'+(to?'Correspondance avec '+name(to):'Le Salon')+'</h3><p>'+(to?'Missive privée': 'Visible des membres actuels et futurs')+' · 50 derniers messages</p><label for="letter22">Votre message</label><textarea id="letter22" maxlength="600" rows="3" placeholder="Ce soir, au bal…"></textarea>'+main('circle:send',to?'Sceller la missive':'Publier au Salon');
-   h+=messages.filter(x=>!blocks[x.author]).map(x=>'<article class="note ink"><small>'+(x.author===id?'Vous':name(x.author))+' · '+new Date(ms(x.at)).toLocaleString('fr-BE')+'</small><p>'+esc(x.text)+'</p>'+(x.author!==id?btn('circle:report:'+x.id,'Signaler','link')+btn('circle:mute:'+esc(x.author),'Bloquer cet auteur','link'):'')+'</article>').join('')||'<p>Le papier attend vos premiers mots.</p>'
+   h+=messages.filter(x=>!blocks[x.author]).map(x=>'<article class="note ink"><small>'+(x.author===id?'Vous':name(x.author))+' · '+new Date(ms(x.at)).toLocaleString(window.SilkLanguage?.locale()||'fr-BE')+'</small><p translate="no">'+esc(x.text)+'</p>'+(x.author!==id?btn('circle:report:'+x.id,'Signaler','link')+btn('circle:mute:'+esc(x.author),'Bloquer cet auteur','link'):'')+'</article>').join('')||'<p>Le papier attend vos premiers mots.</p>'
   }
   return '<section class="inner narrow circle22">'+h+small('circle:refresh','Actualiser')+back('soc:enter','Retour à la Cour')+'</section>'
  }

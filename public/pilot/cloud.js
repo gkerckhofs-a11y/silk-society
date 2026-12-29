@@ -82,7 +82,7 @@ window.Vault=(()=>{
     app.auth().useEmulator('http://127.0.0.1:9099',{disableWarnings:true});
     app.firestore().useEmulator('127.0.0.1',8787);app.silkLocal38=true
    }
-   app.auth().languageCode='fr';
+   app.auth().languageCode=window.SilkLanguage?.current()||'fr';
    await app.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);
    await new Promise((ok,no)=>{const off=app.auth().onAuthStateChanged(()=>{off();ok()},no)});
   })().catch(e=>{opening=null;throw e});
@@ -123,7 +123,7 @@ window.Vault=(()=>{
   const local=unavailable?'Le stockage local est indisponible. Fermer cette page peut effacer votre partie.':'Votre partie est enregistrée dans ce navigateur. Le coffre reste accessible dans les préférences.';
   const signed=!!app?.auth().currentUser;
   show('offer','Le registre est signé',
-   '<div class="seal38">'+ico('key')+'<span>'+esc(data.p.name)+'</span></div><p>'+local+'</p><p>Pour retrouver votre personnage sur un autre appareil, déposez une copie dans votre coffre privé.</p>'+
+   '<div class="seal38">'+ico('key')+'<span translate="no">'+esc(data.p.name)+'</span></div><p>'+local+'</p><p>Pour retrouver votre personnage sur un autre appareil, déposez une copie dans votre coffre privé.</p>'+
    main(signed?'vault:open':'vault:register','Sauvegarder mon personnage')+
    (signed?'':button('open','J’ai déjà un compte'))+back('vault:later',signed?'Continuer sur cet appareil':'Continuer sans compte'))
  }
@@ -136,9 +136,10 @@ window.Vault=(()=>{
    (create?'<label for="passConfirm38">Confirmez le mot de passe</label><input type="password" id="passConfirm38" autocomplete="new-password" required>':'')
  }
  function legal(confirm=false){
+  const lang=window.SilkLanguage?.current()||'fr';
   return '<details class="notice38" id="policy38"><summary id="summary38">'+(confirm?'Lire et confirmer les mentions légales et la politique de confidentialité':'Mentions légales et confidentialité')+'</summary>'+
-   '<div class="law38"><div class="language38">'+back('vault:fr','Français')+back('vault:en','English')+'</div><div id="copy38" lang="fr">'+window.SilkNotices.html('fr',mode())+'</div>'+
-   (confirm?btn('vault:read','J’ai lu les mentions légales et la politique de confidentialité','secondary',false,'id="read38"'):'')+'</div></details>'
+   '<div class="law38"><div class="language38">'+back('vault:fr','Français')+back('vault:en','English')+'</div><div id="copy38" lang="'+lang+'">'+window.SilkNotices.html(lang,mode())+'</div>'+
+   (confirm?btn('vault:read',lang==='en'?'I have read the legal and privacy notice':'J’ai lu les mentions légales et la politique de confidentialité','secondary',false,'id="read38"'):'')+'</div></details>'
  }
  const box=(key,text)=>'<label class="check38"><input type="checkbox" id="'+key+'"><span>'+text+'</span></label>';
  function agreements(){
@@ -163,7 +164,7 @@ window.Vault=(()=>{
  }
  function register(email=''){
   if(!data.p)return login(email);
-  show('register','Créer mon compte','<p>Le coffre enregistrera <b>'+esc(data.p.name)+'</b> dès l’inscription. Vous pourrez gérer les sauvegardes dans « Mon compte et mes sauvegardes ».</p>'+
+  show('register','Créer mon compte','<p>Le coffre enregistrera <b translate="no">'+esc(data.p.name)+'</b> dès l’inscription. Vous pourrez gérer les sauvegardes dans « Mon compte et mes sauvegardes ».</p>'+
     fieldMail(email)+password(true)+agreements()+autoOption()+status+submit('create','Créer mon compte et sauvegarder')+button('open','J’ai déjà un compte')+leave())
  }
  function forgot(email){
@@ -226,12 +227,12 @@ window.Vault=(()=>{
   const user=app.auth().currentUser;
   let copy='<p>Aucune copie en ligne.</p>';
   if(current){
-   try{const saved=decode(current.payload).p;copy='<h3>'+esc(saved.name)+'</h3><p>Niveau '+saved.level+' · Copie du '+esc(current.updated.toDate().toLocaleString('fr-BE'))+'</p>'+button('load','Restaurer dans une place libre')}
+   try{const saved=decode(current.payload).p;copy='<h3 translate="no">'+esc(saved.name)+'</h3><p>Niveau '+saved.level+' · Copie du '+esc(current.updated.toDate().toLocaleString(window.SilkLanguage?.locale()||'fr-BE'))+'</p>'+button('load','Restaurer dans une place libre')}
    catch{copy='<p>Cette copie ne peut pas être ouverte dans cette version du jeu.</p>'}
   }
   const identity=user.emailVerified?'<small>Adresse vérifiée</small>':button('verify','Envoyer un lien de vérification')+back('vault:refreshEmail','J’ai vérifié mon adresse');
-  show('menu','Mon coffre privé','<p>'+esc(user.email)+'</p>'+(note?'<p role="status">'+esc(note)+'</p>':'')+indicator()+
-   (data.p?'<div class="local40"><small>Sur cet appareil · Profil '+slot+'</small><b>'+esc(data.p.name)+'</b> · Niveau '+esc(data.p.level)+'</div>':'')+
+  show('menu','Mon coffre privé','<p translate="no">'+esc(user.email)+'</p>'+(note?'<p role="status">'+esc(note)+'</p>':'')+indicator()+
+   (data.p?'<div class="local40"><small>Sur cet appareil · Profil '+slot+'</small><b translate="no">'+esc(data.p.name)+'</b> · Niveau '+esc(data.p.level)+'</div>':'')+
    '<div class="remote40"><small>En ligne</small>'+copy+'</div>'+
    (data.p?main('vault:confirm','Sauvegarder '+esc(data.p.name)):'')+(auto?button('pause','Arrêter la sauvegarde automatique'):'')+
    '<p>Une copie en ligne par compte. Les profils locaux restent sur cet appareil. Pour activer la sauvegarde automatique, cochez l’option en sauvegardant.</p>'+
@@ -243,7 +244,7 @@ window.Vault=(()=>{
    (current?back('vault:eraseAsk','Retirer mon accord et effacer la copie'):'')+back('vault:deleteAsk','Supprimer mon compte'))
  }
  function confirmSave(){
-  const warn=current?'Cette action remplacera la copie en ligne du '+esc(current.updated.toDate().toLocaleString('fr-BE'))+'.':'Votre personnage et sa progression seront enregistrés en ligne.';
+  const warn=current?'Cette action remplacera la copie en ligne du '+esc(current.updated.toDate().toLocaleString(window.SilkLanguage?.locale()||'fr-BE'))+'.':'Votre personnage et sa progression seront enregistrés en ligne.';
   show('save','Sauvegarder '+esc(data.p.name)+' ?','<p>'+esc(app.auth().currentUser.email)+'</p><p>'+warn+'</p>'+(receiptOf(current)?'':agreements())+autoOption()+status+main('vault:save','Confirmer la sauvegarde')+button('open','Annuler'))
  }
  function confirmErase(all){

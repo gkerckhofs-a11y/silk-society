@@ -73,23 +73,25 @@ function link(text,url){
  return '<textarea readonly style="width:100%;height:90px" id="letterText">'+esc(text+' '+url)+'</textarea>'+small('soc:copy','Copier le message')+(local?'<p>Démo locale · Ouvrir comme…</p>'+[1,2,3].filter(i=>i!==slot).map(i=>small('soc:as:'+i,'Profil '+i)).join(''):'<a class="link" href="https://wa.me/?text='+encodeURIComponent(text+' '+url)+'" target="_blank" rel="noopener noreferrer">Partager sur WhatsApp</a>');
 }
 function letter(p,heart,style=0){
- const month=new Intl.DateTimeFormat('fr-BE',{month:'long',year:'numeric'}).format(new Date());
+ const month=new Intl.DateTimeFormat(window.SilkLanguage?.locale()||'fr-BE',{month:'long',year:'numeric'}).format(new Date());
  const templates=['J’ai réservé une place à votre nom au prochain bal. Me ferez-vous l’honneur de venir ?', 'Minuit, sous la verrière. Venez sans escorte. Je vous présenterai à la personne dont toute la ville parle.', 'On vous dit capable de percer tous les secrets. J’ai parié sur vous. Ne me faites pas perdre.'];
  const s=heart?stories[heart]:null;
- const msg=s?'J’ai conquis le cœur '+storyOwner(heart,true)+'. À votre tour ?':templates[style];
+ const en=window.SilkLanguage?.current()==='en';
+ const messages=['I’ve saved you a place at the next ball. Will you do me the honour of joining me?', 'Midnight under the glass roof. Come alone. I’ll introduce you to the talk of the town.', 'They say no secret is safe from you. I’ve wagered on you. Don’t let me lose.'];
+ const msg=en?(s?'I’ve won the heart of '+window.SilkLanguage.text(s.name)+'. Your turn?':messages[style]):s?'J’ai conquis le cœur '+storyOwner(heart,true)+'. À votre tour ?':templates[style];
  const url=address({cour:p.member,...(heart?{heart}:{lettre:String(style),mois:month})});
- pop(s?'Un cœur conquis':'Lettre de '+month,(s?'':chips('socstyle',{0:'Le bal',1:'Minuit',2:'Le pari'},String(style)))+art(s?s.portrait:p.house,'',s?'wide':'detail')+'<p class="letter">'+msg+'</p><p>'+rank(p)+' · '+esc(nickname({house:p.house,id:p.member}))+'</p>'+link(msg+' — '+rank(p)+' de '+p.house+' · 18+',url)+(s?small('soc:png:'+heart,'Partager ou enregistrer la carte'):''));
+ pop(s?'Un cœur conquis':'Lettre de '+month,(s?'':chips('socstyle',{0:'Le bal',1:'Minuit',2:'Le pari'},String(style)))+art(s?s.portrait:p.house,'',s?'wide':'detail')+'<p class="letter">'+msg+'</p><p>'+rank(p)+' · '+esc(nickname({house:p.house,id:p.member}))+'</p>'+link(msg+' — '+(en?window.SilkLanguage.text(rank(p))+' of ':rank(p)+' de ')+p.house+' · 18+',url)+(s?small('soc:png:'+heart,'Partager ou enregistrer la carte'):''));
 }
 async function png(p,k){
  const c=document.createElement('canvas');c.width=900;c.height=1200;
  const g=c.getContext('2d'),img=new Image();img.src='assets/'+stories[k].portrait+'.webp';await img.decode();
  g.fillStyle='#160f1a';g.fillRect(0,0,900,1200);const side=Math.min(img.width,img.height);g.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,40,40,820,820);
  g.textAlign='center';g.fillStyle='#ebcc97';g.strokeStyle=g.fillStyle;g.strokeRect(22,22,856,1156);
- for(const [t,y,size] of [['SILK SOCIETY',930,33],['Cœur conquis',997,34],[stories[k].name,1063,53],[rank(p)+' de '+p.house,1130,30]]){g.font=size+'px Silk,serif';g.fillText(t,450,y,810)}
+ for(const [t,y,size] of [['SILK SOCIETY',930,33],['Cœur conquis',997,34],[stories[k].name,1063,53],[rank(p)+' de '+p.house,1130,30]]){g.font=size+'px Silk,serif';g.fillText(window.SilkLanguage?.text(t)||t,450,y,810)}
  if(navigator.canShare&&typeof File!=='undefined'){
  const file=new File([await new Promise(ok=>c.toBlob(ok))],'Silk-Society.png',{type:'image/png'});
  if(navigator.canShare({files:[file]})){
- try{await navigator.share({files:[file],text:'À votre tour ! '+address({cour:p.member,heart:k})});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.share({files:[file],text:(window.SilkLanguage?.current()==='en'?'Your turn! ':'À votre tour ! ')+address({cour:p.member,heart:k})});return}catch(e){if(e.name==='AbortError')return}
  }}
  const a=document.createElement('a');a.download='Silk-Society-'+k+'.png';a.href=c.toDataURL();a.click()
 }

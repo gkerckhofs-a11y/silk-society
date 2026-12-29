@@ -1,8 +1,8 @@
-# Silk Society – V0.41
+# Silk Society – V0.42
 
 Jeu narratif de séduction de Le Ludificateur. Cette version constitue le socle technique préparatoire à la V1.0, sans achat réel ni nouvelle aventure. Les 21 aventures de V0.38, leurs identifiants, les choix et les effets sont conservés.
 
-Voir [registre des perles et achats de test](docs/ECONOMIE-V041.md) pour la V0.41 et [comptes, synchronisation et effacement](docs/COMPTES-V040.md) pour le fonctionnement et les limites de la V0.40.
+Voir [langues et audit éditorial](docs/EDITORIAL-V042.md) pour la V0.42, [registre des perles et achats de test](docs/ECONOMIE-V041.md) pour la V0.41 et [comptes, synchronisation et effacement](docs/COMPTES-V040.md) pour le fonctionnement et les limites de la V0.40.
 
 ## Développement
 
@@ -39,4 +39,4 @@ Voir [architecture et publication](docs/ARCHITECTURE.md), [préparation V1.0](do
 
 ## État de la livraison
 
-Le projet existant `silk-society` demeure le pilote (testeurs, comptes et sauvegardes préexistants). Les projets de recette et de production n'ont pas encore été créés. Ils restent sans identifiant et sans réseau dans le registre. Aucun déploiement, changement IAM, ajout de projet, migration de joueur ou activation commerciale n'est réalisé par la construction V0.41.
+Le projet existant `silk-society` demeure le pilote (testeurs, comptes et sauvegardes préexistants). Les projets de recette et de production n'ont pas encore été créés. Ils restent sans identifiant et sans réseau dans le registre. Aucun déploiement, changement IAM, ajout de projet, migration de joueur ou activation commerciale n'est réalisé par la construction V0.42.
