@@ -63,3 +63,11 @@ jobs:
           adb shell settings put global animator_duration_scale 0
           adb install android/build/outputs/apk/preview/debug/*.apk
           python3 tests/android43.py || { adb logcat -d -s AndroidRuntime:E chromium:E | tail -50; exit 1; }
+      - name: Conserver temporairement le bundle non signé pour le test interne
+        if: github.event_name == 'workflow_dispatch' || github.head_ref == 'android/conseils-intro-aventures'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: silk-preview-unsigned
+          path: android/build/outputs/bundle/previewRelease/*.aab
+          if-no-files-found: error
+          retention-days: 1
