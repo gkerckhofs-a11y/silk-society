@@ -26,6 +26,10 @@ async function test(){
  await circle(b,'accept',id(a));await circle(b,'join',id(a));
  await circle(a,'salon');await send(a,'Bonjour <b>Cour</b>');await circle(b,'salon');
  assert.ok(html(b).includes('Bonjour &lt;b&gt;'));
+ assert.ok(html(b).includes('Bloquer cet auteur'));
+ await circle(b,'mute',id(a));assert.ok(b('modal.innerHTML').includes('Confirmer le blocage'));
+ await circle(b,'block',id(a));await circle(b,'salon');assert.ok(!html(b).includes('Bonjour'));
+ await circle(b,'allow',id(a));await circle(b,'salon');assert.ok(html(b).includes('Bonjour'));
  await circle(a,'dm',id(b));await send(a,'Secret');
  await circle(b,'dm',id(a));assert.ok(html(b).includes('Secret'));
  await circle(b,'members');await circle(b,'block',id(a));await circle(a,'refresh');assert.ok(!html(a).includes('Secret'));

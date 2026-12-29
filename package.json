@@ -6,7 +6,7 @@
     "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory public/pilot",
     "test": "python3 tools/test.py",
     "build": "python3 tools/build.py --env local --out dist/local",
-    "test:emulators": "npx -y firebase-tools@16.0.0 emulators:exec --project demo-silk-society --only auth,firestore \"node tests/pilot-rules-test.cjs && node tests/pilot-integration.cjs public/pilot && node tests/court.cjs && node tests/accounts40.cjs\""
+    "test:emulators": "npx -y firebase-tools@16.0.0 emulators:exec --project demo-silk-society --only auth,firestore \"node tests/pilot-rules-test.cjs && node tests/pilot-integration.cjs public/pilot && node tests/court.cjs && node tests/accounts40.cjs && node tests/privacy.cjs\""
   },
   "engines": {
     "node": ">=22"
