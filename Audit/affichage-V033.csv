@@ -1,0 +1,19 @@
+﻿ID;Nom;Fiche;Vignette;Lecteur
+E;Eleanor;—;—;Pas de lecteur autonome
+B;Arthur;—;—;Pas de lecteur autonome
+D;Dracula;—;—;Pas de lecteur autonome
+C;Cécilia;—;—;Pas de lecteur autonome
+M;Edmond;—;—;Aucun niveau
+H;Heathcliff;—;—;Aucun niveau
+G;Casanova;Expert;—;Difficulté · Expert
+S;Esmeralda;Difficulté 4/5;—;Difficulté · 4/5
+R;Madame de Merteuil;Difficile · 4/5;Difficile;Difficile · 4/5
+N;Noor;Intermédiaire · 3/5;—;Intermédiaire · 3/5
+J;Julian;Intermédiaire · 3/5;—;Intermédiaire · 3/5
+K;Nadir;Intermédiaire · 3/5;—;Intermédiaire · 3/5
+L;Leyla;Intermédiaire · 3/5;—;Intermédiaire · 3/5
+P;Gabriel;Intermédiaire · 3/5;—;Intermédiaire · 3/5
+V;Adrien;Facile · 1/5;Facile;Facile · 1/5
+F;Louise;Facile · 1/5;Facile;Facile · 1/5
+X;Sade;Expert · 5/5;Expert;Expert · 5/5
+Y;Lazare;Difficile · 4/5;Difficile;Difficile · 4/5

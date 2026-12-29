@@ -1,37 +1,40 @@
-# Silk Society · 0.1.0
+# Silk Society – V0.39
 
-Jeu web narratif pour smartphone. Lady Victoria enquête à Blackwood. Ses choix, sa tenue et ses tirages de tarot influencent le cours de la nuit.
+Jeu narratif de séduction de Le Ludificateur. Cette version constitue le socle technique préparatoire à la V1.0, sans achat réel ni nouvelle aventure. Les 21 aventures de V0.38, leurs identifiants, les choix et les effets sont conservés.
 
-## Lancer le jeu
+## Développement
 
-Avec Node 22 ou 24, npm et Python 3, depuis la racine du dépôt, sans installation de dépendances.
+Prérequis : Python 3, Node 24 (22 minimum). Le jeu web ne demande aucune compilation front et n'a pas besoin de connexion pour jouer localement.
 
-```sh
-npm test
+```bash
 npm start
+# http://127.0.0.1:8080
+npm test
+python3 tools/build.py --env pilot --out dist/pilot
 ```
 
-Ouvrir [la bibliothèque](http://127.0.0.1:8080/) ou [Blackwood](http://127.0.0.1:8080/#blackwood). Seul le dossier public est à servir.
+Le dépôt contient les sources HTML/CSS/JavaScript, les illustrations, les polices et leurs licences, le SDK Firebase client 13.5.1, les tests et les modèles des éditions autonomes. Aucun ZIP découpé ni version reconstruite manuellement n'est nécessaire. Les fichiers générés sont ignorés par Git.
 
-## Relire Blackwood
+```bash
+python3 tools/render-editions.py --out .
+python3 edition-locale.py
+```
 
-Ces manuscrits contiennent les révélations et les fins. Chacun retrace une partie possible. Les textes conditionnels varient selon le parcours.
+Les 17 lectures autonomes et les 3 audits HTML sont reconstruits depuis les modèles et les assets du dépôt. Les lectures historiques gardent leurs versions d'origine.
 
-- [La maison ouverte](docs/fin-1.md)
-- [Le nom de Victoria](docs/fin-2.md)
-- [La trêve de Bath](docs/fin-3.md)
-- [Le bal des corbeaux](docs/fin-4.md)
+## Organisation
 
-Modifier [le scénario](public/stories/blackwood.js), puis lancer `npm run review` et relire les changements dans docs. Les manuscrits sont générés. Les modifications faites directement dans ces quatre documents seront écrasées.
+| Chemin | Responsabilité |
+|---|---|
+| `public/pilot/` | Jeu web, catalogue, moteur, interface, illustrations, SDK |
+| `config/` | Environnements Firebase et règles de recette |
+| `tests/` | Régressions du moteur, des parcours, du coffre et tests de règles |
+| `templates/` | Lectures et audits reproductibles |
+| `tools/` | Construction, recette, préparation et publication contrôlée |
+| `.github/workflows/` | CI et publication Hosting à partir de la branche principale |
 
-Une scène associe un identifiant stable, une heure, un titre, une illustration, une narration et plusieurs décisions. Dans novel(), a() décrit un choix avec destination, conséquence, effets et condition optionnelle. r() associe une compétence et une difficulté à deux issues. Préserver les identifiants et l’ordre des options pour les sauvegardes contenant un tirage en cours.
+Voir [architecture et publication](docs/ARCHITECTURE.md), [préparation V1.0](docs/ROADMAP-V1.md) et [historique du pilote](PILOTE.md).
 
-Pour la relecture, vérifier à quel instant Victoria apprend chaque secret, ce que chaque interlocuteur sait déjà et si les échecs offrent une piste intéressante. Rejouer aussi un parcours sans romance et sans achat. Une simulation vérifie la progression technique, la cohérence littéraire demande une lecture humaine.
+## État de la livraison
 
-## Structure et limites
-
-- public/src regroupe la navigation, la sauvegarde, la résolution des choix et le lecteur. Le moteur conserve des conventions propres à Blackwood.
-- public/rpg.js et public/tarot.js gèrent les compétences et les tirages. Le boudoir utilise dressing.js, portrait.js et hair.js.
-- tests/check.cjs simule 4 000 parcours reproductibles, vérifie le chargement des scripts avec un DOM simulé, la reprise des jets, les relances, les conditions, les illustrations des scènes, les fins et la récompense unique. Le rendu graphique reste à contrôler sur appareils.
-- Stockage local par navigateur et par origine. Reprise de silkDemo si présent sur la même origine. Aucun transfert automatique entre domaines. Les achats, les profils sociaux et les missives sont simulés. Aucun paiement, compte distant ou serveur multijoueur.
-- Version issue de la maquette privée du 26 décembre 2026. Playfair Display est fourni avec [sa licence](public/OFL.txt).
+Le projet existant `silk-society` demeure le pilote (testeurs, comptes et sauvegardes préexistants). Les projets de recette et de production n'ont pas encore été créés. Ils restent sans identifiant et sans réseau dans le registre. Aucun déploiement, changement IAM, ajout de projet, migration de joueur ou activation commerciale n'est réalisé par la construction V0.39.

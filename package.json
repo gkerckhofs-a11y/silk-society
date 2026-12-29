@@ -1,10 +1,17 @@
 {
   "name": "silk-society",
-  "version": "0.1.0",
+  "version": "0.39.0",
   "private": true,
   "scripts": {
-    "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory public",
-    "test": "node tests/check.cjs",
-    "review": "node tests/check.cjs --review"
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory public/pilot",
+    "test": "python3 tools/test.py",
+    "build": "python3 tools/build.py --env local --out dist/local",
+    "test:emulators": "npx -y firebase-tools@16.0.0 emulators:exec --project demo-silk-society --only auth,firestore \"node tests/pilot-rules-test.cjs && node tests/pilot-integration.cjs public/pilot\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "firebase": "13.5.1"
   }
 }

@@ -1,0 +1,239 @@
+    // Silk Society V0.16 — déclarations de partie, séparées des sauvegardes.
+    // silkConfig/pilot16 : active (bool), invite et readerKey (secrets distincts
+    // de 32 caractères hexadécimaux), administrés hors du client web.
+    // silkReaders/{uid} : clé d'accès du lecteur, jamais lisible par le client.
+    // silkResults/{id} : champs obligatoires contrôlés ci-dessous. Identité,
+    // invitation, profil pseudonyme, aventure et Maison restent fixes par essai.
+    // Les compteurs décrivent les actions déclarées par le client. Ils ne
+    // constituent ni des preuves de paiement ni des droits sur un compte.
+    function pilotAnonymous() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+    function pilotOwner(uid) {
+      return pilotAnonymous() && request.auth.uid == uid;
+    }
+    function pilotConfig() {
+      return get(/databases/$(database)/documents/silkConfig/pilot16).data;
+    }
+    function pilotHex(value) {
+      return value is string && value.size() == 32 && value.matches('[a-f0-9]{32}');
+    }
+    function pilotCount(n, maximum) {
+      return n is int && n >= 0 && n <= maximum;
+    }
+    function pilotValidReader(d) {
+      return d.keys().hasOnly(['key']) && pilotHex(d.key)
+        && d.key == pilotConfig().readerKey && d.key != pilotConfig().invite;
+    }
+    function pilotCanRead() {
+      return pilotAnonymous()
+        && exists(/databases/$(database)/documents/silkReaders/$(request.auth.uid))
+        && pilotValidReader(get(/databases/$(database)/documents/silkReaders/$(request.auth.uid)).data);
+    }
+    function pilotValidResult(id, d) {
+      let fields = ['uid','invite','rev','player','story','house','scene','steps',
+        'locks','attraction','trust','win','end','level','seconds','draws',
+        'failures','rerolls','corrections','spent','packs','coins','route',
+        'updated','rating','replay'];
+      return pilotHex(id) && d.keys().hasOnly(fields.concat(['first25'])) && d.keys().hasAll(fields)
+        && (!('first25' in d) || (d.first25 == true && d.story != 'C' && d.end >= 4))
+        && pilotOwner(d.uid) && d.uid is string && d.uid.size() <= 128
+        && pilotHex(d.invite) && pilotConfig().active == true
+        && d.invite == pilotConfig().invite && d.invite != pilotConfig().readerKey
+        && pilotCount(d.rev, 2147483647)
+        && d.player is string && d.player.size() == 10 && d.player.matches('[0-9a-f]{10}')
+        && d.house in ['Valrose','Vesper','Montclair','Bellamy','Clairval','Ravenshade']
+        && d.scene is string && d.scene.size() <= 4
+        && ((d.story == 'E' && d.scene.matches('E(0[0-9]|1[012]|09b|10r)'))
+          || (d.story == 'M' && d.scene.matches('M(0[0-9]|1[0-4])'))
+          || (d.story == 'H' && d.scene.matches('H(0[0-9]|1[0-4])'))
+          || (d.story == 'G' && d.scene.matches('G(0[0-9]|1[0-4])'))
+          || (d.story == 'S' && d.scene.matches('S(0[0-9]|1[0-4])'))
+          || (d.story == 'R' && d.scene.matches('R(0[0-9]|1[0-4])'))
+          || (d.story == 'N' && d.scene.matches('N(0[0-9]|1[0-4])'))
+          || (d.story == 'J' && d.scene.matches('J(0[0-9]|1[0-4])'))
+          || (d.story == 'K' && d.scene.matches('K(0[0-9]|1[0-4])'))
+          || (d.story == 'L' && d.scene.matches('L(0[0-9]|1[0-4])'))
+          || (d.story == 'P' && d.scene.matches('P(0[0-9]|1[0-4])'))
+          || (d.story == 'V' && d.scene.matches('V(0[0-9]|1[0-4])'))
+          || (d.story == 'F' && d.scene.matches('F(0[0-9]|1[0-4])'))
+          || (d.story == 'X' && d.scene.matches('X(0[0-9]|1[0-4])'))
+          || (d.story == 'Y' && d.scene.matches('Y(0[0-9]|1[0-4])'))
+          || (d.story == 'T' && d.scene.matches('T(0[0-9]|1[0-4])'))
+          || (d.story == 'O' && d.scene.matches('O(0[0-9]|1[0-4])'))
+          || (d.story == 'A' && d.scene.matches('A(0[0-9]|1[0-4])'))
+          || (d.story == 'C' && d.scene.matches('C(0[0-9]|1[0-2])'))
+          || (d.story == 'D' && d.scene.matches('D0([0-8]|4b)'))
+          || (d.story == 'B' && d.scene.matches('B(0[0-9]|1[01]|08r)')))
+        && pilotCount(d.steps, 50) && pilotCount(d.locks, 7)
+        && pilotCount(d.attraction, 100) && pilotCount(d.trust, 100)
+        && d.win is bool && pilotCount(d.end, 5) && pilotCount(d.level, 100)
+        && pilotCount(d.seconds, 2592000) && pilotCount(d.draws, 100)
+        && pilotCount(d.failures, 100) && pilotCount(d.rerolls, 50)
+        && pilotCount(d.corrections, 50) && pilotCount(d.spent, 10000000)
+        && pilotCount(d.packs, 10000) && pilotCount(d.coins, 10000000)
+        && d.route is string && d.route.size() <= 512
+        && (d.route == '' || d.route.matches('[EBDCMHGSRNJKLPVFXYTOA][0-9]{2}[br]?:[A-Z0-9]{1,3}[+-]?( [EBDCMHGSRNJKLPVFXYTOA][0-9]{2}[br]?:[A-Z0-9]{1,3}[+-]?)*'))
+        && d.updated is timestamp && d.updated == request.time
+        && pilotCount(d.rating, 5) && pilotCount(d.replay, 2);
+    }
+    match /silkConfig/{doc} {
+      allow read, write: if false;
+    }
+    match /silkReaders/{uid} {
+      allow create, update: if pilotOwner(uid) && pilotValidReader(request.resource.data);
+      allow delete: if pilotOwner(uid);
+    }
+    match /silkResults/{id} {
+      allow create: if pilotValidResult(id, request.resource.data);
+      allow update: if pilotOwner(resource.data.uid)
+        && pilotValidResult(id, request.resource.data)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid','invite','player','story','house'])
+        && (request.resource.data.rev > resource.data.rev
+          || (request.resource.data.rev == resource.data.rev
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['updated'])));
+      allow get: if pilotCanRead();
+      allow list: if pilotCanRead() && request.query.limit <= 200;
+    }
+    // Saison sociale. Documents publics limités aux identifiants pseudonymes.
+    match /court17/{id} {
+      function member17(d) {
+        return pilotOwner(id) && d.keys().hasOnly(['house','parent','done','since','back'])
+          && d.house in ['Valrose','Vesper','Montclair','Bellamy','Clairval','Ravenshade']
+          && pilotCount(d.done,2) && d.back is bool;
+      }
+      allow list: if pilotAnonymous() && request.query.limit <= 200;
+      allow get: if pilotAnonymous();
+      allow create: if member17(request.resource.data) && request.resource.data.since == request.time
+        && request.resource.data.back == false && (request.resource.data.parent == '' ||
+          (request.resource.data.parent.matches('[a-zA-Z0-9_-]{10,128}') && request.resource.data.parent != id
+          && exists(/databases/$(database)/documents/court17/$(request.resource.data.parent))));
+      allow update: if member17(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done','back'])
+        && request.resource.data.done >= resource.data.done
+        && (!resource.data.back || request.resource.data.back)
+        && (!request.resource.data.back || request.time >= resource.data.since + duration.value(30,'d'));
+    }
+    match /advice17/{question} {
+      function option17(v){return v is string && v.size()<=600;}
+      function question17(d){
+        return d.keys().hasOnly(['owner','title','story','body','options'])
+          && pilotOwner(d.owner) && exists(/databases/$(database)/documents/court17/$(d.owner))
+          && question.matches('[a-f0-9]{24}') && d.story in ['E','B','D','C','M','H','G','S','R','N','J','K','L','P','V','F','X','Y','T','O','A']
+          && option17(d.title) && d.body is string && d.body.size()<=2000
+          && d.options is list && d.options.size() in [2,3] && option17(d.options[0])
+          && option17(d.options[1]) && (d.options.size()==2 || option17(d.options[2]));
+      }
+      allow create: if question17(request.resource.data);
+      allow get: if pilotAnonymous();
+      match /votes/{voter} {
+        function info17(){return get(/databases/$(database)/documents/advice17/$(question)).data;}
+        allow create: if pilotOwner(voter) && info17().owner != voter
+          && request.resource.data.keys().hasOnly(['choice'])
+          && pilotCount(request.resource.data.choice,info17().options.size()-1);
+        allow list: if pilotOwner(info17().owner) && request.query.limit<=100;
+      }
+    }
+    match /season18/{quarter}/scores/{uid} {
+      function validScore18(d) {
+        let m = request.time.month();
+        let q = request.time.year() * 4 + (m <= 3 ? 0 : m <= 6 ? 1 : m <= 9 ? 2 : 3);
+        return pilotOwner(uid) && quarter == string(q)
+          && d.keys().hasOnly(['house','points','id']) && d.id == uid
+          && d.house == get(/databases/$(database)/documents/court17/$(uid)).data.house
+          && pilotCount(d.points,445) && d.points % 5 == 0;
+      }
+      allow list: if pilotAnonymous() && request.query.limit <= 200;
+      allow create: if validScore18(request.resource.data);
+      allow update: if validScore18(request.resource.data) && request.resource.data.points >= resource.data.points;
+    }
+    match /vault21/{uid} {
+      function ownVault(){
+        return request.auth != null && request.auth.uid == uid
+          && request.auth.token.firebase.sign_in_provider == 'password';
+      }
+      function validVault(d){
+        return ownVault() && d.keys().hasOnly(['payload','updated','rev'])
+          && d.payload is string && d.payload.size() <= 500000
+          && d.updated == request.time && d.rev is int;
+      }
+      allow get, delete: if ownVault();
+      allow create: if validVault(request.resource.data) && request.resource.data.rev == 1;
+      allow update: if validVault(request.resource.data) && request.resource.data.rev == resource.data.rev+1;
+    }
+    match /visits21/{id} {
+      function visit(d){
+        return pilotOwner(d.uid) && d.keys().hasOnly(['uid','player','invite','day','at','packs'])
+          && d.player.matches('[0-9a-f]{10}') && d.day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && id == d.uid + '_' + d.player + '_' + d.day
+          && pilotConfig().active == true && pilotConfig().invite == d.invite
+          && d.at == request.time && pilotCount(d.packs,10000);
+      }
+      allow create: if visit(request.resource.data);
+      allow update: if visit(request.resource.data) && request.resource.data.packs >= resource.data.packs
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['at','packs']);
+      allow list: if pilotCanRead() && request.query.limit <= 200;
+    }
+    function seat22(u) {
+      return get(/databases/$(database)/documents/seats22/$(u)).data;
+    }
+    function clear22(a,b) {
+      return !exists(/databases/$(database)/documents/blocks22/$(a)/people/$(b)) &&
+        !exists(/databases/$(database)/documents/blocks22/$(b)/people/$(a));
+    }
+    match /rooms22/{room} {
+      allow create: if pilotOwner(request.resource.data.founder)
+        && request.resource.data.keys().hasOnly(['founder'])
+        && room.matches('[0-9a-f]{24}') && getAfter(/databases/$(database)/documents/seats22/$(request.auth.uid)).data.room == room;
+    }
+    match /seats22/{u} {
+      function valid22(d,n) {
+        let v=d.patron;
+        return pilotOwner(u) && exists(/databases/$(database)/documents/court17/$(u))
+          && d.keys().hasOnly(['room','patron','at','joins'])
+          && d.joins == n && d.at == request.time && d.room.matches('[0-9a-f]{24}')
+          && ((v=='' && !exists(/databases/$(database)/documents/rooms22/$(d.room))
+            && getAfter(/databases/$(database)/documents/rooms22/$(d.room)).data.founder==u)
+          || (v!='' && v!=u && clear22(u,v) && seat22(v).room==d.room
+            && get(/databases/$(database)/documents/offers22/$(u)/from/$(v)).data.room==d.room
+            && !existsAfter(/databases/$(database)/documents/offers22/$(u)/from/$(v))));
+      }
+      allow get: if pilotAnonymous();
+      allow list: if pilotAnonymous() && request.query.limit<=200;
+      allow create: if valid22(request.resource.data,1);
+      allow update: if pilotOwner(u) && resource.data.room != request.resource.data.room &&
+        ((request.resource.data.room=='' && request.resource.data.patron==''
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['room','patron']))
+        || ((resource.data.joins==1 || request.time >= resource.data.at+duration.value(30,'d'))
+          && valid22(request.resource.data,resource.data.joins+1)));
+    }
+    match /offers22/{u}/from/{v} {
+      allow create: if pilotOwner(v) && v!=u && clear22(u,v)
+        && exists(/databases/$(database)/documents/court17/$(u))
+        && request.resource.data.keys().hasOnly(['room']) && request.resource.data.room!=''
+        && request.resource.data.room==seat22(v).room;
+      allow delete: if pilotOwner(u)||pilotOwner(v);
+      allow list: if pilotOwner(u) && request.query.limit<=100;
+    }
+    match /blocks22/{u}/people/{v} {
+      allow create,update: if pilotOwner(u) && request.resource.data.keys().hasOnly(['blocked']) && request.resource.data.blocked==true;
+      allow delete: if pilotOwner(u);
+      allow list: if pilotOwner(u) && request.query.limit<=200;
+    }
+    match /rooms22/{room}/threads/{a}/with/{b}/posts/{id} {
+      function inside(){
+        let u=request.auth.uid;
+        return pilotAnonymous() && room.matches('[0-9a-f]{24}') && seat22(u).room==room
+          && ((a=='salon' && b=='salon') ||
+          (a!=b && u in [a,b] && seat22(a).room==room && seat22(b).room==room && clear22(a,b)));
+      }
+      allow list: if inside() && request.query.limit<=50;
+      allow create: if inside() && request.resource.data.keys().hasOnly(['author','text','at'])
+        && request.resource.data.author==request.auth.uid && request.resource.data.at==request.time
+        && request.resource.data.text is string && request.resource.data.text.size()>0 && request.resource.data.text.size()<=600;
+    }
+    match /reports22/{id} {
+      allow create: if pilotOwner(request.resource.data.by)
+        && request.resource.data.keys().hasOnly(['by','path','at'])
+        && request.resource.data.path is string && request.resource.data.path.size()<=600 && request.resource.data.at==request.time;
+    }

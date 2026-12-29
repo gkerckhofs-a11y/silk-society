@@ -1,0 +1,19 @@
+﻿ID;Personnage;Fiche;Badge;A/C 4;Serrures 4;Autres conditions 4;A/C 5;En plus pour 5;Choix 4/5;Source
+E;Eleanor;—;—;70/60;3 5 6;—;90/75;SAUVE (DON/DESSIN);C/E;eleanor.js l. 396, 397, 403, 405
+B;Arthur;—;—;70/60;3 5 6;—;90/75;PLATE;C/B;arthur.js l. 35, 36, 311, 312
+D;Dracula;—;—;70/60;3 5 6;soif < 75;70/60;FREE soif ≤ 45;C/D;dracula.js l. 91, 92, 128, 129
+C;Cécilia;—;—;70/60;3 5 6;—;90/75;intrigue BASS (DUET/GEARS);C/D;cecilia.js l. 114, 115, 150, 151
+M;Edmond;—;—;70/60;3 5 6;!SENT !PRICE NAME;90/75;intrigue (RACE/PLAY/BET/ROW);D/E;dantes.js l. 208, 209, 231, 232
+H;Heathcliff;—;—;70/60;3 5 6;!LIE !DOUBLE;90/75;intrigue BET LAUGH;C/D;heathcliff.js l. 198, 199, 216, 217
+G;Casanova;Expert;—;82/78;2 3 5 6, ≥5;PRIVATE GLASSES !SOLD !PRICE !BARGAIN CUP OFFSTAGE (CURTAIN/RESCUE);95/90;PACT !SHOW CURTAIN;E/C;casanova.js l. 212, 213, 214, 215, 231, 233
+S;Esmeralda;4/5;—;76/71;4 6 et (5/KISS), ≥5;KEPT !STOLE;76/71;COUNT COFFEE WAVE SIGN GUARD;D/C;esmeralda.js l. 214, 215, 216, 217, 235, 236
+R;Madame de Merteuil;4/5;Difficile;78/76;3 5 6, ≥5;!LIE !MASK !SOLD TRUE;92/90;PALM GLASS BEAT;E/B;merteuil.js l. 187, 189, 190, 205, 208
+N;Noor;3/5;—;68/65;3 5 6;!SOLD !FORGE;78/78;intrigue LETTER POST WHISPER;D/C;noor.js l. 192, 193, 194, 209, 210
+J;Julian;3/5;—;63/60;3 5 6;BACK;85/82;intrigue VOICE DUO SKETCH SIGN JAM;C/E;julian.js l. 141, 142, 158, 160
+K;Nadir;3/5;—;65/63;3 5 6;!STOP !SHOW;80/79;intrigue FIG TIME NAME STONE;A/B;sultan.js l. 171, 172, 173, 186, 187
+L;Leyla;3/5;—;64/60;3 5 6;!FRIEND;80/76;intrigue MATCH DAWN CRUMBS;B/A;leyla.js l. 178, 179, 180, 193, 194
+P;Gabriel;3/5;—;63/59;3 5 6;(AGAIN/KISS);80/76;intrigue AGAIN BLUE LESSON;A/B;pirate.js l. 184, 185, 186, 200, 201
+V;Adrien;1/5;Facile;50/46;3 5 6;!FRIEND;75/70;intrigue TOMORROW BREAD;B/A;officier.js l. 184, 185, 186, 199, 200
+F;Louise;1/5;Facile;50/50;3 5 6;!PALS;76/76;intrigue RETURN;B/A;louise.js l. 184, 185, 186, 201, 202
+X;Sade;5/5;Expert;75/75;3 5 6;!DISTANCE MORNING WANT;90/87;intrigue LEFT RED NIB;B/A;sade.js l. 187, 188, 189, 205, 206
+Y;Lazare;4/5;Difficile;72/67;3 5 6;!PALS DANCE;85/80;intrigue ROSE BIRD BLUE;B/A;lazare.js l. 186, 187, 188, 204, 205

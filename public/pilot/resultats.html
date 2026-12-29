@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#170f19">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Résultats des parties · Silk Society</title>
+  <link rel="stylesheet" href="results.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 32" width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 1Q15 16 2 16Q15 16 16 31Q17 16 30 16Q17 16 16 1Z"/><path d="M5 5l4 4m14 14 4 4M5 27l4-4M23 9l4-4"/></svg> Silk Society</div>
+    <small>Test privé · V0.35</small>
+  </header>
+  <div id="auth"></div>
+  <main>
+    <div class="heading">
+      <h1>Résultats des parties</h1>
+      <div class="actions">
+        <button id="refresh" type="button">Actualiser</button>
+        <button id="download" type="button" disabled>Exporter en CSV</button>
+      </div>
+    </div>
+    <p id="state" role="status" aria-live="polite"></p>
+    <noscript>Activez JavaScript dans votre navigateur pour consulter les résultats.</noscript>
+    <section id="report" hidden>
+      <div class="filters">
+        <label>Aventure
+          <select id="book">
+            <option value="">Toutes les aventures</option>
+            <option value="E">Lady Eleanor Ravenscroft</option>
+            <option value="V">Lieutenant Adrien</option><option value="F">Louise</option><option value="X">Marquis de Sade</option><option value="Y">Lazare d’Estang</option>
+            <option value="R">Madame de Merteuil</option><option value="L">Leyla</option><option value="P">Capitaine Sorel</option><option value="K">Sultan Nadir</option><option value="J">Lord Julian Ash</option><option value="N">Lady Noor Grey</option><option value="S">Esmeralda</option><option value="M">Edmond Dantès</option><option value="H">Heathcliff</option><option value="G">Casanova</option><option value="C">Lady Cécilia Vale</option><option value="D">Le comte Dracula</option><option value="B">Lord Arthur Blackwood</option>
+          </select>
+        </label>
+        <label>État
+          <select id="progress">
+            <option value="">Toutes les parties</option>
+            <option value="open">En cours</option>
+            <option value="done">Terminées</option>
+            <option value="heart">Cœur conquis</option>
+          </select>
+        </label>
+      </div>
+      <dl id="totals"></dl>
+      <div class="caption"><h2>Parcours</h2><small>Dernière activité en premier · Heure de Bruxelles</small></div>
+      <div id="entries"></div>
+      <p class="footnote">Les retours mesurent une visite le jour exact après la première visite consentie du profil, heure de Bruxelles. Les jours encore en cours sont exclus. Un profil peut rester en pause sans avoir abandonné. Chaque ligne correspond à une tentative. Les filtres s’appliquent aux indicateurs et à l’export. La durée médiane tient compte du temps actif des parties terminées. Les achats sont simulés.</p>
+    </section>
+  </main>
+  <script src="environment-config.js"></script><script src="environment.js"></script><script src="firebase-session.js"></script><script src="results-source.js"></script>
+  <script src="results.js"></script>
+</body>
+</html>

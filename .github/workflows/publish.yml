@@ -1,0 +1,66 @@
+name: Publication Silk Society
+on:
+  push:
+    branches: [main]
+    paths: [releases/request.json]
+permissions:
+  contents: read
+concurrency:
+  group: silk-society-publication-v039
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository_id == '1512520252' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      target: ${{ steps.plan.outputs.target }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - id: plan
+        run: |
+          python3 tools/release.py --request releases/request.json --out "$RUNNER_TEMP/silk"
+          python3 -c 'import json; print("target="+json.load(open("releases/request.json"))["target"])' >> "$GITHUB_OUTPUT"
+  recette:
+    needs: plan
+    uses: ./.github/workflows/ci.yml
+  publication:
+    needs: [plan, recette]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ needs.plan.outputs.target }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - run: python3 tools/release.py --request releases/request.json --out "$RUNNER_TEMP/silk"
+      - name: Vérifier la connexion déclarée pour cet environnement
+        env:
+          PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          ACCOUNT: ${{ vars.GCP_HOSTING_SERVICE_ACCOUNT }}
+        run: |
+          python3 - <<'PY'
+          import json,os,re
+          target=json.load(open('releases/request.json'))['target']
+          project=json.load(open('config/environments.json'))[target]['projectId']
+          assert re.fullmatch(r'projects/[0-9]+/locations/global/workloadIdentityPools/[a-z0-9-]+/providers/[a-z0-9-]+',os.environ['PROVIDER'])
+          assert re.fullmatch(r'[a-z0-9-]+@'+re.escape(project)+r'\.iam\.gserviceaccount\.com',os.environ['ACCOUNT'])
+          PY
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_HOSTING_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_lifetime: 900s
+          create_credentials_file: false
+          export_environment_variables: false
+      - env:
+          FIREBASE_RELEASE_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 tools/deploy-hosting.py --request releases/request.json --out "$RUNNER_TEMP/silk"
