@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#201121">
+<meta name="color-scheme" content="dark">
+<title>Adèle Baptiste · La loge aux gardénias · Silk Society</title>
+<style>
+@font-face{font-family:Playfair;font-style:normal;font-weight:400;font-display:swap;src:url({{SILK_DATA:font/woff:PlayfairDisplay_400Regular.woff}}) format('woff')}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400;font-display:swap;src:url({{SILK_DATA:font/woff:PlayfairDisplay_400Regular_Italic.woff}}) format('woff')}
+@font-face{font-family:Lato;font-style:normal;font-weight:400;font-display:swap;src:url({{SILK_DATA:font/woff:Lato_400Regular.woff}}) format('woff')}
+@font-face{font-family:Lato;font-style:normal;font-weight:700;font-display:swap;src:url({{SILK_DATA:font/woff:Lato_700Bold.woff}}) format('woff')}
+
+:root{--ink:#fff6e2;--faint:#d5c8ca;--gold:#eab878;--light:#ffe6b7;--pink:#e59da9;--line:#ebc18745;--wine:#3c1e3c;--black:#190d1a;--serif:'Playfair',Georgia,serif;--prose:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;background:#190d1a;color:var(--ink);font:16px/1.45 'Lato',system-ui,sans-serif}
+*,*::after,*::before{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 70% 20%,#442445,transparent 55%),#190d1a}
+button,select{font:inherit;line-height:1.28;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0}
+button:active:not(:disabled){filter:brightness(.85)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+button:disabled{cursor:default;opacity:.63}
+a{color:inherit}
+h1,h2,h3,p,blockquote,figure{margin:0}
+h1,h2,h3{font:400 2rem/1.12 var(--serif);text-wrap:balance}
+h1{font-size:clamp(2.6rem,9.5vw,4.4rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.82rem,7vw,2.4rem)}
+h3{font-size:1.3rem;color:var(--light)}
+em{font-family:var(--serif);font-style:italic}
+small,.small{font-size:.875rem;line-height:1.45;color:var(--faint)}
+strong{color:var(--light)}
+.eyebrow,.wordmark,.tag{font-weight:700;font-size:.73rem;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.wordmark{font:400 1rem/1.3 var(--serif);color:var(--light);letter-spacing:.18em}
+.tag{font-size:.7rem;letter-spacing:.12em}
+.icon{display:inline-block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.row,.split,.brand,.action,.pearl,.coin{display:flex;align-items:center;gap:8px}
+.split{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.brand{justify-content:center;gap:13px}
+.brand::before,.brand::after,.rule::after,.rule::before{content:"";flex:1;max-width:96px;height:1px;background:linear-gradient(to right,transparent,#e9b87599)}
+.brand::after,.rule::after{transform:rotate(180deg)}
+.stack{display:grid;gap:14px}
+.center{text-align:center}
+.pale{color:var(--light)}
+.rose{color:var(--pink)}
+.rule{color:var(--gold);display:flex;align-items:center;justify-content:center;gap:13px;margin:6px 0}
+.rule .icon{width:24px;height:24px}
+.action{justify-content:center;min-height:51px;border-radius:8px;border:1px solid var(--line);background:#ffffff06;padding:12px 16px;font-weight:700;text-align:center;letter-spacing:.015em}
+.action.primary{color:#2b1c0c;background:linear-gradient(110deg,#cc9555,#ffecbc 55%,#e8b873);border:1px solid #f5d399;box-shadow:0 10px 24px #13091346}
+.action.plain{color:var(--gold);background:none;border-color:transparent;min-height:44px}
+.action.compact{font-size:.91rem;min-height:44px;padding:8px 13px}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.12)}.choice:hover:not(:disabled),.action:not(.primary):hover:not(:disabled){border-color:#e9c384b3;background-color:#d3975114}}
+.cover{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:minmax(290px,1fr) auto;position:relative;max-width:780px;margin:auto;background:var(--black);isolation:isolate;text-align:center}
+.portrait{position:absolute;inset:0 0 auto;height:clamp(390px,63vh,760px);z-index:-1;background:var(--black)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 36%}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(#180c18d1 0%,transparent 23% 46%,#190d1a3d 64%,#190d1aef 94%,var(--black)),linear-gradient(90deg,#1a0d1b8a,transparent 32% 67%,#1a0d1b8a)}
+.cover .brand{align-self:start;padding:calc(env(safe-area-inset-top) + 25px) 25px 0;text-shadow:0 1px 5px #000}
+.coverbody{position:relative;align-self:end;width:100%;max-width:500px;justify-self:center;padding:0 25px calc(21px + env(safe-area-inset-bottom))}
+.coverbody .eyebrow{letter-spacing:.21em;color:#ffdaa4;text-shadow:0 1px 6px black}
+.cover h1{margin-top:5px;text-shadow:0 2px 6px #000,0 3px 20px #000}
+.cover .subtitle{font-size:clamp(1.3rem,5.9vw,1.9rem);line-height:1.3;color:#ffda9f;display:block;margin:7px auto 16px}
+.cover h1+.teaser{margin-top:20px}.challenge{display:inline-flex;align-items:center;gap:8px;background:#50224ece;border:1px solid #e8ab7085;border-radius:20px;padding:5px 14px;color:#ffdc95;font-size:.74rem;line-height:1.35;letter-spacing:.115em;text-transform:uppercase;font-weight:bold;margin:16px 0 12px}
+.cover .teaser{max-width:380px;color:#f3edda;font:1.12rem/1.42 var(--prose);text-wrap:pretty;margin:0 auto 21px}
+.cover .stack{gap:9px}
+.cover .tiny{font-size:.79rem;line-height:1.55;color:#cbbec0;margin-top:12px}
+.cover .saveinfo{margin-bottom:13px;font-size:.91rem;color:var(--pink)}
+.bar{position:sticky;z-index:4;top:0;background:#1e0f1ff5;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding-top:env(safe-area-inset-top)}
+.bar>div{max-width:1200px;margin:auto;padding:5px clamp(10px,2.7vw,28px)}
+.bar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.875rem;min-width:40px;padding:0 4px;color:#f6e3c9}
+.bar .barbrand{font-family:var(--serif);font-size:.96rem;letter-spacing:.05em}
+.bar .menu{gap:9px}
+.bar .menu .icon{color:var(--gold)}
+.pearl{gap:5px;white-space:nowrap;display:inline-flex}
+.gem{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 22%,white 8%,#ffead9 22%,#bb9fa6 64%,#fff5ce 96%);box-shadow:0 0 7px #f7c19561}
+.book{max-width:700px;margin:0 auto;min-height:87vh;background:linear-gradient(160deg,#391e39,#211222 48%,#190d1a)}
+.art{position:relative;overflow:hidden;height:clamp(204px,38vh,420px);height:clamp(204px,38svh,420px);display:block}
+.art img{object-fit:cover;object-position:center 40%;width:100%;height:100%;display:block}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#190d1a17,transparent 52%,#2b152bdb 96%,#2b152b)}
+.meters{display:grid;align-items:center;gap:10px;width:calc(100% - 32px);max-width:506px;margin:-35px auto 14px;position:relative;z-index:1;line-height:1.28;background:#221223ed;border:1px solid #dfb57356;border-radius:10px;box-shadow:0 5px 22px #0904085c;padding:13px 15px}
+.meters>div:nth-child(1){display:grid;grid-template-columns:1fr 1fr;gap:21px}
+.meter{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px;font-size:.81rem}
+.meter .icon{width:15px;height:15px}
+.meter i{grid-column:1/-1;width:100%;height:3px;background:#5d495c;border-radius:5px;overflow:hidden}
+.meter i::before{display:block;content:'';background:currentColor;height:100%;width:var(--value)}
+.locks{display:flex;gap:6px;align-items:center}
+.locks .icon{height:16px;width:16px;color:#b8a3a6}
+.locks .active{color:#ffd086;filter:drop-shadow(0 0 6px #ffaa8059)}
+.locks small{margin-left:auto;font-size:.83rem;color:#efdcb9}
+.copy{display:grid;gap:17px;padding:11px clamp(21px,5.8vw,52px) calc(63px + env(safe-area-inset-bottom))}
+.text p{font:1.17rem/1.56 var(--prose);color:#f7ecdf;margin:0 auto 1em;text-wrap:pretty;overflow-wrap:anywhere;white-space:pre-line}
+.large .text p{font-size:1.35rem}
+.text p:last-child{margin-bottom:0}
+.text .dialogue{color:#ffe4bc}
+.choices{display:grid;gap:10px}
+.choice{padding:15px 13px;display:grid;grid-template-columns:auto 1fr;align-items:start;gap:12px;width:100%;color:#fbf0e2;background:linear-gradient(130deg,#4b294a,#2b152b);border:1px solid var(--line);border-radius:8px;line-height:1.4;text-align:left;font-size:1rem}
+.choice .letter{display:grid;place-items:center;border:1px solid #c7975e85;border-radius:50%;height:29px;min-width:29px;padding:2px;font:1rem/1 var(--serif);color:#ffd7a5}
+.choice .hint{display:block;color:#d9c6c9;font-size:.83rem;margin-top:5px}
+.chance{color:var(--light);font-weight:700;white-space:nowrap}
+.chance .icon{height:15px;width:15px}
+.tokens{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tokens span{padding:5px 10px;border:1px solid #c3996254;color:#f4d395;border-radius:6px;background:#b98c4012;font-size:.86rem}
+.tokens .neg{color:var(--pink)}
+.block{background:#e2af7910;border:1px solid #ddaf753d;padding:15px;border-radius:10px}
+.block p+p{margin-top:.7em}
+.ink{padding:14px 0 14px 16px;border-left:2px solid #bb8553;margin:0;color:#dbd0d2;font-family:var(--prose);font-size:1.07rem}
+.pull{color:var(--faint);font:italic 1.1rem/1.5 var(--serif);text-align:center}
+.tarot{width:100%;display:grid;justify-items:center;gap:12px;align-content:center;min-height:270px;padding:21px 0 44px;background:radial-gradient(ellipse,#724670 0%,#2e172e 66%)}
+.card{position:relative;width:min(42vw,180px);aspect-ratio:2/3;border-radius:10px;box-shadow:0 8px 24px #050307ab,0 0 32px #dca5782b}
+.card img{width:100%;height:100%;border-radius:10px}
+.card.back{display:grid;place-content:center;background:repeating-linear-gradient(45deg,#432244,#361c36 3px,#361c36 7px,#432244 8px);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px;color:#fece8b}
+.card.back .icon{width:64px;height:64px}
+@media(prefers-reduced-motion:no-preference){.flip{animation:flip .42s ease-out}@keyframes flip{from{transform:perspective(560px) rotateY(-80deg);opacity:.2}}.copy{animation:appear .24s ease-out}@keyframes appear{from{opacity:.52}to{opacity:1}}}
+dialog{background:linear-gradient(150deg,#442445,#1e0f1f 52%);color:inherit;border:1px solid #e6b87966;border-radius:16px;width:min(540px,94vw);max-width:none;max-height:90vh;max-height:90dvh;overscroll-behavior:contain;padding:0;box-shadow:0 22px 100px black}
+dialog::backdrop{background:#09050bd6;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.dhead{position:sticky;z-index:2;top:0;padding:12px 15px 12px 20px;background:#2f172ffc;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:1.55rem}
+.dhead .x{display:grid;place-items:center;width:44px;min-height:44px;color:#ffdaa2}
+.dbody{padding:19px;display:grid;gap:16px}
+.dbody h3{margin:6px 0}
+.dbody select{display:block;width:100%;background:#211122;border-radius:7px;border:1px solid var(--line);padding:10px}
+.dbody img.thumb{height:69px;width:62px;border-radius:6px;object-fit:cover}
+.dbody .crest{width:81px;flex:none}
+.dbody .row{gap:14px}
+.dbody .rule{margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px}
+.stats>div{font-size:.925rem;background:#efc7850c;border:1px solid #e5b97738;border-radius:6px;padding:9px}
+.stats .plus{min-height:38px;min-width:34px;background:#e4ba841c;color:var(--light);font-size:1.25rem}
+.tabs{display:flex;overflow:auto;gap:6px}
+.tabs button{padding:0 10px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--faint)}
+.tabs .on{color:#ffdc9b;border-color:#ffc479}
+.shopline{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.shopline button{grid-column:2;padding:7px 10px}
+summary{cursor:pointer;min-height:40px;color:var(--light)}
+details{padding:10px 0;border-bottom:1px solid var(--line)}
+li+li{margin-top:7px}
+ol{margin:0;padding-left:22px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#root:focus{outline:none}
+@media(max-width:370px){.bar .barbrand{font-size:.85rem}.bar .menu{gap:4px}.bar .caption{display:none}.locks{gap:5px}.locks small{font-size:.76rem}.coverbody{padding-left:17px;padding-right:17px}.stats{grid-template-columns:1fr}.meters{padding:12px}.meter{font-size:.78rem}}
+@media(min-width:840px) and (orientation:landscape){
+.cover,.book{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);max-width:1180px;grid-template-rows:auto;align-items:center;gap:0}
+.cover{grid-template-rows:1fr auto 1fr;background:linear-gradient(115deg,#1e0f1f 25%,#381c38 75%,#1d0e1e);position:relative}
+.cover .brand{position:static;align-self:end;justify-self:center;grid-column:2;grid-row:1;width:90%;padding:20px 10px 0}
+.coverbody{grid-column:2;grid-row:2;align-self:center;padding:27px 38px 28px}
+.portrait{position:relative;grid-column:1;grid-row:1/4;align-self:stretch;height:auto}
+.portrait img{position:absolute;inset:0;object-position:50% 30%}
+.portrait::after{background:linear-gradient(to right,#190d1a63,transparent 41%,#2111222e 65%,#2f172f 100%),linear-gradient(to top,#1f0f20c0,transparent 35%)}
+.book{align-items:start;min-height:calc(100vh - 55px)}
+.book aside{position:sticky;top:55px;align-self:start}
+.art,.tarot{height:calc(100vh - 55px);min-height:465px}
+.meters{position:absolute;left:6%;bottom:32px;width:88%;max-width:none;margin:0}
+.copy{padding:clamp(34px,6vh,70px) clamp(27px,4vw,60px) 65px;align-self:center}
+.text p{font-size:1.18rem}
+}
+@media(min-width:840px) and (orientation:landscape) and (max-height:690px){.cover h1{font-size:3rem}}
+
+.cover .eyebrow{font-size:.92rem;letter-spacing:.25em}
+.cover h1{max-width:100%;margin:7px auto 0;font-size:clamp(2rem,10vw,3.8rem);line-height:1.19}
+.cover h1 em{color:var(--light)}
+.cover .teaser{font-size:clamp(1.13rem,4.7vw,1.28rem);text-wrap:balance;margin:0 auto 22px}
+.challenge{background:none;border:none;padding:0;gap:12px;color:#edc586;margin:16px auto;line-height:1.45}
+.challenge span{display:inline-flex;gap:6px;align-items:center}
+.challenge i{display:block;width:9px;height:9px;background:var(--gold);border:1px solid var(--gold);transform:rotate(45deg);border-radius:1px}
+
+.cover .tiny{font-size:.85rem;color:#d4c8ca;line-height:1.56}
+.coverbody .stack{max-width:365px;margin:auto}
+.cover .saveinfo,.dbody h3,.text,.ink,.block,.choice>span,summary,.pull,.copy,.stack,.dbody,.stack>*{min-width:0;overflow-wrap:anywhere}
+.cover .saveinfo{margin:-7px auto 15px}
+.cover .tiny{text-wrap:balance}
+.negative,.tokens .neg{color:#ffb6a2}
+.dbody input[type=text]{min-width:0;width:100%;min-height:48px;display:block;font:1.17rem/1.35 var(--prose);padding:11px 13px;color:var(--ink);border:1px solid #d5ab7293;background:#1d0e1e;border-radius:7px;caret-color:#f5ce92}
+.dbody input[type=text]:focus{border-color:var(--gold);outline:2px solid #efcd8d33;outline-offset:3px}
+.dbody .nameField{gap:7px}
+.dbody input[type=checkbox]{accent-color:#e4bb79;width:18px;height:18px;flex-shrink:0}
+.dbody .customize{padding:0 0 7px}
+.dbody .customize summary{font-weight:bold;padding:10px 0}
+.dbody .customize[open] summary{margin-bottom:9px}
+.dbody .customize label.stack{grid-template-columns:1fr;gap:7px}
+.dbody .customize select{min-width:0;max-width:100%}
+.dbody .customize .stack{min-width:0}
+.dbody .setupsummary{display:flex;align-items:center;gap:15px;margin-top:3px}
+.setupsummary em{display:block;color:var(--light);font-size:1.15rem;line-height:1.3}
+.setupsummary img{border-radius:8px;width:64px;max-height:80px;object-fit:contain}
+.dbody .customize:not([open]) .customdetails{display:none}
+.dbody:has(.customize[open]) .setupsummary{display:none}
+.dbody .startline{display:grid;gap:9px}
+.letters{display:flex;justify-content:center;gap:9px 5px;flex-wrap:wrap;margin:1.65rem auto 1.8rem;max-width:100%;min-width:0;isolation:isolate}
+.letters span{min-width:1.35em;min-height:1.66em;max-width:100%;display:inline-grid;place-items:center;line-height:1.14;font:400 clamp(1.26rem,5.3vw,1.78rem)/1.14 var(--serif);padding:.06em .12em .14em;box-shadow:0 3px 0 #82522b,0 5px 7px #10071099,inset 0 1px 2px #fff3ccab,inset 0 -2px 3px #a1693488;position:relative;background:repeating-linear-gradient(5deg,transparent 0 3px,#814a2011 4px,transparent 6px 8px),linear-gradient(147deg,#fbd7a0,#daac70 49%,#eac088 88%);color:#542f1b;border:1px solid #f7d595;border-radius:10% 12% 9% 13%;text-shadow:0 1px 0 #ffedc5;transform:rotate(-2deg);white-space:pre}
+.letters span:nth-child(3n){transform:translateY(-2px) rotate(3deg)}
+.letters span:nth-child(3n+2){transform:translateY(1px) rotate(1deg)}
+.letters span.space{min-width:.48em;box-shadow:none;background:none;border:none}
+.letters.long span{font-size:clamp(1.08rem,4.7vw,1.44rem)}
+@media(prefers-reduced-motion:no-preference){.copy .letters.await span{opacity:0}.copy .letters.ready span{animation:placeTile .37s ease-out backwards;animation-delay:calc(.085s * var(--n))}@keyframes placeTile{from{opacity:0;transform:translateY(-9px) rotate(8deg)}}}
+@media(min-width:840px) and (orientation:landscape){.portrait img{object-position:85% 30%}.portrait::after{background:linear-gradient(to right,#150b1622,transparent 35% 65%,#2f172f99 90%,#2f172f 100%),linear-gradient(to top,#1f0f208c,transparent 25%)}.cover .stack{max-width:340px}.cover h1{font-size:clamp(2.5rem,5vw,3.8rem)}.cover .eyebrow{font-size:1rem}.coverbody{padding-top:38px}.cover .tiny{margin-top:22px}.cover .teaser{margin-bottom:31px}}
+@media(max-width:839px),(orientation:portrait){.portrait{height:clamp(360px,calc(100svh - 160px),120vw)}.portrait img{object-position:75% 36%}.portrait::after{background:linear-gradient(180deg,#1e0f1fbb,transparent 25%,transparent 46%,#190d1ab0 74%,var(--black) 100%),linear-gradient(90deg,#1a0d1b44,transparent 23% 78%,#1a0d1b44)}.cover{grid-template-rows:minmax(255px,1fr) auto}.coverbody{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.cover .teaser,.cover .challenge,.cover .saveinfo,.cover .tiny{text-shadow:0 1px 5px #000}.cover h1{font-size:clamp(2rem,10.4vw,3.4rem)}}
+@media(max-width:839px) and (max-height:720px){.cover .tiny{font-size:.78rem}.challenge{margin:12px auto}.cover .teaser{font-size:1.02rem;margin-bottom:16px}}
+.coverbody .subtitle+.challenge{margin-top:0}.coverbody .subtitle{margin:6px auto 14px}.coverbody h1{font-size:clamp(2rem,8.5vw,3.8rem)}
+     
+     .coverbody .challenge{font-weight:bold;letter-spacing:.07em;margin-bottom:12px}
+     .coverbody h1{font-size:clamp(1.75rem,9.25vw,3.8rem);line-height:1.13;letter-spacing:-.03em}
+     .coverbody .eyebrow{font-size:.77rem;letter-spacing:.23em}
+     .coverbody .subtitle{font-size:clamp(1.25rem,5.3vw,1.65rem);color:#ffd39e}
+     .cover .tiny{font-size:.76rem}
+     .cover .teaser{font-size:clamp(1rem,4.2vw,1.26rem);margin-bottom:17px}
+     .coverbody .stack .action{max-width:100%}
+     .coverbody .action.primary{background:linear-gradient(100deg,#ffe4b2,#eab574)}
+     .portrait img{object-position:center 25%}
+     .tabs button{flex:1}
+     .row label,.row div,.shopline>div{min-width:0;overflow-wrap:anywhere}
+     @media(max-width:370px){.tabs{gap:0}.tabs button{padding-inline:6px;font-size:.95rem}}
+     @media(min-width:840px) and (orientation:landscape){.coverbody h1{font-size:clamp(1.9rem,3.6vw,3.8rem)}}
+     @media(max-height:700px){.coverbody .subtitle{margin:4px auto 10px}.coverbody .challenge{margin-bottom:8px}.coverbody .teaser{margin-bottom:10px}.coverbody .tiny{font-size:.73rem}}
+     
+    .cover h1{font-size:clamp(2rem,10vw,3.8rem);line-height:1.04}
+    .cover h1 span{display:block;color:#ffdfaf;font:italic .5em/1.26 var(--serif);letter-spacing:.01em;margin-bottom:.09em}
+    .coverbody .challenge{letter-spacing:.11em}
+    .coverbody .teaser{max-width:22em;text-wrap:pretty}
+    .cover .tiny{font-size:.82rem}
+    .bar,.coverbody,.copy,.cover .portrait,.coverbody .teaser{min-width:0}
+    .coverbody .eyebrow{font-size:.72rem;letter-spacing:.23em}
+    .bar .barbrand{color:#ffe8b9}
+    .choice:enabled:active{border-color:var(--gold);background-color:#ffe8b91d}
+    .choice .hint{display:block;line-height:1.4;margin-top:.32rem}
+    .action.primary{color:#192219}
+    .top-note{margin-top:-.15rem;font:italic 1.02rem/1.47 var(--serif);color:var(--light)}
+    .startline .action.primary{width:100%}
+    .coverbody .subtitle{margin-top:.65rem}
+    .copy .text p{hyphens:auto}
+    .coverbody button,.choices button{touch-action:manipulation}
+    @media(min-width:840px) and (orientation:landscape){
+        .cover h1{font-size:clamp(2.4rem,4.2vw,3.7rem)}
+        .coverbody .tiny{margin-top:16px}
+        .coverbody .teaser{margin-bottom:20px}
+    }
+    @media(max-width:430px){
+        .cover h1{font-size:clamp(2rem,9.7vw,2.77rem)}
+        .coverbody .teaser{font-size:1.08rem;line-height:1.4}
+    }
+    @media(max-height:730px) and (orientation:portrait){
+        .cover .teaser{font-size:1rem;margin-bottom:12px}
+        .cover .tiny {font-size:.76rem}
+        .coverbody .subtitle {margin:.3rem auto .5rem}
+        .coverbody .challenge{margin-bottom:.55rem}
+    }
+    @media(max-width:370px){
+        .coverbody .eyebrow{letter-spacing:.17em}
+        .cover h1{font-size:1.95rem}
+    }
+    
+    :root{--ink:#ffeedb;--black:#150c15;--gold:#e5ba7d;--pink:#ffb1b8;--light:#ffe1b4}
+    .cover h1{font-size:clamp(2rem,9.4vw,3.8rem);line-height:1.08;letter-spacing:-.04em}
+    .cover .eyebrow{text-wrap:balance;letter-spacing:.15em;font-size:.73rem;color:#f4c588}
+    .cover .subtitle{color:#ffb6b2}
+    .cover .tiny{font-size:.82rem}
+    .cover .teaser,.dbody .top-note{font-size:1.07rem;line-height:1.48}
+    .cover .saveinfo{color:#ffd2c9}
+    .action.primary{background:linear-gradient(110deg,#fbdca5,#d4985e);color:#301630}
+    .cover .action.primary{background:linear-gradient(104deg,#ffe4b2,#dfae74)}
+    .cover .stack{max-width:348px}
+    .dbody .top-note{font-size:1rem}
+    .storyNote{border-left:2px solid var(--gold);padding:3px 4px 3px 14px;line-height:1.45;color:#ffe9cf}
+    .storyNote strong{color:#ffc7c3}
+    .challenge{color:#f4cb90}
+
+
+
+
+    
+    .copy .choice .hint{color:#f6d5d0}
+    @media(min-width:840px) and (orientation:landscape){
+        .cover h1{font-size:clamp(2.2rem,4.2vw,3.7rem)}
+        .cover .eyebrow{font-size:.84rem;letter-spacing:.19em}
+        .cover .teaser{font-size:1.2rem}
+    }
+    @media(max-width:380px),(min-width:840px) and (max-width:980px) and (orientation:landscape){
+        .cover .eyebrow .dot{display:none}
+        .cover .eyebrow .limit{display:block}
+    }
+    @media(max-width:370px){
+        .cover h1{font-size:clamp(1.7rem,8.5vw,2.1rem)}
+        .cover .eyebrow{font-size:.68rem}
+        .cover .teaser{font-size:1rem}
+    }
+    
+    .art.intimateArt{height:auto;min-height:0;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);padding:16px 16px 0}
+    .intimateArt::after{display:none}
+    .art .keepsake,.privateNote .keepsake{display:block;width:auto;height:auto;max-width:100%;max-height:62vh;max-height:62svh;object-fit:contain;object-position:center center;margin:auto;border-radius:10px;box-shadow:0 0 0 1px #e4b5748c,0 6px 26px #0004}
+    .intimateArt + .meters{margin:15px auto 10px}
+    .privateNote{min-width:0}
+    .privateNote summary{font-weight:bold;color:var(--light)}
+    .privateNote .keepsake{max-height:54vh;max-height:54svh;margin:16px auto 20px}
+    .dbody,.dbody details>.stack{grid-template-columns:minmax(0,1fr)}
+    @media(min-width:840px) and (orientation:landscape){
+        .book aside:has(.intimateArt){width:100%;min-height:calc(100svh - 55px);display:flex;flex-direction:column;justify-content:center;gap:15px;padding:24px 12px 24px clamp(24px,3vw,48px)}
+        .art.intimateArt{padding:1px;overflow:visible}
+        .art .keepsake{max-height:calc(100vh - 219px);max-height:calc(100svh - 219px)}
+        .intimateArt + .meters{position:relative;inset:auto;width:100%;max-width:485px;margin:0 auto}
+    }
+    @media(min-width:840px) and (orientation:landscape) and (max-height:530px){
+        .book aside:has(.intimateArt){position:relative;top:0}
+        .art .keepsake{max-height:72svh}
+    }
+    
+    :root{--ink:#fff5e0;--faint:#d4dfe2;--black:#1d0c1d;--gold:#e7be7e;--light:#ffdfa9;--pink:#efb6bc}
+    .cover h1{font-size:clamp(2.15rem,10vw,3.8rem);line-height:1.04;letter-spacing:-.03em}
+    .cover .subtitle{color:#f6c7d0}
+    .cover .saveinfo,.copy .choice .hint{color:#f2dadd}
+    .cover .teaser,.cover .eyebrow{text-wrap:balance}
+    .cover .tiny{font-size:.8rem;text-wrap:balance}
+    .cover .stack{max-width:350px}
+    .cover .action.primary{background:linear-gradient(112deg,#ffe4b2,#e3b777);color:#2a1a2a}
+    .challenge:before,.challenge:after{content:"";width:20px;height:1px;background:var(--gold);opacity:.65}
+    .action.primary{color:#2a1729}
+    .storyNote{border-color:#e7be7e;color:#fff4e0}
+    .art img{object-position:center 32%}
+    .portrait img{object-position:center 26%}
+    .text .dialogue{color:#ffdeaa}
+    @media(min-width:840px) and (orientation:landscape){
+        .cover h1{font-size:clamp(2.1rem,4.2vw,3.8rem)}
+        .cover .teaser{max-width:24em;line-height:1.45}
+    }
+    @media(max-width:370px){
+        .cover h1{font-size:2rem}
+        .cover .tiny{font-size:.73rem}
+    }
+    .coverbody .challenge i:nth-child(n+3){background:transparent}
+/* Aides et seconde chance */
+.piste34{text-align:center;margin:0 0 1rem}
+button.cle34{border:1px solid #aa875d80;color:var(--gold,#ebc595);border-radius:24px;padding:.55rem 1rem;min-height:44px;background:linear-gradient(110deg,#3b27305e,#51212c5c);font:inherit;font-size:.95rem;display:inline-flex;gap:.65rem;align-items:center;justify-content:center;cursor:pointer}
+button.cle34::before{content:'✧';font-size:1.28rem;line-height:1}
+button.cle34:hover,button.cle34:focus-visible{background:#65403c66;border-color:currentColor}
+.retour34{margin:1rem auto 1.3rem;padding:1.05rem 1.1rem;background:#cca7730c;border:1px solid #ba95684d;border-radius:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere}
+.retour34>b{font:inherit;font-weight:700;color:var(--gold,#edca99)}
+.retour34 p{margin:.5rem 0 0}.retour34 h3{margin:.45rem 0}
+.retour34 button{margin:1rem auto 0}
+.nom34{text-align:center;font-size:1.18em}
+/* Le carnet de secrets */
+.carnet35 {--or35:#efcc96;--plume35:var(--serif,Playfair,Georgia,serif);font-size:1rem;text-align:left;overflow-wrap:anywhere;line-height:1.48}
+.carnet35 h3,.carnet35 .moment35>strong,.enveloppe35 strong,.signature35{font:400 1.28rem/1.26 var(--plume35);letter-spacing:normal;color:var(--or35);text-transform:none;margin:0}
+.carnet35 p{margin:.65em 0;line-height:1.5}
+.tete35,.solde35,.carnet35 .ligne35,.carnet35 .enveloppe35{display:flex;align-items:center;gap:12px}
+.tete35{margin:1rem 0}
+.carnet35 .profil35{display:block;width:60px;height:60px;border:1px solid #d5ab76;border-radius:50%;object-fit:cover;flex-shrink:0;object-position:50% 25%;margin:0}
+.tete35 small,.fin35>small,.enveloppe35 small{font:700 .7rem/1.4 Lato,sans-serif;letter-spacing:.13em;text-transform:uppercase;display:block;margin:0 0 .24rem;color:#ddc6b8}
+.tete35 h3{font-size:1.55rem}
+.solde35,.carnet35 .ligne35{justify-content:space-between;font-size:.95rem;margin:.5rem 0;color:var(--or35);font-variant-numeric:tabular-nums}
+.carnet35 .ligne35{width:100%;border:0;border-top:1px solid #cfa57733;min-height:44px;background:transparent;padding:.65rem 0;letter-spacing:normal;text-transform:none;text-align:left;border-radius:0;margin:0}
+.ligne35 span{color:#f6eadb}
+.ligne35 b{font-size:.89rem;white-space:nowrap;display:inline}
+.ligne35.lu35 b{color:#a7d6bc}
+.carnet35 .regle35{font-size:.92rem;color:#dcc7c9;margin:1rem 0}
+.carnet35 .moment35,.papier35,.fin35{padding:1rem;margin:1rem 0;border-radius:12px;border:1px solid #d2a06252;background:linear-gradient(145deg,#41273055,#15121e60)}
+.carnet35 .moment35{padding-bottom:.25rem}
+.carnet35 .moment35>strong{display:block;font-size:1.15rem;margin-bottom:.75rem}
+.carnet35 .enveloppe35{color:#f4d8ac;position:relative;text-align:left;border:1px solid #b07e54;border-radius:10px;padding:1.12rem 1rem;margin:.95rem 0;width:100%;background:linear-gradient(142deg,transparent 71%,#eac58c25 71.4%,transparent 71.8%),radial-gradient(ellipse at 30% 0%,#6a303b,#3e192b 70%);text-transform:none;letter-spacing:normal}
+.carnet35 .enveloppe35:hover,.carnet35 .ligne35:hover{background-color:#bb935226;border-color:var(--or35)}
+.enveloppe35 strong{font-size:1.22rem;display:block;color:#ffefce;margin:.22em 0}
+.enveloppe35 em{font-size:.92rem;font-style:normal;font-weight:700}
+.sceau35{display:grid;place-items:center;flex:none;width:2.55rem;height:2.55rem;border-radius:50%;border:3px double #b96658;background:radial-gradient(circle at 25% 0%,#9f3945,#600d20 80%);box-shadow:0 2px 6px #16070db3,inset 0 1px 5px #ffcb854d;font:italic 1.65rem var(--plume35);color:#e8bc83}
+.papier35{background:linear-gradient(160deg,#f8ead2,#ebd1ac);color:#381f29;border-color:#efcf90;box-shadow:inset 0 0 0 4px #f4e3bf,inset 0 0 0 5px #9a6f4766;padding:1.35rem}
+.papier35 h3,.papier35 p,.papier35 small,.papier35 .signature35,.papier35 blockquote{color:#411f2b;text-align:left;text-shadow:none}
+.papier35 p{font-size:1.02rem;line-height:1.56}.papier35 h3{font-size:1.43rem;margin-bottom:.8rem}
+.papier35 small{margin-top:1rem;font-size:.91rem;display:block}
+.papier35 blockquote{font-size:.98rem;line-height:1.42;margin:.5rem 0 1rem;padding:0 0 0 .8rem;border-left:2px solid #996a4d;font-style:italic}
+.papier35 .signature35{text-align:right;font-size:1.32rem;font-style:italic;color:#74303e}
+@media(max-width:390px){.carnet35 .enveloppe35{padding:.92rem .7rem;gap:10px}.carnet35 .moment35{padding:.8rem .7rem .18rem}.carnet35 .ligne35{flex-wrap:wrap;gap:6px}.fin35{padding:.9rem}.papier35{padding:1.1rem}}
+
+.tabs35 .tabs,.tabs.tabs35{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;overflow:visible}
+.tabs35 .tabs button,.tabs.tabs35 button{min-width:0;padding:7px 2px;letter-spacing:normal;white-space:normal}
+@media(max-width:470px){.tabs35 .tabs,.tabs.tabs35{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body><main id="root" tabindex="-1"></main><dialog id="modal" aria-labelledby="modalHeading"></dialog><noscript>Ouvrez ce fichier dans un navigateur avec JavaScript activé pour jouer.</noscript>
+<script>
+'use strict';
+const courtRanks=['Chevalier','Baron','Vicomte','Comte','Marquis','Duc','Prince','Roi'];
+const thresholds=[0,200,500,1000,2000,4000,8000,20000];
+function tally(rows){
+ const map=new Map(rows.map(x=>[x.id,{...x,kids:[],score:0,depth:[0,0,0],old:0,tier:0}]));
+ for(const v of map.values())if(v.done)map.get(v.parent)?.kids.push(v);
+ function count(v){
+  if(v.seen)return;v.seen=true;
+  const bins=Array(8).fill(0);
+  for(const k of v.kids){
+   count(k);for(let i=0;i<=k.old;i++)bins[i]++;
+   v.depth[0]++;v.depth[1]+=k.depth[0];v.depth[2]+=k.depth[1];
+   v.score+=100+25*(k.done===2)+25*Number(!!k.back)+30*k.depth[0]+10*k.depth[1]+50*(k.tier>=1)+100*(k.tier>=2);
+  }
+  while(bins[v.old]>=3)v.old++;
+  v.tier=thresholds.findLastIndex(n=>v.score>=n);
+ }
+ for(const v of map.values())count(v);return map
+}
+if(typeof module!=='undefined')module.exports={tally,courtRanks,thresholds};
+
+'use strict';
+const STATS={cha:'Charme',int:'Intelligence',aud:'Audace',rus:'Ruse',emp:'Empathie',mys:'Mystère'};
+const keys=Object.keys(STATS);
+const houses={
+ Valrose:['Tout commence par un regard.',{cha:2,emp:1},'Parfum de rose de Damas','+1 en tête-à-tête intime'],
+ Vesper:['Chaque secret a son prix.',{rus:2,int:1},'Clé d’or','Ouvre certains coffres et tiroirs'],
+ Montclair:['La fortune aime ceux qui osent.',{aud:2,cha:1},'Chevalière du lion','+1 en Audace face à un rang supérieur'],
+ Bellamy:['L’esprit précède le désir.',{int:2,rus:1},'Lunette de cristal','Examinez les indices comme avec un monocle'],
+ Clairval:['Les cœurs s’ouvrent à qui sait écouter.',{emp:2,mys:1},'Médaillon de nacre','Une relance gratuite pour une confidence'],
+ Ravenshade:['La vertu a ses secrets.',{mys:2,aud:1},'Perle noire de Venise','+1 en Mystère après minuit']
+};
+const profiles=[
+ ['Libertin','Je faisais rire la table d’honneur.',{cha:3,aud:2,mys:1}],
+ ['Énigmatique','J’attendais qu’on vienne à moi.',{mys:3,rus:2,int:1}],
+ ['Romantique','Je tenais compagnie à qui restait seul.',{emp:3,cha:2,int:1}],
+ ['Stratège','Je cherchais qui avait placé les invités.',{int:3,rus:2,emp:1}],
+ ['Tentateur','J’invitais la personne qu’on m’interdisait.',{cha:2,mys:2,aud:2}],
+ ['Équilibré','Je changeais de tactique à chaque danse.',{cha:1,int:1,aud:1,rus:1,emp:1,mys:1}]
+];
+const locks=['Curiosité','Passion','Confiance','Secret','Désir','Vulnérabilité','Abandon'];
+const arcana=['La Tour','Le Diable','La Lune','La Justice','L’Étoile','L’Impératrice','Le Soleil','Le Monde'];
+const endings=['','Séparation','Complicité','Nuit de passion','Amour','Amour exceptionnel'];
+const forbiddenEnds=['','La fuite','La morsure fatale','Une nuit au château','L’amour d’un immortel','L’éternité à ses côtés'];
+const labelsFor=id=>id==='D'?forbiddenEnds:endings;
+const canMeetC=p=>!!p.runs.C||storyIds.some(id=>p.earned[id+'heart']);
+const storyIds=["A"];
+const stories={"A":{"name":"Adèle Baptiste","short":"Adèle","gender":"women","place":"La Nouvelle-Orléans","setting":"Le théâtre des Trois-Arches","portrait":"A00","shelf":"legends","gift":"gardenia","difficulty":"2/5","grade":"Accessible","title":"La loge aux gardénias","hint":"Adèle remplit une salle entière chaque soir. Pour son premier matin de congé, elle aimerait remplir la chaise en face d’elle.","quote":"On me réclame toujours une chanson de plus. Vous pourriez, pour changer, me demander ce que je prends au petit déjeuner.","note":"La Nouvelle-Orléans. Vous dessinez pour le journal du soir. Adèle Baptiste, 32 ans, chanteuse à la voix de velours, voudrait que vous rendiez vos deux places de première. Elle compte bien vous garder dans les coulisses."}};
+function storyOwner(id,full=false){
+ const name=full?stories[id].name:stories[id].short;
+ if(name.startsWith('La '))return 'de la '+name.slice(3);
+ if(name.startsWith('Le '))return 'du '+name.slice(3);
+ return (/^[AEÉIOUY]/.test(name)?'d’':'de ')+name;
+}
+const storyShelf=id=>stories[id]?.shelf||'books';
+const goods={"monocle":["Monocle d’écaille",25,"access",{"int":1},"Permet un examen minutieux."],"compass":["Boussole du fugitif",45,"access",{"rus":1,"aud":1},"Une gravure au dos indique le chemin du débarcadère privé."],"watch":["Montre à secret",25,"access",{"rus":1}],"tarot":["Tarot vénitien",35,"bag",{},"Une relance gratuite par aventure."],"city":["Gris de Londres",0,"wear",{},"Laine grise et lin blanc. Votre première tenue, offerte par votre Maison."],"gardenia":["Le gardénia d’Adèle",0,"access",{"cha":1,"emp":1},"Une broche d’émail blanc sur une tige d’or. Sous le dernier pétale, Adèle a fait graver une tasse minuscule."]};
+const requiredLevel=()=>1;
+const rankList=[['Chevalier',1,0,0],['Baron',4,35,1],['Vicomte',7,70,3],['Comte',10,120,6],['Marquis',15,200,10],['Duc',20,300,15]];
+const startStats=(house,pts)=>Object.fromEntries(keys.map(k=>[k,3+(houses[house][1][k]||0)+(pts[k]||0)]));
+function profile(d){
+ if(!d.name.trim()||d.name.length>24||!Number.isInteger(d.face)||d.face<0||d.face>=24||!houses[d.house]||keys.some(k=>!Number.isInteger(d.points[k]??0)||(d.points[k]||0)<0||(d.points[k]||0)>3)||keys.reduce((a,k)=>a+(d.points[k]||0),0)!==6)throw Error('Profil à compléter.');
+ return {name:d.name.trim(),house:d.house,face:d.face,base:startStats(d.house,d.points),master:{},archive24:true,owned:[],wear:null,access:null,earned:{},xp:0,level:1,points:0,tokens:0,rep:10,scandal:0,coins:100,ledger:[['Testament',100]],runs:{},archive:{},notes:{}};
+}
+function scene(r,p){return adeleScene(r,p)}
+const rank=p=>courtRanks[thresholds.findLastIndex(n=>n<=(p.influence||0))];
+const adventureRank=p=>rankList.filter(x=>p.level>=x[1]&&p.rep>=x[2]&&storyIds.filter(id=>p.earned[id+'heart']).length>=x[3]).at(-1)[0];
+function startRun(p,id){
+ historique35(p,p.runs[id]);
+ if(id==='C'&&!canMeetC(p))throw Error('Conquérez d’abord un premier cœur.');
+ const r={id,scene:id+'00',locks:[],a:0,c:0,time:null,flags:{},bag:p.owned.filter(k=>goods[k][2]==='bag'&&(!goods[k][5]||id===goods[k][5])),clues:[],history:[],spent:0,won:false};
+ if(id==='D')r.thirst=20;
+ p.archive[id]??={};p.notes[id]??=[];p.runs[id]=r;return r;
+}
+function pay(p,n,why){
+ if(!Number.isInteger(n)||p.coins+n<0)throw Error('Votre solde est insuffisant.');
+ p.coins+=n;p.ledger.unshift([why,n]);p.ledger.length=Math.min(120,p.ledger.length);
+}
+function equip(p,k){
+ const slot=goods[k][2];
+ if(!p.owned.includes(k)||!['access','wear','jewel','scent'].includes(slot))return;
+ p[slot]=p[slot]===k?null:k;
+}
+function buy(p,k){
+ const [title,price,type,,,id]=goods[k];
+ if(p.owned.includes(k)||!price)return;
+ if(p.level<requiredLevel(k))throw Error('Niveau insuffisant.');
+ pay(p,-price,title);p.owned.push(k);
+ if(type==='bag'){
+  for(const r of Object.values(p.runs))if(!r.end&&(!id||r.id===id))r.bag.push(k);
+ }else equip(p,k);
+}
+function nextXP(p){return 50*(p.level+1)}
+function improve(p,k){if(p.points>0&&keys.includes(k)&&p.base[k]<10){p.base[k]++;p.points--}}
+function skill(p,r,k,q={}){
+ const b=[['Base',p.base[k]]];
+ for(const item of [p.wear,p.access,p.jewel,p.scent]){
+  if(item&&goods[item][3][k])b.push([goods[item][0],goods[item][3][k]]);
+ }
+ const mid=r&&(r.scene.slice(1,3)>=(r.id==='E'?'11':'07'));
+ if(k==='mys'&&mid&&p.house==='Ravenshade')b.push(['Perle de minuit',1]);
+ if(k==='aud'&&q.higher&&p.house==='Montclair'&&rankList.findIndex(a=>a[0]===adventureRank(p))<(r?.id==='E'?3:2))b.push(['Chevalière',1]);
+ if(k==='int'&&q.imageTest&&p.access==='renard')b.push(['Renard',1]);
+ if(k==='emp'&&q.confidence&&p.access==='ribbon')b.push(['Ruban',1]);
+ if(q.bonus)b.push([q.reason||'Circonstances',q.bonus]);
+ const sum=b.reduce((s,[,n])=>s+n,0),total=Math.min(10,sum);
+ return {total,detail:b.map(([why,n])=>why+' '+n).join(' + ')+(sum>10?' (plafond 10)':'')};
+}
+function odds(total,dc){return Math.max(0,Math.min(8,5+total-dc))*12.5}
+function available(r,q){return !q.locked&&(r.time===null||r.time>=(q.minutes||0))}
+function card(){return (crypto.getRandomValues(new Uint8Array(1))[0]%8)-3}
+function choose(p,r,id,rng=card){
+ if(r.draw||r.end||r.feedback)return;
+ const sc=scene(r,p),q=sc.choices.find(x=>x.id===id);
+ if(!q||!available(r,q))return;
+ if(q.stat){
+  const {total,detail}=skill(p,r,q.stat,q),chance=odds(total,q.dc);
+  if(!chance)return;
+  if(chance!==100){r.draw=carte34(r,q,total,detail,chance)||{q,total,detail,chance,value:rng(),revealed:false};return;}
+ }
+ resolve(p,r,q,true);
+}
+function remedies(p,r){
+ const d=r.draw;
+ if(!d?.revealed||d.used||d.total+d.value>=d.q.dc)return [];
+ const miss=d.q.dc-d.value-d.total, list=[];
+ if(!r.nacre&&p.house==='Clairval'&&d.q.confidence)list.push(['nacre','Médaillon de nacre',0]);
+ if(!r.deck&&p.owned.includes('tarot'))list.push(['deck','Tarot vénitien',0]);
+ if(p.tokens)list.push(['token','Utiliser un jeton',0]);
+ if(r.spent<2){
+  list.push(['reroll','Retirer une carte',20]);
+  if(miss<=3)list.push(['correct','Ajouter +'+miss+' · réussite garantie',10+20*miss]);
+ }
+ return list;
+}
+function settle(p,r,how,rng=card){
+ const d=r.draw;if(!d?.revealed)return;
+ if(how!=='accept'){
+  const opt=remedies(p,r).find(x=>x[0]===how);
+  if(!opt)return;
+  if(opt[2]){pay(p,-opt[2],opt[1]);r.spent++}
+  if(how==='token')p.tokens--;
+  if(how==='deck'||how==='nacre')r[how]=true;
+  d.used=how;
+  if(how==='correct')d.adjust=d.q.dc-d.total-d.value;
+  else{d.value=rng();d.revealed=false;}
+  return;
+ }
+ resolve(p,r,d.q,d.total+d.value+(d.adjust||0)>=d.q.dc);
+}
+function resolve(p,r,q,ok){
+ trace34(p,r,q);
+ // La reprise donne accès au cœur, avec le texte et les gains de l’amour ordinaire.
+ if(ok&&r.aid34?.used&&q.ok.end===5){
+  const love=scene(r,p).choices.find(option=>option.ok.end===4);
+  if(love)q={...q,ok:love.ok};
+ }
+ const e=ok?q.ok:q.fail, msg=[],src=r.scene,story=scene(r,p);
+ function grant(tag,xp,coins,rep,desc){
+  if(p.earned[r.id+tag])return;
+  p.earned[r.id+tag]=true;p.xp+=xp;p.rep+=rep;pay(p,coins,desc);
+  msg.push('+'+xp+' XP · +'+coins+' perles'+(rep?' · +'+rep+' réputation':''));
+ }
+ if(q.stat&&ok&&!p.earned[src+'skill']){
+  p.earned[src+'skill']=true;
+  const n=(p.master[q.stat]||0)+1;
+  p.master[q.stat]=n%5;
+  if(n===5&&p.base[q.stat]<10){p.base[q.stat]++;msg.push(STATS[q.stat]+' +1 permanent');}
+  else msg.push(STATS[q.stat]+' · maîtrise '+p.master[q.stat]+'/5');
+ }
+ if(r.time!==null)r.time-=q.minutes||0;
+ if('setTime'in e)r.time=e.setTime;
+ if(e.consume)r.bag=r.bag.filter(k=>k!==e.consume);
+ for(const key of e.flags||[])r.flags[key]=true;
+ for(const clue of e.clues||[]){
+  if(!r.clues.includes(clue))r.clues.unshift(clue);
+  if(!p.notes[r.id].some(x=>x.text===clue))p.notes[r.id].unshift({text:clue,src,title:story.title});
+ }
+ for(const k of ['a','c'])r[k]=Math.max(0,Math.min(100,r[k]+(e[k]||0)));
+ if(r.id==='D'&&e.soif){const old=r.thirst;r.thirst=Math.min(100,Math.max(0,old+e.soif));if(old!==r.thirst)msg.push('Soif '+(old<r.thirst?'+':'')+(r.thirst-old))}
+ if(e.scandal&&!p.earned[src+'scandal']){p.earned[src+'scandal']=true;p.scandal+=e.scandal;msg.push('Scandale +'+e.scandal)}
+ for(const k of e.locks||[]){
+  if(!r.locks.includes(k)){r.locks.push(k);msg.push(locks[k-1]+' · serrure ouverte');grant('lock'+k,25,5,0,locks[k-1]);}
+ }
+ if(e.win){
+  r.won=true;
+  grant('win',50,0,10,'Intrigue résolue');
+  if(r.id==='E'&&!p.owned.includes('register'))p.owned.push('register');
+ }
+ r.history.unshift({title:story.title,label:q.label,src,text:e.text});
+ delete r.draw;
+ if(e.end){
+  if(e.end>=4){
+   r.locks.push(7);grant('heart',250,120,25,'Cœur '+storyOwner(r.id));
+   const item=stories[r.id].gift||({C:'nightingale',D:'cameo',E:'ribbon',B:'renard'})[r.id];
+   if(!p.owned.includes(item)){p.owned.push(item);msg.push(goods[item][0]+' rejoint votre écrin.')}
+  }
+  if(Object.keys(p.archive[r.id]).length&&!p.archive[r.id][e.end])grant('alternate'+e.end,50,0,0,'Nouvelle fin');
+  r.end=e; p.archive[r.id][e.end]=e;
+ }
+ advanceLevels(p,msg);
+ if(!e.end)r.scene=e.next;
+ r.feedback={src,art:story.art||src,title:story.title,text:e.text,ok,test:!!q.stat,msg,clues:e.clues||[],a:e.a,c:e.c};
+}
+
+function advanceLevels(p,msg){
+ while(p.xp>=nextXP(p)){
+  p.xp-=nextXP(p);p.level++;p.points++;p.tokens++;pay(p,25,'Niveau '+p.level);
+  msg.push('Niveau '+p.level+' · 1 point, 1 jeton et 25 perles');
+ }
+}
+// Une seule reprise des fins déjà présentes dans une sauvegarde antérieure.
+function creditArchive(p){
+ if(p.archive24)return 0;
+ p.archive24=true;
+ const count=['E','B','D','C'].reduce((n,id)=>n+Math.max(0,Object.keys(p.archive[id]||{}).length-1),0);
+ if(count){p.xp+=50*count;advanceLevels(p,[])}
+ return count*50;
+}
+
+// Les tenues du soir accompagnent la réciprocité. Toutes les scènes restent jouables en mode discret.
+function costume32(r,artwork,quiet){
+ if(quiet||!r||!r.locks.includes(5))return artwork;
+ const f=r.flags;
+ if(f.PALS||f.FRIEND||f.DISTANCE||f.STOP||f.SOLD||f.FORGE||f.PRICE||f.BARGAIN||f.LIE||f.DOUBLE||f.SENT||f.SHOW||f.WALK)return artwork;
+ if(/^[VFXYTOA](12|13)$/.test(artwork))return artwork+'soir';
+ if(r.end&&!r.feedback)return artwork;
+ const look={E:'E12',B:'B11',C:'C04',D:'D07',M:'M12',H:'H13',G:'G12',S:'S14',R:'R13',N:'N09',J:'J12',K:'K12',L:'L13',P:'P12'};
+ if(r.id==='C'&&(r.feedback?.src||r.scene)!=='C11')return artwork;
+ return artwork===look[r.id]?r.id+'soir':artwork;
+}
+
+// Aide à la lecture V0.36. Les simulations sans interface ne créent pas de points de reprise.
+const coutConseil34=20;
+function aide34(r){return r.aid34??={steps:[],cards:{}}}
+function amitie34(r){
+ const f=r.flags;
+ return !!(f.PALS||f.FRIEND||f.DISTANCE||f.STOP||r.id==='P'&&(f.WALK||f.WAIT));
+}
+function trace34(p,r,q){
+ const m=r.aid34;
+ if(!m||m.used||q.id==='Z')return;
+ // La chronique et le carnet conservent leurs propres textes. Juste des longueurs ici.
+ m.steps.push([r.scene,r.history.length,r.clues.length,r.a,r.c,r.time,r.locks.join(''),
+  Object.keys(r.flags).filter(k=>r.flags[k]),r.won,r.thirst??null,
+  p.owned.filter(k=>goods[k][2]==='bag'&&!r.bag.includes(k))]);
+ if(r.draw)m.cards[r.scene]=[q.id,r.draw.value,r.draw.used||'',r.draw.adjust||0];
+}
+function carte34(r,q,total,detail,chance){
+ const past=r.aid34?.used&&r.aid34.cards[r.scene];
+ if(!past)return null;
+ // Une carte déjà résolue est publique. Le correctif payé reste lié à son geste.
+ return {q,total,detail,chance,value:past[1],revealed:true,replayed:true,
+  ...(past[2]?{used:past[2]}:{}),adjust:q.id===past[0]?past[3]:0};
+}
+function repriseEtat34(p,r,row){
+ const [src,n,c,a,trust,time,locks,flags,won,thirst,spentBag]=row;
+ const s={id:r.id,scene:src,a,c:trust,time,locks:[...locks].map(Number),
+  flags:Object.fromEntries(flags.map(x=>[x,true])),won,spent:r.spent,
+  clues:r.clues.slice(r.clues.length-c),history:r.history.slice(r.history.length-n),
+  bag:p.owned.filter(k=>goods[k][2]==='bag'&&(!goods[k][5]||r.id===goods[k][5])&&!spentBag.includes(k))};
+ if(thirst!==null)s.thirst=thirst;
+ if(r.id==='X'&&r.flags.FREE)s.flags.FREE=true;
+ for(const k of ['nacre','deck','report'])if(r[k])s[k]=r[k];
+ return s;
+}
+// Le point de reprise gratuite se recherche seulement après le dénouement.
+// Départ à la scène courante. Aucun hasard, aucun effet sur le profil, aucun gain.
+// Les lettres ne déterminent jamais les réponses du joueur.
+const piste34={"A00":"B","A01":"C","A02":"D","A03":"A","A04":"C","A05":"B","A06":"D","A07":"A","A08":"B","A09":"C","A10":"D","A11":"B","A12":"A","A13":"D","A14":"A"};
+function chemin34(p,r,firstDifferent=''){
+ let budget=60;
+ function step(t,first){
+  if(--budget<0||amitie34(t))return false;
+  const f=t.flags,src=t.scene,sc=scene(t,p);
+  let pref=piste34[src];
+  if(src==='R06'&&f.NAME&&!f.COPIES)pref='C';
+  if(src==='R10'&&f.DARE)pref='B';
+  if(src==='S12'&&!t.locks.includes(5))pref='D';
+  if(src==='B07'&&!t.locks.includes(3))pref='D';
+  const choices=sc.choices.filter(q=>q.id!=='Z'&&available(t,q)&&(!first||q.id!==firstDifferent));
+  if(choices.some(q=>q.ok.end>=4&&!q.stat))return true;
+  const sorted=choices.filter(q=>!q.ok.end&&q.ok.next&&q.ok.next!==src).sort((a,b)=>
+   (b.id===pref)-(a.id===pref)||((b.ok.locks?.length||0)-(a.ok.locks?.length||0))||
+   ((b.ok.a||0)+(b.ok.c||0)-(a.ok.a||0)-(a.ok.c||0)));
+  for(const q of sorted){
+   if(budget<=0)break;
+   let e=q.ok;
+   if(q.stat){
+    const value=skill(p,t,q.stat,q).total,ch=odds(value,q.dc);
+    if(!ch)continue;
+    const saved=carte34(r.scene===src?r:{...t,aid34:r.aid34},q,value,'',ch);
+    if(ch<100&&saved&&value+saved.value+saved.adjust<q.dc)e=q.fail;
+   }
+   if(!e?.next||e.next===src||e.end)continue;
+   const s={...t,scene:e.next,flags:{...f},locks:[...new Set([...t.locks,...e.locks||[]])],
+    won:t.won||!!e.win,bag:e.consume?t.bag.filter(k=>k!==e.consume):t.bag};
+   for(const flag of e.flags||[])s.flags[flag]=true;
+   for(const key of ['a','c'])s[key]=Math.max(0,Math.min(100,t[key]+(e[key]||0)));
+   if(s.time!==null)s.time-=q.minutes||0;
+   if('setTime'in e)s.time=e.setTime;
+   if(s.id==='D')s.thirst=Math.max(0,Math.min(100,t.thirst+(e.soif||0)));
+   if(step(s,false))return true;
+  }
+  return false;
+ }
+ return step(r,true);
+}
+// Les offres suivent les scènes effectivement lues. Les jauges, les serrures
+// et les chances de dénouement ne participent jamais à leur affichage.
+const prix35={C:coutConseil34,R:30,L:50};
+const nature35={C:'Confidence',R:'Révélation',L:'Lettre intime'};
+const variantes35={};
+function couple35(src,alternative=false){
+ return alternative&&variantes35[src]||conseils34[src[0]]?.[src];
+}
+function fiche34(p,r){
+ if(!r||r.end||r.draw||r.feedback||r.scene[0]!==r.id)return;
+ const pair=couple35(r.scene,amitie34(r));if(!pair)return;
+ const known=p.conseils34?.[r.scene]===true;
+ return {pair,known,canBuy:!known};
+}
+function accomplie35(r){return !!r?.end&&!r.feedback&&!r.private}
+function historique35(p,r){
+ if(!accomplie35(r))return;
+ // La dernière lecture achevée sert de contexte aux révélations. N'enregistrer
+ // ni l'état sentimental ni une deuxième copie du texte de la scène.
+ const trace=p.souvenirs35??={};
+ for(const h of r.history){
+  if(h.src[0]!==r.id||!conseils34[r.id]?.[h.src])continue;
+  const alt=!!variantes35[h.src]&&['Une affaire de famille','La première enseigne','Un rôle de choix'].includes(h.title);
+  trace[h.src]=[h.title,h.label,alt];
+ }
+}
+function source35(p,r,src){
+ if(!r||src[0]!==r.id||!conseils34[r.id]?.[src])return;
+ const precedent=p.souvenirs35?.[src];
+ const h=r.history.find(t=>t.src===src);
+ const here=r.scene===src&&fiche34(p,r);
+ const title=here?scene(r,p).title:h?.title||precedent?.[0]||p.titres35?.[src]||secrets35[r.id].scenes[src][0];
+ // Les scènes d’amitié ont leur propre confidence, incluse dans le même achat.
+ const alt=here?amitie34(r):h?['Une affaire de famille','La première enseigne','Un rôle de choix'].includes(h.title):!!precedent?.[2];
+ if(!here&&!h&&!precedent&&!p.conseils34?.[src]&&!p.revelations35?.[src])return;
+ return {title,alt,precedent};
+}
+function notice35(p,key){
+ if(!p||typeof key!=='string'||!/^([CR][A-Z]\d\d|L[A-Z])$/.test(key))return;
+ const kind=key[0],src=key.slice(1),id=src[0],r=p.runs[id],entry=secrets35[id];
+ if(!r||r.id!==id||!entry)return;
+ const item={kind,src,id,key,price:prix35[kind],name:nature35[kind]};
+ if(kind==='L')return {...item,title:entry.titre,owned:p.lettres35?.[id]===true,body:entry.lettre};
+ const source=source35(p,r,src);if(!source)return;
+ if(kind==='C'){
+  const pair=couple35(src,source.alt);
+  return {...item,title:source.title,owned:p.conseils34?.[src]===true,body:pair[1],free:pair[0]};
+ }
+ const stored=p.revelations35?.[src];
+ if(!stored&&!source.precedent)return;
+ const line=entry.scenes[src];
+ return {...item,title:line[0],owned:!!stored,body:line[1],at:(stored||source.precedent)[0],quote:(stored||source.precedent)[1]};
+}
+function obtenir35(p,key){
+ const n=notice35(p,key);
+ if(!n||n.owned||!Number.isInteger(p.coins)||p.coins<n.price)return false;
+ pay(p,-n.price,n.name+' · '+stories[n.id].short+' · '+n.title);
+ if(n.kind==='C'){
+  (p.conseils34??={})[n.src]=true;
+  (p.titres35??={})[n.src]=n.title;
+ }else if(n.kind==='R')(p.revelations35??={})[n.src]=[n.at,n.quote];
+ else (p.lettres35??={})[n.id]=true;
+ return true;
+}
+function acheterConseil34(p,r,src){
+ if(!r||r.scene!==src||p.runs[r.id]!==r||!fiche34(p,r)?.canBuy)return false;
+ return obtenir35(p,'C'+src);
+}
+function moment35(p,r,point){
+ const rows=r.history.filter(h=>conseils34[r.id]?.[h.src]);
+ if(!rows.length)return;
+ const found=rows.find(h=>h.src===point?.source);
+ if(found)return found.src;
+ // Si la bifurcation n’avait pas d’intuition, privilégier la scène précédente.
+ if(point){
+  const before=r.history.slice(r.history.findIndex(h=>h.src===point.source)+1);
+  const scene=before.find(h=>conseils34[r.id]?.[h.src]);
+  if(scene)return scene.src;
+ }
+ return (rows.find(h=>!p.revelations35?.[h.src])||rows[0]).src;
+}
+
+const secrets35={"A":{"titre":"Le prix d’un rire","lettre":"J’ai mis dix ans à gagner ma première critique. Pour mon rire, il a suffi d’un dîner. « On croirait entendre la roue d’un vapeur qui repart », m’a dit le même monsieur, très content de sa trouvaille. Pendant six mois, je me suis caché la bouche dans ma serviette.\n\nPuis un soir, au bord du fleuve, une roue s’est remise en marche. Deux amoureux ont manqué leur bateau à force de s’embrasser. J’ai ri jusqu’à ce qu’on ne sache plus lequel de nous faisait trembler les vitres. Depuis, je choisis toujours une table près du quai.","scenes":{"A02":["Le jardin de l’envers","J’ai commencé à chanter derrière ce rideau. Je tournais le dos à la salle et je chantais pour un jardin plein de nœuds. Sous la doublure de la dernière fleur, Lucile a cousu la seule feuille de papier que la pluie du grand orage ait épargnée."],"A04":["Deux avis de trop","J’avais déjà préparé le discours que je comptais faire au directeur. J’y étais magnifique. Puis j’ai vu Ida poser la main sur le bras de Lucile. J’ai compris qu’en trois pages je ne leur avais pas laissé un mot à dire."],"A06":["La queue du neuf","Notre ancien caissier faisait des neuf qui traînaient jusque sur la ligne d’en dessous. J’en ai recopié des pages pour le faire enrager. Cherchez cette longue queue dans les deux registres. Vous retrouverez la même commande sous deux noms différents."],"A08":["Le premier bruit du jour","On s’imagine que je me réveille avec des trilles plein la tête. Le bruit dont je rêve est celui d’une personne qui essaye d’ouvrir les persiennes sans me réveiller. Quand on me demande ce que j’aimerais entendre au réveil, j’ai presque le courage de le dire."],"A10":["Le tirage du soir","Il y a des jours où je trouve mon visage au fond de trois voitures et d’un panier à poisson. Les gens ont tant d’usages pour un vieux journal. Dessinez-moi une table pour deux sur une page qui restera dans votre poche. Voilà une image que je voudrais garder."]}}};
+function retour34(p,r){
+ const m=r.aid34;
+ if(!m||m.used||!r.end||r.end.end>=4||r.feedback||r.private||amitie34(r))return;
+ for(let i=m.steps.length-1;i>=0;i--){
+  const row=m.steps[i],s=repriseEtat34(p,r,row);
+  const old=r.history[r.history.length-row[1]-1];
+  if(!old||old.src!==s.scene)continue;
+  const sc=scene(s,p);
+  const prior=sc.choices.find(q=>q.label===old.label);
+  // Retrouver la dernière vraie bifurcation qui donne encore accès au cœur.
+  if(chemin34(p,{...s,aid34:{...m,used:true}},prior?.id)){
+   return {s,title:sc.title,old:old.label,source:s.scene};
+  }
+ }
+}
+function reprendre34(p,r,src){
+ if(!r||p.runs[r.id]!==r)return false;
+ const point=retour34(p,r);
+ if(!point||point.source!==src)return false;
+ historique35(p,r);
+ const m=r.aid34;
+ m.used=true;m.from=src;m.steps=[];
+ for(const k of Object.keys(r))delete r[k];
+ Object.assign(r,point.s,{aid34:m});
+ if(r.report){
+  r.report.route=r.report.route.slice(0,r.history.length);
+  r.report.rating=0;r.report.replay=0;
+ }
+ return true;
+}
+function alerte34(r){return ''}
+const conseils34={"A":{"A02":["Un dessin de broderie a deux faces. Laquelle échappe au public ?","Passez derrière le rideau et soulevez la doublure du dernier gardénia. L’atelier y a cousu son reçu."],"A04":["Tout le théâtre parle à la place de Lucile et d’Ida.","Demandez aux deux couturières ce qu’elles veulent faire du billet. Adèle attend leur réponse autant que la vôtre."],"A06":["Les noms changent d’une page à l’autre. Qu’est-ce qui se répète ?","Rapprochez les numéros du carnet de commandes et du registre des locations. La même main a inscrit le même numéro dans les deux livres."],"A08":["La ville se réveille bien avant les chanteuses. Qu’aimerait-elle entendre au réveil ?","Interrogez Adèle sur les bruits de son matin idéal. Laissez-lui le plaisir d’en inventer la suite."],"A10":["Qui verra le dessin que vous faites maintenant ?","Montrez à Adèle une page de votre carnet que le journal ne verra jamais. Dessinez-y la table de son prochain jour de congé."]}};
+
+'use strict';
+// Adèle Baptiste. Le droit à la loge et le désir de se revoir sont deux décisions distinctes.
+function adeleScene(r,p){
+ const i=+r.scene.slice(1), f=r.flags, has=n=>r.locks.includes(n);
+ const id=n=>'A'+String(n).padStart(2,'0');
+ const sc=(timeLabel,title,body,...choices)=>({timeLabel,title,body,art:id(i),choices});
+ const go=(text,a=0,c=0,k=0,key='',clue='')=>({next:id(i+1),text,a,c,locks:k?[k]:[],flags:key?[key]:[],clues:clue?[clue]:[]});
+ const q=(id,label,ok,more={})=>({id,label,ok,...more});
+ const test=(id,label,stat,dc,ok,fail)=>q(id,label,ok,{stat,dc,fail,confidence:stat==='emp',imageTest:stat==='int',higher:stat==='aud'});
+ const seam='Dans la doublure du rideau, le reçu de la commande 29 porte la signature de Lucile et d’Ida. Une partie du prix est à prendre en places de théâtre.';
+ const guild='L’atelier des Gardénias, c’est Lucile et Ida. Elles veulent que leur droit à la loge figure dans le registre pour toutes les premières.';
+ const bill='Sur la première affiche des Trois-Arches, sous le dessin du rideau, l’atelier des Gardénias porte encore son ancien nom, « Aux Deux Dés ».';
+ const proof='Commande 29 dans les deux livres. Les deux sièges de la loge six reviennent aux couturières du rideau à chaque première. Le caissier les a laissés à l’ancien nom de l’atelier.';
+ switch(i){
+ case 0:return sc('La Nouvelle-Orléans · Théâtre des Trois-Arches','Billet pour deux',`— Si je vous gâche votre soirée, à quelle heure puis-je commencer à vous dédommager ?
+
+Vous levez les yeux de votre billet. Cette voix remplit d’ordinaire trois étages de balcons. À cette distance, vous en sentez le velours jusque dans le creux de l’oreille.
+
+Adèle Baptiste tient la porte de votre loge. Une fleur de magnolia se balance dans ses boucles noires. Vous avez dessiné cette femme vingt fois pour le journal du soir. Vous découvrez seulement maintenant qu’elle a une fossette du côté gauche.
+
+— Le directeur a offert à votre journal les deux places de nos couturières. Je vous propose un échange. Vous leur laissez la loge, je vous garde une place dans les coulisses. Tout près de moi.`,
+ q('A','« Voyons d’abord ce que je perds. »',go('Elle pousse la porte du bout du pied. « Vous voyez ? D’ici, vous auriez manqué la fossette. »',7,4,1)),
+ q('B','« Dès demain matin. Vous prenez quoi au petit déjeuner ? »',go('La fossette se creuse. « Du café au lait, deux beignets et le journal. Ce dernier point se discute, si j’ai la compagnie de l’artiste. »',10,7,1,'COFFEE')),
+ test('C','Faire apparaître sa fossette en trois traits de crayon.','cha',5,go('Elle tourne la joue et rit tout bas. « Voilà. Vous avez maintenant une journée entière pour me trouver un autre défaut. »',11,5,1),go('Le crayon casse. « Prenez le mien. J’en use trois par soir à corriger ce qu’on écrit sur moi. »',3,4)),
+ q('D','« Mon rédacteur tient beaucoup à ces deux places. »',go('« Le grand maigre à favoris ? Il y tient surtout les soirs où le buffet est compris. » Elle marque un point.',2,2)));
+ case 1:return sc('La loge six','Le meilleur profil',`Deux fauteuils rouges. De l’un, vous voyez tout le théâtre. De l’autre, une frange de soie vous coupe la scène en deux.
+
+Adèle s’assied dans le mauvais fauteuil et soulève la frange du bout du nez.
+
+— À chaque première, Lucile et Ida viennent voir se lever le grand rideau qu’elles ont cousu. Ce soir, le nouveau directeur leur refuse l’entrée. Il paraît que leur nom manque au registre.
+
+Elle vous montre la page blanche de votre carnet.
+
+— Vous écrivez aussi, ou bien tout doit passer par le dessin ?`,
+ test('A','Lui répondre par un croquis de la loge vue de la scène.','int',6,go('Vous campez les deux couturières au balcon, chacune avec une paire de ciseaux prête à couper la frange. Adèle ajoute en marge une minuscule ovation.',8,8,2),go('Vous avez dessiné les fauteuils à l’envers. Elle se met à genoux sur le siège. « Comme ça, nous serons très bien. »',4,3)),
+ q('B','Inscrire les noms des deux couturières dans la marge.',go('« Vous avez une si jolie écriture. Si vous vous en serviez pour m’envoyer un mot de temps en temps ? »',6,9,1)),
+ q('C','Dessiner un œil entre les franges et lui tendre le crayon.',go('Elle dessine le second œil, les paupières baissées. Vous ajoutez deux bouches à un souffle l’une de l’autre. Elle raccourcit le souffle.',11,6,2,'DRAW')),
+ q('D','Examiner la vue du fauteuil de droite.',go('Vous manquez tout juste de vous asseoir sur son chapeau. « C’est bien ce que je disais. Il vous faut une place dans la coulisse. »',3,3)));
+ case 2:return sc('La scène déserte','Le jardin suspendu',`Une volée de gardénias blancs traverse le lourd velours du rideau. Tout en bas, la dernière fleur penche un peu. En lissant la broderie, Adèle fait craquer quelque chose sous la soie.
+
+— Le soir de l’inondation, Ida a sauvé leurs papiers comme elle a pu. L’eau nous montait aux genoux. Lucile avait retroussé ma robe jusqu’à la taille pour en faire un panier à bobines.
+
+Elle retient le rideau à deux mains.
+
+— Je ne vous autorise à dessiner ça que de mémoire.`,
+ q('A','Dessiner Adèle en majesté sur un trône de bobines.',go('Elle décrète que les bobines couleur de miel serviront à payer votre pension à la cour. « Votre chambre sera à deux pas de la mienne. »',10,3,2)),
+ test('B','Suivre du doigt le fil le plus récent jusqu’à sa couture.','rus',5,go('Une bride se défait sous votre doigt. Le reçu plié dans la doublure tombe dans sa main. « Voilà une façon bien commode de ranger ses comptes. »',5,9,4,'SEAM',seam),go('Votre manche reste prise à la fleur. Adèle vous libère avec une épingle. « Elle s’attache vite, la pauvre. »',4,3)),
+ q('C','Regarder le jardin depuis le parterre.',go('Du bas de la salle, le dessin devient une immense traîne de mariée. Adèle la ramasse sur son bras et vous adresse une révérence.',5,3)),
+ q('D','Se glisser derrière le rideau et soulever la doublure de la dernière fleur.',go('Une poche. Au fond, un reçu portant deux signatures et le numéro 29. En vous penchant ensemble pour lire le petit caractère, vous apprenez aussi quel parfum Adèle porte à la naissance de ses cheveux.',7,10,4,'SEAM',seam)));
+ case 3:return sc('La coiffeuse aux six bougies','Le repos du modèle',`Devant sa glace, Adèle détache un gardénia d’émail blanc du corsage de sa robe de satin ambré. Sous un pétale, vous distinguez une tasse d’or minuscule.
+
+— Ma première folie avec mon premier cachet. Je comptais ouvrir un café au bord du fleuve. J’avais tout calculé, même le prix de la casse.
+
+Elle défait une boucle d’oreille et entreprend de vous imiter en train de dessiner. Son pouce mesure votre visage. Son regard s’attarde.
+
+— Vous mordez votre lèvre chaque fois que vous trouvez quelque chose à votre goût.`,
+ q('A','« J’ai bien peur de me faire mal si vous continuez. »',go('Elle baisse la main. Le temps de ranger la broche dans son écrin, vous voyez dans la glace qu’elle se mord la lèvre à son tour.',12,5,2,'LIP')),
+ q('B','« Vous devriez me voir devant une assiette d’huîtres. »',go('Le rire d’Adèle est si sonore qu’un machiniste passe la tête. Elle lui assure que le décor tient encore debout.',7,6,1)),
+ q('C','Lui demander ce que coûtait la casse.',go('« Deux sous par tasse. Trois pour celles que je comptais jeter aux clients qui me demanderaient de chanter en servant le café. »',5,8)),
+ test('D','La faire poser en patronne de café devant la glace.','aud',6,go('Une main sur la hanche, elle vous réclame une addition de trente baisers. « Je peux vous faire crédit jusqu’à la fermeture. »',13,5,2),go('Elle croise les bras et vous donne la vaisselle à faire. « Un peu de pratique avant de vous confier la caisse. »',4,2)));
+ case 4:return sc('L’atelier de couture','À qui de parler ?',`La cire coule sur une soucoupe. Lucile, une petite femme aux cheveux d’argent, retire une épingle de la manche de sa sœur Ida. Elles sont en tenue de soirée. Depuis une heure.
+
+Adèle sort de son gant trois pages couvertes d’une écriture très serrée. Tout en haut, vous lisez « Monsieur le Directeur ». Ida ouvre la bouche et pose une main sur le bras de Lucile.
+
+— Le temps que je lise ceci dans son bureau, dit Adèle, et vous aurez vos fauteuils.`,
+ q('A','Lui proposer un essai à pleine voix.',go('Une bougie s’éteint à « inqualifiable ». « Madame Baptiste, dit Ida, vous serez très bien ce soir. Pour notre affaire, on préférerait quelque chose de plus court. »',6,2)),
+ test('B','Deviner pourquoi Ida hésite à l’interrompre.','emp',5,go('Vous poussez un tabouret vers Ida. Elle s’y installe et réclame de quoi écrire. « Le nœud de l’affaire, c’est l’année prochaine. » Adèle retourne les trois feuilles et lui offre le verso.',7,11,3,'GUILD',guild),go('Vous lui présentez un verre d’eau. Elle y trempe le bout de ses doigts pour effacer une tache sur sa manche.',3,5)),
+ q('C','Demander à Lucile et à Ida ce qu’elles veulent faire du billet.',go('« Nous asseoir dessus, dit Ida. Ce soir et à toutes les premières. C’est écrit dans notre marché. » Lucile acquiesce. Adèle replie son discours en un tout petit carré.',7,12,3,'GUILD',guild)),
+ q('D','Offrir votre billet aux couturières pour la soirée.',go('Ida le garde entre ses doigts. « Merci. Mais à la prochaine première, on va encore passer pour deux dames qui ont oublié leur argent. » Elle vous le rend.',4,6)));
+ case 5:return sc('La galerie des affiches','Le nom de la maison',`Lucile vous a conseillé de regarder les vieilles affiches pendant qu’elle et sa sœur vont chercher leur carnet de commandes.
+
+— Deux ans pour broder ce rideau. Entre la première fleur et la dernière, on a eu le temps de changer l’enseigne de l’atelier.
+
+Adèle s’arrête sous la première lampe. Tout le long de la galerie, vous voyez son nom grandir. Au début, il faut presque une loupe pour le trouver. À présent il occupe la moitié du mur.`,
+ q('A','Lui faire retrouver le soir où son nom a dépassé celui du ténor.',go('« Là. Sa femme avait engagé un autre imprimeur. » Son rire vous vaut une réprimande de l’ouvreuse.',8,5)),
+ q('B','Chercher le dessin du rideau sur l’affiche de l’inauguration.',go('Sous la gravure, deux dés à coudre entourent un bouquet. « Aux Deux Dés. » Adèle recopie l’ancien nom sur sa paume et souffle dessus.',6,9,4,'BILL',bill)),
+ test('C','Faire apparaître la première affiche sous celle de cette saison.','mys',6,go('La lumière de la lampe, derrière les feuilles, dessine deux petits dés à coudre sur la joue d’Adèle. Elle recule pour vous laisser déchiffrer l’enseigne.',6,10,4,'BILL',bill),go('Trois épaisseurs de papier vous renvoient le portrait d’une dame avec deux moustaches. « Je me plais assez comme ça. »',4,4)),
+ q('D','Montrer la toute première affiche d’Adèle à l’ouvreuse.',go('« Une voix grande comme une maison et pas de quoi se payer le fiacre. Elle rentrait à pied, ses souliers à la main. » Adèle en lève un et vous montre les trous de la semelle.',3,6)));
+ case 6:return sc('Le piano de répétition','Un neuf bien bas',`Le carnet de l’atelier et le grand registre des locations sont ouverts côte à côte sur le piano. Entre les deux, Ida a posé ses lunettes. ${f.SEAM?'La commande 29 du reçu vous donne un point de départ.':'Il y a bien quarante livraisons de velours pour ce seul théâtre.'}
+
+${f.BILL?'Vous reconnaissez le nom « Aux Deux Dés » dans la colonne réservée aux loges.':'Aucune trace des Gardénias dans la colonne réservée aux loges.'} Adèle vous montre un neuf à la queue si longue qu’elle barre le nom du baryton à la ligne suivante.
+
+— Le vieux caissier s’amusait à le faire chaque fois que cet homme réclamait une invitation.`,
+ q('A','Rapprocher le nom de l’atelier de celui qui figure dans les locations.',f.BILL?go('L’ancien nom de l’atelier vous mène à la ligne de la loge six. Ida retrouve le numéro dans son carnet. Les deux sœurs échangent un regard entendu.',5,10,4,'PROOF',proof):go('Ida a gardé le goût des fleurs sous ses deux enseignes. Il y a tout un jardin dans ces pages et pas deux bouquets semblables.',3,4)),
+ q('B','Dessiner au baryton une moustache avec la queue du neuf.',go('Adèle ajoute des favoris et Lucile exige que vous signiez votre première collaboration.',9,4,2)),
+ test('C','Lire en même temps les deux livres à la manière du vieux caissier.','int',6,go('En descendant les deux colonnes, vous tombez sur deux neuf parfaitement identiques. « Vingt-neuf ! » Adèle et vous avez parlé ensemble. Le piano vous répond d’un soupir.',6,11,4,'PROOF',proof),go('Les deux écritures se brouillent. « Moi aussi, dit Adèle. J’ai envie de relire trois fois chaque ligne qui contient le mot loge. »',2,4)),
+ q('D','Comparer les numéros du carnet de commandes et du registre des locations.',go('Même numéro, même neuf à la queue interminable. L’ancien caissier a inscrit la loge six en paiement de la commande 29. Ida marque la page avec une épingle à chapeau.',7,11,4,'PROOF',proof)));
+ case 7:return sc('L’escalier de fer','La cinquième marche',`Le directeur est en retard. Adèle vous entraîne sur l’escalier de la cour pour échapper au nuage de poudre de riz du premier étage. L’eau de la fontaine tombe dans un bassin de pierre.
+
+— Quand je viens ici avec quelqu’un qui me plaît, je me mets sur la cinquième marche. C’est la seule qui ne grince pas.
+
+Elle y a déjà posé un pied. L’autre vous laisse juste assez de place. ${f.LIP?'Cette fois, vous la prenez sur le fait. Elle se mord la lèvre.':'Elle se penche pour vous confier autre chose.'}
+
+— Mes voisins de palier sont d’une curiosité épouvantable.`,
+ q('A','« Faites-moi un peu de place. » Lui offrir votre main.',go('Vos épaules se touchent. Un de ses doigts dessine les lignes de votre paume. « Ça, c’est le fleuve. Et là, juste au milieu… » Elle y dépose un baiser. « Une île où j’aimerais rester un moment. »',12,10,5,'PALM')),
+ q('B','« J’aimerais qu’on en reste à une amitié. »',go('« Bon. Alors je peux vous montrer celle qui grince le plus fort. » À la troisième marche, le ténor ouvre sa fenêtre. Vous saluez ensemble.',0,10,0,'PALS')),
+ q('C','« J’aime mieux vous faire la cour de loin. Pour l’instant. »',go('Elle monte d’une marche et la fait grincer exprès. « Bien. Vous entendrez quand je redescendrai. »',7,9,0,'SLOW')),
+ test('D','« Un baiser sur la cinquième, ça vous dirait ? »','cha',5,go('« Essayons. » Elle vous rejoint à mi-chemin. Pendant quelques secondes, vous ne savez plus où poser les pieds. La troisième marche annonce votre baiser à la moitié du quartier.',15,6,5,'STAIR'),go('« Sur celle-ci, en équilibre ? Vous avez bien failli perdre votre carnet. Gardons les deux pieds par terre encore un peu. »',5,6)));
+ case 8:return sc('La fenêtre du palier','Un matin à soi',`Sur le Mississippi, la roue d’un vapeur se remet à tourner dans un grand bruit de vaisselle. Une ligne de fenêtres jaunes passe entre les montants de la galerie. Adèle l’accompagne des yeux.
+
+— Demain, j’ai congé. Ça fait si longtemps que je me réveille au son d’un piano mal accordé que je ne sais plus à quoi ressemble un matin ordinaire.
+
+Elle pose un coude sur la fenêtre ouverte. À l’étage, le pianiste manque son entrée pour la troisième fois.`,
+ q('A','« Pas à ça, j’espère. » Fermer doucement la fenêtre du palier.',go('Vous avez enfermé la fausse note avec vous. Adèle éclate de rire et rouvre les deux battants.',7,4)),
+ q('B','« Qu’aimeriez-vous entendre demain en ouvrant les yeux ? »',go('« Des assiettes que l’on pose. Des pas qui font attention. Une tasse trop pleine, le café qui tombe dans la soucoupe… » Elle s’interrompt. « J’ai toujours un peu de chagrin quand je me lève et que la maison est vide. »',8,12,6,'MORNING')),
+ q('C','Lui proposer un concert privé dès le lever du soleil.',go('« Avant dix heures, même le ténor, je le préfère au lit. Dans son lit, si vous voulez bien préciser ça pour vos lecteurs. »',3,2)),
+ test('D','Lui confier ce qui vous manque le matin, les jours sans travail.','emp',5,go('« Quelqu’un qui se moque de l’éditorial avant moi. » Elle tend le bras vers le journal qui dépasse de votre poche. « Vous aussi, vous trouvez la maison trop grande le matin ? »',9,11,6,'MORNING'),go('Vous cherchez un aveu assez joli pour l’occasion. Le sifflet du vapeur couvre la fin de votre phrase. « Gardons-le pour le prochain bateau. »',4,5)));
+ case 9:{
+ const certified=f.PROOF||(f.BILL&&f.SEAM);
+ const seats={...go('Le directeur barre l’ancienne enseigne et inscrit « Lucile et Ida, atelier des Gardénias, à chaque première ». Il paraphe. Ida tend sa plume à sa sœur. « On a encore le temps de faire raccourcir cette frange ? »',7,12,0,'SEATS'),win:true};
+ const tonight=go('Le directeur glisse les deux billets dans la main de Lucile. « Pour ce soir, d’accord. Pour la suite, je veux le numéro sur les deux registres. » Ida lui donne rendez-vous demain à la caisse, avant l’ouverture.',4,6,0,'TONIGHT');
+ return sc('Le bureau du directeur','Le prix des fleurs',`Vous séparez les deux places le long du pointillé et les posez sur le bureau du directeur. Il regarde les deux billets, les deux couturières en grande toilette et la chanteuse qui sait exactement le temps qu’il reste avant le lever de rideau.
+
+— Une dernière chose, dit Ida. Nous voulons notre nom dans le registre. À toutes les premières, comme convenu.
+
+${f.PROOF?'L’épingle d’Ida marque la page de la commande 29.':f.SEAM&&f.BILL?'Vous avez de quoi rapprocher le nom de l’affiche et le numéro du reçu.':'Le directeur cherche sous « Gardénias ». Son doigt remonte au début de la colonne.'} Il vous demande ce que vous faites de vos places.`,
+ q('A','Céder les places aux deux sœurs pour ce soir.',tonight),
+ test('B','Retrouver de mémoire le geste du caissier et ses grands neuf.','int',6,seats,tonight),
+ q('C',f.PROOF?'Lui montrer la commande 29 dans les deux livres et lui tendre la plume.':certified?'Réunir le reçu et l’ancienne enseigne pour faire rectifier le registre.':'Le laisser consulter la colonne des Gardénias et lui donner les places.',certified?seats:tonight),
+ q('D','Proposer aux sœurs de venir avec vous en coulisse.',go('« On vous prévient, on donne notre avis sur tout. » Lucile passe devant vous, son nécessaire à couture sous le bras. Le directeur referme le grand livre. Il faudra le lui faire rouvrir.',5,5,0,'WINGS')));
+ }
+ case 10:return sc('Derrière la tenture','Un dessin de trop',`À travers une fente du velours, Adèle vous fait voir ${f.WINGS?'les fauteuils inoccupés de la loge six. Près de vous, Lucile a déjà la bouche pleine d’épingles':'Lucile et Ida dans la loge six. Entre elles, la frange a été nouée au plafond avec un ruban'}. La salle se remplit. Vous avez juste le temps de terminer votre page pour le journal.
+
+— Si je tombe morte de trac, je vous prie de me dessiner avec les yeux ouverts.
+
+C’est la première fois que vous entendez trembler sa voix. Une goutte de sueur s’échappe du creux de sa tempe et court jusqu’à sa boucle d’oreille.`,
+ q('A','Lui assurer qu’elle fera la une demain matin.',go('« Avec le trac que j’ai, vous me donnez une belle raison de tenir debout. » Elle se redresse et lisse le satin sur ses hanches.',3,3)),
+ test('B','Faire rire Adèle avec une caricature que vous garderez pour vous.','rus',5,go('À votre table, un ténor en chemise de nuit sert les beignets avec des pincettes. « Celui-là, surtout, ne le montrez à personne. Je veux le retrouver demain. »',9,10,0,'PAGE'),go('Un coup d’œil à votre ténor suffit à lui faire hausser les sourcils. « Aussi bien ressemblant, vous risquez le duel. »',5,4)),
+ q('C','Mettre le carnet dans votre poche et respirer avec elle.',go('À la troisième inspiration, elle vous donne le départ du bout du pied. La suivante dure si longtemps que vous devez vous y prendre à deux fois.',7,10)),
+ q('D','Dessiner sa table du matin sur une page que le journal ne verra jamais.',go('Deux chaises, deux tasses. Adèle vous prend le crayon pour ajouter du sucre sur les beignets. Quand elle vous le rend, sa main a cessé de trembler. « Celle-là, on la garde pour nous. »',10,11,0,'PAGE')));
+ case 11:return sc('Les feux de la rampe','Une salle debout',`Adèle commence si bas que vous vous penchez pour l’entendre. Une rangée de têtes s’incline avec vous. À la dernière note, les verres tremblent sur le plateau du garçon d’étage. Quand la salle se lève, vous vous apercevez que vous tenez toujours le crayon à l’envers.
+
+${r.won?'Au premier rang des loges, Ida et Lucile font prendre à toute la salle le rythme de leurs applaudissements.':f.WINGS?'Lucile et Ida applaudissent à côté de vous. De la scène, on voit dépasser leurs gants.':'Lucile et Ida saluent du haut de la loge, leurs billets bien en main.'}
+
+Il y a déjà eu trois rappels. Du bord de la scène, Adèle vous montre du pouce une petite tasse imaginaire.`,
+ q('A','Lui envoyer un bouquet pour un quatrième rappel.',go('Elle salue avec les fleurs. « Je laisse le suivant au ténor », vous souffle-t-elle dans un grand froissement de satin.',3,2)),
+ q('B','Dessiner dans l’air l’anse de la deuxième tasse.',go('Le rideau descend. Juste avant de disparaître, Adèle penche sa tasse vers la vôtre. Vous êtes la seule personne de la salle à avoir eu droit à ce dernier salut.',10,10,0,'HANDLE')),
+ test('C','Répondre d’un salut si discret que personne d’autre ne le verra.','mys',6,go('Vous tapotez le bord de votre tasse invisible. Adèle manque sa révérence à force de vous regarder du coin de l’œil.',10,7,0,'HANDLE'),go('Une dame du premier rang vous rend votre salut avec beaucoup d’enthousiasme. Adèle lui fait une révérence toute spéciale.',6,4)),
+ q('D','Applaudir avec le reste du théâtre.',go('Vous avez les paumes brûlantes. Quand le rideau touche le sol, vous entendez le soulagement d’Adèle dans un long soupir.',5,6)));
+ case 12:return sc('Dans la loge d’Adèle','Le portrait du lendemain',`Adèle dégage une boucle d’oreille prise dans ses cheveux. Les épingles tombent une à une dans la soucoupe. Il en reste une, à laquelle le magnolia s’accroche avec une obstination admirable.
+
+${f.PALS?'Elle vous pousse un tabouret du bout du pied et vous laisse une moitié du miroir.':has(5)?'Ses cheveux dénoués coulent dans l’ouverture de sa robe. Elle surprend votre regard dans la glace. D’une main, elle ramène les boucles sur une épaule, découvrant la ligne nue de son dos.':'Elle se retourne sur son tabouret pour regarder vos dessins.'}
+
+— La semaine dernière, le journal m’a inventé un mariage. Pour que ça tienne sur la page, il a fallu couper la moitié du nez de mon mari. Demain, qu’est-ce qu’on va voir de moi ?`,
+ q('A','Lui laisser choisir le dessin qui partira à l’imprimerie.',go('Elle s’arrête sur une esquisse de ses mains agrippées au rideau. « Celui-ci. J’aimerais que la petite qui attend son tour dans l’escalier sache que moi aussi j’ai peur. » Vous détachez la feuille. Elle la signe à côté de vous.',8,12,0,'PRINT')),
+ q('B','« Une femme qui a fait lever trois étages de spectateurs. »',go('« Seulement trois ? » Adèle imite une dame évanouie tout en haut du poulailler. Elle rouvre un œil pour voir si vous appréciez.',7,6)),
+ q('C','« Une chanteuse au repos. Le dessin peut attendre. »',go('« J’ai attendu toute la soirée pour ôter mes souliers. » Elle les envoie sous le paravent. L’un d’eux fait un bruit de casserole. « Ah ! Voilà où j’avais mis ma bassine. »',7,9)),
+ test('D','Lui montrer vos propres mains lorsque vous dessinez en public.','emp',6,go('Elle reconnaît tout de suite la petite secousse de l’index. « Même quand vous savez le dessin par cœur ? Moi, ça me prend aux genoux. » Elle vous confie l’emplacement exact du morceau de liège qui la cale sur scène.',8,11),go('Votre main se tient admirablement tranquille. « On est toujours plus brave à deux, vous avez remarqué ? »',4,5)));
+ case 13:{
+ if(f.PALS)return sc('Le balcon de fer','La maison recommande',`La nuit sent la chicorée. Adèle a fait le compte de ses économies, sur le balcon. Vous êtes en mesure d’ouvrir, à vous deux, un café de trois tables. En comptant la caisse.
+
+— Chaque établissement qui se respecte a sa spécialité. Vous connaissez mes talents. Que met-on sur la carte ?`,
+ q('A','Un beignet grand comme un chapeau.',go('Elle découpe un rond dans une vieille affiche. « Si le client ne finit pas, il rentre avec sur la tête. »',0,8,0,'RINGS')),
+ q('B','Le café au lait à volonté pour la troupe.',go('« Donnons-leur déjà le lait. » Elle a couvert la marge de ses calculs de petites vaches.',0,7,0,'MILK')),
+ q('C','Un déjeuner au calme, avec interdiction de chanter.',go('« Nous prendrons le ténor comme portier. C’est le seul rôle qu’il n’a pas encore massacré. »',0,10,0,'QUIET')),
+ q('D','Une caricature à emporter avec chaque commande.',go('Elle s’empare de votre crayon et commence par vous. Son premier client aura donc trois oreilles et des cils à n’en plus finir.',0,9,0,'ART')));
+ return sc('Le balcon de fer','La distance entre deux chaises',`Adèle a mis deux chaises sur le balcon. Vous vous asseyez côte à côte, les coudes sur la balustrade. Le patron du café du quai allume sa première lampe. ${f.STAIR?'En bas, la troisième marche grince de nouveau. Adèle sourit sans quitter votre bouche des yeux.':f.SLOW?'Elle vous laisse un peu d’espace. « C’est encore trop près ? »':'Les pointes de vos souliers se touchent entre les barreaux de fer.'}
+
+— À force de regarder la rue par ici, j’ai fini par apprendre qui embrasse qui, dans tout le quartier. Cette nuit, j’aimerais beaucoup que quelqu’un d’autre ait les nouvelles avant moi.`,
+ q('A','« Alors embrassez-moi là où tout le quartier pourra le voir. »',go('Elle se lève et vous tend les mains. Quand elle vous attire sous la lampe, vous sentez le satin tiède épouser la courbe de ses reins. Vous entendez le premier volet claquer au beau milieu du baiser. « Trop tard », murmure-t-elle contre votre bouche.',14,8,5,'LAMP')),
+ q('B','« J’aime les moments que l’on passe ensemble, en amis. Restons-en là. »',go('« En amis, donc. » Elle remet les deux chaises face à la rue et vous indique quelle fenêtre surveiller. « Dans un instant, la boulangère va rendre son tablier au lieutenant. »',0,10,0,'PALS')),
+ q('C','« On peut s’embrasser un peu plus loin de la lampe ? »',go('Elle souffle la flamme. Vous vous retrouvez dans le noir, les nez de travers, à rire sans bruit. Puis sa main descend de votre joue à votre nuque et sa bouche trouve la vôtre. Le rire attendra.',13,10,5,'DARK')),
+ q('D','« J’ai envie de vous faire la cour tout doucement. On rapproche les chaises ? »',go('Adèle les rapproche jusqu’à ce que leurs pieds se croisent. Vous restez à regarder les fenêtres s’allumer, sa joue contre votre épaule. Aux premières lueurs du matin, vos doigts sont encore enlacés.',10,12,5,'CHAIRS')));
+ }
+ case 14:{
+ const close=!f.PALS&&has(5)&&r.a>=48&&r.c>=36;
+ const love=close&&has(3)&&has(6)&&r.a>=64&&r.c>=60;
+ const rare=love&&r.won&&[1,2,4].every(has)&&f.PRINT&&f.PAGE&&f.SEAM&&f.PROOF&&r.a>=80&&r.c>=76;
+ const finish=(end,endTitle,text,epilogue,privateText)=>({end,endTitle,text,epilogue,...(privateText?{privateText}:{})});
+ const part=finish(1,'Sous presse','Vous entendez la voiture du journal. Adèle ferme votre carnet et vous le rend. « Partez avant que je vous commande un autre café. »','À midi, votre dessin fait le tour des terrasses. Une goutte de café a traversé le papier, juste au-dessous de la joue gauche. Il s’en faut d’un cheveu qu’elle passe pour une fossette.');
+ const special=f.RINGS?'À la troisième semaine, le maire traverse la place coiffé d’un beignet.':f.MILK?'Le ténor a acheté une part de l’affaire. Elle se trouve au pré et donne douze litres de lait par jour.':f.QUIET?'On y a le droit de chanter une seule fois. La deuxième, on fait la vaisselle.':f.ART?'Vous finissez par réserver un mur aux portraits des clients qui ont plus de deux oreilles.':'Adèle tient la caisse. Vous dessinez le menu. Le dimanche, vous échangez les rôles pour le plus grand plaisir des habitués.';
+ const friend=finish(2,'Le café des Trois Tables','« Les matins de congé, vous et moi, on va faire des affaires. » Elle tire le plan de votre établissement sur la nappe et vous confie la place près de la fenêtre.','Un an plus tard, vous inaugurez le plus petit café du quai. '+special);
+ const first=f.CHAIRS?'Elle tire de nouveau les chaises l’une contre l’autre. « Nous avons trouvé la bonne distance. »':f.LAMP?'« Le ténor nous regarde encore. » À l’autre bout de la terrasse, le journal du ténor remonte de dix centimètres.':'« À présent je saurais vous retrouver sans lumière. » Elle met une main sur vos yeux.';
+ const night=finish(3,'Le premier vapeur','« Ce soir, après le bal du port. Jusqu’au départ du bateau, et puis chacun sa rive. » Elle vous glisse une clef sous la table.','À l’aube, le vapeur quitte le quai dans un grand bruit de vaisselle. À une fenêtre de l’étage, juste au-dessus du café, une main trace dans l’air l’anse d’une tasse.',first+'\n\nAu retour du bal, dans l’entrebâillement de sa porte, vous lui demandez un baiser. Elle vous en donne un au coin des lèvres, puis deux, puis elle vous demande le sien. La première fois que le bateau siffle, vous en êtes au creux de son cou. La deuxième fois, elle a oublié de compter et vos deux mains ont trouvé leur place dans le creux de ses reins.');
+ const bond=finish(4,'À l’heure qu’il vous plaira','Adèle détache son gardénia d’émail et vous l’épingle au col. « Voilà qui vous fera penser à moi dès la première tasse. Je compte sur vous pour la seconde. »','Le lendemain, le garçon met d’office deux tasses à votre table. Il apprend vite à ne plus la desservir tant que vos deux chaises se touchent.',first+'\n\nLe soir, la fenêtre de sa chambre est ouverte sur le fleuve. Adèle pose votre main à sa taille et commence à se balancer doucement. Vous dansez longtemps sur le parquet tiède. « Je rêve de faire ça depuis que j’ai vu votre tête, dans la loge. » Vous fermez les yeux. Elle vous ramène contre elle, les lèvres à un souffle de votre tempe.');
+ const best=finish(5,'Les jours sans journal','Elle déplie votre dessin de la table. Sur la chaise vide, elle trace votre profil. « Vous voyez ? À force de vous regarder travailler, je sais vous faire de mémoire. » Elle fixe le gardénia d’émail à votre col.','À chaque première, Lucile et Ida prennent place dans leur loge. Le matin qui suit, le journal paraît sans votre dessin. Depuis des années, il y a dans votre maison un grand cahier plein de ces matins-là. Adèle vous dessine de profil. Vous préférez la faire de trois quarts, du côté de la fossette.',first+'\n\nLe lendemain, vous tournez la poignée de sa porte avec le coude, une tasse dans chaque main. Adèle vous attend à la fenêtre, enveloppée de satin couleur de miel. Elle vous demande du sucre. Vous en avez sur le pouce.\n\n« Vous allez renverser le café. »\n\nVous posez les tasses sur l’appui de fenêtre. Elle prend votre main et, du bout des lèvres, goûte le sucre. Quand la roue du vapeur se met à tourner, son rire fait vibrer la vitre sous vos doigts. Vous vous dites que, les yeux fermés, vous sauriez dessiner ce rire-là.');
+ const soft=r.c>=36?{...friend,text:'« J’ai envie de vous revoir, mais en amis. Et j’ai une proposition à vous faire pour nos jours de congé. » Elle étale le plan d’un minuscule café sur la nappe.'}:part;
+ const leave=q('C','Prendre congé et rejoindre la voiture du journal.',part);
+ const pals=q('E','Lui proposer un café dont vous serez les deux associés, en amis.',friend);
+ const body=`Au matin, vous retrouvez Adèle sur le quai. Elle porte une robe de dentelle ivoire et le même magnolia, un peu las. Le garçon pose deux tasses trop pleines sur la table. Une goutte de café tombe dans la soucoupe. Adèle se penche pour mordre dans un beignet. Elle a du sucre au bout du nez.
+
+${r.won?'Lucile et Ida vous ont envoyé un petit paquet de deux fils, l’un d’or, l’autre blanc, noués en forme de fleur.':'Le garçon vous apprend que Lucile et Ida sont déjà devant le guichet des locations, avec deux chaises pliantes et de quoi déjeuner.'}
+
+${f.PALS?'— Dans notre café, on servira le petit déjeuner à toute heure. On commence quand ?':f.COFFEE?'— Vous deviez me tenir compagnie au petit déjeuner. Vous ne m’avez pas dit combien de matins.':'— Tiens. C’est la première fois que j’oublie de demander le journal. Qu’est-ce que vous avez de prévu pour demain ?'}`;
+ if(f.PALS)return sc('Le quai · Au petit jour','Trois tables',body,
+ q('A','« Dès que j’aurai dessiné notre enseigne. »',friend),q('B','« À votre prochain congé. Cherchons un local. »',friend),leave,
+ q('D','« Avant tout, il faut apprendre à faire ces beignets. »',friend),pals);
+ return sc('Le quai · Au petit jour','L’autre chaise',body,
+ q('A','« Tous les matins où il y aura une chaise en face de vous. »',rare?best:love?bond:soft),
+ q('B','« Demain, un deuxième rendez-vous ? À l’heure qu’il vous plaira. »',love?bond:soft),leave,
+ q('D','« Cette nuit dans vos bras, jusqu’au premier vapeur. Ensuite, chacun sa rive. »',close?night:soft),pals);
+ }
+ default:throw Error('Scène inconnue au théâtre des Trois-Arches.');
+ }
+}
+
+const pics={"Valrose":"{{SILK_DATA:image/webp:Valrose.webp}}","Vesper":"{{SILK_DATA:image/webp:Vesper.webp}}","Montclair":"{{SILK_DATA:image/webp:Montclair.webp}}","Bellamy":"{{SILK_DATA:image/webp:Bellamy.webp}}","Clairval":"{{SILK_DATA:image/webp:Clairval.webp}}","Ravenshade":"{{SILK_DATA:image/webp:Ravenshade.webp}}","monocle":"{{SILK_DATA:image/webp:monocle.webp}}","compass":"{{SILK_DATA:image/webp:compass.webp}}","watch":"{{SILK_DATA:image/webp:watch.webp}}","tarot":"{{SILK_DATA:image/webp:tarot.webp}}","t0":"{{SILK_DATA:image/webp:t0.webp}}","t1":"{{SILK_DATA:image/webp:t1.webp}}","t2":"{{SILK_DATA:image/webp:t2.webp}}","t3":"{{SILK_DATA:image/webp:t3.webp}}","t4":"{{SILK_DATA:image/webp:t4.webp}}","t5":"{{SILK_DATA:image/webp:t5.webp}}","t6":"{{SILK_DATA:image/webp:t6.webp}}","t7":"{{SILK_DATA:image/webp:t7.webp}}","A00":"{{SILK_DATA:image/webp:A00.webp}}","A01":"{{SILK_DATA:image/webp:A01.webp}}","A02":"{{SILK_DATA:image/webp:A02.webp}}","A03":"{{SILK_DATA:image/webp:A03.webp}}","A04":"{{SILK_DATA:image/webp:A04.webp}}","A05":"{{SILK_DATA:image/webp:A05.webp}}","A06":"{{SILK_DATA:image/webp:A06.webp}}","A07":"{{SILK_DATA:image/webp:A07.webp}}","A08":"{{SILK_DATA:image/webp:A08.webp}}","A09":"{{SILK_DATA:image/webp:A09.webp}}","A10":"{{SILK_DATA:image/webp:A10.webp}}","A11":"{{SILK_DATA:image/webp:A11.webp}}","A12":"{{SILK_DATA:image/webp:A12.webp}}","A13":"{{SILK_DATA:image/webp:A13.webp}}","A14":"{{SILK_DATA:image/webp:A14.webp}}","A12soir":"{{SILK_DATA:image/webp:A12soir.webp}}","A13soir":"{{SILK_DATA:image/webp:A13soir.webp}}","Atendre":"{{SILK_DATA:image/webp:Atendre.webp}}","Aamour":"{{SILK_DATA:image/webp:Aamour.webp}}","Apassion":"{{SILK_DATA:image/webp:Apassion.webp}}","gardenia":"{{SILK_DATA:image/webp:gardenia.webp}}"};
+const paths={
+ heart:'M12 21S2 14 2 7.7C2 2 9 .6 12 6c3-5.4 10-4 10 1.7C22 14 12 21 12 21Z',
+ trust:'M12 2c2.6 2 6 3.2 9 3.8 0 8-2.1 12.2-9 16.2C5.1 18 3 13.8 3 5.8 6 5.2 9.4 4 12 2ZM8 12l3 3 5-6',
+ book:'M12 6C8.5 3.5 6 3 2 3v15q5 0 10 3 5-3 10-3V3q-5 0-10 3v15',
+ key:'M10 15a4.5 4.5 0 1 1-3-3L17 2l5 5-2 2-3-3-2 2 2 2-2 2-2-2-3 3ZM6 17h.1',
+ lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ open:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0M12 14v3',
+ arrow:'M3 12h17M14 5l7 7-7 7',
+ close:'M5 5l14 14M5 19 19 5',
+ sparkle:'M12 2C11 9 10 11 3 12c7 1 8 3 9 10 1-7 2-9 9-10-7-1-8-3-9-10Z',
+ tarot:'M6 2h13v20H6z M12.5 6 16 12l-3.5 6L9 12Z',
+ person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0Z',
+ case:'M3 8h18v13H3z M9 8V5a3 3 0 1 1 6 0v3 M3 12l9 2 9-2M12 13v3',
+ back:'M20 12H3M10 5l-7 7 7 7',
+ rewind:'M2 5v6h6M3 11a9 9 0 1 1 1.1 6'
+};
+const $=id=>document.getElementById(id);
+const root=$('root'),modal=$('modal'),slot='silk.adele.reader.1';
+const ico=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+const rule='<div class="rule">'+ico('sparkle')+'</div>';
+const safe=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]));
+const text=s=>'<div class="text">'+String(s??'').trim().split(/\n\s*\n/g).filter(Boolean).map(t=>'<p class="'+(/^[«—]/.test(t)?'dialogue':'')+'">'+safe(t)+'</p>').join('')+'</div>';
+function epilogueText(e){
+ const name=e.nameTiles;
+ if(!name)return text(e.epilogue);
+ const marker='\n\n'+name+'\n\n', pos=e.epilogue.indexOf(marker);
+ if(pos<0)return text(e.epilogue);
+ const letters=typeof Intl.Segmenter==='function'
+   ? Array.from(new Intl.Segmenter('fr',{granularity:'grapheme'}).segment(name),s=>s.segment)
+   : Array.from(name.normalize('NFC'));
+ const tiles='<div dir="auto" class="letters'+(letters.length>10?' long':'')+'" role="img" aria-label="'+safe(name)+'">'+
+ letters.map((ch,i)=>'<span aria-hidden="true" class="'+(ch.trim()?'':'space')+'" style="--n:'+i+'">'+safe(ch)+'</span>').join('')+'</div>';
+ return text(e.epilogue.slice(0,pos))+tiles+text(e.epilogue.slice(pos+marker.length))
+}
+const art=(id,alt='',cls='')=>'<img alt="'+safe(alt)+'" class="'+cls+'" src="'+(pics[id]||pics.A00)+'">';
+const btn=(a,t,cls='action',off=false,attr='')=>'<button type="button" class="'+cls+'" data-do="'+a+'" '+(off?' disabled ':'')+attr+'>'+t+'</button>';
+const main=(a,t)=>btn(a,t,'action primary');
+const link=(a,t)=>btn(a,t,'action plain');
+const gem=n=>'<span class="pearl"><i class="gem" aria-hidden="true"></i>'+n+'<span class="sr"> perles</span></span>';
+const sign=n=>n>0?'+'+n:String(n);
+const pct=n=>n.toLocaleString('fr-FR')+' %';
+const bonus=b=>Object.entries(b).map(([k,v])=>STATS[k]+' '+sign(v)).join(' · ');
+const defaults=()=>({name:'Camille',house:'Clairval',trait:5,gift:'monocle',legacy:false,large:false,quiet:false});
+let state=defaults(),local=true;
+try{
+ const raw=localStorage.getItem(slot);
+ if(raw){const old=JSON.parse(raw);if(old&&Object.hasOwn(houses,old.house)&&profiles[old.trait]&&['monocle','compass','watch','tarot'].includes(old.gift))state=old}
+ localStorage.setItem(slot,JSON.stringify(state));
+}catch{local=false}
+let p=state.player,r=p?.runs.A,atCover=true,tab=0;
+function save(){
+ if(local)try{localStorage.setItem(slot,JSON.stringify(state))}catch{local=false}
+}
+function popup(heading,body,stay=false){
+ const scroll=stay?modal.scrollTop:0;
+ modal.innerHTML='<header class="split dhead"><h2 id="modalHeading">'+safe(heading)+'</h2>'+btn('close',ico('close'),'x',false,'aria-label="Fermer"')+'</header><section class="dbody">'+body+'</section>';
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=scroll;
+}
+const status=()=>local?'Progression enregistrée sur ce navigateur.':'Stockage local indisponible. Gardez cet onglet ouvert.';
+function cover(){
+ const resume=r&&(r.end&&!r.feedback&&!state.intimate?'Revoir mon épilogue':'Reprendre la rencontre');
+ const details=r?'<div class="saveinfo">'+safe(p.name)+' · '+(r.end?Object.keys(p.archive.A).length+' / 5 fins découvertes':safe(scene(r,p).title)+' · '+r.locks.length+' / 7 serrures')+'</div>':'';
+ return '<article class="cover"><div class="portrait">'+art('A00','Adèle Baptiste dans les coulisses du théâtre des Trois-Arches')+'</div><div class="brand"><div class="wordmark">Silk Society</div></div><div class="coverbody"><p class="eyebrow">La voix des Trois-Arches<span class=dot> · </span><span class=limit>18 ans et plus</span></p><h1>'+safe(stories.A.name)+'</h1><em class="subtitle">'+safe(stories.A.title)+'</em><div class="challenge">'+safe(stories.A.grade)+' <span aria-label="2 sur 5" role="img"><i></i><i></i><i></i><i></i><i></i></span></div><p class="teaser">'+safe(stories.A.hint)+'</p>'+details+
+ '<div class="stack">'+main(r?'resume':'setup',(resume||'Séduire Adèle')+ico('arrow'))+
+ (r?btn('restart',ico('rewind')+' Rejouer la rencontre'):'')+'</div>'+
+ '<p class="tiny">'+safe(stories.A.place)+' &nbsp;·&nbsp; Sept serrures &nbsp;·&nbsp; Cinq fins</p>'+btn('help','Aide et préférences','action plain compact','', 'style="margin:3px auto 0"')+'</div></article>'
+}
+function header(){
+ return '<header class="bar"><div class="split"><button type="button" class="barbrand" data-do="menu" aria-label="Menu de l’aventure">'+ico('sparkle')+' Silk Society</button><div class="row menu">'+
+ btn('self',gem(p.coins)+ico('case'),'coin',false,'aria-label="Mon personnage et mon écrin, '+p.coins+' perles"')+
+ btn('notes',ico('book')+'<span class="caption">Carnet</span>','',false,'aria-label="Mon carnet"')+'</div></div></header>'
+}
+const meter=(name,kind,n,cls)=>'<div class="meter '+cls+'">'+ico(kind)+name+'<b>'+n+'</b><i style="--value:'+n+'%"></i></div>';
+function meters(){
+ return btn('keys','<div>'+meter('Attirance','heart',r.a,'rose')+meter('Confiance','trust',r.c,'pale')+'</div><div class="locks">'+
+ locks.map((l,i)=>r.locks.includes(i+1)?'<span class="active">'+ico('open')+'</span>':ico('lock')).join('')+
+ '<small>'+r.locks.length+' / 7 serrures</small></div>','meters',false,'aria-label="Attirance '+r.a+', confiance '+r.c+', '+r.locks.length+' serrures sur 7. Consulter ma progression"');
+}
+function entry(pic,html,special=false){
+ return header()+'<section class="book"><aside>'+(special?pic:'<div class="art">'+art(pic)+'</div>')+meters()+'</aside><article class="copy">'+html+'</article></section>'
+}
+function title(kicker,label){return '<div class="stack"><p class="eyebrow">'+safe(kicker)+'</p><h2>'+safe(label)+'</h2></div>'}
+function question(q){
+ const test=q.stat&&skill(p,r,q.stat,q),chance=test?odds(test.total,q.dc):100;
+ const info=q.locked?ico('lock')+' '+safe(q.locked):[test?(chance?'<span class="chance">'+ico('tarot')+' '+pct(chance)+'</span>':'Épreuve hors de portée')+' · '+STATS[q.stat]+' '+test.total+' / seuil '+q.dc:'',safe(q.hint)].filter(Boolean).join('<br>');
+ return btn('pick:'+q.id,'<span class="letter">'+safe(q.id)+'</span><span>'+safe(q.label)+(info?'<span class="hint">'+info+'</span>':'')+'</span>','choice',!available(r,q)||!chance)
+}
+
+// Les intuitions restent facultatives, y compris au retour au dernier choix décisif.
+function question34(p,r){
+ const row=fiche34(p,r),reprise=r.aid34?.from===r.scene;
+ return (reprise?'<div class="retour34"><b>Seconde chance</b><p>'+safe(row?.pair[0]||'Avec ce que vous savez maintenant, que choisirez-vous de faire autrement ?')+'</p></div>':'')+
+  (row?'<div class="piste34">'+btn('insight:'+r.scene,row.known?'Relire ma confidence':reprise?'Voir les indices':'Une intuition · Gratuit','cle34')+'</div>':'');
+}
+function voir34(p,r){
+ const f=fiche34(p,r);if(!f)return;
+ const n=notice35(p,'C'+r.scene);
+ let body='<p class="nom34">'+safe(scene(r,p).title)+'</p><div class="retour34"><b>Votre intuition · offerte</b><p>'+safe(f.pair[0])+'</p></div>';
+ if(f.known)body+='<div class="retour34"><b>Votre confidence · acquise</b><p>'+safe(f.pair[1])+'</p></div>';
+ else body+='<p>Une confidence éclaire les préférences d’Adèle. Elle reste dans votre carnet pour les prochaines lectures.</p>'+
+  (p.coins>=n.price?btn('offerTip:'+r.scene,'Découvrir la confidence · '+n.price+' perles'):'<p>Solde de '+p.coins+' perles sur les '+n.price+' requises. L’intuition reste gratuite.</p>');
+ popup('Un mot en aparté',body+main('close','Revenir à mon choix')+btn('secrets:'+r.id,'Feuilleter mes secrets'));
+}
+function offre34(p,r,k){
+ if(!r||k!==r.scene||!fiche34(p,r)?.canBuy)return;
+ montrer35(p,'C'+k,true);
+}
+function reaction34(r){
+ const msg=alerte34(r);
+ return msg?'<div class="retour34"><b>Entre les lignes</b><p>'+safe(msg)+'</p></div>':'';
+}
+function etiquette35(n){
+ return n.owned?'Relire':n.price+' perles';
+}
+function entete35(id){
+ return '<div class="tete35">'+art(stories[id].portrait,stories[id].name,'profil35')+'<div><small>Carnet de secrets</small><h3>'+safe(stories[id].short)+'</h3></div></div>';
+}
+function bouton35(n){
+ return btn('secret:'+n.key,'<span>'+n.name+'</span><b>'+etiquette35(n)+'</b>','ligne35'+(n.owned?' lu35':''));
+}
+function pli35(n){
+ return btn('secret:'+n.key,'<span class="sceau35" aria-hidden="true">S</span><span><small>Lettre intime</small><strong>'+safe(n.title)+'</strong><em>'+etiquette35(n)+'</em></span>','enveloppe35');
+}
+function carnet35(p,r){
+ historique35(p,r);
+ const id=r.id,letter=notice35(p,'L'+id);
+ const byScene=Object.keys(conseils34[id]).map(src=>[notice35(p,'C'+src),notice35(p,'R'+src)]).filter(row=>row[0]);
+ const acquired=[letter,...byScene.flat()].filter(n=>n?.owned).length;
+ let html='<div class="carnet35">'+entete35(id)+'<div class="solde35"><span>'+acquired+' secret'+(acquired===1?'':'s')+' acquis</span><span>'+p.coins+' perles</span></div>'+pli35(letter);
+ html+='<p class="regle35">Chaque texte rejoint ce carnet dès son achat. Vous pourrez le relire gratuitement avec ce profil.</p>';
+ if(byScene.length){
+  html+='<h3>Les instants partagés</h3>';
+  for(const [conf,rev] of byScene.reverse()){
+   html+='<div class="moment35"><strong>'+safe(conf.title)+'</strong>'+bouton35(conf)+(rev?bouton35(rev):'')+'</div>';
+  }
+ }
+ if(!accomplie35(r))html+='<p class="regle35">Les confidences apparaissent au fil des scènes. À l’épilogue, les révélations éclaireront vos choix.</p>';
+ return html+'</div>';
+}
+function feuilleter35(p,id){
+ const r=p.runs[id];if(!r||!secrets35[id])return;
+ popup('Mes secrets',carnet35(p,r)+btn('close','Refermer'));
+}
+function montrer35(p,key,current=false){
+ const n=notice35(p,key);if(!n)return;
+ const desc={C:'Une piste concrète pour ce passage, à retrouver dans vos prochaines lectures.',R:'Dans ses propres mots, ce qui comptait à cet instant et une piste pour rejouer la scène.',L:'Une lettre personnelle sur un désir ou un souvenir que le personnage garde pour lui.'};
+ const backLink=current?btn('insight:'+n.src,'Garder mon intuition gratuite'):btn('secrets:'+n.id,'Voir mes secrets');
+ let s='<div class="carnet35">'+entete35(n.id)+'<div class="papier35"><h3>'+safe(n.title)+'</h3>';
+ if(n.kind==='R')s+='<small>Votre choix dans « '+safe(n.at)+' »</small><blockquote>'+safe(n.quote)+'</blockquote>';
+ if(n.owned){
+  s+=n.body.split(/\n+/).map(t=>'<p>'+safe(t)+'</p>').join('')+(n.kind==='C'?'':'<div class="signature35">'+safe(stories[n.id].short)+'</div>')+'</div>'+
+    '<p class="regle35">Dans votre carnet · Relecture gratuite</p></div>';
+  return popup(n.name,s+backLink+main('close','Refermer'));
+ }
+ s+='<p>'+safe(desc[n.kind])+'</p></div><p class="regle35">Ce texte reste dans votre carnet. Il ne modifie ni les choix passés, ni les sentiments et ne garantit aucune fin.</p>';
+ const ok=p.coins>=n.price;
+ s+='<div class="solde35"><span>'+n.price+' perles</span><span>'+(ok?'Solde après achat · '+(p.coins-n.price):'Solde · '+p.coins+' perles')+'</span></div></div>';
+ if(ok)s+=main((current?'confirmTip:'+n.src:'confirmSecret:'+n.key),'Dépenser '+n.price+' perles');
+ else s+='<p>Il vous manque '+(n.price-p.coins)+' perles. Vous pouvez revenir plus tard.</p>';
+ popup(n.name,s+backLink+btn('close','Fermer sans acheter'));
+}
+function deuxieme34(p,r){
+ historique35(p,r);
+ const point=retour34(p,r),src=moment35(p,r,point),n=src&&notice35(p,'R'+src);
+ let s=point?'<div class="retour34"><b>Vous espériez l’amour ?</b><h3>'+safe(point.title)+'</h3><p>À cet instant, un autre choix pouvait encore changer la suite.</p>'+btn('retryInfo:'+point.source,'Ma seconde chance · Gratuite')+'</div>':'';
+ s+='<section class="carnet35 fin35"><small>Entre les lignes</small>';
+ if(n){
+  s+='<h3>'+safe(n.title)+'</h3><p>Dans « '+safe(n.at)+' », qu’aurait voulu vous dire '+safe(stories[r.id].short)+' ?</p>'+bouton35(n);
+ }
+ s+=pli35(notice35(p,'L'+r.id))+btn('secrets:'+r.id,'Ouvrir mon carnet de secrets')+'</section>';
+ return s;
+}
+
+function confirmerRetour34(p,r,k){
+ const point=retour34(p,r);
+ if(!point||point.source!==k)return;
+ popup('Une seconde chance','<h3>'+safe(point.title)+'</h3><p>Vous aviez choisi</p><blockquote>'+safe(point.old)+'</blockquote>'+
+ '<p>Reprenez ici une seule fois pour tenter de gagner son cœur. La fin exceptionnelle exige une lecture sans reprise.</p>'+
+ '<p>Votre première fin, vos achats et vos gains restent acquis. Les cartes déjà tirées sont conservées. Les sentiments et les choix suivants seront rejoués.</p>'+
+ main('retryNow:'+k,'Reprendre gratuitement')+btn('close','Garder cette fin'));
+}
+
+function scenePage(){
+ const s=scene(r,p);
+ return entry(costume32(r,s.art||r.scene,state.quiet),title(s.timeLabel||'Adèle',s.title)+text(s.body)+rule+
+ '<p class="eyebrow center">À vous de choisir</p>'+question34(p,r)+'<div class="choices">'+s.choices.filter(Boolean).map(question).join('')+'</div>'+
+ (p.points?btn('self',ico('sparkle')+' Améliorer mes talents · '+p.points):'')+
+ (s.choices.some(q=>q?.stat)?link('help',ico('tarot')+' Comprendre le tarot'):''))
+}
+function reveal(){
+ const d=r.draw,cardID=d.value+3,modifier=d.adjust||0;
+ const total=d.total+d.value+modifier,ok=total>=d.q.dc;
+ const cardImage=d.revealed?'<div class="card flip">'+art('t'+cardID,arcana[cardID])+'</div>':btn('reveal',ico('sparkle'),'card back',false,'aria-label="Retourner la carte"');
+ const banner=(d.replayed?'<p>La carte de cette scène a été conservée.</p>':'')+'<div class="tarot">'+cardImage+(d.revealed?'<h3>'+arcana[cardID]+' · '+sign(d.value)+'</h3>':'')+'</div>';
+ let html=title('Tarot · '+pct(d.chance)+' de réussite',STATS[d.q.stat]+' contre '+d.q.dc)+'<blockquote class="ink">'+safe(d.q.label)+'</blockquote>';
+ if(!d.revealed){
+   html+='<p>Votre talent vaut <strong>'+d.total+'</strong>. La carte ajoute entre −3 et +4. Il faut atteindre <strong>'+d.q.dc+'</strong> pour réussir.</p><small>'+safe(d.detail)+'</small>'+main('reveal',ico('tarot')+' Retourner la carte');
+ }else{
+   html+='<div class="block stack"><h3 class="'+(ok?'pale':'negative')+'">'+(ok?'Épreuve réussie':'Épreuve manquée')+'</h3><div>'+d.total+' '+(d.value<0?'− '+(-d.value):'+ '+d.value)+(modifier?' + '+modifier+' de correction':'')+' = <strong>'+total+'</strong> / '+d.q.dc+(ok?'':' · Il manque '+(d.q.dc-total)+(d.q.dc-total>1?' points':' point'))+'</div><small>'+safe(d.detail)+'</small></div>';
+   const ops=remedies(p,r);
+   html+=main('settle:accept',(ok?'Découvrir sa réaction':'Accepter l’échec')+ico('arrow'));
+   if(ops.length){
+    html+='<p class="tag">Infléchir le destin</p><small>Un seul recours par tirage. Une relance remplace la carte et peut échouer. Les perles sont fictives.</small><section class="stack">'+ops.map(([k,label,cost])=>btn('settle:'+k,(k==='correct'?'Corriger de +'+(d.q.dc-total)+' · Succès garanti':k==='reroll'?'Tirer une autre carte':(k==='token'?'Relancer avec un jeton':'Relancer · '+label))+(cost?' · '+gem(cost):''),'action',cost>p.coins)).join('')+'</section>';
+   }else if(!ok)html+='<small>Ce tirage ne peut plus être modifié. Votre aventure continue.</small>';
+ }
+ return entry(banner,html,true)
+}
+function outcome(){
+ const f=r.feedback,e=r.end;
+ const rewards=[f.a?'Attirance '+sign(f.a):'',f.c?'Confiance '+sign(f.c):'',...f.msg.filter(m=>!m.includes('serrure ouverte'))].filter(Boolean).map(x=>'<span class="'+(x.includes(' -')?'neg':'')+'">'+safe(x)+'</span>').join('');
+ const changes=(r.lastKeys||[]).map(k=>'<div class="row pale">'+ico('open')+'<strong>'+locks[k-1]+' · Serrure ouverte</strong></div>').join('');
+ const clues=f.clues.length?'<div class="block stack"><p class="tag">'+ico('book')+' Au carnet</p>'+f.clues.map(t=>'<p>'+safe(t)+'</p>').join('')+'</div>':'';
+ const actions=e?(e.privateText&&!state.quiet?main('intimate','Voir la scène intime')+btn('epilogue','Passer à l’épilogue'):main('epilogue','Lire l’épilogue'+ico('arrow'))):main('continue','Poursuivre'+ico('arrow'));
+ const label=f.test?f.ok?'Épreuve réussie':'Épreuve manquée':'Votre décision';
+ return entry(costume32(r,f.art,state.quiet),title(e?endings[e.end]:label,e?e.endTitle:f.title)+
+ (r.history.length?'<blockquote class="ink">'+safe(r.history[0].label)+'</blockquote>':'')+
+ text(f.text)+reaction34(r)+changes+(rewards?'<div class="tokens">'+rewards+'</div>':'')+clues+actions)
+}
+function privatePortrait(e){
+ const image=r.id+({3:'passion',4:'amour',5:'tendre'}[e.end]||'tendre');
+ return art(image,stories[r.id].name+' · '+e.endTitle,'keepsake')
+}
+function finish(){
+ const e=r.end,n=Object.keys(p.archive.A).length;
+ if(state.intimate&&e.privateText&&!state.quiet)return entry('<div class="art intimateArt">'+privatePortrait(e)+'</div>',title('Scène intime',e.endTitle)+text(e.privateText)+main('epilogue','Lire l’épilogue'+ico('arrow')),true);
+ const heart=e.end>=4;
+ return entry(e.art||'A14',title('Épilogue · '+endings[e.end],e.endTitle)+epilogueText(e)+rule+
+ '<section class="block stack center"><h3>'+(heart?'Adèle vous aime':e.end===2?'Une amitié commence':'Le cœur d’Adèle vous échappe')+'</h3><p>'+(r.won?'Intrigue résolue':'Intrigue inachevée')+' · '+r.locks.length+' / 7 serrures</p><small>'+n+' / 5 fins découvertes</small>'+
+ (heart?'<p>'+ico('key')+' '+goods.gardenia[0]+' · Dans votre écrin</p>':'')+'</section>'+
+ deuxieme34(p,r)+main('restart',ico('rewind')+' Rejouer la rencontre')+btn('ends','Consulter mes fins')+link('cover','Retour à la couverture'))
+}
+const tileReveal=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const item of entries){
+   if(!item.isIntersecting)continue;
+   item.target.classList.replace('await','ready');tileReveal.unobserve(item.target)
+ }
+}):null;
+function view(stay=false){
+ if(r)aide34(r);
+ tileReveal?.disconnect();
+ save();document.body.classList.toggle('large',!!state.large);
+ const y=window.scrollY;
+ root.innerHTML=atCover||!r?cover():r.draw?reveal():r.feedback?outcome():r.end?finish():scenePage();
+ const letters=root.querySelector('.letters');
+ if(letters&&tileReveal&&!stay){letters.classList.add('await');tileReveal.observe(letters)}
+ if(!modal.open&&!stay)root.focus({preventScroll:true});
+ window.scrollTo(0,stay?y:0)
+}
+function setup(expanded=false){
+ const house=houses[state.house],pr=profiles[state.trait];
+ const select=(name,label,opts,value)=>'<label class="stack"><span class="tag">'+label+'</span><select id="'+name+'">'+Object.entries(opts).map(([key,v])=>'<option value="'+key+'"'+(key==value?' selected':'')+'>'+safe(v)+'</option>').join('')+'</select></label>';
+ const items=['monocle','compass','watch','tarot'];
+ popup('Votre personnage',
+ '<p class="eyebrow">18 ans et plus</p>'+
+ '<p class="storyNote">'+safe(stories.A.note)+'</p>'+
+ '<label class="stack nameField" for="firstName"><span class="tag">Prénom du personnage</span><input id="firstName" type="text" name="firstName" maxlength="24" autocomplete="off" spellcheck="false" required aria-describedby="nameHint" value="'+safe(state.name)+'"></label>'+
+ '<small id="nameHint">Ce prénom identifie votre partie sur cet appareil.</small>'+
+ '<div class="setupsummary">'+art(state.house,'')+'<div><em>Maison '+safe(state.house)+'</em><small>'+safe(pr[0])+' · '+safe(goods[state.gift][0])+'</small></div></div>'+
+ '<details class="customize" '+(expanded?'open':'')+'><summary>Choisir la Maison, le tempérament et l’objet</summary><div class="stack customdetails"><p class="small">Ces trois choix modifient vos chances aux épreuves facultatives.</p>'+
+ select('house','Maison',Object.fromEntries(Object.keys(houses).map(k=>[k,k])),state.house)+
+ '<div class="row">'+art(state.house,'','crest')+'<div><em>« '+house[0]+' »</em><p class="small">'+bonus(house[1])+'</p></div></div>'+
+ select('trait','Tempérament',profiles.map(x=>x[0]),state.trait)+'<small>'+bonus(pr[2])+'</small>'+
+ select('gift','Objet offert',Object.fromEntries(items.map(k=>[k,goods[k][0]])),state.gift)+
+ '<div class="row">'+art(state.gift,'','thumb')+'<p>'+(bonus(goods[state.gift][3])||goods[state.gift][4])+'</p></div>'+
+ '<small>Ce fichier ne reprend pas vos sauvegardes en ligne.</small></div></details>'+
+ '<div class="startline">'+main('start','Rejoindre Adèle'+ico('arrow'))+'<small class="center">'+status()+'</small></div>',expanded);
+ validateName();
+}
+function profilePanel(){
+ const acc=p.owned.filter(k=>['access','jewel','scent'].includes(goods[k]?.[2]));
+ popup('Mon personnage',
+ '<div class="row">'+art(p.house,'','crest')+'<div><h3>'+safe(p.name)+' de '+p.house+'</h3><p>'+profiles[state.trait][0]+' · Niveau '+p.level+'</p><small>'+p.xp+' / '+nextXP(p)+' XP</small></div></div>'+
+ '<div class="split"><div>'+gem(p.coins)+' perles fictives</div><small>'+p.tokens+' jeton'+(p.tokens===1?'':'s')+'</small></div>'+
+ (p.points?'<p>' + p.points+' point'+(p.points===1?'':'s')+' à attribuer'+(r.draw?' après le tirage.':'.')+'</p>':'')+
+ '<div class="stats">'+keys.map(k=>'<div class="split">'+STATS[k]+' <strong>'+skill(p,r,k).total+'</strong>'+(p.points?btn('up:'+k,'+','plus',!!r.draw||p.base[k]>=10,'aria-label="Améliorer '+STATS[k]+'"'):'')+'</div>').join('')+'</div>'+
+ '<small>Les valeurs affichées incluent les bonus actifs. Un tirage en cours conserve sa valeur initiale.</small>'+
+ '<div><h3>Mon écrin</h3>'+acc.map(k=>'<section class="shopline">'+art(pics[k]?k:'gardenia','','thumb')+'<div>'+goods[k][0]+'<p class="small">'+(bonus(goods[k][3])||goods[k][4])+'</p></div>'+btn('equip:'+k,p[goods[k][2]]===k?'Ranger':'Équiper','action compact',!!r.draw)+'</section>').join('')+
+ (p.owned.includes('tarot')?'<div class="row">'+art('tarot','','thumb')+'<p>Tarot vénitien<br><small>'+(r.deck?'Relance utilisée':'Une relance gratuite par lecture')+'</small></p></div>':'')+'</div>'+btn('close','Revenir au récit'),true)
+}
+function notes(){
+ const tabs=['Indices','Décisions','Fins','Secrets'];
+ const body=tab===3?carnet35(p,r):tab===0?(r.clues.length?r.clues.map(x=>'<p class="block">'+safe(x)+'</p>').join(''):'<p>Vos indices apparaîtront ici au fil de vos choix.</p>'):
+ tab===1?(r.history.length?r.history.map(h=>'<details><summary>'+safe(h.title)+'</summary><div class="stack"><div class="ink">'+safe(h.label)+'</div>'+text(h.text)+'</div></details>').join(''):'<p>Vos décisions apparaîtront ici, de la plus récente à la plus ancienne.</p>'):
+ endings.slice(1).map((name,i)=>{const e=p.archive.A[i+1];return e?'<details><summary>'+safe(e.endTitle)+'</summary><section class="stack"><div class="tag">'+safe(name)+'</div>'+text(e.text)+(e.privateText&&!state.quiet?'<details class="privateNote"><summary>Scène intime</summary>'+privatePortrait(e)+text(e.privateText)+'</details>':'')+epilogueText(e)+'</section></details>':'<div class="row small">'+ico('lock')+' Fin '+(i+1)+' · À découvrir</div>'}).join('');
+ popup('Mon carnet','<div class="tabs tabs35">'+tabs.map((name,i)=>btn('tab:'+i,name,tab===i?'on':'')).join('')+'</div>'+body+btn('close','Refermer'))
+}
+function keysPanel(){
+ popup('Les sept serrures','<p>Un cœur se gagne par les gestes autant que par les mots. L’attirance et la confiance progressent séparément.</p>'+
+ locks.map((name,i)=>'<div class="split block"><span class="row">'+(r.locks.includes(i+1)?ico('open'):ico('lock'))+' '+(i+1)+' · '+name+'</span><small>'+(r.locks.includes(i+1)?'Ouverte':'Fermée')+'</small></div>').join('')+
+ '<small>Une fin d’amour ouvre la septième serrure. Résoudre l’intrigue ne suffit pas pour gagner le cœur d’Adèle.</small>'+btn('close','Retour au récit'))
+}
+function menu(){
+ popup('Silk Society',btn('self',ico('person')+' Mon personnage')+btn('notes',ico('book')+' Mon carnet')+btn('keys',ico('key')+' Les sept serrures')+btn('help','Aide et préférences')+btn('cover','Revenir à la couverture')+link('restart','Recommencer l’aventure'))
+}
+function help(){
+ popup('Aide et préférences',
+ '<p>Pour séduire Adèle, écoutez ce qu’elle vous dit quand la salle se vide. Même une chanteuse peut avoir envie de silence. Votre carnet conserve vos indices et vos décisions. Touchez les serrures pour consulter votre progression.</p>'+
+ '<h3>Le tarot</h3><p>Un pourcentage indique la chance de réussir l’épreuve. Les huit cartes, équiprobables, modifient votre talent de −3 à +4. Une égalité suffit. Un échec ouvre une autre suite possible.</p>'+
+ '<p class="storyNote">'+safe(stories.A.note)+'</p><p class="small">Chaque lecture autorise deux recours en perles et un seul recours par tirage. Une confidence coûte 20 perles. Une révélation s’ouvre après l’épilogue pour 30 perles. Une lettre intime coûte 50 perles. Ces textes restent dans le carnet de ce profil. Les 100 perles de départ sont fictives. Aucun achat réel.</p>'+
+ '<label class="row"><input id="quiet" type="checkbox" '+(state.quiet?'checked':'')+'>Masquer les scènes intimes et les tenues plus légères</label>'+
+ '<label class="row"><input id="large" type="checkbox" '+(state.large?'checked':'')+'>Agrandir le texte</label>'+
+ rule+'<small>Lecture autonome · V0.36 · 18 ans et plus. '+status()+' Cette version fonctionne hors ligne. Elle ne modifie pas votre partie dans l’application.</small>'+
+ (p?link('erase','Effacer cette sauvegarde locale'):'')+main('close','Fermer'))
+}
+function begin(){
+ if(!p){
+   p=state.player=profile({house:state.house,name:state.name.trim(),face:0,points:profiles[state.trait][2]});
+   p.owned.push(state.gift);
+   if(goods[state.gift][2]==='access')equip(p,state.gift);
+ }
+ r=startRun(p,'A');
+ state.intimate=false;atCover=false
+}
+function remember(fn){
+ const old=r.locks.slice();
+ fn();
+ if(r.feedback)r.lastKeys=r.locks.filter(k=>!old.includes(k))
+}
+root.addEventListener('click',dispatch);
+modal.addEventListener('click',dispatch);
+function validateName(){
+ const input=$('firstName');if(!input)return true;
+ const good=!!input.value.trim()&&input.value.length<=24;
+ input.setCustomValidity(good?'':'Indiquez un prénom de 1 à 24 caractères.');
+ return good;
+}
+modal.addEventListener('input',e=>{
+ if(e.target.id!=='firstName')return;
+ state.name=e.target.value;validateName();save()
+});
+modal.addEventListener('focusin',e=>{
+ if(e.target.id==='firstName'&&e.target.value==='Camille')e.target.select()
+});
+modal.addEventListener('change',e=>{
+ const k=e.target.id;
+ if(['legacy','quiet','large'].includes(k))state[k]=e.target.checked;
+ else if(k==='house'||k==='gift')state[k]=e.target.value;
+ else if(k==='trait')state[k]=Number(e.target.value);
+ else return;
+ save();
+ if(['gift','house','trait','legacy'].includes(k)){setup(true);$(k).focus({preventScroll:true})}
+ else view(true)
+});
+function dispatch(ev){
+ const b=ev.target.closest('button[data-do]');if(!b||b.disabled)return;
+ const [action,k]=b.dataset.do.split(':');
+ switch(action){
+  case 'menu':return menu();
+  case 'setup':return setup();
+  case 'notes':tab=0;return notes();
+  case 'keys':return keysPanel();
+  case 'self':return profilePanel();
+  case 'help':return help();
+  case 'ends':tab=2;return notes();
+  case 'tab':tab=+k;return notes();
+  case 'close':modal.close();return;
+  case 'up':if(!r.draw)improve(p,k);view(true);return profilePanel();
+  case 'equip':if(!r.draw)equip(p,k);view(true);return profilePanel();
+  case 'start':
+   if(!p){
+     const input=$('firstName');
+     if(!input)return setup();
+     if(!validateName()){input.reportValidity();input.focus();return}
+     state.name=input.value.trim()
+   }
+   begin();break;
+  case 'resume':atCover=false;break;
+  case 'cover':atCover=true;break;
+  case 'secrets':feuilleter35(p,k);return;
+  case 'secret':montrer35(p,k);return;
+  case 'confirmSecret':
+   if(obtenir35(p,k)){view(true);montrer35(p,k)}
+   return;
+  case 'insight':if(r&&r.scene===k)voir34(p,r);return;
+  case 'offerTip':offre34(p,r,k);return;
+  case 'confirmTip':
+   if(acheterConseil34(p,r,k)){view(true);voir34(p,r)}
+   return;
+  case 'retryInfo':confirmerRetour34(p,r,k);return;
+  case 'retryNow':
+   if(!reprendre34(p,r,k))return;
+   state.intimate=false;break;
+  case 'pick':remember(()=>choose(p,r,k));break;
+  case 'reveal':r.draw.revealed=true;break;
+  case 'settle':remember(()=>settle(p,r,k));break;
+  case 'continue':delete r.feedback;break;
+  case 'intimate':delete r.feedback;state.intimate=true;break;
+  case 'epilogue':delete r.feedback;state.intimate=false;historique35(p,r);break;
+  case 'restart':return popup('Nouvelle lecture','<p>Vos fins et votre équipement seront conservés. Vous pourrez faire d’autres choix. Les récompenses déjà obtenues ne seront pas versées une seconde fois.</p>'+(!r.end?'<p>La lecture en cours sera remplacée.</p>':'')+main('start','Recommencer')+btn('close','Annuler'));
+  case 'erase':return popup('Effacer la partie ?','<p>Le personnage de ce fichier, ses perles et les fins découvertes seront supprimés sur ce navigateur.</p>'+btn('wipe','Effacer définitivement')+main('close','Annuler'));
+  case 'wipe':state=defaults();p=r=null;atCover=true;break;
+  default:return
+ }
+ if(modal.open)modal.close();view()
+}
+view();
+
+
+
+</script>
+</body></html>

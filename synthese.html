@@ -1,0 +1,652 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Silk Society · Une année à la Cour</title>
+<style>
+*{box-sizing:border-box}body{max-width:970px;background:#1a101b;color:#f6e8df;font:17px/1.5 system-ui;margin:auto;padding:4vw}h1,h2,b{color:#ecc993;font-family:Georgia;font-weight:400}h1{font-size:clamp(34px,6vw,66px);margin:12px 0}header{color:#eab592;letter-spacing:3px;font-size:13px}select,input{font:inherit;background:#382331;color:white;padding:8px;max-width:100%;border:1px solid #aa846d;border-radius:8px}input{width:90px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;border-bottom:1px solid #553c48;padding:7px}th:first-child,td:first-child{text-align:left}th{color:#ffdcac}article{overflow:auto}section{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}aside{background:#30202d;padding:15px;flex:auto;border-radius:12px}b{font-size:32px;display:block}small{color:#dfc4be}i{display:block;background:#d99886;height:5px;border-radius:5px;margin:4px 0}</style>
+<header>SILK SOCIETY · THE SOCIAL SEASON</header><h1>Une année à la Cour</h1>
+<p>200 joueurs ont déjà terminé une aventure. Aucune acquisition externe. Chaque scénario repose sur 1 000 tirages et compare les deux règles sur les mêmes réseaux.</p>
+<select id="pick" aria-label="Scénario"></select>
+<p id="info"></p><section id="metrics"></section>
+<h2>Le recrutement se maintient-il ?</h2><article id="growth"></article>
+<h2>Les titres après douze mois</h2><article id="nobles"></article><p id="prob"></p>
+<h2>Recettes hypothétiques</h2>
+<p>Part des actifs acheteurs chaque mois <input id="pay" type="number" value="3" min="0" max="100"> %</p>
+<p>Dépense mensuelle moyenne par acheteur <input id="basket" type="number" value="5" min="0"> €</p>
+<section id="money"></section>
+<small>Actifs cumulés en joueurs-mois × taux d’acheteurs × panier. Valeurs modifiables et non observées. Hors lancement, taxes, commissions, acquisition et production. Les achats du pilote sont fictifs.</small>
+<h2>Comment lire ces résultats</h2>
+<p>Chaque mois, les nouveaux de la vague précédente peuvent inviter. Parmi ceux qui invitent, 20 % envoient trois fois la moyenne et les autres la moitié. Dès le deuxième mois, en scénario avec relance, 35 % des anciens revenus adressent trois invitations. Chaque invité est supposé distinct. Aucun effet de saturation ou doublon n’est déduit. Les relances sont une hypothèse comportementale, pas une mesure de la V0.17.</p>
+<p>Les probabilités d’activité mensuelle selon l’ancienneté sont 25, 15, 10, 8, 7, 6, 5,5, 5, 4,5, 4, 3,5 et 3 %. Les nouveaux sont actifs dès leur arrivée. Chaque retour donne une chance sur deux de finir la seconde aventure. Le premier mois suivant vaut retour à 30 jours. Les invitations initiales sont comptées au mois suivant même si le joueur ne revient pas.</p>
+<p>Ancienne règle simulée, trois protégés directs du rang précédent ou supérieur. Nouvelle règle, 100 points par première aventure, 25 pour la seconde et 25 au retour, puis 30 et 10 pour les générations 2 et 3. Chaque protégé direct rapporte aussi 50 au rang de baron et 100 supplémentaires au rang de vicomte. Seuils de 0, 200, 500, 1 000, 2 000, 4 000, 8 000 et 20 000 points.</p>
+<p>Les moyennes incluent les joueurs inactifs dans les titres. La plage couvre les 5ᵉ et 95ᵉ centiles simulés, sans intégrer l’incertitude sur les hypothèses elles-mêmes. Modèle exploratoire du 28 décembre 2026. Graine 20261228.</p>
+<script>
+const data={
+  "Prudent": {
+    "p": 0.1,
+    "n": 3,
+    "q": 0.2,
+    "f": 0.5,
+    "retry": 0,
+    "m": [
+      [
+        60.826,
+        212.046,
+        6.089,
+        206.089,
+        56.049
+      ],
+      [
+        1.917,
+        212.383,
+        0.167,
+        206.256,
+        31.384
+      ],
+      [
+        0.025,
+        212.387,
+        0.002,
+        206.258,
+        20.77
+      ],
+      [
+        0,
+        212.387,
+        0,
+        206.258,
+        16.46
+      ],
+      [
+        0,
+        212.387,
+        0,
+        206.258,
+        14.512
+      ],
+      [
+        0,
+        212.387,
+        0,
+        206.258,
+        12.527
+      ],
+      [
+        0,
+        212.387,
+        0,
+        206.258,
+        11.41
+      ],
+      [
+        0,
+        212.387,
+        0,
+        206.258,
+        10.355
+      ],
+      [
+        0,
+        212.387,
+        0,
+        206.258,
+        9.282
+      ],
+      [
+        0,
+        212.387,
+        0,
+        206.258,
+        8.187
+      ],
+      [
+        0,
+        212.387,
+        0,
+        206.258,
+        7.252
+      ],
+      [
+        0,
+        212.387,
+        0,
+        206.258,
+        6.16
+      ]
+    ],
+    "ranks": [
+      [
+        206.023,
+        0.235,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        205.206,
+        1.033,
+        0.019,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "chance": [
+      0,
+      0.019
+    ],
+    "range": [
+      202,
+      212
+    ]
+  },
+  "Central": {
+    "p": 0.25,
+    "n": 4,
+    "q": 0.3,
+    "f": 0.6,
+    "retry": 0,
+    "m": [
+      [
+        199.196,
+        259.695,
+        35.922,
+        235.922,
+        85.883
+      ],
+      [
+        35.75,
+        270.601,
+        6.604,
+        242.526,
+        45.697
+      ],
+      [
+        6.284,
+        272.443,
+        1.131,
+        243.657,
+        28.233
+      ],
+      [
+        1.13,
+        272.789,
+        0.198,
+        243.855,
+        21.13
+      ],
+      [
+        0.202,
+        272.84,
+        0.036,
+        243.891,
+        17.803
+      ],
+      [
+        0.062,
+        272.853,
+        0.008,
+        243.899,
+        15.239
+      ],
+      [
+        0.016,
+        272.857,
+        0.003,
+        243.902,
+        13.789
+      ],
+      [
+        0.002,
+        272.858,
+        0.001,
+        243.903,
+        12.432
+      ],
+      [
+        0,
+        272.858,
+        0,
+        243.903,
+        11.352
+      ],
+      [
+        0,
+        272.858,
+        0,
+        243.903,
+        9.819
+      ],
+      [
+        0,
+        272.858,
+        0,
+        243.903,
+        8.95
+      ],
+      [
+        0,
+        272.858,
+        0,
+        243.903,
+        7.511
+      ]
+    ],
+    "ranks": [
+      [
+        239.401,
+        4.502,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        233.51,
+        8.523,
+        1.851,
+        0.019,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "chance": [
+      0,
+      0.8
+    ],
+    "range": [
+      225,
+      264
+    ]
+  },
+  "Relance": {
+    "p": 0.25,
+    "n": 4,
+    "q": 0.3,
+    "f": 0.6,
+    "retry": 0.35,
+    "m": [
+      [
+        201.12,
+        260.241,
+        36.215,
+        236.215,
+        86.047
+      ],
+      [
+        67.659,
+        280.583,
+        12.089,
+        248.304,
+        51.134
+      ],
+      [
+        38.298,
+        292.182,
+        6.955,
+        255.259,
+        35.201
+      ],
+      [
+        29.231,
+        301.161,
+        5.31,
+        260.569,
+        28.433
+      ],
+      [
+        25.141,
+        308.699,
+        4.439,
+        265.008,
+        24.62
+      ],
+      [
+        22.468,
+        315.482,
+        4.04,
+        269.048,
+        22.225
+      ],
+      [
+        20.982,
+        321.691,
+        3.695,
+        272.743,
+        20.563
+      ],
+      [
+        19.719,
+        327.744,
+        3.622,
+        276.365,
+        19.295
+      ],
+      [
+        17.677,
+        332.98,
+        3.056,
+        279.421,
+        17.51
+      ],
+      [
+        16.175,
+        337.914,
+        2.945,
+        282.366,
+        16.154
+      ],
+      [
+        15.135,
+        342.364,
+        2.686,
+        285.052,
+        14.77
+      ],
+      [
+        13.102,
+        346.201,
+        2.345,
+        287.397,
+        13.203
+      ]
+    ],
+    "ranks": [
+      [
+        280.279,
+        7.118,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        265.789,
+        18.441,
+        3.101,
+        0.066,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "chance": [
+      0,
+      0.945
+    ],
+    "range": [
+      263,
+      317
+    ]
+  },
+  "Fort": {
+    "p": 0.4,
+    "n": 6,
+    "q": 0.4,
+    "f": 0.7,
+    "retry": 0.35,
+    "m": [
+      [
+        480.915,
+        392.19,
+        134.764,
+        334.764,
+        184.856
+      ],
+      [
+        353.127,
+        533.227,
+        98.174,
+        432.938,
+        161.74
+      ],
+      [
+        280.785,
+        645.195,
+        78.521,
+        511.459,
+        143.629
+      ],
+      [
+        233.589,
+        738.045,
+        64.994,
+        576.453,
+        128.993
+      ],
+      [
+        204.537,
+        819.707,
+        57.117,
+        633.57,
+        119.502
+      ],
+      [
+        185.721,
+        893.892,
+        51.858,
+        685.428,
+        113.086
+      ],
+      [
+        174.675,
+        963.766,
+        48.8,
+        734.228,
+        109.384
+      ],
+      [
+        168.375,
+        1031.115,
+        47.129,
+        781.357,
+        106.864
+      ],
+      [
+        162.543,
+        1096.308,
+        45.709,
+        827.066,
+        104.653
+      ],
+      [
+        157.716,
+        1159.095,
+        43.959,
+        871.025,
+        102.892
+      ],
+      [
+        155.13,
+        1221.062,
+        43.338,
+        914.363,
+        101.364
+      ],
+      [
+        151.842,
+        1281.9,
+        42.483,
+        956.846,
+        99.578
+      ]
+    ],
+    "ranks": [
+      [
+        868.217,
+        87.681,
+        0.948,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        758.865,
+        113.093,
+        58.731,
+        25.168,
+        0.989,
+        0,
+        0,
+        0
+      ]
+    ],
+    "chance": [
+      0.585,
+      1
+    ],
+    "range": [
+      687,
+      1270
+    ]
+  },
+  "Seuil": {
+    "p": 0.5,
+    "n": 8,
+    "q": 0.4,
+    "f": 0.7,
+    "retry": 0,
+    "m": [
+      [
+        796.692,
+        518.594,
+        222.842,
+        422.842,
+        272.836
+      ],
+      [
+        895.724,
+        876.999,
+        250.665,
+        673.507,
+        336.533
+      ],
+      [
+        999.58,
+        1275.933,
+        279.049,
+        952.556,
+        394.83
+      ],
+      [
+        1116.204,
+        1722.258,
+        312.667,
+        1265.223,
+        458.207
+      ],
+      [
+        1248.244,
+        2221.462,
+        349.543,
+        1614.766,
+        526.701
+      ],
+      [
+        1398.308,
+        2780.024,
+        391.013,
+        2005.779,
+        600.845
+      ],
+      [
+        1568.456,
+        3407.388,
+        438.458,
+        2444.237,
+        684.791
+      ],
+      [
+        1753.488,
+        4109.191,
+        490.969,
+        2935.206,
+        776.193
+      ],
+      [
+        1960.824,
+        4892.71,
+        548.321,
+        3483.527,
+        876.726
+      ],
+      [
+        2196.148,
+        5772.193,
+        615.94,
+        4099.467,
+        990.649
+      ],
+      [
+        2459.376,
+        6755.224,
+        688.107,
+        4787.574,
+        1114.959
+      ],
+      [
+        2751.856,
+        7856.958,
+        770.609,
+        5558.183,
+        1254.688
+      ]
+    ],
+    "ranks": [
+      [
+        4956.721,
+        580.461,
+        21,
+        0.001,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4302.494,
+        618.067,
+        349.866,
+        245.915,
+        41.802,
+        0.039,
+        0,
+        0
+      ]
+    ],
+    "chance": [
+      1,
+      1
+    ],
+    "range": [
+      3083,
+      8413
+    ]
+  }
+};
+const fmt=(x,k=1)=>x.toLocaleString('fr-BE',{maximumFractionDigits:k});
+const card=(n,t)=>'<aside><b>'+n+'</b>'+t+'</aside>';
+const table=(heads,rows)=>'<table><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>';
+for(const name of Object.keys(data))pick.add(new Option(name,name));pick.value='Relance';
+function paint(){
+ const d=data[pick.value],end=d.m[11],v=d.m.reduce((s,x)=>s+x[4],0);
+ info.textContent=fmt(100*d.p)+' % invitent, avec '+d.n+' invitations en moyenne. '+fmt(100*d.q)+' % des invités s’inscrivent et '+fmt(100*d.f)+' % des inscrits terminent un récit. '+(d.retry?'Relances mensuelles activées.':'Sans relance.');
+ metrics.innerHTML=card(fmt(end[3]),'joueurs validés')+card(d.range.join(' – '),'plage centrale de 90 %')+card(fmt(end[4]),'actifs au mois 12')+card(fmt(d.n*d.p*d.q*d.f,3),'coefficient initial');
+ growth.innerHTML=table(['Mois','Invitations','Inscrits cumulés','Nouveaux validés','Validés cumulés','Actifs'],d.m.map((x,i)=>[i+1,...x.map((a,j)=>fmt(a)+(j===2?'<i style="width:'+100*a/Math.max(...d.m.map(r=>r[2]))+'%"></i>':''))]));
+ nobles.innerHTML=table(['Titre','Ancienne règle','Influence'],['Chevalier','Baron','Vicomte','Comte','Marquis','Duc','Prince','Roi'].map((k,i)=>[k,...d.ranks.map(x=>fmt(x[i],3))]));
+ prob.textContent='Campagnes comptant au moins un vicomte ou plus haut · '+fmt(100*d.chance[0])+' % avant, '+fmt(100*d.chance[1])+' % avec les points.';
+ money.innerHTML=card(fmt(v),'joueurs-mois')+card(fmt(v*Math.max(0,Math.min(100,+pay.value))*Math.max(0,+basket.value)/100,2)+' €','recettes brutes théoriques sur 12 mois');
+}
+pick.onchange=pay.oninput=basket.oninput=paint;paint();
+</script></html>

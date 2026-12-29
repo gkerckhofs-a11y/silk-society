@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Silk Society · L’expérience et la conquête</title><style>
+@font-face{font-family:Silk;src:url("{{SILK_DATA:font/woff:PlayfairDisplay_400Regular.woff}}");font-display:swap}
+@font-face{font-family:Silk;src:url("{{SILK_DATA:font/woff:PlayfairDisplay_400Regular_Italic.woff}}");font-style:italic;font-display:swap}
+@font-face{font-family:Lato;src:url("{{SILK_DATA:font/woff:Lato_400Regular.woff}}");font-display:swap}
+@font-face{font-family:Lato;src:url("{{SILK_DATA:font/woff:Lato_700Bold.woff}}");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#180f19;--gold:#edc894;--ivory:#fff1df;--soft:#d6c3ca;--green:#a6ddc2;--line:#5d4354;--card:#251925;font:16px/1.53 Lato,sans-serif;color:var(--ivory);background:var(--ink);scroll-padding-top:12px}
+body{margin:0}main{width:min(1060px,92%);margin:auto}
+header,nav,.line,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0}.word,h1,h2,h3,blockquote{font-family:Silk,Georgia,serif;font-weight:400;line-height:1.16;text-wrap:balance;margin:0}
+.word{font-size:1.65rem;color:var(--gold)}
+h1{font-size:clamp(2rem,4.8vw,3.8rem);margin:.23em 0 .4em}
+h2{font-size:clamp(1.7rem,3.4vw,2.1rem);margin:0 0 .5em}
+h3{font-size:1.3rem;color:var(--gold)}
+p{margin:.65em 0 1em;text-wrap:pretty}p:last-child{margin-bottom:0}
+small,footer,.sub{color:var(--soft);font-size:.92rem}
+.tag{color:var(--gold);font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+nav{font-size:.95rem;justify-content:flex-start;column-gap:24px;row-gap:0;margin-top:8px}a{color:var(--gold);text-decoration:underline;text-underline-offset:4px;padding-block:.65em}
+strong{color:var(--gold)}.mint{color:var(--green)}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:stretch;position:relative;isolation:isolate;border-radius:12px;overflow:hidden;background:linear-gradient(120deg,#311d2c,#1e1420)}
+.hero main{margin:0}.hero .copy{padding:clamp(25px,4vw,44px);align-self:center;line-height:1.48}
+.hero p{font-size:1.1rem}.hero figure{position:relative;margin:0;min-height:290px}
+.hero figure:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#251826 0%,transparent 26%)}
+.hero img{width:100%;height:100%;object-fit:cover;position:absolute;object-position:50% 30%}
+.controls,.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.controls{margin:0 0 14px;padding-top:5px}.controls p{margin:0}
+select,button{color:var(--ivory);background:#352435;border:1px solid #947182;font:inherit;border-radius:8px;min-height:46px;cursor:pointer;max-width:100%;padding:8px 12px}
+select{display:block;width:100%;margin-top:5px}
+button{color:var(--gold)}button:hover,select:hover{border-color:var(--gold)}
+a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+label,.controls>*,.breakdown>*{min-width:0}
+.key{justify-content:flex-start;column-gap:20px;row-gap:4px;margin:12px 0;font-size:.92rem}
+.key span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--gold);margin-right:7px}.key .mint:before{background:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;font-variant-numeric:tabular-nums}
+article{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:19px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin:.45em 0}
+.track{height:8px;background:#44303e;border-radius:5px;overflow:hidden}.track i{display:block;background:var(--gold);height:100%;border-radius:inherit}.mint .track i{background:var(--green)}
+.pair b{min-width:5.2em;text-align:right;font-size:1.07rem}
+.stats small{display:block;font-size:.84rem;margin-top:12px}
+.gain{display:block;font-size:1.04rem;color:var(--green);font-weight:bold;margin:12px 0 0}.minus{color:#ffb6b5}
+.shade{padding:.8rem 1rem;margin:14px 0;background:#321f2e;border-left:3px solid var(--gold)}
+.breakdown{align-items:stretch;margin-top:14px;gap:13px}
+blockquote{color:var(--gold);font-size:1.1rem;line-height:1.35;font-style:italic;margin-top:.7em}
+.example{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:16px}
+.example img{width:100%;aspect-ratio:1;border:1px solid #be955b;border-radius:50%;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:8px 0}
+th,td{text-align:right;vertical-align:middle;border-bottom:1px solid #4d3546;padding:10px 8px}
+thead th{font-size:.94rem;color:var(--soft);line-height:1.3}
+tr>*:first-child{text-align:left;padding-left:0}tr>*:last-child{padding-right:0}
+tbody th{font-weight:400}tbody td:nth-child(2){color:var(--gold)}tbody td:nth-child(3){color:var(--green)}tbody td{white-space:nowrap}tbody tr:hover{background:#2b1d2b}
+.tablehead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin:12px 0}
+.tablehead label{max-width:360px}.tablehead button{font-size:.94rem}
+details{border-top:1px solid var(--line);padding:0 2px}
+summary{cursor:pointer;color:var(--gold);padding:14px 2px;font-weight:bold}details[open] summary{padding-bottom:4px}
+details p:last-child{margin-bottom:20px}
+code{font-size:.86em;overflow-wrap:anywhere;white-space:normal;color:var(--green)}
+footer{padding:20px 0 36px}
+@media(max-width:890px){.hero .copy{padding:22px}.stats{gap:9px}.stats article{padding:14px}.stats h3{font-size:1.15rem}.example{grid-template-columns:68px 1fr}}
+@media(max-width:720px){.stats,.breakdown,.controls{grid-template-columns:1fr}.controls{gap:9px}.hero{grid-template-columns:1fr}.hero figure{order:-1;min-height:235px;max-height:250px}.hero figure:after{background:linear-gradient(0deg,#2b1b2a,transparent 36%)}.hero img{object-position:center 24%}.hero .copy{padding:0 19px 24px}.hero p{font-size:1rem}.stats article{padding:16px}.stats h3{font-size:1.25rem}.example{grid-template-columns:74px 1fr}header{row-gap:4px}section{padding:22px 0}main{width:92%}.tablehead{grid-template-columns:1fr}.tablehead label{max-width:none}.tablehead button{justify-self:start}th,td{font-size:.9rem;padding:10px 3px}thead th{font-size:.86rem}nav{column-gap:15px}tr>*:first-child{width:36%}th{overflow-wrap:anywhere}}
+@media(max-width:380px){.hero figure{min-height:205px}.hero .copy{padding-inline:14px}th,td,thead th{font-size:.8rem}tr>*:first-child{width:31%}.example{grid-template-columns:55px 1fr;gap:11px}select{font-size:1rem;padding-inline:5px}h1{font-size:1.85rem}}
+@media print{body{print-color-adjust:exact}nav,button,footer a{display:none}article,tr{break-inside:avoid}}
+</style></head>
+<body><main id="haut">
+<header><div class="word">Silk <i>Society</i></div><small>Étude de progression · V0.34</small></header>
+<div class="hero"><div class="copy">
+<span class="tag">Difficulté de la conquête</span>
+<h1>Que change l’expérience&nbsp;?</h1>
+<p>Du niveau 1 au niveau 15, avec les points investis et sans équipement, les épreuves réussies passent de <strong>40,16 à 68,25&nbsp;%</strong>. La part des cœurs conquis progresse plus modestement, de <strong>51,14 à 55,67&nbsp;%</strong>.</p>
+<p>Je recommande de garder une difficulté fixe. Les talents acquis facilitent les épreuves. Comprendre les attentes du personnage reste décisif.</p>
+</div><figure><img src="{{SILK_DATA:image/webp:Y00.webp}}" alt="Lazare d’Estang, horloger à La Nouvelle-Orléans"></figure></div>
+<nav aria-label="Sommaire"><a href="#niveau">Comparer les niveaux</a><a href="#persos">Les 18 cœurs</a><a href="#methode">Méthode</a></nav>
+<p class="sub">Simulations locales du moteur, sans données de joueurs. Les conseils, les secondes chances et les relances sont désactivés pour isoler l’effet de la progression.</p>
+<noscript><p>Activez JavaScript dans votre navigateur pour explorer les résultats par profil.</p></noscript>
+<section id="niveau"><h2>Choisissez un profil</h2>
+<div class="controls"><label>Comparer au niveau 1<select id="sel">
+<option value="lvl8Hold">Niv. 8 · 7 points en réserve</option>
+<option value="lvl8">Niv. 8 · 7 points placés</option>
+<option value="lvl8Kit">Niv. 8 · 7 points et 4 objets</option>
+<option value="lvl15Hold">Niv. 15 · 14 points en réserve</option>
+<option value="lvl15" selected>Niv. 15 · 14 points placés</option>
+<option value="lvl15Kit">Niv. 15 · 14 points et 4 objets</option>
+<option value="lvl15Gala">Niv. 15 · 14 points et objets de luxe</option>
+</select></label><p class="sub" id="explain"></p></div>
+<div class="key"><span>Niveau 1, sans objet</span><span id="label" class="mint"></span></div>
+<div aria-live="polite" aria-atomic="true" class="stats" id="stats"></div>
+<p class="sub">Les épreuves incluent les réussites automatiques. Les cœurs correspondent aux fins 4 et 5. Les fins exceptionnelles, déjà incluses dans les cœurs, sont rapportées à toutes les tentatives. Chaque profil est testé sur 32 400 parcours. Les écarts sont calculés avant arrondi.</p>
+<div id="delta" class="shade"></div>
+<div class="breakdown"><article>
+<h3>Oser taquiner Lazare</h3>
+<blockquote>« Un vampire qui rougit. Combien de temps cela dure-t-il&nbsp;? »</blockquote><p id="laz"></p>
+</article><article class="example"><img src="{{SILK_DATA:image/webp:G00.webp}}" alt="Portrait de Giacomo Casanova"><div>
+<h3>Conquérir Casanova</h3><p id="cas"></p>
+</div></article></div>
+<details><summary>Vérifier les épreuves et les cartes</summary><p id="cards"></p><p>Quand la réussite atteint 100&nbsp;%, le moteur ne tire aucune carte. Les profils les plus équipés évitent donc de nombreux tirages faciles. La proportion de cartes gagnantes parmi les cartes effectivement tirées décrit des épreuves différentes selon le profil.</p></details>
+</section>
+<section id="persos"><h2>Les 18 cœurs à conquérir</h2>
+<p id="who"></p>
+<div class="tablehead"><label>Ordre des personnages<select id="order"><option value="rate">Du plus difficile au plus accessible</option><option value="change">Du plus grand au plus petit gain</option><option value="name">Par nom affiché</option></select></label>
+<button type="button" id="counts" aria-pressed="false">Afficher les effectifs</button></div>
+<table aria-describedby="who"><thead><tr><th scope="col">Personnage</th><th scope="col">Niv. 1</th><th scope="col" id="active"></th><th scope="col" id="unit">Écart<br>en points</th></tr></thead><tbody id="list"></tbody></table>
+<p class="sub">Chaque personnage compte autant dans la moyenne. Les écarts, calculés avant arrondi, sont exprimés en points de pourcentage ou en nombre de cœurs. <a href="#niveau">Changer de profil</a></p>
+</section>
+<section id="methode"><h2>Ce qu’il faut en retenir</h2>
+<p>Avec l’équipement de luxe au niveau 15, les épreuves réussies atteignent <strong>94,21&nbsp;%</strong>. Pourtant, sur 32 400 parcours, <strong>11 672 se terminent sans cœur et sans aucun tirage raté</strong>. Augmenter tous les seuils avec le niveau réduirait l’avantage acquis sans résoudre les malentendus dans les dialogues.</p>
+<p>Pour les habitués, je proposerais après une première conquête une relecture facultative visant la fin exceptionnelle. Chez Lazare, on pourrait inviter les joueurs à découvrir le secret du colibri. Pour évaluer cette piste, il faudrait mesurer le plaisir déclaré, les reprises après un échec et les fins rares, en distinguant premières rencontres et relectures.</p>
+<h2 style="margin-top:1em">Méthode et limites</h2>
+<details open><summary>Comment les choix sont simulés</summary>
+<p>18 rencontres × 6 Maisons × 6 profils × 50 séquences pseudo-aléatoires donnent 32 400 tentatives par configuration. Huit configurations, niveau de départ compris, représentent 259 200 parcours.</p>
+<p>À chaque étape, le simulateur suit la réponse de référence avec une probabilité de 75&nbsp;% si plusieurs options sont disponibles. Sinon, il tire une autre réponse accessible ou suit la seule possible. Les arrêts du jeu de rôle et les choix d’amitié signalés par le moteur sont écartés lorsqu’une alternative existe. Au dénouement, le simulateur retient la meilleure fin accessible. Il mesure une possibilité de conquête selon ces hypothèses.</p>
+<p>Les mêmes valeurs pseudo-aléatoires sont réutilisées par aventure, profil et scène. Le trajet peut changer lorsque de nouvelles réponses deviennent accessibles. Les simulations n’estiment ni la satisfaction, ni les ventes, ni le taux de réussite de personnes réelles.</p></details>
+<details><summary>Comment les profils progressent</summary>
+<p>Les niveaux 8 et 15 proviennent de 4 et 14 conquêtes exceptionnelles préalables, en excluant le personnage testé. Ces parcours sans tirage fournissent respectivement 875 et 2 550 perles en comptant la dotation initiale. Aucune maîtrise n’a été accumulée avant l’essai. D’autres parcours peuvent procurer des bonus de maîtrise.</p>
+<p>Au niveau 1, Cécilia est un cas théorique. Le simulateur attribue le cœur d’Eleanor et son ruban pour ouvrir la rencontre en conservant les talents de départ. Aux niveaux suivants, la première conquête est obtenue dans le moteur.</p>
+<p>Chaque point investi renforce le talent de base le plus faible, dans l’ordre du moteur en cas d’égalité. Les points gagnés pendant l’essai restent en réserve. Le rang et les souvenirs peuvent eux aussi modifier les options disponibles. Pour isoler les points ou les objets, comparez deux configurations de même niveau.</p></details>
+<details><summary>Quel est le coût des équipements&nbsp;?</summary>
+<p><strong>165 perles.</strong> Bleu nuit brodé d’argent (55), Bal de Venise (55), Laurier d’argent (20) et Écume salée (35) augmentent chacun des six talents d’un point au total.</p>
+<p><strong>735 perles.</strong> Apothéose (320), Canne du lion (115), Couronne de minuit (115) et Sillage solaire (185) composent la variante de luxe. Chaque talent est plafonné à 10. Les achats utilisent uniquement les perles gagnées dans le jeu et la dotation de départ.</p></details>
+<details><summary>Sources et vérification</summary>
+<p>Le Ludificateur, Silk Society V0.34, 29 décembre 2026. Calculs locaux d’après <code>public/pilot/game.js</code> et les dix-huit fichiers narratifs. Chez Lazare, la première provocation correspond à la scène Y00, choix D, dans <code>public/pilot/lazare.js</code>.</p>
+<p>Dans l’archive de la V0.34, <code>tests/portraits.cjs</code> contient les parcours de référence. Le scénario sans recours de <code>tests/difficulte.cjs</code> fournit le modèle de décision. Ouvrir <code>Audit/experience.json</code> pour les résultats bruts. Exécuter <code>node tests/experience.cjs</code> depuis la racine pour reproduire les calculs.</p></details>
+</section>
+<footer>Silk Society · Le Ludificateur · 29 décembre 2026 &nbsp; <a href="#haut">Haut de page</a></footer>
+</main><script>
+const data={"description":"V0.34 · Historiques obtenus par le jeu, sans recours ni aides. Même stratégie de choix à tous les niveaux.","nPerStory":1800,"profiles":36,"variants":{"start":{"level":1,"spent":0,"kit":[]},"lvl8Hold":{"level":8,"spent":0,"kit":[]},"lvl8":{"level":8,"spent":7,"kit":[]},"lvl8Kit":{"level":8,"spent":7,"kit":["blue","line3x1","line2x5","line4x4"]},"lvl15Hold":{"level":15,"spent":0,"kit":[]},"lvl15":{"level":15,"spent":14,"kit":[]},"lvl15Kit":{"level":15,"spent":14,"kit":["blue","line3x1","line2x5","line4x4"]},"lvl15Gala":{"level":15,"spent":14,"kit":["line1x7","line3x8","line2x8","line4x15"]}},"items":{"basic":[{"item":"blue","name":"Bleu nuit brodé d’argent","cost":55,"stats":{"cha":1,"emp":1}},{"item":"line3x1","name":"Bal de Venise","cost":55,"stats":{"rus":1,"mys":1}},{"item":"line2x5","name":"Laurier d’argent","cost":20,"stats":{"int":1}},{"item":"line4x4","name":"Écume salée","cost":35,"stats":{"aud":1}}],"gala":[{"item":"line1x7","name":"Apothéose","cost":320,"stats":{"cha":2,"emp":2,"int":1,"aud":1}},{"item":"line3x8","name":"Canne du lion","cost":115,"stats":{"aud":1,"int":1,"rus":1}},{"item":"line2x8","name":"Couronne de minuit","cost":115,"stats":{"mys":2,"rus":1}},{"item":"line4x15","name":"Sillage solaire","cost":185,"stats":{"aud":1,"cha":1,"int":1}}]},"totals":{"start":{"runs":32400,"heart":16570,"exception":6117,"skillChecks":38283,"automaticSuccess":193,"draws":38090,"failedDraws":22910,"noHeartNoFailedDraw":6123,"runsWithFailedDraw":15732},"lvl8Hold":{"runs":32400,"heart":16558,"exception":6126,"skillChecks":38225,"automaticSuccess":193,"draws":38032,"failedDraws":22955,"noHeartNoFailedDraw":6122,"runsWithFailedDraw":15752},"lvl8":{"runs":32400,"heart":17232,"exception":6672,"skillChecks":39086,"automaticSuccess":194,"draws":38892,"failedDraws":18051,"noHeartNoFailedDraw":6950,"runsWithFailedDraw":13318},"lvl8Kit":{"runs":32400,"heart":17874,"exception":7216,"skillChecks":38874,"automaticSuccess":1611,"draws":37263,"failedDraws":13139,"noHeartNoFailedDraw":8140,"runsWithFailedDraw":10518},"lvl15Hold":{"runs":32400,"heart":16562,"exception":6148,"skillChecks":38047,"automaticSuccess":193,"draws":37854,"failedDraws":22861,"noHeartNoFailedDraw":6158,"runsWithFailedDraw":15689},"lvl15":{"runs":32400,"heart":18036,"exception":7347,"skillChecks":38654,"automaticSuccess":1278,"draws":37376,"failedDraws":12274,"noHeartNoFailedDraw":8409,"runsWithFailedDraw":9907},"lvl15Kit":{"runs":32400,"heart":18645,"exception":7904,"skillChecks":38449,"automaticSuccess":4283,"draws":34166,"failedDraws":7556,"noHeartNoFailedDraw":9775,"runsWithFailedDraw":6596},"lvl15Gala":{"runs":32400,"heart":19321,"exception":8642,"skillChecks":38207,"automaticSuccess":26597,"draws":11610,"failedDraws":2214,"noHeartNoFailedDraw":11672,"runsWithFailedDraw":2077}},"changes":{"start-lvl8Hold":{"gained":0,"lost":12},"lvl8Hold-lvl8":{"gained":733,"lost":59},"lvl8-lvl8Kit":{"gained":644,"lost":2},"start-lvl15Hold":{"gained":5,"lost":13},"lvl15Hold-lvl15":{"gained":1516,"lost":42},"lvl15-lvl15Kit":{"gained":612,"lost":3},"lvl15-lvl15Gala":{"gained":1288,"lost":3},"start-lvl8":{"gained":726,"lost":64},"start-lvl15":{"gained":1511,"lost":45}},"lazareY00D_VesperRomantique":{"start":{"skill":3,"dc":6,"chance":25,"balance":100},"lvl8Hold":{"skill":3,"dc":6,"chance":25,"balance":875},"lvl8":{"skill":6,"dc":6,"chance":62.5,"balance":875},"lvl8Kit":{"skill":7,"dc":6,"chance":75,"balance":710},"lvl15Hold":{"skill":3,"dc":6,"chance":25,"balance":2550},"lvl15":{"skill":7,"dc":6,"chance":75,"balance":2550},"lvl15Kit":{"skill":8,"dc":6,"chance":87.5,"balance":2385},"lvl15Gala":{"skill":10,"dc":6,"chance":100,"balance":1815}},"story":{"E":{"name":"Lady Eleanor Ravenscroft","results":{"start":{"heart":621},"lvl8Hold":{"heart":621},"lvl8":{"heart":769},"lvl8Kit":{"heart":899},"lvl15Hold":{"heart":620},"lvl15":{"heart":902},"lvl15Kit":{"heart":998},"lvl15Gala":{"heart":1078}}},"B":{"name":"Lord Arthur Blackwood","results":{"start":{"heart":931},"lvl8Hold":{"heart":924},"lvl8":{"heart":985},"lvl8Kit":{"heart":1034},"lvl15Hold":{"heart":924},"lvl15":{"heart":1045},"lvl15Kit":{"heart":1096},"lvl15Gala":{"heart":1151}}},"D":{"name":"Le comte Dracula","results":{"start":{"heart":888},"lvl8Hold":{"heart":888},"lvl8":{"heart":930},"lvl8Kit":{"heart":956},"lvl15Hold":{"heart":888},"lvl15":{"heart":974},"lvl15Kit":{"heart":1008},"lvl15Gala":{"heart":1054}}},"C":{"name":"Lady Cécilia Vale","results":{"start":{"heart":1038},"lvl8Hold":{"heart":1038},"lvl8":{"heart":1074},"lvl8Kit":{"heart":1101},"lvl15Hold":{"heart":1038},"lvl15":{"heart":1101},"lvl15Kit":{"heart":1122},"lvl15Gala":{"heart":1150}}},"M":{"name":"Edmond Dantès","results":{"start":{"heart":784},"lvl8Hold":{"heart":784},"lvl8":{"heart":840},"lvl8Kit":{"heart":890},"lvl15Hold":{"heart":784},"lvl15":{"heart":911},"lvl15Kit":{"heart":958},"lvl15Gala":{"heart":1010}}},"H":{"name":"Heathcliff","results":{"start":{"heart":986},"lvl8Hold":{"heart":986},"lvl8":{"heart":997},"lvl8Kit":{"heart":1026},"lvl15Hold":{"heart":986},"lvl15":{"heart":1036},"lvl15Kit":{"heart":1070},"lvl15Gala":{"heart":1112}}},"G":{"name":"Giacomo Casanova","results":{"start":{"heart":187},"lvl8Hold":{"heart":187},"lvl8":{"heart":213},"lvl8Kit":{"heart":246},"lvl15Hold":{"heart":187},"lvl15":{"heart":258},"lvl15Kit":{"heart":291},"lvl15Gala":{"heart":327}}},"S":{"name":"Esmeralda","results":{"start":{"heart":836},"lvl8Hold":{"heart":836},"lvl8":{"heart":879},"lvl8Kit":{"heart":925},"lvl15Hold":{"heart":841},"lvl15":{"heart":933},"lvl15Kit":{"heart":972},"lvl15Gala":{"heart":1010}}},"R":{"name":"La marquise de Merteuil","results":{"start":{"heart":274},"lvl8Hold":{"heart":274},"lvl8":{"heart":282},"lvl8Kit":{"heart":301},"lvl15Hold":{"heart":274},"lvl15":{"heart":299},"lvl15Kit":{"heart":315},"lvl15Gala":{"heart":338}}},"N":{"name":"Lady Noor Grey","results":{"start":{"heart":1155},"lvl8Hold":{"heart":1155},"lvl8":{"heart":1183},"lvl8Kit":{"heart":1203},"lvl15Hold":{"heart":1155},"lvl15":{"heart":1203},"lvl15Kit":{"heart":1224},"lvl15Gala":{"heart":1250}}},"J":{"name":"Lord Julian Ash","results":{"start":{"heart":552},"lvl8Hold":{"heart":552},"lvl8":{"heart":596},"lvl8Kit":{"heart":637},"lvl15Hold":{"heart":552},"lvl15":{"heart":641},"lvl15Kit":{"heart":687},"lvl15Gala":{"heart":740}}},"K":{"name":"Le sultan Nadir","results":{"start":{"heart":932},"lvl8Hold":{"heart":930},"lvl8":{"heart":969},"lvl8Kit":{"heart":991},"lvl15Hold":{"heart":930},"lvl15":{"heart":1010},"lvl15Kit":{"heart":1041},"lvl15Gala":{"heart":1072}}},"L":{"name":"Leyla","results":{"start":{"heart":1098},"lvl8Hold":{"heart":1098},"lvl8":{"heart":1136},"lvl8Kit":{"heart":1173},"lvl15Hold":{"heart":1098},"lvl15":{"heart":1182},"lvl15Kit":{"heart":1222},"lvl15Gala":{"heart":1261}}},"P":{"name":"Le capitaine Gabriel Sorel","results":{"start":{"heart":1127},"lvl8Hold":{"heart":1127},"lvl8":{"heart":1154},"lvl8Kit":{"heart":1187},"lvl15Hold":{"heart":1127},"lvl15":{"heart":1208},"lvl15Kit":{"heart":1232},"lvl15Gala":{"heart":1264}}},"V":{"name":"Le lieutenant Adrien de Valsay","results":{"start":{"heart":1786},"lvl8Hold":{"heart":1786},"lvl8":{"heart":1786},"lvl8Kit":{"heart":1786},"lvl15Hold":{"heart":1786},"lvl15":{"heart":1786},"lvl15Kit":{"heart":1786},"lvl15Gala":{"heart":1786}}},"F":{"name":"Louise","results":{"start":{"heart":1782},"lvl8Hold":{"heart":1782},"lvl8":{"heart":1782},"lvl8Kit":{"heart":1782},"lvl15Hold":{"heart":1782},"lvl15":{"heart":1782},"lvl15Kit":{"heart":1782},"lvl15Gala":{"heart":1782}}},"X":{"name":"Le marquis de Sade","results":{"start":{"heart":770},"lvl8Hold":{"heart":767},"lvl8":{"heart":789},"lvl8Kit":{"heart":822},"lvl15Hold":{"heart":767},"lvl15":{"heart":839},"lvl15Kit":{"heart":880},"lvl15Gala":{"heart":926}}},"Y":{"name":"Lazare d’Estang","results":{"start":{"heart":823},"lvl8Hold":{"heart":823},"lvl8":{"heart":868},"lvl8Kit":{"heart":915},"lvl15Hold":{"heart":823},"lvl15":{"heart":926},"lvl15Kit":{"heart":961},"lvl15Gala":{"heart":1010}}}}}, get=id=>document.getElementById(id);
+const fmt=(x,n=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=(x,y,n=2)=>fmt(x*100/y,n)+' %', delta=(x,n=2)=>(x>0?'+':'')+fmt(x,n);
+const pts=x=>delta(x)+' point'+(Math.abs(x)>=2?'s':'');
+const ratio=(x,y)=>fmt(x)+' / '+fmt(y);
+const metric=(row,key)=>key==='skill'?[row.skillChecks-row.failedDraws,row.skillChecks]:[row[key],row.runs];
+let raw=false;
+function pair(x,y,high){
+ return '<div class="pair '+(high?'mint':'')+'"><div class="track" aria-hidden="true"><i style="width:'+(100*x/y)+'%"></i></div><b>'+pct(x,y)+'</b></div>';
+}
+function change(){
+ const key=get('sel').value, mode=data.variants[key], level=mode.level, total=data.totals, a=total.start,b=total[key], kit=mode.kit.length;
+ const description=get('sel').selectedOptions[0].textContent;
+ get('label').textContent=description;
+ get('explain').textContent='Après '+(level===8?'4':'14')+' conquêtes, '+(mode.spent?'les points renforcent les talents les plus faibles.':'tous les points restent disponibles.')+(kit?' L’équipement coûte '+(key==='lvl15Gala'?'735':'165')+' perles.':' Aucun objet équipé.');
+ get('stats').innerHTML=[['skill','Épreuves réussies'],['heart','Cœurs conquis'],['exception','Fins exceptionnelles']].map(([k,name])=>{
+   const [x,y]=metric(a,k),[m,n]=metric(b,k),d=(m/n-x/y)*100;
+   return '<article><h3>'+name+'</h3>'+pair(x,y,false)+pair(m,n,true)+'<span class="gain '+(d<0?'minus':'')+'">'+pts(d)+'</span><small>Niv. 1 · '+ratio(x,y)+'<br>Niv. '+level+' · '+ratio(m,n)+'</small></article>';
+ }).join('');
+ const alt=total['lvl'+level],hold=total['lvl'+level+'Hold'],dif=kit?b.heart-alt.heart:alt.heart-hold.heart;
+ get('delta').innerHTML='<strong>Au même niveau,</strong> '+(kit?'ajouter ces quatre objets à un profil ayant déjà placé ses points':'investir les '+(level-1)+' points disponibles sans équipement')+' donne '+fmt(dif)+' cœurs supplémentaires sur 32 400 tentatives, soit '+pts(100*dif/32400)+'.';
+ const y=data.lazareY00D_VesperRomantique[key];
+ get('laz').innerHTML='Pour un profil Romantique de la Maison Vesper, l’Audace '+(y.skill===3?'reste à 3':'passe de 3 à '+y.skill)+'. À seuil constant de 6, la chance de réussir cette réplique '+(y.chance===25?'reste à <strong>25 %</strong>':'passe de <strong>25 %</strong> à <strong class="mint">'+fmt(y.chance,y.chance%1?1:0)+' %</strong>')+'.';
+ const g=data.story.G.results;
+ get('cas').innerHTML='Au niveau 1, son cœur est obtenu dans <strong>'+pct(g.start.heart,1800)+'</strong> des essais. Avec le profil choisi, la part atteint <strong class="mint">'+pct(g[key].heart,1800)+'</strong> soit '+fmt(g[key].heart)+' conquêtes sur 1 800.';
+ get('cards').innerHTML=[a,b].map((v,i)=>'Niveau '+(i?level:1)+' · '+fmt(v.automaticSuccess)+' réussites automatiques et '+fmt(v.draws-v.failedDraws)+' cartes gagnantes sur '+fmt(v.draws)+' tirées ('+pct(v.draws-v.failedDraws,v.draws)+').').join('<br>');
+ get('who').textContent=description+' face au niveau 1. Chaque profil est testé 1 800 fois par personnage.';
+ get('active').textContent='Niv. '+level;
+ table();
+}
+function table(){
+ const key=get('sel').value,order=get('order').value,rate=s=>s.results[key].heart,move=s=>rate(s)-s.results.start.heart;
+ const list=Object.values(data.story).sort((a,b)=>order==='name'?a.name.localeCompare(b.name,'fr'):order==='change'?move(b)-move(a):rate(a)-rate(b));
+ const f=x=>raw?fmt(x):pct(x,1800);
+ get('counts').textContent=raw?'Afficher les pourcentages':'Afficher les effectifs';
+ get('counts').setAttribute('aria-pressed',String(raw));
+ get('unit').innerHTML=raw?'Écart<br>en cœurs':'Écart<br>en points';
+ get('list').innerHTML=list.map(s=>'<tr><th scope="row">'+s.name+'</th><td>'+f(s.results.start.heart)+'</td><td>'+f(rate(s))+'</td><td class="'+(move(s)<0?'minus':'')+'">'+(raw?delta(move(s),0):delta(move(s)/18))+'</td></tr>').join('');
+}
+get('counts').onclick=()=>{raw=!raw;table()};
+get('order').onchange=table;get('sel').onchange=change;change();
+</script><!-- Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ --></body></html>

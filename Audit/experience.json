@@ -1,0 +1,2716 @@
+{
+ "description": "V0.34 · Historiques obtenus par le jeu, sans recours ni aides. Même stratégie de choix à tous les niveaux.",
+ "nPerStory": 1800,
+ "profiles": 36,
+ "variants": {
+  "start": {
+   "level": 1,
+   "spent": 0,
+   "kit": []
+  },
+  "lvl8Hold": {
+   "level": 8,
+   "spent": 0,
+   "kit": []
+  },
+  "lvl8": {
+   "level": 8,
+   "spent": 7,
+   "kit": []
+  },
+  "lvl8Kit": {
+   "level": 8,
+   "spent": 7,
+   "kit": [
+    "blue",
+    "line3x1",
+    "line2x5",
+    "line4x4"
+   ]
+  },
+  "lvl15Hold": {
+   "level": 15,
+   "spent": 0,
+   "kit": []
+  },
+  "lvl15": {
+   "level": 15,
+   "spent": 14,
+   "kit": []
+  },
+  "lvl15Kit": {
+   "level": 15,
+   "spent": 14,
+   "kit": [
+    "blue",
+    "line3x1",
+    "line2x5",
+    "line4x4"
+   ]
+  },
+  "lvl15Gala": {
+   "level": 15,
+   "spent": 14,
+   "kit": [
+    "line1x7",
+    "line3x8",
+    "line2x8",
+    "line4x15"
+   ]
+  }
+ },
+ "items": {
+  "basic": [
+   {
+    "item": "blue",
+    "name": "Bleu nuit brodé d’argent",
+    "cost": 55,
+    "stats": {
+     "cha": 1,
+     "emp": 1
+    }
+   },
+   {
+    "item": "line3x1",
+    "name": "Bal de Venise",
+    "cost": 55,
+    "stats": {
+     "rus": 1,
+     "mys": 1
+    }
+   },
+   {
+    "item": "line2x5",
+    "name": "Laurier d’argent",
+    "cost": 20,
+    "stats": {
+     "int": 1
+    }
+   },
+   {
+    "item": "line4x4",
+    "name": "Écume salée",
+    "cost": 35,
+    "stats": {
+     "aud": 1
+    }
+   }
+  ],
+  "gala": [
+   {
+    "item": "line1x7",
+    "name": "Apothéose",
+    "cost": 320,
+    "stats": {
+     "cha": 2,
+     "emp": 2,
+     "int": 1,
+     "aud": 1
+    }
+   },
+   {
+    "item": "line3x8",
+    "name": "Canne du lion",
+    "cost": 115,
+    "stats": {
+     "aud": 1,
+     "int": 1,
+     "rus": 1
+    }
+   },
+   {
+    "item": "line2x8",
+    "name": "Couronne de minuit",
+    "cost": 115,
+    "stats": {
+     "mys": 2,
+     "rus": 1
+    }
+   },
+   {
+    "item": "line4x15",
+    "name": "Sillage solaire",
+    "cost": 185,
+    "stats": {
+     "aud": 1,
+     "cha": 1,
+     "int": 1
+    }
+   }
+  ]
+ },
+ "totals": {
+  "start": {
+   "runs": 32400,
+   "heart": 16570,
+   "exception": 6117,
+   "skillChecks": 38283,
+   "automaticSuccess": 193,
+   "draws": 38090,
+   "failedDraws": 22910,
+   "noHeartNoFailedDraw": 6123,
+   "runsWithFailedDraw": 15732
+  },
+  "lvl8Hold": {
+   "runs": 32400,
+   "heart": 16558,
+   "exception": 6126,
+   "skillChecks": 38225,
+   "automaticSuccess": 193,
+   "draws": 38032,
+   "failedDraws": 22955,
+   "noHeartNoFailedDraw": 6122,
+   "runsWithFailedDraw": 15752
+  },
+  "lvl8": {
+   "runs": 32400,
+   "heart": 17232,
+   "exception": 6672,
+   "skillChecks": 39086,
+   "automaticSuccess": 194,
+   "draws": 38892,
+   "failedDraws": 18051,
+   "noHeartNoFailedDraw": 6950,
+   "runsWithFailedDraw": 13318
+  },
+  "lvl8Kit": {
+   "runs": 32400,
+   "heart": 17874,
+   "exception": 7216,
+   "skillChecks": 38874,
+   "automaticSuccess": 1611,
+   "draws": 37263,
+   "failedDraws": 13139,
+   "noHeartNoFailedDraw": 8140,
+   "runsWithFailedDraw": 10518
+  },
+  "lvl15Hold": {
+   "runs": 32400,
+   "heart": 16562,
+   "exception": 6148,
+   "skillChecks": 38047,
+   "automaticSuccess": 193,
+   "draws": 37854,
+   "failedDraws": 22861,
+   "noHeartNoFailedDraw": 6158,
+   "runsWithFailedDraw": 15689
+  },
+  "lvl15": {
+   "runs": 32400,
+   "heart": 18036,
+   "exception": 7347,
+   "skillChecks": 38654,
+   "automaticSuccess": 1278,
+   "draws": 37376,
+   "failedDraws": 12274,
+   "noHeartNoFailedDraw": 8409,
+   "runsWithFailedDraw": 9907
+  },
+  "lvl15Kit": {
+   "runs": 32400,
+   "heart": 18645,
+   "exception": 7904,
+   "skillChecks": 38449,
+   "automaticSuccess": 4283,
+   "draws": 34166,
+   "failedDraws": 7556,
+   "noHeartNoFailedDraw": 9775,
+   "runsWithFailedDraw": 6596
+  },
+  "lvl15Gala": {
+   "runs": 32400,
+   "heart": 19321,
+   "exception": 8642,
+   "skillChecks": 38207,
+   "automaticSuccess": 26597,
+   "draws": 11610,
+   "failedDraws": 2214,
+   "noHeartNoFailedDraw": 11672,
+   "runsWithFailedDraw": 2077
+  }
+ },
+ "changes": {
+  "start-lvl8Hold": {
+   "gained": 0,
+   "lost": 12
+  },
+  "lvl8Hold-lvl8": {
+   "gained": 733,
+   "lost": 59
+  },
+  "lvl8-lvl8Kit": {
+   "gained": 644,
+   "lost": 2
+  },
+  "start-lvl15Hold": {
+   "gained": 5,
+   "lost": 13
+  },
+  "lvl15Hold-lvl15": {
+   "gained": 1516,
+   "lost": 42
+  },
+  "lvl15-lvl15Kit": {
+   "gained": 612,
+   "lost": 3
+  },
+  "lvl15-lvl15Gala": {
+   "gained": 1288,
+   "lost": 3
+  },
+  "start-lvl8": {
+   "gained": 726,
+   "lost": 64
+  },
+  "start-lvl15": {
+   "gained": 1511,
+   "lost": 45
+  }
+ },
+ "lazareY00D_VesperRomantique": {
+  "start": {
+   "skill": 3,
+   "dc": 6,
+   "chance": 25,
+   "balance": 100
+  },
+  "lvl8Hold": {
+   "skill": 3,
+   "dc": 6,
+   "chance": 25,
+   "balance": 875
+  },
+  "lvl8": {
+   "skill": 6,
+   "dc": 6,
+   "chance": 62.5,
+   "balance": 875
+  },
+  "lvl8Kit": {
+   "skill": 7,
+   "dc": 6,
+   "chance": 75,
+   "balance": 710
+  },
+  "lvl15Hold": {
+   "skill": 3,
+   "dc": 6,
+   "chance": 25,
+   "balance": 2550
+  },
+  "lvl15": {
+   "skill": 7,
+   "dc": 6,
+   "chance": 75,
+   "balance": 2550
+  },
+  "lvl15Kit": {
+   "skill": 8,
+   "dc": 6,
+   "chance": 87.5,
+   "balance": 2385
+  },
+  "lvl15Gala": {
+   "skill": 10,
+   "dc": 6,
+   "chance": 100,
+   "balance": 1815
+  }
+ },
+ "story": {
+  "E": {
+   "name": "Lady Eleanor Ravenscroft",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHSDJXCY",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 621,
+     "exception": 125,
+     "skillChecks": 5947,
+     "automaticSuccess": 122,
+     "draws": 5825,
+     "failedDraws": 2941,
+     "noHeartNoFailedDraw": 98,
+     "runsWithFailedDraw": 1519
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 621,
+     "exception": 125,
+     "skillChecks": 5947,
+     "automaticSuccess": 122,
+     "draws": 5825,
+     "failedDraws": 2941,
+     "noHeartNoFailedDraw": 98,
+     "runsWithFailedDraw": 1519
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 769,
+     "exception": 219,
+     "skillChecks": 6008,
+     "automaticSuccess": 123,
+     "draws": 5885,
+     "failedDraws": 2231,
+     "noHeartNoFailedDraw": 152,
+     "runsWithFailedDraw": 1332
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 899,
+     "exception": 336,
+     "skillChecks": 5989,
+     "automaticSuccess": 1181,
+     "draws": 4808,
+     "failedDraws": 1442,
+     "noHeartNoFailedDraw": 271,
+     "runsWithFailedDraw": 1035
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 620,
+     "exception": 124,
+     "skillChecks": 5947,
+     "automaticSuccess": 122,
+     "draws": 5825,
+     "failedDraws": 2947,
+     "noHeartNoFailedDraw": 98,
+     "runsWithFailedDraw": 1520
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 902,
+     "exception": 349,
+     "skillChecks": 5993,
+     "automaticSuccess": 1207,
+     "draws": 4786,
+     "failedDraws": 1415,
+     "noHeartNoFailedDraw": 278,
+     "runsWithFailedDraw": 1001
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 998,
+     "exception": 453,
+     "skillChecks": 5975,
+     "automaticSuccess": 2731,
+     "draws": 3244,
+     "failedDraws": 773,
+     "noHeartNoFailedDraw": 406,
+     "runsWithFailedDraw": 662
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1078,
+     "exception": 538,
+     "skillChecks": 5959,
+     "automaticSuccess": 4934,
+     "draws": 1025,
+     "failedDraws": 334,
+     "noHeartNoFailedDraw": 536,
+     "runsWithFailedDraw": 316
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 154,
+     "lost": 6
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 130,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 1
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 284,
+     "lost": 2
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 96,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 176,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 154,
+     "lost": 6
+    },
+    "start-lvl15": {
+     "gained": 283,
+     "lost": 2
+    }
+   }
+  },
+  "B": {
+   "name": "Lord Arthur Blackwood",
+   "prior8": "VFNP",
+   "prior15": "VFNPLKHSDJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 931,
+     "exception": 330,
+     "skillChecks": 2853,
+     "automaticSuccess": 30,
+     "draws": 2823,
+     "failedDraws": 1557,
+     "noHeartNoFailedDraw": 249,
+     "runsWithFailedDraw": 1035
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 924,
+     "exception": 324,
+     "skillChecks": 2853,
+     "automaticSuccess": 30,
+     "draws": 2823,
+     "failedDraws": 1572,
+     "noHeartNoFailedDraw": 248,
+     "runsWithFailedDraw": 1043
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 985,
+     "exception": 379,
+     "skillChecks": 2824,
+     "automaticSuccess": 30,
+     "draws": 2794,
+     "failedDraws": 1091,
+     "noHeartNoFailedDraw": 333,
+     "runsWithFailedDraw": 820
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 1034,
+     "exception": 425,
+     "skillChecks": 2812,
+     "automaticSuccess": 76,
+     "draws": 2736,
+     "failedDraws": 757,
+     "noHeartNoFailedDraw": 400,
+     "runsWithFailedDraw": 628
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 924,
+     "exception": 324,
+     "skillChecks": 2853,
+     "automaticSuccess": 30,
+     "draws": 2823,
+     "failedDraws": 1572,
+     "noHeartNoFailedDraw": 248,
+     "runsWithFailedDraw": 1043
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 1045,
+     "exception": 435,
+     "skillChecks": 2804,
+     "automaticSuccess": 30,
+     "draws": 2774,
+     "failedDraws": 694,
+     "noHeartNoFailedDraw": 427,
+     "runsWithFailedDraw": 582
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1096,
+     "exception": 474,
+     "skillChecks": 2786,
+     "automaticSuccess": 654,
+     "draws": 2132,
+     "failedDraws": 344,
+     "noHeartNoFailedDraw": 528,
+     "runsWithFailedDraw": 309
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1151,
+     "exception": 555,
+     "skillChecks": 2776,
+     "automaticSuccess": 2603,
+     "draws": 173,
+     "failedDraws": 20,
+     "noHeartNoFailedDraw": 635,
+     "runsWithFailedDraw": 20
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 7
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 61,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 49,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 7
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 121,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 51,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 106,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 57,
+     "lost": 3
+    },
+    "start-lvl15": {
+     "gained": 116,
+     "lost": 2
+    }
+   }
+  },
+  "D": {
+   "name": "Le comte Dracula",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHSJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 888,
+     "exception": 397,
+     "skillChecks": 1332,
+     "automaticSuccess": 0,
+     "draws": 1332,
+     "failedDraws": 848,
+     "noHeartNoFailedDraw": 462,
+     "runsWithFailedDraw": 723
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 888,
+     "exception": 397,
+     "skillChecks": 1332,
+     "automaticSuccess": 0,
+     "draws": 1332,
+     "failedDraws": 848,
+     "noHeartNoFailedDraw": 462,
+     "runsWithFailedDraw": 723
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 930,
+     "exception": 431,
+     "skillChecks": 1332,
+     "automaticSuccess": 0,
+     "draws": 1332,
+     "failedDraws": 624,
+     "noHeartNoFailedDraw": 533,
+     "runsWithFailedDraw": 554
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 956,
+     "exception": 450,
+     "skillChecks": 1332,
+     "automaticSuccess": 16,
+     "draws": 1316,
+     "failedDraws": 482,
+     "noHeartNoFailedDraw": 569,
+     "runsWithFailedDraw": 440
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 888,
+     "exception": 397,
+     "skillChecks": 1332,
+     "automaticSuccess": 0,
+     "draws": 1332,
+     "failedDraws": 848,
+     "noHeartNoFailedDraw": 462,
+     "runsWithFailedDraw": 723
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 974,
+     "exception": 454,
+     "skillChecks": 1332,
+     "automaticSuccess": 0,
+     "draws": 1332,
+     "failedDraws": 454,
+     "noHeartNoFailedDraw": 581,
+     "runsWithFailedDraw": 413
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1008,
+     "exception": 482,
+     "skillChecks": 1332,
+     "automaticSuccess": 16,
+     "draws": 1316,
+     "failedDraws": 292,
+     "noHeartNoFailedDraw": 629,
+     "runsWithFailedDraw": 277
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1054,
+     "exception": 523,
+     "skillChecks": 1332,
+     "automaticSuccess": 1300,
+     "draws": 32,
+     "failedDraws": 5,
+     "noHeartNoFailedDraw": 741,
+     "runsWithFailedDraw": 5
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 43,
+     "lost": 1
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 26,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 87,
+     "lost": 1
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 34,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 80,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 43,
+     "lost": 1
+    },
+    "start-lvl15": {
+     "gained": 87,
+     "lost": 1
+    }
+   }
+  },
+  "C": {
+   "name": "Lady Cécilia Vale",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHSDJXYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 1038,
+     "exception": 260,
+     "skillChecks": 1808,
+     "automaticSuccess": 0,
+     "draws": 1808,
+     "failedDraws": 1237,
+     "noHeartNoFailedDraw": 313,
+     "runsWithFailedDraw": 933
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 1038,
+     "exception": 260,
+     "skillChecks": 1808,
+     "automaticSuccess": 0,
+     "draws": 1808,
+     "failedDraws": 1237,
+     "noHeartNoFailedDraw": 313,
+     "runsWithFailedDraw": 933
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 1074,
+     "exception": 301,
+     "skillChecks": 1812,
+     "automaticSuccess": 0,
+     "draws": 1812,
+     "failedDraws": 958,
+     "noHeartNoFailedDraw": 363,
+     "runsWithFailedDraw": 764
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 1101,
+     "exception": 347,
+     "skillChecks": 1785,
+     "automaticSuccess": 6,
+     "draws": 1779,
+     "failedDraws": 699,
+     "noHeartNoFailedDraw": 431,
+     "runsWithFailedDraw": 585
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 1038,
+     "exception": 260,
+     "skillChecks": 1808,
+     "automaticSuccess": 0,
+     "draws": 1808,
+     "failedDraws": 1237,
+     "noHeartNoFailedDraw": 313,
+     "runsWithFailedDraw": 933
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 1101,
+     "exception": 347,
+     "skillChecks": 1777,
+     "automaticSuccess": 0,
+     "draws": 1777,
+     "failedDraws": 672,
+     "noHeartNoFailedDraw": 441,
+     "runsWithFailedDraw": 565
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1122,
+     "exception": 376,
+     "skillChecks": 1749,
+     "automaticSuccess": 55,
+     "draws": 1694,
+     "failedDraws": 445,
+     "noHeartNoFailedDraw": 503,
+     "runsWithFailedDraw": 397
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1150,
+     "exception": 448,
+     "skillChecks": 1714,
+     "automaticSuccess": 1115,
+     "draws": 599,
+     "failedDraws": 112,
+     "noHeartNoFailedDraw": 608,
+     "runsWithFailedDraw": 110
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 37,
+     "lost": 1
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 29,
+     "lost": 2
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 65,
+     "lost": 2
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 22,
+     "lost": 1
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 50,
+     "lost": 1
+    },
+    "start-lvl8": {
+     "gained": 37,
+     "lost": 1
+    },
+    "start-lvl15": {
+     "gained": 65,
+     "lost": 2
+    }
+   }
+  },
+  "M": {
+   "name": "Edmond Dantès",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHSDJXCY",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 784,
+     "exception": 210,
+     "skillChecks": 3215,
+     "automaticSuccess": 0,
+     "draws": 3215,
+     "failedDraws": 1989,
+     "noHeartNoFailedDraw": 259,
+     "runsWithFailedDraw": 1287
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 784,
+     "exception": 210,
+     "skillChecks": 3215,
+     "automaticSuccess": 0,
+     "draws": 3215,
+     "failedDraws": 1989,
+     "noHeartNoFailedDraw": 259,
+     "runsWithFailedDraw": 1287
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 840,
+     "exception": 296,
+     "skillChecks": 3177,
+     "automaticSuccess": 0,
+     "draws": 3177,
+     "failedDraws": 1488,
+     "noHeartNoFailedDraw": 345,
+     "runsWithFailedDraw": 1064
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 890,
+     "exception": 373,
+     "skillChecks": 3130,
+     "automaticSuccess": 35,
+     "draws": 3095,
+     "failedDraws": 1069,
+     "noHeartNoFailedDraw": 441,
+     "runsWithFailedDraw": 850
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 784,
+     "exception": 210,
+     "skillChecks": 3215,
+     "automaticSuccess": 0,
+     "draws": 3215,
+     "failedDraws": 1989,
+     "noHeartNoFailedDraw": 259,
+     "runsWithFailedDraw": 1287
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 911,
+     "exception": 417,
+     "skillChecks": 3108,
+     "automaticSuccess": 0,
+     "draws": 3108,
+     "failedDraws": 907,
+     "noHeartNoFailedDraw": 489,
+     "runsWithFailedDraw": 746
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 958,
+     "exception": 502,
+     "skillChecks": 3067,
+     "automaticSuccess": 35,
+     "draws": 3032,
+     "failedDraws": 526,
+     "noHeartNoFailedDraw": 590,
+     "runsWithFailedDraw": 471
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1010,
+     "exception": 595,
+     "skillChecks": 3013,
+     "automaticSuccess": 2628,
+     "draws": 385,
+     "failedDraws": 58,
+     "noHeartNoFailedDraw": 765,
+     "runsWithFailedDraw": 57
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 56,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 50,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 127,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 47,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 99,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 56,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 127,
+     "lost": 0
+    }
+   }
+  },
+  "H": {
+   "name": "Heathcliff",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKSDJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 986,
+     "exception": 346,
+     "skillChecks": 1810,
+     "automaticSuccess": 3,
+     "draws": 1807,
+     "failedDraws": 1205,
+     "noHeartNoFailedDraw": 327,
+     "runsWithFailedDraw": 894
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 986,
+     "exception": 346,
+     "skillChecks": 1810,
+     "automaticSuccess": 3,
+     "draws": 1807,
+     "failedDraws": 1205,
+     "noHeartNoFailedDraw": 327,
+     "runsWithFailedDraw": 894
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 997,
+     "exception": 374,
+     "skillChecks": 1858,
+     "automaticSuccess": 3,
+     "draws": 1855,
+     "failedDraws": 970,
+     "noHeartNoFailedDraw": 369,
+     "runsWithFailedDraw": 760
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 1026,
+     "exception": 410,
+     "skillChecks": 1858,
+     "automaticSuccess": 13,
+     "draws": 1845,
+     "failedDraws": 747,
+     "noHeartNoFailedDraw": 412,
+     "runsWithFailedDraw": 617
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 986,
+     "exception": 346,
+     "skillChecks": 1810,
+     "automaticSuccess": 3,
+     "draws": 1807,
+     "failedDraws": 1205,
+     "noHeartNoFailedDraw": 327,
+     "runsWithFailedDraw": 894
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 1036,
+     "exception": 416,
+     "skillChecks": 1858,
+     "automaticSuccess": 3,
+     "draws": 1855,
+     "failedDraws": 708,
+     "noHeartNoFailedDraw": 424,
+     "runsWithFailedDraw": 591
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1070,
+     "exception": 447,
+     "skillChecks": 1857,
+     "automaticSuccess": 43,
+     "draws": 1814,
+     "failedDraws": 467,
+     "noHeartNoFailedDraw": 492,
+     "runsWithFailedDraw": 410
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1112,
+     "exception": 503,
+     "skillChecks": 1853,
+     "automaticSuccess": 1375,
+     "draws": 478,
+     "failedDraws": 96,
+     "noHeartNoFailedDraw": 601,
+     "runsWithFailedDraw": 94
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 37,
+     "lost": 26
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 29,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 70,
+     "lost": 20
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 34,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 76,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 37,
+     "lost": 26
+    },
+    "start-lvl15": {
+     "gained": 70,
+     "lost": 20
+    }
+   }
+  },
+  "G": {
+   "name": "Giacomo Casanova",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHSDJXCY",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 187,
+     "exception": 99,
+     "skillChecks": 2053,
+     "automaticSuccess": 0,
+     "draws": 2053,
+     "failedDraws": 1426,
+     "noHeartNoFailedDraw": 699,
+     "runsWithFailedDraw": 971
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 187,
+     "exception": 99,
+     "skillChecks": 2053,
+     "automaticSuccess": 0,
+     "draws": 2053,
+     "failedDraws": 1426,
+     "noHeartNoFailedDraw": 699,
+     "runsWithFailedDraw": 971
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 213,
+     "exception": 114,
+     "skillChecks": 2430,
+     "automaticSuccess": 0,
+     "draws": 2430,
+     "failedDraws": 1463,
+     "noHeartNoFailedDraw": 659,
+     "runsWithFailedDraw": 992
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 246,
+     "exception": 126,
+     "skillChecks": 2415,
+     "automaticSuccess": 0,
+     "draws": 2415,
+     "failedDraws": 1150,
+     "noHeartNoFailedDraw": 767,
+     "runsWithFailedDraw": 843
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 187,
+     "exception": 99,
+     "skillChecks": 2003,
+     "automaticSuccess": 0,
+     "draws": 2003,
+     "failedDraws": 1391,
+     "noHeartNoFailedDraw": 715,
+     "runsWithFailedDraw": 945
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 258,
+     "exception": 127,
+     "skillChecks": 2366,
+     "automaticSuccess": 0,
+     "draws": 2366,
+     "failedDraws": 1068,
+     "noHeartNoFailedDraw": 796,
+     "runsWithFailedDraw": 798
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 291,
+     "exception": 141,
+     "skillChecks": 2350,
+     "automaticSuccess": 0,
+     "draws": 2350,
+     "failedDraws": 783,
+     "noHeartNoFailedDraw": 923,
+     "runsWithFailedDraw": 633
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 327,
+     "exception": 168,
+     "skillChecks": 2340,
+     "automaticSuccess": 151,
+     "draws": 2189,
+     "failedDraws": 489,
+     "noHeartNoFailedDraw": 1075,
+     "runsWithFailedDraw": 428
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 26,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 33,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 71,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 34,
+     "lost": 1
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 70,
+     "lost": 1
+    },
+    "start-lvl8": {
+     "gained": 26,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 71,
+     "lost": 0
+    }
+   }
+  },
+  "S": {
+   "name": "Esmeralda",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHDJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 836,
+     "exception": 237,
+     "skillChecks": 2300,
+     "automaticSuccess": 12,
+     "draws": 2288,
+     "failedDraws": 1365,
+     "noHeartNoFailedDraw": 349,
+     "runsWithFailedDraw": 973
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 836,
+     "exception": 237,
+     "skillChecks": 2300,
+     "automaticSuccess": 12,
+     "draws": 2288,
+     "failedDraws": 1365,
+     "noHeartNoFailedDraw": 349,
+     "runsWithFailedDraw": 973
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 879,
+     "exception": 266,
+     "skillChecks": 2372,
+     "automaticSuccess": 12,
+     "draws": 2360,
+     "failedDraws": 1052,
+     "noHeartNoFailedDraw": 414,
+     "runsWithFailedDraw": 816
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 925,
+     "exception": 288,
+     "skillChecks": 2367,
+     "automaticSuccess": 39,
+     "draws": 2328,
+     "failedDraws": 760,
+     "noHeartNoFailedDraw": 495,
+     "runsWithFailedDraw": 628
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 841,
+     "exception": 241,
+     "skillChecks": 2200,
+     "automaticSuccess": 12,
+     "draws": 2188,
+     "failedDraws": 1306,
+     "noHeartNoFailedDraw": 364,
+     "runsWithFailedDraw": 938
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 933,
+     "exception": 297,
+     "skillChecks": 2267,
+     "automaticSuccess": 12,
+     "draws": 2255,
+     "failedDraws": 677,
+     "noHeartNoFailedDraw": 518,
+     "runsWithFailedDraw": 564
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 972,
+     "exception": 323,
+     "skillChecks": 2264,
+     "automaticSuccess": 332,
+     "draws": 1932,
+     "failedDraws": 414,
+     "noHeartNoFailedDraw": 601,
+     "runsWithFailedDraw": 374
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1010,
+     "exception": 357,
+     "skillChecks": 2264,
+     "automaticSuccess": 1453,
+     "draws": 811,
+     "failedDraws": 138,
+     "noHeartNoFailedDraw": 685,
+     "runsWithFailedDraw": 132
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 48,
+     "lost": 5
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 46,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 5,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 98,
+     "lost": 6
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 39,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 77,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 48,
+     "lost": 5
+    },
+    "start-lvl15": {
+     "gained": 102,
+     "lost": 5
+    }
+   }
+  },
+  "R": {
+   "name": "La marquise de Merteuil",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHSDJXCY",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 274,
+     "exception": 50,
+     "skillChecks": 1740,
+     "automaticSuccess": 0,
+     "draws": 1740,
+     "failedDraws": 1196,
+     "noHeartNoFailedDraw": 766,
+     "runsWithFailedDraw": 861
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 274,
+     "exception": 50,
+     "skillChecks": 1740,
+     "automaticSuccess": 0,
+     "draws": 1740,
+     "failedDraws": 1212,
+     "noHeartNoFailedDraw": 761,
+     "runsWithFailedDraw": 871
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 282,
+     "exception": 54,
+     "skillChecks": 1842,
+     "automaticSuccess": 0,
+     "draws": 1842,
+     "failedDraws": 1001,
+     "noHeartNoFailedDraw": 836,
+     "runsWithFailedDraw": 764
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 301,
+     "exception": 62,
+     "skillChecks": 1815,
+     "automaticSuccess": 6,
+     "draws": 1809,
+     "failedDraws": 753,
+     "noHeartNoFailedDraw": 964,
+     "runsWithFailedDraw": 602
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 274,
+     "exception": 50,
+     "skillChecks": 1740,
+     "automaticSuccess": 0,
+     "draws": 1740,
+     "failedDraws": 1212,
+     "noHeartNoFailedDraw": 761,
+     "runsWithFailedDraw": 871
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 299,
+     "exception": 61,
+     "skillChecks": 1806,
+     "automaticSuccess": 0,
+     "draws": 1806,
+     "failedDraws": 715,
+     "noHeartNoFailedDraw": 982,
+     "runsWithFailedDraw": 579
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 315,
+     "exception": 71,
+     "skillChecks": 1779,
+     "automaticSuccess": 6,
+     "draws": 1773,
+     "failedDraws": 475,
+     "noHeartNoFailedDraw": 1112,
+     "runsWithFailedDraw": 410
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 338,
+     "exception": 79,
+     "skillChecks": 1748,
+     "automaticSuccess": 728,
+     "draws": 1020,
+     "failedDraws": 145,
+     "noHeartNoFailedDraw": 1337,
+     "runsWithFailedDraw": 137
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 10,
+     "lost": 2
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 19,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 28,
+     "lost": 3
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 17,
+     "lost": 1
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 40,
+     "lost": 1
+    },
+    "start-lvl8": {
+     "gained": 10,
+     "lost": 2
+    },
+    "start-lvl15": {
+     "gained": 28,
+     "lost": 3
+    }
+   }
+  },
+  "N": {
+   "name": "Lady Noor Grey",
+   "prior8": "VFPB",
+   "prior15": "VFPBLKHSDJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 1155,
+     "exception": 270,
+     "skillChecks": 2111,
+     "automaticSuccess": 0,
+     "draws": 2111,
+     "failedDraws": 1177,
+     "noHeartNoFailedDraw": 299,
+     "runsWithFailedDraw": 873
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 1155,
+     "exception": 268,
+     "skillChecks": 2111,
+     "automaticSuccess": 0,
+     "draws": 2111,
+     "failedDraws": 1181,
+     "noHeartNoFailedDraw": 299,
+     "runsWithFailedDraw": 875
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 1183,
+     "exception": 304,
+     "skillChecks": 2111,
+     "automaticSuccess": 0,
+     "draws": 2111,
+     "failedDraws": 845,
+     "noHeartNoFailedDraw": 355,
+     "runsWithFailedDraw": 678
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 1203,
+     "exception": 335,
+     "skillChecks": 2111,
+     "automaticSuccess": 50,
+     "draws": 2061,
+     "failedDraws": 592,
+     "noHeartNoFailedDraw": 402,
+     "runsWithFailedDraw": 508
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 1155,
+     "exception": 268,
+     "skillChecks": 2111,
+     "automaticSuccess": 0,
+     "draws": 2111,
+     "failedDraws": 1181,
+     "noHeartNoFailedDraw": 299,
+     "runsWithFailedDraw": 875
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 1203,
+     "exception": 336,
+     "skillChecks": 2111,
+     "automaticSuccess": 0,
+     "draws": 2111,
+     "failedDraws": 551,
+     "noHeartNoFailedDraw": 415,
+     "runsWithFailedDraw": 476
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1224,
+     "exception": 368,
+     "skillChecks": 2111,
+     "automaticSuccess": 50,
+     "draws": 2061,
+     "failedDraws": 286,
+     "noHeartNoFailedDraw": 477,
+     "runsWithFailedDraw": 267
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1250,
+     "exception": 399,
+     "skillChecks": 2111,
+     "automaticSuccess": 1926,
+     "draws": 185,
+     "failedDraws": 22,
+     "noHeartNoFailedDraw": 547,
+     "runsWithFailedDraw": 22
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 28,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 20,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 48,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 21,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 47,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 28,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 48,
+     "lost": 0
+    }
+   }
+  },
+  "J": {
+   "name": "Lord Julian Ash",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHSDXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 552,
+     "exception": 146,
+     "skillChecks": 1981,
+     "automaticSuccess": 2,
+     "draws": 1979,
+     "failedDraws": 1159,
+     "noHeartNoFailedDraw": 589,
+     "runsWithFailedDraw": 862
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 552,
+     "exception": 146,
+     "skillChecks": 1981,
+     "automaticSuccess": 2,
+     "draws": 1979,
+     "failedDraws": 1159,
+     "noHeartNoFailedDraw": 589,
+     "runsWithFailedDraw": 862
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 596,
+     "exception": 161,
+     "skillChecks": 1975,
+     "automaticSuccess": 2,
+     "draws": 1973,
+     "failedDraws": 875,
+     "noHeartNoFailedDraw": 663,
+     "runsWithFailedDraw": 703
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 637,
+     "exception": 178,
+     "skillChecks": 1969,
+     "automaticSuccess": 38,
+     "draws": 1931,
+     "failedDraws": 625,
+     "noHeartNoFailedDraw": 763,
+     "runsWithFailedDraw": 535
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 552,
+     "exception": 146,
+     "skillChecks": 1981,
+     "automaticSuccess": 2,
+     "draws": 1979,
+     "failedDraws": 1159,
+     "noHeartNoFailedDraw": 589,
+     "runsWithFailedDraw": 862
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 641,
+     "exception": 186,
+     "skillChecks": 1967,
+     "automaticSuccess": 1,
+     "draws": 1966,
+     "failedDraws": 576,
+     "noHeartNoFailedDraw": 776,
+     "runsWithFailedDraw": 501
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 687,
+     "exception": 208,
+     "skillChecks": 1967,
+     "automaticSuccess": 38,
+     "draws": 1929,
+     "failedDraws": 335,
+     "noHeartNoFailedDraw": 891,
+     "runsWithFailedDraw": 299
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 740,
+     "exception": 239,
+     "skillChecks": 1960,
+     "automaticSuccess": 1550,
+     "draws": 410,
+     "failedDraws": 40,
+     "noHeartNoFailedDraw": 1027,
+     "runsWithFailedDraw": 40
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 44,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 41,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 89,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 46,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 99,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 44,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 89,
+     "lost": 0
+    }
+   }
+  },
+  "K": {
+   "name": "Le sultan Nadir",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLHSDJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 932,
+     "exception": 100,
+     "skillChecks": 2133,
+     "automaticSuccess": 12,
+     "draws": 2121,
+     "failedDraws": 1204,
+     "noHeartNoFailedDraw": 386,
+     "runsWithFailedDraw": 893
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 930,
+     "exception": 117,
+     "skillChecks": 2075,
+     "automaticSuccess": 12,
+     "draws": 2063,
+     "failedDraws": 1186,
+     "noHeartNoFailedDraw": 397,
+     "runsWithFailedDraw": 883
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 969,
+     "exception": 145,
+     "skillChecks": 2063,
+     "automaticSuccess": 12,
+     "draws": 2051,
+     "failedDraws": 869,
+     "noHeartNoFailedDraw": 464,
+     "runsWithFailedDraw": 701
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 991,
+     "exception": 165,
+     "skillChecks": 2060,
+     "automaticSuccess": 46,
+     "draws": 2014,
+     "failedDraws": 612,
+     "noHeartNoFailedDraw": 540,
+     "runsWithFailedDraw": 524
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 930,
+     "exception": 117,
+     "skillChecks": 2075,
+     "automaticSuccess": 12,
+     "draws": 2063,
+     "failedDraws": 1186,
+     "noHeartNoFailedDraw": 397,
+     "runsWithFailedDraw": 883
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 1010,
+     "exception": 169,
+     "skillChecks": 2062,
+     "automaticSuccess": 13,
+     "draws": 2049,
+     "failedDraws": 552,
+     "noHeartNoFailedDraw": 553,
+     "runsWithFailedDraw": 480
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1041,
+     "exception": 194,
+     "skillChecks": 2054,
+     "automaticSuccess": 217,
+     "draws": 1837,
+     "failedDraws": 309,
+     "noHeartNoFailedDraw": 622,
+     "runsWithFailedDraw": 280
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1072,
+     "exception": 224,
+     "skillChecks": 2047,
+     "automaticSuccess": 1842,
+     "draws": 205,
+     "failedDraws": 25,
+     "noHeartNoFailedDraw": 718,
+     "runsWithFailedDraw": 25
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 2
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 39,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 22,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 2
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 80,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 31,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 62,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 37,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 78,
+     "lost": 0
+    }
+   }
+  },
+  "L": {
+   "name": "Leyla",
+   "prior8": "VFNP",
+   "prior15": "VFNPBKHSDJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 1098,
+     "exception": 129,
+     "skillChecks": 2454,
+     "automaticSuccess": 6,
+     "draws": 2448,
+     "failedDraws": 1351,
+     "noHeartNoFailedDraw": 268,
+     "runsWithFailedDraw": 945
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 1098,
+     "exception": 129,
+     "skillChecks": 2454,
+     "automaticSuccess": 6,
+     "draws": 2448,
+     "failedDraws": 1361,
+     "noHeartNoFailedDraw": 267,
+     "runsWithFailedDraw": 946
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 1136,
+     "exception": 150,
+     "skillChecks": 2443,
+     "automaticSuccess": 6,
+     "draws": 2437,
+     "failedDraws": 1015,
+     "noHeartNoFailedDraw": 312,
+     "runsWithFailedDraw": 779
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 1173,
+     "exception": 167,
+     "skillChecks": 2438,
+     "automaticSuccess": 48,
+     "draws": 2390,
+     "failedDraws": 725,
+     "noHeartNoFailedDraw": 370,
+     "runsWithFailedDraw": 605
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 1098,
+     "exception": 148,
+     "skillChecks": 2426,
+     "automaticSuccess": 6,
+     "draws": 2420,
+     "failedDraws": 1355,
+     "noHeartNoFailedDraw": 272,
+     "runsWithFailedDraw": 943
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 1182,
+     "exception": 189,
+     "skillChecks": 2410,
+     "automaticSuccess": 6,
+     "draws": 2404,
+     "failedDraws": 691,
+     "noHeartNoFailedDraw": 375,
+     "runsWithFailedDraw": 579
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1222,
+     "exception": 217,
+     "skillChecks": 2400,
+     "automaticSuccess": 49,
+     "draws": 2351,
+     "failedDraws": 372,
+     "noHeartNoFailedDraw": 436,
+     "runsWithFailedDraw": 344
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1261,
+     "exception": 243,
+     "skillChecks": 2387,
+     "automaticSuccess": 1697,
+     "draws": 690,
+     "failedDraws": 94,
+     "noHeartNoFailedDraw": 508,
+     "runsWithFailedDraw": 92
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 38,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 37,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 84,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 40,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 79,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 38,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 84,
+     "lost": 0
+    }
+   }
+  },
+  "P": {
+   "name": "Le capitaine Gabriel Sorel",
+   "prior8": "VFNB",
+   "prior15": "VFNBLKHSDJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 1127,
+     "exception": 115,
+     "skillChecks": 2253,
+     "automaticSuccess": 6,
+     "draws": 2247,
+     "failedDraws": 1285,
+     "noHeartNoFailedDraw": 259,
+     "runsWithFailedDraw": 922
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 1127,
+     "exception": 115,
+     "skillChecks": 2253,
+     "automaticSuccess": 6,
+     "draws": 2247,
+     "failedDraws": 1292,
+     "noHeartNoFailedDraw": 257,
+     "runsWithFailedDraw": 925
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 1154,
+     "exception": 135,
+     "skillChecks": 2234,
+     "automaticSuccess": 6,
+     "draws": 2228,
+     "failedDraws": 941,
+     "noHeartNoFailedDraw": 323,
+     "runsWithFailedDraw": 734
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 1187,
+     "exception": 158,
+     "skillChecks": 2224,
+     "automaticSuccess": 53,
+     "draws": 2171,
+     "failedDraws": 686,
+     "noHeartNoFailedDraw": 365,
+     "runsWithFailedDraw": 578
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 1127,
+     "exception": 115,
+     "skillChecks": 2253,
+     "automaticSuccess": 6,
+     "draws": 2247,
+     "failedDraws": 1292,
+     "noHeartNoFailedDraw": 257,
+     "runsWithFailedDraw": 925
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 1208,
+     "exception": 160,
+     "skillChecks": 2222,
+     "automaticSuccess": 6,
+     "draws": 2216,
+     "failedDraws": 640,
+     "noHeartNoFailedDraw": 376,
+     "runsWithFailedDraw": 540
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1232,
+     "exception": 191,
+     "skillChecks": 2216,
+     "automaticSuccess": 53,
+     "draws": 2163,
+     "failedDraws": 368,
+     "noHeartNoFailedDraw": 434,
+     "runsWithFailedDraw": 333
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1264,
+     "exception": 237,
+     "skillChecks": 2204,
+     "automaticSuccess": 1874,
+     "draws": 330,
+     "failedDraws": 52,
+     "noHeartNoFailedDraw": 515,
+     "runsWithFailedDraw": 52
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 27,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 33,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 81,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 24,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 56,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 27,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 81,
+     "lost": 0
+    }
+   }
+  },
+  "V": {
+   "name": "Le lieutenant Adrien de Valsay",
+   "prior8": "FNPB",
+   "prior15": "FNPBLKHSDJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 1786,
+     "exception": 1487,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 14,
+     "runsWithFailedDraw": 0
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 1786,
+     "exception": 1487,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 14,
+     "runsWithFailedDraw": 0
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 1786,
+     "exception": 1487,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 14,
+     "runsWithFailedDraw": 0
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 1786,
+     "exception": 1487,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 14,
+     "runsWithFailedDraw": 0
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 1786,
+     "exception": 1487,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 14,
+     "runsWithFailedDraw": 0
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 1786,
+     "exception": 1487,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 14,
+     "runsWithFailedDraw": 0
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1786,
+     "exception": 1487,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 14,
+     "runsWithFailedDraw": 0
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1786,
+     "exception": 1487,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 14,
+     "runsWithFailedDraw": 0
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 0,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 0,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 0,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 0,
+     "lost": 0
+    }
+   }
+  },
+  "F": {
+   "name": "Louise",
+   "prior8": "VNPB",
+   "prior15": "VNPBLKHSDJXCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 1782,
+     "exception": 1594,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 18,
+     "runsWithFailedDraw": 0
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 1782,
+     "exception": 1594,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 18,
+     "runsWithFailedDraw": 0
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 1782,
+     "exception": 1594,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 18,
+     "runsWithFailedDraw": 0
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 1782,
+     "exception": 1594,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 18,
+     "runsWithFailedDraw": 0
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 1782,
+     "exception": 1594,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 18,
+     "runsWithFailedDraw": 0
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 1782,
+     "exception": 1594,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 18,
+     "runsWithFailedDraw": 0
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 1782,
+     "exception": 1594,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 18,
+     "runsWithFailedDraw": 0
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1782,
+     "exception": 1594,
+     "skillChecks": 0,
+     "automaticSuccess": 0,
+     "draws": 0,
+     "failedDraws": 0,
+     "noHeartNoFailedDraw": 18,
+     "runsWithFailedDraw": 0
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 0,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 0,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 0,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 0,
+     "lost": 0
+    }
+   }
+  },
+  "X": {
+   "name": "Le marquis de Sade",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHSDJCYG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 770,
+     "exception": 132,
+     "skillChecks": 1850,
+     "automaticSuccess": 0,
+     "draws": 1850,
+     "failedDraws": 1300,
+     "noHeartNoFailedDraw": 459,
+     "runsWithFailedDraw": 922
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 767,
+     "exception": 132,
+     "skillChecks": 1850,
+     "automaticSuccess": 0,
+     "draws": 1850,
+     "failedDraws": 1309,
+     "noHeartNoFailedDraw": 456,
+     "runsWithFailedDraw": 928
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 789,
+     "exception": 149,
+     "skillChecks": 2084,
+     "automaticSuccess": 0,
+     "draws": 2084,
+     "failedDraws": 1245,
+     "noHeartNoFailedDraw": 439,
+     "runsWithFailedDraw": 889
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 822,
+     "exception": 176,
+     "skillChecks": 2066,
+     "automaticSuccess": 0,
+     "draws": 2066,
+     "failedDraws": 987,
+     "noHeartNoFailedDraw": 492,
+     "runsWithFailedDraw": 755
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 767,
+     "exception": 132,
+     "skillChecks": 1850,
+     "automaticSuccess": 0,
+     "draws": 1850,
+     "failedDraws": 1309,
+     "noHeartNoFailedDraw": 456,
+     "runsWithFailedDraw": 928
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 839,
+     "exception": 181,
+     "skillChecks": 2066,
+     "automaticSuccess": 0,
+     "draws": 2066,
+     "failedDraws": 943,
+     "noHeartNoFailedDraw": 502,
+     "runsWithFailedDraw": 731
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 880,
+     "exception": 209,
+     "skillChecks": 2055,
+     "automaticSuccess": 0,
+     "draws": 2055,
+     "failedDraws": 683,
+     "noHeartNoFailedDraw": 573,
+     "runsWithFailedDraw": 563
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 926,
+     "exception": 245,
+     "skillChecks": 2042,
+     "automaticSuccess": 458,
+     "draws": 1584,
+     "failedDraws": 307,
+     "noHeartNoFailedDraw": 698,
+     "runsWithFailedDraw": 285
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 3
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 40,
+     "lost": 18
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 33,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 3
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 80,
+     "lost": 8
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 41,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 87,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 39,
+     "lost": 20
+    },
+    "start-lvl15": {
+     "gained": 79,
+     "lost": 10
+    }
+   }
+  },
+  "Y": {
+   "name": "Lazare d’Estang",
+   "prior8": "VFNP",
+   "prior15": "VFNPBLKHSDJXCG",
+   "results": {
+    "start": {
+     "runs": 1800,
+     "heart": 823,
+     "exception": 90,
+     "skillChecks": 2443,
+     "automaticSuccess": 0,
+     "draws": 2443,
+     "failedDraws": 1670,
+     "noHeartNoFailedDraw": 309,
+     "runsWithFailedDraw": 1119
+    },
+    "lvl8Hold": {
+     "runs": 1800,
+     "heart": 823,
+     "exception": 90,
+     "skillChecks": 2443,
+     "automaticSuccess": 0,
+     "draws": 2443,
+     "failedDraws": 1672,
+     "noHeartNoFailedDraw": 309,
+     "runsWithFailedDraw": 1119
+    },
+    "lvl8": {
+     "runs": 1800,
+     "heart": 868,
+     "exception": 113,
+     "skillChecks": 2521,
+     "automaticSuccess": 0,
+     "draws": 2521,
+     "failedDraws": 1383,
+     "noHeartNoFailedDraw": 358,
+     "runsWithFailedDraw": 968
+    },
+    "lvl8Kit": {
+     "runs": 1800,
+     "heart": 915,
+     "exception": 139,
+     "skillChecks": 2503,
+     "automaticSuccess": 4,
+     "draws": 2499,
+     "failedDraws": 1053,
+     "noHeartNoFailedDraw": 426,
+     "runsWithFailedDraw": 785
+    },
+    "lvl15Hold": {
+     "runs": 1800,
+     "heart": 823,
+     "exception": 90,
+     "skillChecks": 2443,
+     "automaticSuccess": 0,
+     "draws": 2443,
+     "failedDraws": 1672,
+     "noHeartNoFailedDraw": 309,
+     "runsWithFailedDraw": 1119
+    },
+    "lvl15": {
+     "runs": 1800,
+     "heart": 926,
+     "exception": 142,
+     "skillChecks": 2505,
+     "automaticSuccess": 0,
+     "draws": 2505,
+     "failedDraws": 1011,
+     "noHeartNoFailedDraw": 444,
+     "runsWithFailedDraw": 761
+    },
+    "lvl15Kit": {
+     "runs": 1800,
+     "heart": 961,
+     "exception": 167,
+     "skillChecks": 2487,
+     "automaticSuccess": 4,
+     "draws": 2483,
+     "failedDraws": 684,
+     "noHeartNoFailedDraw": 526,
+     "runsWithFailedDraw": 567
+    },
+    "lvl15Gala": {
+     "runs": 1800,
+     "heart": 1010,
+     "exception": 208,
+     "skillChecks": 2457,
+     "automaticSuccess": 963,
+     "draws": 1494,
+     "failedDraws": 277,
+     "noHeartNoFailedDraw": 644,
+     "runsWithFailedDraw": 262
+    }
+   },
+   "changes": {
+    "start-lvl8Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl8Hold-lvl8": {
+     "gained": 45,
+     "lost": 0
+    },
+    "lvl8-lvl8Kit": {
+     "gained": 47,
+     "lost": 0
+    },
+    "start-lvl15Hold": {
+     "gained": 0,
+     "lost": 0
+    },
+    "lvl15Hold-lvl15": {
+     "gained": 103,
+     "lost": 0
+    },
+    "lvl15-lvl15Kit": {
+     "gained": 35,
+     "lost": 0
+    },
+    "lvl15-lvl15Gala": {
+     "gained": 84,
+     "lost": 0
+    },
+    "start-lvl8": {
+     "gained": 45,
+     "lost": 0
+    },
+    "start-lvl15": {
+     "gained": 103,
+     "lost": 0
+    }
+   }
+  }
+ }
+}

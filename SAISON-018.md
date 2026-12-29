@@ -1,0 +1,7 @@
+# Silk Society · V0.18
+Dans la Bibliothèque, ouvrez Le courrier de la Cour. En bas de page, choisissez « Essayer la saison en accéléré » puis « Ouvrir la répétition ». Les deux cœurs sont acquis sur cette copie temporaire. Avancez de 3 jours, répondez, avancez de 4 jours, répondez puis avancez de 7 jours. Passez au trimestre suivant pour la cérémonie. « Retour à ma partie » abandonne la copie.
+
+- Oracle quotidien (+2 perles), Gazette du lundi (+5 si juste, 13 énigmes en rotation), mini-romance mensuelle (+20, trois récits en rotation). Les lettres se relisent dans le jeu. Aucune notification externe.
+- Les conquêtes antérieures sans date commencent leur délai à la première ouverture avec cette version.
+- Coupe trimestrielle des six Maisons. La démo privée reste sur le navigateur. Pour le pilote connecté, déployer les règles pilot-additions.rules avec le site selon PILOTE.md. Les membres partagent leur total trimestriel. Les règles contrôlent identité, Maison, trimestre UTC, plafond et progression du total. Les actions sont calculées sur le client et restent falsifiables. Éviter les lots de valeur. Le calendrier du jeu suit Bruxelles, avec un décalage possible au changement de trimestre UTC.
+- Tests locaux depuis la racine avec node tests/season.cjs, node tests/social-ui.cjs, node tests/interface.cjs public/pilot et node tests/pilot.cjs public/pilot. Tests Firebase exclusivement sur émulateurs demo-silk-society (Auth 9099 et Firestore 8787) avec Firebase compat, tests/court.cjs, tests/pilot-rules-test.cjs et tests/pilot-integration.cjs public/pilot.
