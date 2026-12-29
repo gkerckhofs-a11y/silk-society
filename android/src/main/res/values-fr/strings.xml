@@ -1,0 +1,6 @@
+<resources>
+ <string name="channel">Invitations à lire</string>
+ <string name="failed">Impossible de terminer cette action.</string>
+ <string name="saved">Copie enregistrée</string>
+ <string name="blocked">Autorisez les notifications dans les réglages pour recevoir votre invitation.</string>
+</resources>

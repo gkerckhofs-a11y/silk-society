@@ -1,0 +1,12 @@
+{
+  "name": "silk-society-test-wallet",
+  "version": "0.43.0",
+  "private": true,
+  "engines": {"node": "22"},
+  "main": "server/function43.cjs",
+  "dependencies": {
+    "firebase-functions": "7.4.1",
+    "firebase-admin": "14.7.0",
+    "google-auth-library": "11.4.1"
+  }
+}
