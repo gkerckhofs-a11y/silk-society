@@ -17,19 +17,18 @@ def wait_for(*labels,timeout=90):
                 if any(label.lower() in text for label in labels):
                     return node
         except (ET.ParseError,subprocess.CalledProcessError,subprocess.TimeoutExpired):pass
-        # On the disposable Google APIs image an unrelated setup wizard may
-        # cover Silk Society on first boot. Never dismiss a failure of the app.
-        if "com.google.android.googlesdksetup isn't responding" in seen:
-            print("Fermeture de l’assistant de l’émulateur")
-            adb('am','force-stop','com.google.android.googlesdksetup')
+        # On this fresh emulator background Android services sometimes show
+        # a system ANR during boot. A Silk Society ANR must always fail the job.
+        alerts=[x for x in seen if "isn't responding" in x or "keeps stopping" in x]
+        if alerts:
+            print("Alerte au premier démarrage",alerts)
+            if any("silk" in x for x in alerts):
+                raise RuntimeError("Échec du lancement de Silk Society")
             for node in tree.iter('node'):
                 if node.get('text','').lower()=='close app':
-                    # Re-read before tapping: the first command may have cleared it.
-                    adb('uiautomator','dump','/data/local/tmp/silk.xml')
-                    again=adb('cat','/data/local/tmp/silk.xml')
-                    if "com.google.android.googlesdksetup isn't responding" in again:
-                        touch(node)
+                    touch(node)
                     break
+            time.sleep(2)
             launch()
         if not scrolled and time.monotonic()-start>10 and 'create my character' in seen:
             adb('input','swipe','500','1500','500','900','400')

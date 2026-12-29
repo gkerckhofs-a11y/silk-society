@@ -53,6 +53,9 @@ jobs:
           sleep 5
           kill -0 "$pid" || { tail -40 "$RUNNER_TEMP/emulator.log"; exit 1; }
           timeout 240 bash -c 'adb wait-for-device; until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done' || { tail -40 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          adb shell wm size 720x1600
+          adb shell wm density 260
+          sleep 12
           adb shell wm dismiss-keyguard
           adb shell input keyevent 82
           adb shell settings put global window_animation_scale 0
