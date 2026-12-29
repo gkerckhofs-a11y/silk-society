@@ -13,3 +13,12 @@
 .env.*
 gha-creds-*.json
 *service-account*.json
+/android/.gradle/
+/android/build/
+/android/local.properties
+*.jks
+*.p12
+*.keystore
+*.aab
+*.apk
+/server/runtime43/node_modules/

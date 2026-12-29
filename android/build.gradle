@@ -1,0 +1,42 @@
+plugins { id 'com.android.application' version '8.13.2' }
+
+android {
+    namespace 'app.silksociety.game'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.silksociety.game'
+        minSdk 26
+        targetSdk 36
+        versionCode 43
+        versionName '0.43.0'
+        buildConfigField 'boolean', 'LICENSE_LAB', 'false'
+    }
+    buildFeatures { buildConfig true }
+    flavorDimensions 'channel'
+    productFlavors {
+        preview { dimension 'channel' }
+        laboratory {
+            dimension 'channel'
+            buildConfigField 'boolean', 'LICENSE_LAB', 'true'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('bundled')
+}
+androidComponents {
+    beforeVariants(selector().withBuildType('release')) { variant ->
+        if (variant.productFlavors.any { it.second == 'laboratory' }) variant.enable = false
+    }
+}
+dependencies {
+    laboratoryImplementation platform('org.jetbrains.kotlin:kotlin-bom:1.9.25')
+    laboratoryImplementation 'com.android.billingclient:billing:9.2.1'
+}
+def story = tasks.register('bundleStory', Exec) {
+    workingDir '..'
+    commandLine 'python3', 'tools/android43.py'
+}
+tasks.named('preBuild').configure { dependsOn story }

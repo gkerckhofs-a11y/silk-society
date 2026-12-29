@@ -49,6 +49,12 @@ async function run(){
  assert.equal((await call(order)).balance,35);
  assert.equal((await db.collection('wallet41/'+uid+'/entries').get()).size,4);
  assert.equal((await book.restore(randomUUID())).balance,0);
+ const lab=firebase.initializeApp({apiKey:'demo',projectId:'demo-silk-society'},'play43');
+ lab.auth().useEmulator('http://127.0.0.1:9099',{disableWarnings:true});
+ lab.firestore().useEmulator('127.0.0.1',8787);
+ const {user:tester}=await lab.auth().createUserWithEmailAndPassword(randomUUID()+'@example.test',randomUUID());
+ await auth.updateUser(tester.uid,{emailVerified:true});await tester.reload();
+ await require('./server43.cjs')({db,auth,uid:tester.uid,token:await tester.getIdToken(true),fs:lab.firestore()});
  await auth.updateUser(uid,{disabled:true});await call(restore,401);
  console.log('OK · vérification du compte, isolation du coffre, accès directs refusés, achats concurrents et restauration');
  await stores();

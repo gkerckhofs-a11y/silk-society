@@ -1,0 +1,9 @@
+<resources>
+  <style name="Silk" parent="android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">#170F19</item>
+    <item name="android:colorAccent">#E8C489</item>
+    <item name="android:statusBarColor">#170F19</item>
+    <item name="android:navigationBarColor">#170F19</item>
+    <item name="android:fontFamily">serif</item>
+  </style>
+</resources>

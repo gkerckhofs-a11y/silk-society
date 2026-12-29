@@ -1,7 +1,6 @@
 'use strict';
 // Adaptateurs sans route publique. Aucune clé, aucun identifiant d'application par défaut.
 const {GoogleAuth}=require('google-auth-library');
-const {AppStoreServerAPIClient,SignedDataVerifier,Environment,Type,InAppOwnershipType}=require('@apple/app-store-server-library');
 const {check}=require('./ledger.cjs');
 const {credits}=require('./catalog.cjs');
 
@@ -20,6 +19,7 @@ function playApi(packageName){
  }
 }
 function appleApi({key,keyId,issuer,bundleId,roots}){
+ const {AppStoreServerAPIClient,SignedDataVerifier,Environment,Type,InAppOwnershipType}=require('@apple/app-store-server-library');
  check(roots?.length>0&&bundleId);
  const client=new AppStoreServerAPIClient(key,keyId,issuer,bundleId,Environment.SANDBOX);
  const verifier=new SignedDataVerifier(roots,true,Environment.SANDBOX,bundleId);
@@ -43,6 +43,7 @@ async function reconcilePlay(book,api,{uid,account},sku,token){
  return result
 }
 async function reconcileApple(book,api,{uid,account},id){
+ const {AppStoreServerAPIClient,SignedDataVerifier,Environment,Type,InAppOwnershipType}=require('@apple/app-store-server-library');
  binding(account);
  check(typeof id==='string'&&/^\d{1,40}$/.test(id));
  const p=await api.get(id);
