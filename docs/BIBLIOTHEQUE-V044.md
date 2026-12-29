@@ -1,5 +1,6 @@
 # La bibliothèque Android de Silk Society
 
+> Archive V0.44. À partir de la V0.45, utiliser la [procédure Firebase](FIREBASE-V045.md). Le format des fiches reste identique.
 Version 0.44.0, code 44, paquet de test app.silksociety.game. Le catalogue initial conserve les 21 aventures du pilote. Le site et les fonctions de paiement restent indépendants de cette publication.
 
 ## Côté joueur

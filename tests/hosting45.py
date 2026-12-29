@@ -1,0 +1,32 @@
+"""Contrôle du paquet réel sans compte Google, avec inventaire Hosting simulé."""
+import gzip, hashlib, json, pathlib, sys, tempfile
+from unittest.mock import patch
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+import hosting45 as h
+from release import prepare
+with tempfile.TemporaryDirectory() as tmp:
+    out=pathlib.Path(tmp)/'pilot'
+    r,c=prepare(h.REQUEST,out)
+    assert c['projectId']=='silk-society'
+    site=out/'site'
+    assert r['catalogRevision']==json.loads((site/h.INDEX).read_text())['revision']
+    html=(site/h.NOTICE).read_text()
+    assert all(x in html for x in ('Politique de confidentialité','Privacy policy','https://silksociety.app/suppression.html'))
+    assert '<script' not in html.lower()
+    src=(ROOT/'android/src/main/java/app/silksociety/game/Source44.java').read_text()
+    assert 'https://silk-society.web.app/editions/v1/' in src and 'githubusercontent' not in src
+    files={p.relative_to(site).as_posix():hashlib.sha256(gzip.compress(p.read_bytes(),mtime=0,compresslevel=9)).hexdigest()
+           for p in site.rglob('*') if p.is_file()}
+    with patch.object(h,'public',lambda f:(site/f).read_bytes()):
+        assert h.compare(site,files)
+        del files[h.INDEX],files[h.NOTICE]
+        assert not h.compare(site,files)
+        try:h.compare(site,dict(files,unexpected='x'))
+        except AssertionError:pass
+        else:raise AssertionError('Écrasement possible')
+    with patch.object(h,'public',lambda f:b'{"revision":999999}'):
+        try:h.compare(site,{**files,h.INDEX:'other'})
+        except AssertionError:pass
+        else:raise AssertionError('Retour en arrière possible')
+print('OK · vérification du catalogue Firebase, du site existant et de la notice')

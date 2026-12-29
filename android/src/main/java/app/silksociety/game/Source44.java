@@ -6,7 +6,7 @@ import java.io.*;
 
 // Only declarative, public files. No Firebase headers, user arguments or redirects.
 final class Source44 {
-    static final String PREFIX="https://raw.githubusercontent.com/gkerckhofs-a11y/silk-society/main/editions/v1/";
+    static final String PREFIX="https://silk-society.web.app/editions/v1/";
     static byte[] read(String file) throws IOException {
         if(!file.matches("index[.]json|[a-f0-9]{64}[.](webp|json)"))throw new IOException();
         int max=file.endsWith(".webp")?2097152:524288;

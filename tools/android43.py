@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as td:
     change('index.html','<script src="language.js">','<script src="mobile43.js"></script><script src="language.js">')
     change('ui.js',"case 'notices':","case 'reminder43':return SilkDevice.reminders(SilkLanguage.current());\n  case 'notices':")
     change('ui.js',"pop('Préférences',","pop('Préférences',small('reminder43','Mes rappels de lecture')+")
-    change('ui.js','V0.42','V0.44')
+    change('ui.js','V0.42','V0.45')
     change('cloud.js','const url=URL.createObjectURL','if(window.SilkDevice)return SilkDevice.exportCopy(JSON.stringify(file,null,2));\n  const url=URL.createObjectURL')
     change('wallet.js',"if(!window.SilkEnvironment?.emulator||location.protocol!=='http:'||location.port!=='8080')return;","if(!window.SilkDevice?.laboratory())return;")
     change('wallet.js',"if(!w.revision)h+=main('economy:welcome','Recevoir 130 perles de test · Gratuit');\n  else h+=", "if(w.account)h+=window.Mobile43.shop(w.account);\n  h+=")
@@ -87,3 +87,11 @@ with tempfile.TemporaryDirectory() as td:
 .front28>.quick28{margin:8px auto;width:100%;max-width:38rem}
 """)
     ui("slot=+k;data=readSlot(slot)||initial();", "slot=+k;data=readSlot(slot)||initial();Shelf44.restore();")
+    # La version Android ne contribue pas aux études du pilote web.
+    change('environment-config.js','"study":true','"study":false')
+    shutil.copyfile(src/'privacy45.js',dest/'privacy45.js')
+    change('index.html','<script src="mentions.js">','<script src="privacy45.js"></script><script src="mentions.js">')
+    change('mentions.js',"const version = '2026-12-29.2'", "const version = '2026-12-29.3'")
+    change('mentions.js',"return blocks.join('');", "return window.SilkPrivacy45(lang)+blocks.join('');")
+    for name in ['mentions.js','cloud.js']:
+        change(name,'"suppression.html"','"https://silksociety.app/suppression.html"')

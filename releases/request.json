@@ -1,0 +1,6 @@
+{
+  "target": "pilot",
+  "expectedPilot": "31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be",
+  "manifestSha256": "28a1597670f5250f2083490a86957391ac9acb3b9963d1ca580f9d93c3bd52a7",
+  "catalogRevision": 2
+}

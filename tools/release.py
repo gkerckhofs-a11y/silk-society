@@ -4,6 +4,10 @@ from pathlib import Path
 from build import ROOT,configs,build,digest
 def prepare(request,out):
     r=json.loads(Path(request).read_text())
+    if 'catalogRevision' in r:
+        from hosting45 import package
+        if not __debug__ or package(Path(out))!=r:raise ValueError('Demande de catalogue non conforme')
+        return r,configs()['pilot']
     assert set(r)=={'target','manifestSha256','expectedVersion'},'Demande de publication incomplète'
     target=r['target'];assert target in ('pilot','staging','production')
     c=configs()[target]

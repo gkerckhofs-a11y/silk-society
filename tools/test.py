@@ -9,6 +9,7 @@ def run(*args):
 if __name__=='__main__':
  run(sys.executable,'tests/build39.py')
  run(sys.executable,'tests/release39.py')
+ run(sys.executable,'tests/hosting45.py')
  run(sys.executable,'tests/cloud42.py')
  run(sys.executable,'tools/render-editions.py','--out','.')
  run(sys.executable,'edition-locale.py')
