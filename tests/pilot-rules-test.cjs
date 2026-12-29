@@ -53,6 +53,9 @@ async function main(){
   const [a,b,organizer,password] = users;
   const esm='silkResults/'+hex(16),drac='silkResults/'+hex(16),result = 'silkResults/'+hex(16), other = 'silkResults/'+hex(16);
   const grant = 'silkReaders/'+organizer.uid, reader = {key:setup.readerKey};
+  // Conserver toutes les références créées, y compris les parcours ajoutés.
+  // La recette d’intégration qui suit exige un émulateur sans résultats résiduels.
+  const created = [result,other,drac,esm,grant];
   const data = {uid:a.uid,invite:setup.invite,rev:1,player:hex(5),story:'E',house:'Clairval',
     scene:'E00',steps:0,locks:0,attraction:0,trust:0,win:false,end:0,level:1,seconds:0,draws:0,
     failures:0,rerolls:0,corrections:0,spent:0,packs:0,coins:100,route:'',rating:0,replay:0};
@@ -91,6 +94,7 @@ async function main(){
     expect(await commit(esm,a.token,paris),200,'Route Esmeralda');
     for(const story of ['R','N','J','K','L','P','V','F','X','Y','T','O','A']){
       const ref='silkResults/'+hex(16),trial={...paris,story,scene:story+'14',route:story+'00:A '+story+'07:B+ '+story+'14:D'};
+      created.push(ref);
       expect(await commit(ref,a.token,{...trial,scene:story+'15'}),403,'Scène hors récit '+story);
       expect(await commit(ref,a.token,{...trial,scene:'S14'}),403,'Scène incorrecte '+story);
       expect(await commit(ref,a.token,trial),200,'Parcours '+story)
@@ -122,7 +126,10 @@ async function main(){
     expect(await list(organizer.token,200),403,'Lecture après déconnexion');
     console.log('OK · règles du pilote · '+checks+' assertions HTTP');
   } finally {
-    await Promise.all([result,other,drac,esm,grant,...(existing?[]:[cfg])].map(path=>remove(path,'owner')));
+    await Promise.all([...created,...(existing?[]:[cfg])].map(async path=>{
+      const deleted=await remove(path,'owner');
+      assert.ok([200,404].includes(deleted.status),'Nettoyage incomplet de l’émulateur : '+path);
+    }));
     await Promise.all(users.map(user=>request(auth+'delete?key=demo-key',null,'POST',{idToken:user.token})));
   }
 }
