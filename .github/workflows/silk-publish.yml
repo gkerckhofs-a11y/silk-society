@@ -1,0 +1,62 @@
+name: Silk Society - publication Firebase
+on:
+  push:
+    branches:
+      - publication-firebase
+    paths:
+      - publication/PUBLISH
+
+permissions:
+  contents: read
+
+concurrency:
+  group: silk-society-publication
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Vérifier le paquet
+        run: |
+          python3 publication/prepare.py "$RUNNER_TEMP/silk" --publication
+      - name: Tester le jeu
+        working-directory: ${{ runner.temp }}/silk
+        run: |
+          set -euo pipefail
+          for t in pilot bond-street esmeralda legends cecilia dracula julian lazare leyla louise merteuil noor officier pirate sade sultan navigation conquetes interface secrets35 aides34 portraits retention social-ui season acces nemo othello adele circles ouvertures37 galerie38 coffre38 carnet38; do
+            node "tests/$t.cjs" public/pilot
+          done
+  publish:
+    needs: verify
+    if: github.repository_id == '1512520252' && github.ref == 'refs/heads/publication-firebase'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Vérifier les fichiers de la même révision
+        run: python3 publication/prepare.py "$RUNNER_TEMP/silk" --publication
+      - name: Connexion temporaire Google Cloud
+        id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          project_id: silk-society
+          workload_identity_provider: projects/563266151591/locations/global/workloadIdentityPools/silk-github-ci/providers/github-actions
+          service_account: silk-hosting-publisher@silk-society.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_lifetime: 900s
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Publier uniquement Firebase Hosting
+        env:
+          FIREBASE_RELEASE_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 publication/deploy-hosting.py "$RUNNER_TEMP/silk"

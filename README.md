@@ -1,37 +1,19 @@
-# Silk Society · 0.1.0
+# Silk Society – branche de publication Firebase
 
-Jeu web narratif pour smartphone. Lady Victoria enquête à Blackwood. Ses choix, sa tenue et ses tirages de tarot influencent le cours de la nuit.
+Cette branche isole les paquets approuvés pour le site Firebase Hosting `silk-society`. L'historique de développement antérieur reste sur les branches existantes.
 
-## Lancer le jeu
+## Connexion unique
 
-Avec Node 22 ou 24, npm et Python 3, depuis la racine du dépôt, sans installation de dépendances.
+Un administrateur du projet lance `bash publication/connect-github.sh` dans une session Google Cloud déjà authentifiée. La commande vérifie l'identifiant numérique du projet, configure un fournisseur OIDC réservé au dépôt privé et à ce workflow sur cette branche, puis associe un compte de service dédié. Les droits de ce compte se limitent à Firebase Hosting et à l'utilisation du quota API. Aucune clé JSON n'est créée et aucun rôle Firestore ou Authentication n'est attribué.
 
-```sh
-npm test
-npm start
-```
+## Versions
 
-Ouvrir [la bibliothèque](http://127.0.0.1:8080/) ou [Blackwood](http://127.0.0.1:8080/#blackwood). Seul le dossier public est à servir.
+`publication/release.json` contient l'empreinte SHA‑256 de la livraison. Les 52 fragments du paquet V0.38 sont conservés dans le dépôt privé. Le téléchargement de la branche et `python3 publication/prepare.py /tmp/silk-revision` reconstituent le contenu du site et les tests. La préparation vérifie toutes les empreintes, chaque entrée ZIP et le nombre de fichiers. Le code est dans `public/pilot/` du paquet décompressé.
 
-## Relire Blackwood
+Le fichier `publication/PUBLISH` est volontairement absent tant que la connexion n'a pas été confirmée. Pour chaque future version autorisée, modifier ce fichier pour y inscrire l'empreinte SHA‑256 du nouveau paquet, dans un commit sur `publication-firebase`. GitHub Actions contrôle le paquet, exécute les tests, puis utilise un jeton temporaire pour publier uniquement Hosting. Le script de déploiement conserve le marqueur du pilote, compare la version en cours avant et après le transfert et vérifie les fichiers accessibles publiquement. Aucune écriture Firestore, aucun changement des fournisseurs d'authentification.
 
-Ces manuscrits contiennent les révélations et les fins. Chacun retrace une partie possible. Les textes conditionnels varient selon le parcours.
+Le paquet de test privé V0.38 et le site public Firebase conservent leurs origines de stockage locales distinctes. Les comptes existants utilisent le même projet Firebase.
 
-- [La maison ouverte](docs/fin-1.md)
-- [Le nom de Victoria](docs/fin-2.md)
-- [La trêve de Bath](docs/fin-3.md)
-- [Le bal des corbeaux](docs/fin-4.md)
-
-Modifier [le scénario](public/stories/blackwood.js), puis lancer `npm run review` et relire les changements dans docs. Les manuscrits sont générés. Les modifications faites directement dans ces quatre documents seront écrasées.
-
-Une scène associe un identifiant stable, une heure, un titre, une illustration, une narration et plusieurs décisions. Dans novel(), a() décrit un choix avec destination, conséquence, effets et condition optionnelle. r() associe une compétence et une difficulté à deux issues. Préserver les identifiants et l’ordre des options pour les sauvegardes contenant un tirage en cours.
-
-Pour la relecture, vérifier à quel instant Victoria apprend chaque secret, ce que chaque interlocuteur sait déjà et si les échecs offrent une piste intéressante. Rejouer aussi un parcours sans romance et sans achat. Une simulation vérifie la progression technique, la cohérence littéraire demande une lecture humaine.
-
-## Structure et limites
-
-- public/src regroupe la navigation, la sauvegarde, la résolution des choix et le lecteur. Le moteur conserve des conventions propres à Blackwood.
-- public/rpg.js et public/tarot.js gèrent les compétences et les tirages. Le boudoir utilise dressing.js, portrait.js et hair.js.
-- tests/check.cjs simule 4 000 parcours reproductibles, vérifie le chargement des scripts avec un DOM simulé, la reprise des jets, les relances, les conditions, les illustrations des scènes, les fins et la récompense unique. Le rendu graphique reste à contrôler sur appareils.
-- Stockage local par navigateur et par origine. Reprise de silkDemo si présent sur la même origine. Aucun transfert automatique entre domaines. Les achats, les profils sociaux et les missives sont simulés. Aucun paiement, compte distant ou serveur multijoueur.
-- Version issue de la maquette privée du 26 décembre 2026. Playfair Display est fourni avec [sa licence](public/OFL.txt).
+Documentation Google :
+- https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines
+- https://firebase.google.com/docs/hosting/api-deploy
