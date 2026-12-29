@@ -1,0 +1,24 @@
+{
+  "score": 3,
+  "summary": "Revue interne des règles de recette V0.40, limitée au pilote. Les contrôles d’identité, les bornes, les révisions et les accès aux messages sont testés sur émulateurs. Ce résultat ne certifie pas la configuration du service en ligne.",
+  "findings": [
+    {
+      "check": "Données contrôlées par le serveur",
+      "severity": "moderate",
+      "issue": "La progression et les perles fictives du coffre sont déclarées par le client dans un document JSON. Le propriétaire peut modifier ses propres données.",
+      "recommendation": "Conserver les achats réels désactivés et stocker les droits commerciaux dans un registre serveur distinct en V0.41."
+    },
+    {
+      "check": "Conservation et volume",
+      "severity": "moderate",
+      "issue": "Les limites par document et par lecture ne plafonnent pas le volume cumulé des messages et signalements. Il n’existe pas encore de purge automatisée.",
+      "recommendation": "Définir les durées, les quotas et le traitement des signalements avant une ouverture commerciale."
+    },
+    {
+      "check": "Effacement",
+      "severity": "minor",
+      "issue": "La suppression du document et celle de l’identité Firebase sont deux opérations successives. Les identifiants de Cour et de test sont indépendants du coffre.",
+      "recommendation": "Prévoir une réconciliation administrateur des opérations incomplètes et contrôler les demandes séparées avant toute suppression."
+    }
+  ]
+}

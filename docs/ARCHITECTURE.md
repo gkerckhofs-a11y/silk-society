@@ -1,4 +1,4 @@
-# Architecture de publication V0.39
+# Architecture de publication V0.40
 
 ## Environnements
 
@@ -30,7 +30,7 @@ Les suites de jeu et les vérifications de construction fonctionnent sans résea
 L'ancien paquet de publication V0.38 reste dans sa branche historique `publication-firebase`. La nouvelle publication part directement des sources de la branche principale, après vérification.
 
 1. Provisionner le projet cible autorisé et l'hébergement. Compléter son identifiant et ses domaines dans le registre, en vérifiant que le projet est distinct du pilote.
-2. Configurer une identité Google Cloud via OIDC pour ce seul dépôt privé, le workflow `.github/workflows/publish.yml`, la branche main et l'environnement GitHub correspondant. Le script `bash tools/connect-hosting.sh pilot` prépare cette liaison pour le pilote ; pour les autres cibles, il refuse tout projet non configuré. Un compte de service dédié reçoit Firebase Hosting Admin et Service Usage Consumer. Il ne reçoit pas de droit Firestore, Authentication, IAM ou facturation. Aucun fichier de clé n'est nécessaire.
+2. Configurer une identité Google Cloud via OIDC pour ce seul dépôt public, le workflow `.github/workflows/publish.yml`, la branche main et l'environnement GitHub correspondant. Le script `bash tools/connect-hosting.sh pilot` prépare cette liaison pour le pilote ; pour les autres cibles, il refuse tout projet non configuré. Un compte de service dédié reçoit Firebase Hosting Admin et Service Usage Consumer. Il ne reçoit pas de droit Firestore, Authentication, IAM ou facturation. Aucun fichier de clé n'est nécessaire.
 3. Déclarer les variables du projet dans l'environnement GitHub cible : `GCP_WORKLOAD_IDENTITY_PROVIDER` et `GCP_HOSTING_SERVICE_ACCOUNT`. Utiliser des cibles séparées et protéger la production par les mécanismes de revue disponibles sur GitHub.
 4. Construire depuis la révision retenue : `python3 tools/build.py --env pilot --out dist/pilot`. Contrôler le fichier manifeste et relever le nom de version Firebase réellement actif.
 5. Commiter `releases/request.json` sur main après autorisation. Exemple **illustratif** :

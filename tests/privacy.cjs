@@ -28,7 +28,7 @@ async function run(){
  const offer=(x,y,r)=>x.db.doc('offers22/'+y.id+'/from/'+x.id).set({room:r});
  const path='rooms22/'+room+'/threads/',dm=[a.id,b.id].sort().join('/with/');
  const box=(x,k)=>x.db.collection(path+k+'/posts');
- const send=(x,k,author=x.id)=>box(x,k).add({text:'Bonsoir',author,at:ts()});
+ const send=(x,k,author=x.id)=>box(x,k).doc(require('node:crypto').randomBytes(12).toString('hex')).set({text:'Bonsoir',author,at:ts()});
  const read=(x,k)=>box(x,k).limit(50).get({source:'server'});
  const hall='salon/with/salon';
  await join(a,room,null,1);await join(c,dest,null,1);

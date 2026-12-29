@@ -52,7 +52,7 @@ window.Circles=(()=>{
    h+=Object.keys(rows).filter(u=>u!==id&&seats[u]?.room===room).map(u=>'<article class="note">'+name(u)+(blocks[u]?action('allow',u,'Débloquer'):action('dm',u,'Lire et écrire')+action('block',u,'Bloquer'))+'</article>').join('')||'<p>Invitez votre premier membre dans Allégeance.</p>'
   }else{
    h+='<h3>'+(to?'Correspondance avec '+name(to):'Le Salon')+'</h3><p>'+(to?'Missive privée': 'Visible des membres actuels et futurs')+' · 50 derniers messages</p><label for="letter22">Votre message</label><textarea id="letter22" maxlength="600" rows="3" placeholder="Ce soir, au bal…"></textarea>'+main('circle:send',to?'Sceller la missive':'Publier au Salon');
-   h+=messages.filter(x=>!blocks[x.author]).map(x=>'<article class="note ink"><small>'+(x.author===id?'Vous':name(x.author))+' · '+new Date(ms(x.at)).toLocaleString('fr-BE')+'</small><p>'+esc(x.text)+'</p>'+(x.author!==id?btn('circle:report:'+x.id,'Signaler','link'):'')+'</article>').join('')||'<p>Le papier attend vos premiers mots.</p>'
+   h+=messages.filter(x=>!blocks[x.author]).map(x=>'<article class="note ink"><small>'+(x.author===id?'Vous':name(x.author))+' · '+new Date(ms(x.at)).toLocaleString('fr-BE')+'</small><p>'+esc(x.text)+'</p>'+(x.author!==id?btn('circle:report:'+x.id,'Signaler','link')+btn('circle:mute:'+esc(x.author),'Bloquer cet auteur','link'):'')+'</article>').join('')||'<p>Le papier attend vos premiers mots.</p>'
   }
   return '<section class="inner narrow circle22">'+h+small('circle:refresh','Actualiser')+back('soc:enter','Retour à la Cour')+'</section>'
  }
@@ -126,9 +126,11 @@ window.Circles=(()=>{
     if(!room||blocked(u)||(!s&&localData['offers22/'+u+'/from/'+id]))return toast('Invitation indisponible ou déjà envoyée.');
     write('offers22/'+u+'/from/'+id,{room});message='Invitation envoyée.';break;
    case 'allow':write(block,null);break;
-   case 'block':write(block,{blocked:true});write(offer,null);message='Missives bloquées et messages du Salon masqués.';break;
+   case 'mute':if(u===id||!messages.some(x=>x.author===u))return;
+    return check('Bloquer ce membre','Ses messages seront masqués dans le Salon. Les échanges privés et les invitations entre vous seront bloqués.','block','Confirmer le blocage');
+   case 'block':if(!u||id===u)return;write(block,{blocked:true});write(offer,null);message='Missives bloquées et messages du Salon masqués.';break;
    case 'report':return check('Signaler ce message',local?'Exercice local sans envoi à la régie.':'La référence du message sera transmise à l’équipe de modération.','flag','Confirmer');
-   case 'flag':if(!messages.some(x=>x.id===u))return;write('reports22/'+random(),{by:id,path:thread+'/'+u,at:now()});message=local?'Signalement simulé.':'Signalement enregistré.';break;
+   case 'flag':if(!messages.some(x=>x.id===u&&x.author!==id))return;write('reports22/'+random(),{by:id,path:thread+'/'+u,at:now()});message=local?'Signalement simulé.':'Signalement enregistré.';break;
    case 'send':{
     const text=document.querySelector('#letter22').value.trim();
     if(!text||text.length>600)return toast('Écrivez de 1 à 600 caractères.');
@@ -141,7 +143,7 @@ window.Circles=(()=>{
   if(p!==data.p||data.page!=='circle')return;
   if(change)await window.Society.sync();
   if(p!==data.p||data.page!=='circle')return;
-  await open(change?'manage':tab,change?'':to);toast(message)
+  await open(change?'manage':k==='block'?'members':tab,change||k==='block'?'':to);toast(message)
  }
  async function act(k,u){
   if(working)return;

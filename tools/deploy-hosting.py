@@ -38,7 +38,7 @@ class Hosting:
             assert digest(f)==h
             b=gzip.compress(f.read_bytes(),compresslevel=9,mtime=0)
             sha=hashlib.sha256(b).hexdigest();paths['/'+name]=sha;blobs[sha]=b
-        opts={'config':{'headers':[{'glob':'**','headers':{'Cache-Control':'no-cache','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}]},'labels':{'silk':'v039'}}
+        opts={'config':{'headers':[{'glob':'**','headers':{'Cache-Control':'no-cache','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}]},'labels':{'silk':'v040'}}
         version=self.api(self.endpoint+'/versions','POST',opts)['name']
         assert re.fullmatch(r'(?:projects/[\w-]+/)?sites/'+re.escape(self.site)+r'/versions/[\w-]+',version)
         todo=self.api(self.base+version+':populateFiles','POST',{'files':paths})

@@ -2,7 +2,7 @@
 
 // Only static copy and fixed URLs are interpolated into this fragment.
 window.SilkNotices = (() => {
-  const version = '2026-12-29.1';
+  const version = '2026-12-29.2';
   const link = (url, label) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 
   function html(lang = 'fr', mode = 'private') {
@@ -80,12 +80,12 @@ window.SilkNotices = (() => {
         'You can play without a game account. Google Firebase Authentication processes your email and password in the United States to manage vault access. You can request a password reset link by email. The game does not keep your password in the character profile.'
       );
       para(
-        'À l’inscription, vous confirmez séparément votre majorité et la lecture de cette notice. Avec votre consentement explicite, Firestore sauvegarde votre personnage, ses objets, vos choix, souvenirs, préférences et progrès. Le coffre conserve aussi vos confirmations datées et la version de la notice. Chaque sauvegarde manuelle remplace la précédente.',
-        'At sign-up you confirm your age and acknowledge this notice separately. With your explicit consent, Firestore saves your character, items, choices, memories, preferences and progress. Your vault also records your dated confirmations and the notice version. Each manual save replaces the previous one.'
+        'À l’inscription, vous confirmez séparément votre majorité et la lecture de cette notice. Avec votre consentement explicite, Firestore sauvegarde votre personnage, ses objets, vos choix, souvenirs, préférences et progrès. Le coffre conserve aussi vos confirmations datées et la version de la notice. Chaque sauvegarde remplace la précédente. La sauvegarde automatique est facultative et limitée au personnage choisi pour la session en cours. Elle s’arrête en cas de conflit. Vous pouvez exporter votre copie et votre adresse en JSON lisible en clair.',
+        'At sign-up you confirm your age and acknowledge this notice separately. With your explicit consent, Firestore saves your character, items, choices, memories, preferences and progress. Your vault also records your dated confirmations and the notice version. Each save replaces the previous one. Optional automatic saving applies only to the selected character in this session and stops on conflict. You can export your email and save as a readable JSON file.'
       );
       para(
-        `Le compte et sa dernière copie restent en ligne jusqu’à leur suppression. Dans le coffre, vous pouvez retirer votre accord et effacer la copie seule ou supprimer aussi le compte. Vous pouvez également écrire à ${email}. Les parties locales s’effacent séparément.`,
-        `Your account and latest copy stay online until deleted. In the vault, you can withdraw consent and erase the copy alone or delete the account as well. You can also contact ${email}. Local saves are deleted separately.`
+        `Le compte et sa dernière copie restent en ligne jusqu’à leur suppression. Dans le coffre, vous pouvez retirer votre accord et effacer la copie seule ou supprimer aussi le compte. Vous pouvez également écrire à ${email} ou consulter la ${link("suppression.html","page de suppression")}. Les parties locales s’effacent séparément.`,
+        `Your account and latest copy stay online until deleted. In the vault, you can withdraw consent and erase the copy alone or delete the account as well. You can also contact ${email} or visit the ${link("suppression.html","account deletion page")}. Local saves are deleted separately.`
       );
 
       if (pilot) {

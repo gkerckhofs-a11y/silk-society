@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory() as d:
   for f,h in data['files'].items():assert hashlib.sha256((site/f).read_bytes()).hexdigest()==h
   assert len(data['files'])==sum(f.is_file() for f in (ROOT/'public/pilot').rglob('*'))
   assert not any(x.startswith('tests/') or x.startswith('config/') for x in data['files'])
-  source=(site/'ui.js').read_text();assert "silk.season16.v1" in source and "V0.39" in source
+  source=(site/'ui.js').read_text();assert "silk.season16.v1" in source and "V0.40" in source
   if env in ('staging','production'):assert data['projectId'] is None and data['status']=='planned'
  for env,data in builds.items():
   diffs={k for k in data['files'] if data['files'][k]!=builds['pilot']['files'][k]}
