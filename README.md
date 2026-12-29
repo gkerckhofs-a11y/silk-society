@@ -2,6 +2,8 @@
 
 Jeu narratif de séduction de Le Ludificateur. Cette version constitue le socle technique préparatoire à la V1.0, sans achat réel ni nouvelle aventure. Les 21 aventures de V0.38, leurs identifiants, les choix et les effets sont conservés.
 
+Voir [comptes, synchronisation et effacement](docs/COMPTES-V040.md) pour le fonctionnement et les limites de la V0.40.
+
 ## Développement
 
 Prérequis : Python 3, Node 24 (22 minimum). Le jeu web ne demande aucune compilation front et n'a pas besoin de connexion pour jouer localement.

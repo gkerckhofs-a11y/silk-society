@@ -118,6 +118,21 @@ async function test(){
  assert.equal(run('data.studyChoice'),undefined);
  assert.equal(run('data.p.runs.E.report'),undefined);
  await vault.action('save');assert.equal((await doc.get()).data().rev,2);
+ const query=dom.querySelector;
+ const passInput={value:pass,type:'password'};
+ dom.querySelector=k=>k==='#auto40'?{checked:true}:k==='#pass21'?passInput:query(k);
+ await vault.action('open');await vault.action('confirm');await vault.action('save');
+ assert.equal((await doc.get()).data().rev,3);
+ await vault.action('later');run('data.large=!data.large;persist()');await vault.flush();
+ const synced=(await doc.get()).data();assert.equal(synced.rev,4);assert.equal(JSON.parse(synced.payload).large,run('data.large'));
+ await doc.set({...synced,rev:5,updated:r.ts()});run('data.large=!data.large;persist()');await vault.flush();
+ assert.match(vault.indicator(),/autre appareil/);assert.equal((await doc.get()).data().rev,5);
+ await vault.action('open');await vault.action('deleteAsk');passInput.value=pass;await vault.action('delete');
+ assert.equal(app.auth().currentUser,null);assert.match(dialog.innerHTML,/Compte supprimé/);
+ assert.equal(run('data.p.name'),'NomPrive');
+ const deleted=await fetch(cfg.split('/silkConfig/')[0]+'/vault21/'+user.uid,{headers});
+ assert.equal(deleted.status,404);
+ console.log('OK · sauvegarde automatique, conflit, suppression du compte et du coffre par le jeu');
  console.log('OK · coffre, isolation, reprise, visites, packs');
  console.log('OK · session Firebase, refus, anonymat du nom, 21 récits, 7 serrures, avis, achat, relecture et retrait.');
 }

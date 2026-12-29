@@ -792,7 +792,10 @@ function checkMission(p,r){
 }
 function settings(){
  pop('Préférences','<p>Sauvegarde automatique sur cet appareil. Pour changer d’appareil, déposez une copie dans le coffre. Tous les achats sont simulés.</p>'+
- (window.Vault?small('vault:open','Mon compte et mes sauvegardes')+(window.Vault?.indicator?.()||''):'')+legalLink38()+(study?.settings(data)||'')+small('quiet',data.quiet?'Réactiver les scènes privées':'Masquer les scènes privées')+small('large',data.large?'Taille de texte normale':'Agrandir le texte')+
+ (window.Vault?small('vault:open','Mon compte et mes sauvegardes')+(window.Vault?.indicator?.()||'')+
+ ((data.p?.member||data.participant)?'<details class="notice38"><summary>Mes références pour l’effacement</summary>'+
+ (data.p?.member?'<p>Cour · '+esc(data.p.member)+'</p>':'')+(data.participant?'<p>Test · '+esc(data.participant)+'</p>':'')+
+ '<a class="link" href="suppression.html" target="_blank" rel="noopener noreferrer">Comment demander l’effacement</a></details>':''):'')+legalLink38()+(study?.settings(data)||'')+small('quiet',data.quiet?'Réactiver les scènes privées':'Masquer les scènes privées')+small('large',data.large?'Taille de texte normale':'Agrandir le texte')+
  small('titleStyle','Titre affiché · '+['Chevalier','Chevalière','Masqué'][data.titleStyle||0])+
  '<h3>Changer de personnage</h3><p>Trois places indépendantes pour vos essais. La partie en cours reste disponible.</p>'+[1,2,3].map(n=>btn('slot:'+n,'Profil '+n+' · '+esc((n===slot?data:readSlot(n))?.p?.name||'À créer'),'secondary',n===slot)).join('')+
  '<h3>Aide</h3><p>Les objets modifient vos chances avant le choix. Les pourcentages indiquent si votre action réussit. La réaction de l’autre dépend de ce que vous avez compris.</p><p>Pour conquérir un cœur, atteignez une fin d’amour ou d’amour exceptionnel. Résoudre l’intrigue ne suffit pas toujours. Casanova et la marquise de Merteuil sont classés Expert. La difficulté du cœur reste fixe quel que soit votre niveau. Les tirages réussis ne garantissent pas la conquête. Relisez vos indices dans le carnet.</p><p>Aux moments décisifs, consultez une intuition offerte. Une confidence coûte 20 perles. Après l’épilogue, les révélations à 30 perles reviennent sur les scènes que vous avez vécues. Une lettre intime à 50 perles dévoile un souvenir personnel. Chaque texte reste dans Carnet › Secrets sur ce profil. Les achats sont facultatifs et n’ont aucun effet direct sur les sentiments. Une seconde chance offerte peut vous ramener à un choix décisif après l’épilogue. Seule une lecture sans reprise peut mener à la fin exceptionnelle.</p>'+small('reset','Effacer ce profil de test'))
@@ -983,4 +986,4 @@ document.addEventListener('input',e=>{
 });
 restoreJournal38();
 libraryTab=data.shelf||'books';if(data.p&&window.Season){window.Season.track(data.p);persist()}render();study?.init();window.Society?.init();
-if(location.hash==='#suppression'&&window.Vault)window.Vault.action('open');
+if(window.Vault&&window.location?.hash==='#suppression')window.Vault.action('open');

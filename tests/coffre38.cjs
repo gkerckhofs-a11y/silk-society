@@ -44,7 +44,7 @@ function boot(){
    initializeApp(cfg,name){assert.equal(name,'vault21');assert.equal(cfg.projectId,'silk-society');const client={auth:()=>auth,firestore:()=>fsdb,name};this.apps.push(client);return client}
  };
  const window={firebase,innerWidth:390,scrollTo:noop,addEventListener:noop};
- const ctx=vm.createContext({document,window,localStorage:storage,crypto:{getRandomValues:a=>a.fill(2)},location:{protocol:'https:',hash:'',hostname:'silk-society.web.app',href:'https://silk-society.web.app/'},setTimeout:noop,clearTimeout:noop,TextEncoder,AbortSignal,URLSearchParams,firebase,fetch:async url=>{
+ const ctx=vm.createContext({document,window,Blob,URL:{createObjectURL:b=>{window.exported=b;return "blob:test"},revokeObjectURL:noop},localStorage:storage,crypto:{getRandomValues:a=>a.fill(2)},location:{protocol:'https:',hash:'',hostname:'silk-society.web.app',href:'https://silk-society.web.app/'},setTimeout:noop,clearTimeout:noop,TextEncoder,AbortSignal,URLSearchParams,firebase,fetch:async url=>{
    assert.equal(url,'/__/firebase/init.json');return {ok:true,json:async()=>({projectId:'silk-society',apiKey:'demo',appId:'demo'})}
  }});
  for(const script of scripts)script.runInContext(ctx);
@@ -99,5 +99,39 @@ function boot(){
  await c.click('vault:create');assert.match(c.html(),/première sauvegarde n’a pas été confirmée/);assert(!db.has('copy'));
  failWrite=false;await c.click('vault:open','vault:confirm');await c.agree();await c.click('vault:save');assert(db.has('copy'));
  await c.click('vault:later','settings','slot:2');assert(!c.auth.currentUser);
+ // Recette V0.40, sessions séparées, aucune identité persistée.
+ db.clear();const d=boot();await d.start();await d.click('vault:register');
+ d.fill();await d.agree();assert.equal(d.field('auto40').checked,false);
+ d.field('auto40').checked=true;await d.click('vault:create','vault:later');
+ const vault=d.window.Vault;
+ d.run("data.p.coins=74;persist()");await vault.flush();
+ assert.equal(db.get('copy').rev,2);assert.equal(JSON.parse(db.get('copy').payload).p.coins,74);
+ d.run("persist()");await vault.flush();assert.equal(db.get('copy').rev,2);
+ await d.click('settings','vault:open');assert.match(d.html(),/automatique à jour/);
+ const u=d.auth.currentUser;let sent=0;
+ u.sendEmailVerification=async()=>{sent++};u.reload=async()=>{u.emailVerified=true};u.getIdToken=async force=>assert.equal(force,true);
+ await d.click('vault:verify');assert.equal(sent,1);await d.click('vault:refreshEmail');assert.match(d.html(),/Adresse vérifiée/);
+ await d.click('vault:exportAsk');assert.match(d.html(),/lisible en clair/);
+ let blob,download;
+ d.document.body={append:noop};d.document.createElement=()=>({click(){download=this.download},remove:noop});
+ await d.click('vault:export');assert.equal(download,'Silk-Society-coffre.json');
+ const file=JSON.parse(await d.window.exported.text());assert.equal(file.revision,2);assert.equal(file.email,testAddress);
+ assert(!JSON.stringify(file).includes(testValue));
+ await d.click('close');
+ const copy2=db.get('copy');db.set('copy',{...copy2,rev:3});
+ d.run('data.p.coins=56;persist()');await vault.flush();
+ assert.match(vault.indicator(),/autre appareil/);assert.equal(JSON.parse(db.get('copy').payload).p.coins,74);assert.equal(d.run('data.p.coins'),56);
+ await d.click('settings','vault:open');db.set('copy',{...copy2,rev:4});
+ await d.click('vault:load');assert.match(d.html(),/Copie modifiée/);assert.equal(d.run('slot'),1);
+ await d.click('vault:open','vault:confirm');d.field('auto40').checked=true;await d.click('vault:save','vault:later');
+ failWrite=true;d.run('data.p.coins=43;persist()');await vault.flush();assert.match(vault.indicator(),/suspendue/);
+ failWrite=false;assert.equal(db.get('copy').rev,5);
+ await d.click('settings','vault:open','vault:confirm');d.field('auto40').checked=true;await d.click('vault:save','vault:later');
+ await d.click('settings','slot:2');await vault.flush();assert(!d.auth.currentUser);assert.equal(db.get('copy').rev,6);assert.equal(vault.indicator(),'');
+ for(const patch of [{coins:-1},{level:'1'},{runs:{bad:{}}},{owned:['invalid']}])assert.throws(()=>vault.decode(JSON.stringify({...v,p:{...v.p,...patch}})));
+ assert.throws(()=>vault.decode('{"__proto__":{}}'));
+ assert.match(fileNotice(),/index.html#suppression/);
+ function fileNotice(){return fs.readFileSync(path.join(root,'suppression.html'),'utf8')}
+ console.log('OK · session automatique, stabilité des révisions, vérification, export, conflit distant, hors ligne et changement de profil');
  console.log('OK · inscription et report, lecture, majorité, accord, copie, reprise, conflit, affichage, récupération, déconnexion, retrait et suppression sur service simulé');
 })().catch(err=>{console.error(err.stack?.slice(0,550)||'Échec');process.exitCode=1});
