@@ -52,6 +52,15 @@ async function run(){
  await auth.updateUser(uid,{disabled:true});await call(restore,401);
  console.log('OK · vérification du compte, isolation du coffre, accès directs refusés, achats concurrents et restauration');
  await stores();
+ if(process.env.WALLET_CHROME){
+  const email=randomUUID()+'@example.test',password=randomUUID();
+  const test=await auth.createUser({email,password,emailVerified:true});
+  const local=server({book,auth}).listen(8081,'127.0.0.1');await once(local,'listening');
+  const proc=require('node:child_process').spawn(process.env.WALLET_CHROME,['tests/mobile41.py'],
+   {stdio:'inherit',env:{...process.env,TEST_EMAIL:email,TEST_PASS:password}});
+  const [code]=await once(proc,'close');assert.equal(code,0);
+  assert.equal((await book.restore(test.uid)).revision,3);local.close()
+ }
  s.close()
 }
 async function stores(){

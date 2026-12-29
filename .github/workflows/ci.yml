@@ -37,7 +37,10 @@ jobs:
           java-version: '25'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Tester sur le projet démo sans identifiants réels
-        run: npm run test:emulators
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ss-registre"
+          "$RUNNER_TEMP/ss-registre/bin/python" -m pip install --disable-pip-version-check playwright==1.52.0
+          WALLET_CHROME="$RUNNER_TEMP/ss-registre/bin/python" npm run test:emulators
   parcours-mobile:
     runs-on: ubuntu-latest
     timeout-minutes: 5
