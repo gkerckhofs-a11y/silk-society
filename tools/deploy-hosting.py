@@ -94,4 +94,9 @@ def deploy(out,request,token,client=Hosting):
     print('Publication vérifiée sur https://'+c['hostingSite']+'.web.app/')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--request',type=Path,required=True);a=p.parse_args()
-    deploy(a.out,a.request,os.environ.pop('FIREBASE_RELEASE_TOKEN'))
+    if not __debug__:raise SystemExit('Relancer sans optimisation.')
+    r=json.loads(a.request.read_text())
+    if 'catalogRevision' in r:
+        from hosting45 import publish
+        publish(a.out,r,os.environ.pop('FIREBASE_RELEASE_TOKEN'))
+    else:deploy(a.out,a.request,os.environ.pop('FIREBASE_RELEASE_TOKEN'))

@@ -2,7 +2,7 @@
 // node tools/catalog44.cjs [add path/to/edition.json | months path/to/calendar.json]
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const schema=require('../android/web/schema44.js'),{ok}=schema;
-const root=path.resolve(__dirname,'..'),dir=path.join(root,'editions/v1');
+const root=path.resolve(__dirname,'..'),dir=path.join(root,'editions/firebase/v1');
 const manifest=path.join(dir,'index.json');
 const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
 const read=f=>fs.readFileSync(f),data=b=>JSON.parse(b,(k,v)=>{
