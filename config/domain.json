@@ -1,6 +1,6 @@
 {
   "host": "silksociety.app",
   "registrar": "OVH",
-  "target": "production",
-  "status": "planned"
+  "target": "pilot",
+  "status": "pending-dns"
 }

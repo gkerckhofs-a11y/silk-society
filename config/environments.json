@@ -1,6 +1,6 @@
 {
   "local": {"projectId":"demo-silk-society","hostingSite":null,"status":"emulator","hosts":["localhost","127.0.0.1"],"study":true,"payments":false},
-  "pilot": {"projectId":"silk-society","hostingSite":"silk-society","status":"existing","hosts":["silk-society.web.app","silk-society.firebaseapp.com"],"study":true,"payments":false},
+  "pilot": {"projectId":"silk-society","hostingSite":"silk-society","status":"existing","hosts":["silk-society.web.app","silk-society.firebaseapp.com","silksociety.app"],"study":true,"payments":false},
   "staging": {"projectId":null,"hostingSite":null,"status":"planned","hosts":[],"study":false,"payments":false},
   "production": {"projectId":null,"hostingSite":null,"status":"planned","hosts":[],"study":false,"payments":false}
 }
