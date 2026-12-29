@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'public/pilot'
-VERSION='0.40'
+VERSION='0.41'
 CONFIG=ROOT/'config/environments.json'
 ALLOWED=re.compile(r'(?:[\w-]+\.(?:html|css|js)|assets/[\w.-]+\.(?:webp|woff|txt)|vendor/[\w.-]+\.(?:js|txt))\Z')
 def configs():

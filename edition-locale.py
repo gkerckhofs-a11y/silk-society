@@ -1,4 +1,4 @@
-"""Construit un exemplaire autonome de la V0.40 pour la lecture hors ligne."""
+"""Construit un exemplaire autonome de la V0.41 pour la lecture hors ligne."""
 from pathlib import Path
 import base64, json, re
 base=Path(__file__).resolve().parent
@@ -19,7 +19,7 @@ art={a.stem:data(a) for a in sorted(files.glob('*.webp'))}
 prelude='<script>window.localCourt=true; const localArt='+json.dumps(art,separators=(',',':'))+';</script>\n'
 def inline(m):
     name=m[1]
-    if name in ['environment-config','environment','firebase-session','study','cloud']:
+    if name in ['environment-config','environment','firebase-session','study','cloud','wallet']:
         return ''
     code=(pilot/(name+'.js')).read_text()
     if name=='ui':
@@ -27,7 +27,7 @@ def inline(m):
         code=rep(code,'silk.season16.v1','silk.portable.v27')
         code=code.replace('silk.selected','silk.portable.selected')
         code=rep(code,'Pour changer d’appareil, déposez une copie dans le coffre.', 'Cette édition hors ligne conserve votre progression dans ce navigateur uniquement.')
-        code=rep(code,'The Social Season · V0.40 · Aucun paiement réel','Édition hors ligne · V0.40 · Aucun paiement réel')
+        code=rep(code,'The Social Season · V0.41 · Aucun paiement réel','Édition hors ligne · V0.41 · Aucun paiement réel')
     if name=='society':
         code=rep(code,"'assets/'+stories[k].portrait+'.webp'","localArt[stories[k].portrait]")
     assert '</script' not in code.lower()
