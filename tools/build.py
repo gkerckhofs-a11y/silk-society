@@ -12,10 +12,11 @@ def configs():
     data=json.loads(CONFIG.read_text())
     assert set(data)=={'local','pilot','staging','production'}
     domain=json.loads((ROOT/'config/domain.json').read_text())
-    assert domain['target']=='production' and domain['host']=='silksociety.app'
+    assert domain['target']=='pilot' and domain['host']=='silksociety.app'
     for k,v in data.items():
-        if k!='production' or domain['status']=='planned':
-            assert not any(h==domain['host'] or h.endswith('.'+domain['host']) for h in v['hosts']), 'Domaine de production réservé'
+        if k!=domain['target']:
+            assert not any(h==domain['host'] or h.endswith('.'+domain['host']) for h in v['hosts']), 'Domaine réservé à Silk Society'
+    assert domain['host'] in data['pilot']['hosts']
     active=[v['projectId'] for v in data.values() if v['projectId']]
     assert len(set(active))==len(active),'Projets Firebase réutilisés'
     hosts=[h for v in data.values() for h in v['hosts']]

@@ -24,6 +24,12 @@ function setup(name,hostname,protocol='https:',project='silk-society'){
   await assert.rejects(e.window.silkSdk38(),/non configuré/);assert.equal(e.fetches(),0);
  }
  for(const env of Object.keys(defs))for(const host of ['silksociety.app','www.silksociety.app']){
+  if(env==='pilot'&&host==='silksociety.app'){
+   const site=setup(env,host);await site.window.SilkSession();
+   assert.equal(site.apps[0].options.projectId,'silk-society');
+   assert.equal(setup(env,host,'http:').window.SilkEnvironment.enabled,false);
+   continue
+  }
   const test=setup(env,host);
   assert.equal(test.window.SilkEnvironment.enabled,false);
   await assert.rejects(test.window.silkSdk38(),/non configuré/);assert.equal(test.fetches(),0);

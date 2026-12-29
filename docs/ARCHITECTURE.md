@@ -15,6 +15,12 @@ Le stockage local du pilote garde la clé `silk.season16.v1`, la sélection `sil
 
 Le fichier `config/firestore.rules` reproduit le bloc du pilote pour les émulateurs et les futurs essais. Le workflow Hosting ne déploie pas ces règles et n'accède à aucun document joueur. Les permissions commerciales et de production ne sont pas définies par ce fichier.
 
+## Remplacement ponctuel du pilote V0.31 par la V0.42
+
+Exécuter `python3 tools/cloud-pilot.py` dans une session Google Cloud Shell autorisée, depuis le commit validé. Ce script indépendant du workflow GitHub exige la version et le projet attendus. Il contrôle le paquet, prépare la version Hosting, complète les domaines autorisés et active la connexion par mot de passe si nécessaire. Il compile puis actualise uniquement le bloc balisé du pilote dans les règles Firestore. Il ne modifie aucun document joueur et n’intervient pas sur la facturation. L’accès anonyme existant est requis.
+
+Ces services sont mis à jour séparément. Si une étape échoue, vérifier dans la console la version active, les paramètres de connexion et les règles avant de relancer. Les références Hosting et Firestore précédentes sont affichées pour permettre un retour manuel. Une erreur de vérification publique peut survenir après activation.
+
 ## Recette continue
 
 ```bash

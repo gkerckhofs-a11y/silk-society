@@ -38,7 +38,7 @@ class Hosting:
             assert digest(f)==h
             b=gzip.compress(f.read_bytes(),compresslevel=9,mtime=0)
             sha=hashlib.sha256(b).hexdigest();paths['/'+name]=sha;blobs[sha]=b
-        opts={'config':{'headers':[{'glob':'**','headers':{'Cache-Control':'no-cache','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}]},'labels':{'silk':'v040'}}
+        opts={'config':{'headers':[{'glob':'**','headers':{'Cache-Control':'no-cache','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}]},'labels':{'silk':'v042'}}
         version=self.api(self.endpoint+'/versions','POST',opts)['name']
         assert re.fullmatch(r'(?:projects/[\w-]+/)?sites/'+re.escape(self.site)+r'/versions/[\w-]+',version)
         todo=self.api(self.base+version+':populateFiles','POST',{'files':paths})
@@ -47,9 +47,11 @@ class Hosting:
         with ThreadPoolExecutor(max_workers=6) as pool:list(pool.map(lambda h:self.api(todo['uploadUrl'].rstrip('/')+'/'+h,'POST',blobs[h],retry=True),needed))
         self.api(self.base+version+'?updateMask=status','PATCH',{'status':'FINALIZED'})
         return version
+    def before_release(self):
+        pass
     def verify_public(self,root):
         url='https://'+self.site+'.web.app/'
-        checks=['index.html','environment-config.js','environment.js','game.js','ui.js','style.css','cloud.js','firebase-session.js','assets/nemo36.webp']
+        checks=['index.html','environment-config.js','environment.js','game.js','ui.js','style.css','cloud.js','firebase-session.js','assets/nemo36.webp','language.js','en42-00.js','en42-15.js','suppression.html']
         for _ in range(8):
             try:
                 for p in checks:
@@ -82,6 +84,9 @@ def deploy(out,request,token,client=Hosting):
     print('Version actuelle vérifiée ; transfert de',len(actual),'fichiers',flush=True)
     v=h.upload(root,m)
     assert h.current()[1]==previous,'Publication concurrente détectée'
+    if isinstance(h,Hosting):
+        h.before_release()
+        assert h.current()[1]==previous,'Publication concurrente détectée'
     marker='silk-society-pilot16' if target=='pilot' else 'silk-society-'+target
     h.api(h.endpoint+'/channels/live/releases?'+urlencode({'versionName':v}),'POST',{'message':marker})
     assert h.current()[1]==v,'Activation de version non confirmée'
