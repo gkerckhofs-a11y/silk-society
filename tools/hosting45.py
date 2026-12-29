@@ -4,7 +4,6 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import build_opener
 from urllib.error import HTTPError, URLError
-from concurrent.futures import ThreadPoolExecutor
 from build import ROOT, build, digest
 
 PROJECT='silk-society'
@@ -33,7 +32,7 @@ def package(out):
     m['files'].update({f.relative_to(site).as_posix():digest(f) for f in [site/NOTICE,*dest.iterdir()]})
     (out/'manifest.json').write_text(json.dumps(m,sort_keys=True,indent=2)+'\n')
     return {'target':'pilot','expectedPilot':PILOT,'manifestSha256':digest(out/'manifest.json'),
-            'catalogRevision':json.loads((site/INDEX).read_bytes())['revision']}
+            'hostingMode':'preserve-live-v1','catalogRevision':json.loads((site/INDEX).read_bytes())['revision']}
 
 def public(path,host=PROJECT+'.web.app'):
     with build_opener(hosting.NoRedirect).open('https://'+host+'/'+path,timeout=25) as r:
@@ -52,28 +51,58 @@ def listing(client,version):
         if not page.get('nextPageToken'):return files
         query['pageToken']=page['nextPageToken']
 
+def additions(site,files):
+    """Les seuls fichiers autorisés à changer proviennent du catalogue et de la notice."""
+    allowed={NOTICE,INDEX}
+    for path in (site/INDEX).parent.iterdir():
+        if path.name=='index.json':continue
+        assert re.fullmatch('[a-f0-9]{64}[.](webp|json)',path.name) and digest(path)==path.stem
+        name=path.relative_to(site).as_posix()
+        if name in files:
+            assert public(name)==path.read_bytes(),'Édition existante différente'
+        else:allowed.add(name)
+    return allowed
+
 def compare(site,files):
     local={p.relative_to(site).as_posix() for p in site.rglob('*') if p.is_file()}
-    assert set(files)<=local,'Des fichiers en ligne seraient supprimés'
-    assert all(f in files for f in local if f!=NOTICE and not f.startswith('editions/'))
-    def check(f):
-        if f in (NOTICE,INDEX):return
-        raw=(site/f).read_bytes()
-        z=gzip.compress(raw,compresslevel=9,mtime=0)
-        # Python utilise 3 ou 255 pour le champ OS selon sa version.
-        hashes={hashlib.sha256(z[:9]+bytes([i])+z[10:]).hexdigest() for i in [3,255]}
-        if files[f] not in hashes:assert public(f)==raw,'Écart sur '+f
-    with ThreadPoolExecutor(5) as pool:list(pool.map(check,files))
+    extra=set(files)-local
+    print('Inventaire Hosting',len(files),'fichiers dont',len(extra),'supplémentaires conservés',flush=True)
+    assert files and all(re.fullmatch('[a-f0-9]{64}',v) for v in files.values()),'Empreinte invalide'
+    missing={f for f in local-set(files) if f!=NOTICE and not f.startswith('editions/')}
+    assert not missing,('Fichiers du pilote manquants',len(missing),sorted(missing)[:3],sorted(extra)[:3])
     if INDEX in files:
         old=public(INDEX)
         if old!=(site/INDEX).read_bytes():
             assert json.loads(old)['revision']<json.loads((site/INDEX).read_bytes())['revision'],'Révision en ligne plus récente ou concurrente'
         else:
             assert NOTICE in files and public(NOTICE)==(site/NOTICE).read_bytes(),'Notice modifiée'
+            assert additions(site,files)=={INDEX,NOTICE},'Édition publique incomplète'
             return True
     else:
         assert NOTICE not in files,'Notice déjà présente sans catalogue'
     return False
+
+class CatalogHosting(hosting.Hosting):
+    def upload(self,root,manifest):
+        # Reprendre à l’identique les chemins et empreintes de la version active.
+        live=self.api(self.base+self.previous)
+        assert live['status']=='FINALIZED' and live.get('config'), 'Configuration Hosting indisponible'
+        opts={'config':live['config'],'labels':live.get('labels',{})}
+        files=self.original.copy()
+        blobs={}
+        for name in sorted(additions(root,files)):
+            path=root/name
+            assert digest(path)==manifest['files'][name]
+            content=gzip.compress(path.read_bytes(),compresslevel=9,mtime=0)
+            sha=hashlib.sha256(content).hexdigest()
+            files[name]=sha
+            blobs[sha]=content
+        assert all(files[k]==v for k,v in self.original.items() if k not in (INDEX,NOTICE))
+        version=self.upload_paths(opts,{'/'+k:v for k,v in files.items()},blobs)
+        assert listing(self,version)==files,'Inventaire du brouillon différent, activation annulée'
+        assert self.api(self.base+version)['config']==opts['config'],'Configuration du brouillon différente'
+        print('Brouillon vérifié',len(files),'fichiers, configuration identique',flush=True)
+        return version
 
 def verify(site):
     for attempt in range(8):
@@ -94,10 +123,16 @@ def publish(out,r,token):
     print('Version initiale',previous,flush=True)
     site=out/'site'
     assert h.verify_public(site),'Pilote différent'
-    if not compare(site,listing(h,previous)):
+    original=listing(h,previous)
+    if not compare(site,original):
+        def client(project,name,credential):
+            instance=CatalogHosting(project,name,credential)
+            instance.previous=previous
+            instance.original=original
+            return instance
         req=out/'activation.json'
         req.write_text(json.dumps({'target':'pilot','expectedVersion':previous,'manifestSha256':r['manifestSha256']}))
-        hosting.deploy(out,req,token)
+        hosting.deploy(out,req,token,client)
     verify(site)
 
 if __name__=='__main__':
