@@ -238,6 +238,7 @@ window.Vault=(()=>{
    '<details class="notice38"><summary>Adresse et données personnelles</summary>'+identity+
    (current?button('exportAsk','Exporter ma copie en ligne'):'')+
    '<a class="link" href="suppression.html" target="_blank" rel="noopener noreferrer">Demander un effacement hors du jeu</a></details>'+
+   (window.Wallet41&&user.emailVerified?small('economy:restore','Registre de test · Perles et acquisitions'):'')+
    (after?main('vault:later',finishLabel()):'')+button('out','Déconnexion')+legal()+
    (current?back('vault:eraseAsk','Retirer mon accord et effacer la copie'):'')+back('vault:deleteAsk','Supprimer mon compte'))
  }

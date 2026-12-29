@@ -81,7 +81,7 @@ function intro(){
  btn('browse',mini28()+'Découvrir les 21 cœurs'+ico('next'),'browse28')+
  (other?btn('settings','Retrouver un personnage','link'):'')+
  (window.Vault?btn('vault:open',ico('key')+'Mon compte et mes sauvegardes','vault28'):'')+
- legalLink38()+'</div><div class="fine">Roman interactif · 18 ans et plus<br>The Social Season · V0.40 · Aucun paiement réel</div></section></main>'
+ legalLink38()+'</div><div class="fine">Roman interactif · 18 ans et plus<br>The Social Season · V0.41 · Aucun paiement réel</div></section></main>'
 }
 // Les préférences de la galerie restent dans cet emplacement local de sauvegarde.
 const genres29={all:'Tous',women:'Femmes',men:'Hommes'};
@@ -488,7 +488,7 @@ function shop(p){
  const gear=['wear','access','jewel','scent'].includes(storeTab);
  const filters=gear?'<details class="filter"><summary>Talent recherché · '+(STATS[focusStat]||'Tous')+'</summary>'+chips('filter',{all:'Tous',...STATS},focusStat)+'</details>':'';
  const listing=Object.entries(goods).sort(([a],[b])=>requiredLevel(a)-requiredLevel(b)||goods[a][1]-goods[b][1]).filter(([,v])=>v[1]&&v[2]===storeTab&&(!gear||focusStat==='all'||v[3][focusStat])).map(([k,[name,cost,type,b,info,id]])=>btn('item:'+k,art(type==='wear'?cutArt(k,data.cut||'f'):k)+'<div>'+(p.level<requiredLevel(k)?'<small>Disponible au niveau '+requiredLevel(k)+'</small>':'')+'<b>'+name+'</b><small>'+(statline(b)||info)+'</small>'+(id?'<small>'+stories[id].short+'</small>':'')+'<strong>'+(p.owned.includes(k)?p[type]===k&&(type!=='wear'||(p.wornCut||'f')===(data.cut||'f'))?'Équipé':'Acquis':coin(cost))+'</strong></div>','item')).join('');
- const packsHTML='<p class="box">Achats simulés. Aucune carte bancaire, aucun débit réel.</p><div class="list">'+packs.map(([n,v,c],i)=>btn('pack:'+i,coin(v)+'<b>'+n+'</b><span>'+c+' €</span>','pack')).join('')+'</div>'+small('earn','Gagner des perles')+small('ledger','Consulter mes opérations');
+ const packsHTML='<p class="box">Achats simulés. Aucune carte bancaire, aucun débit réel. Ces perles restent fictives et ne seront pas converties en crédits payants.</p><div class="list">'+packs.map(([n,v,c],i)=>btn('pack:'+i,coin(v)+'<b>'+n+'</b><span>'+c+' €</span>','pack')).join('')+'</div>'+small('earn','Gagner des perles')+small('ledger','Consulter mes opérations');
  return '<section class="inner shop24"><div class="split"><h2>Bond Street</h2><span>Niveau '+p.level+'</span></div>'+(r?'<div class="prompt">'+btn('resume:'+r.id,r.shopping&&['E','B'].includes(r.id)?'Rejoindre la réception':'Reprendre avec '+stories[r.id].short,'primary')+'</div>':'')+
  chips('tab',tabs,storeTab)+'<div class="controls24">'+(storeTab==='wear'?styleChoice():'')+filters+'</div>'+(storeTab==='wear'?promenade(p):pack?packsHTML:'<p class="muted">Touchez une pièce pour l’examiner. '+(storeTab==='wear'?'Un achat débloque les deux coupes. Les bonus sont identiques.':storeTab==='bag'?'Les présents s’utilisent au fil de vos rencontres.':'L’achat équipe la pièce. Vous pouvez la ranger dans le Boudoir.')+'</p><div class="shopgrid">'+(listing||small('filter:all','Aucun résultat · Voir tout'))+'</div>')+'</section>'
 }
@@ -504,9 +504,10 @@ function goodsInfo(p,k,fromWardrobe=false){
  }
  if(k==='city')h+=main('city:'+cut,'Porter la tenue offerte');
  else if(!own&&p.level<requiredLevel(k))h+='<div class="note">Achat au niveau '+requiredLevel(k)+' · '+coin(cost)+'<p>Votre niveau · '+p.level+' · '+(nextXP(p)-p.xp)+' XP avant le niveau suivant.</p></div>'+small('library','Gagner de l’expérience');
- else if(!own)h+='<p>Solde après achat · '+(p.coins>=cost?coin(p.coins-cost):'il manque '+(cost-p.coins)+' perles')+'</p>'+ (p.coins>=cost?main('buy:'+k+':'+cut,(gear?'Acheter et équiper · ':'Acheter · ')+cost+' perles'):main('wallet','Voir les écrins de perles'));
+ else if(!own)h+='<p>Simulation · Aucun débit réel.</p><p>Solde après achat · '+(p.coins>=cost?coin(p.coins-cost):'il manque '+(cost-p.coins)+' perles')+'</p>'+ (p.coins>=cost?main('buy:'+k+':'+cut,(gear?'Acheter et équiper · ':'Acheter · ')+cost+' perles'):main('wallet','Voir les écrins de perles'));
  else if(gear)h+=main('equip:'+k+':'+cut,changeCut?'Porter cette coupe · Gratuit':p[type]===k?'Ranger dans mon écrin':'Équiper');
  else h+='<p>Dans votre collection.</p>';
+ if(cost)h+=window.Wallet41?.link('item.'+k)||'';
  pop(name,h+back('close','Fermer'))
 }
 function boudoir(p,r){
@@ -719,6 +720,7 @@ function montrer35(p,key,current=false){
  s+='<div class="solde35"><span>'+n.price+' perles</span><span>'+(ok?'Solde après achat · '+(p.coins-n.price):'Solde · '+p.coins+' perles')+'</span></div></div>';
  if(ok)s+=main((current?'confirmTip:'+n.src:'confirmSecret:'+n.key),'Dépenser '+n.price+' perles');
  else s+='<p>Il vous manque '+(n.price-p.coins)+' perles. Vous pouvez revenir plus tard.</p>';
+ s+=window.Wallet41?.link('secret.'+n.key)||'';
  pop(n.name,s+backLink+small('close','Fermer sans acheter'));
 }
 function deuxieme34(p,r){
@@ -808,6 +810,7 @@ function act(action){
  switch(a){
   case 'notices':return legal38(k);
   case 'close':if(window.Vault?.dismiss?.())return;modal.close();return;
+  case 'economy':return window.Wallet41?.action(k,n);
   case 'vault':return window.Vault?.action(k);
   case 'season':window.Season.action(k,n,stamp);return;
   case 'circle':return window.Circles.act(k,n);
