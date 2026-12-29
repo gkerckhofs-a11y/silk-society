@@ -19,11 +19,11 @@ with tempfile.TemporaryDirectory() as td:
         p.write_text(t.replace(a,b))
     # Les pages distantes, cadres, formulaires et scripts externes sont exclus.
     change('index.html','<meta charset="utf-8">',"""<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://europe-west1-silk-society.cloudfunctions.net; base-uri 'none'; form-action 'none'; frame-src 'none'">""")
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://europe-west1-silk-society.cloudfunctions.net; base-uri 'none'; form-action 'none'; frame-src 'none'">""")
     change('index.html','<script src="language.js">','<script src="mobile43.js"></script><script src="language.js">')
     change('ui.js',"case 'notices':","case 'reminder43':return SilkDevice.reminders(SilkLanguage.current());\n  case 'notices':")
     change('ui.js',"pop('Préférences',","pop('Préférences',small('reminder43','Mes rappels de lecture')+")
-    change('ui.js','V0.42','V0.43')
+    change('ui.js','V0.42','V0.44')
     change('cloud.js','const url=URL.createObjectURL','if(window.SilkDevice)return SilkDevice.exportCopy(JSON.stringify(file,null,2));\n  const url=URL.createObjectURL')
     change('wallet.js',"if(!window.SilkEnvironment?.emulator||location.protocol!=='http:'||location.port!=='8080')return;","if(!window.SilkDevice?.laboratory())return;")
     change('wallet.js',"if(!w.revision)h+=main('economy:welcome','Recevoir 130 perles de test · Gratuit');\n  else h+=", "if(w.account)h+=window.Mobile43.shop(w.account);\n  h+=")
@@ -32,3 +32,58 @@ with tempfile.TemporaryDirectory() as td:
     change('wallet.js','Recette locale · Aucun paiement réel.', 'Laboratoire Google Play · Carte de test uniquement.')
     change('wallet.js','if(!active())return;\n   if(!response.ok)',"if(!active())return;\n   if(response.ok&&w.account)window.Mobile43.bind(u,w.account);\n   if(!response.ok)")
     shutil.copyfile(src/'mobile43.js',dest/'mobile43.js')
+    for name in ('schema44.js','cache44.js','shelf44.js'):
+        shutil.copyfile(src/name,dest/name)
+    change('index.html','<script src="ui.js">','<script src="schema44.js"></script><script src="cache44.js"></script><script src="shelf44.js"></script><script src="ui.js">')
+    def ui(a,b):change('ui.js',a,b)
+    change('game.js','function scene(r,p){','function scene(r,p){return Shelf44.patch(r,originalScene44(r,p))}\nfunction originalScene44(r,p){')
+    change('game.js',"['nacre','deck','report']","['nacre','deck','report','edition44']")
+    change('game.js',"const canMeetC=p=>!!p.runs.C||","const canMeetC=p=>!!p.runs.C||Object.keys(p.serial44||{}).some(k=>Shelf44.serial(k)&&p.earned[k+'heart'])||")
+    ui('src="assets/\'+esc(id)+\'.webp"', 'src="\'+Shelf44.source(id)+\'"')
+    ui("Vingt et un cœurs à conquérir.", "'+(Shelf44.list().length===21?'Vingt et un cœurs à conquérir.':Shelf44.list().length+Shelf44.translate(' cœurs à conquérir.',' hearts to win.'))+'")
+    ui("'Découvrir les 21 cœurs'", "Shelf44.translate('Découvrir les '+Shelf44.list().length+' cœurs','Meet all '+Shelf44.list().length+' characters')")
+    ui("'Découvrir les '+storyIds.length+' cœurs'", "Shelf44.translate('Découvrir les '+Shelf44.list().length+' cœurs','Meet all '+Shelf44.list().length+' characters')")
+    ui("const list=order28.filter", "const list=Shelf44.list().filter")
+    ui('  switch(progress){','  if(Shelf44.serial(id))return Shelf44.progress(p,id,progress);\n  switch(progress){')
+    ui('function browse28(id){','function browse28(id){\n if(Shelf44.serial(id))return Shelf44.invite(id);')
+    ui("art(stories[k].portrait)+'<span><b>'","art(stories[k].portrait)+'<span>'+Shelf44.badge(k)+'<b>'")
+    ui("function coverAction28(p,id){","function coverAction28(p,id){\n if(Shelf44.serial(id))return Shelf44.record(id)?'open44:'+id:'invite:'+id;")
+    ui("const status=locked?", "const saved=Shelf44.record(id,p);\n const status=saved?(won?'Cœur conquis':saved.finished?'À retenter':'En cours'):locked?")
+    ui("return btn(action,art(s.portrait)+\n", "return btn(action,art(s.portrait)+Shelf44.badge(id)+\n")
+    ui("function invitations30(day=daily()){","function invitations30(day=daily()){\n const custom=Shelf44.month(day);if(custom)return custom;")
+    ui("const action=pending28(r)?", "const action=Shelf44.record(id)?(Shelf44.record(id).finished?'Relire la fin':'Reprendre'):pending28(r)?")
+    ui("const matches=visible29(p,{gender,group:'all'}),","const all44=visible29(p,{gender,group:'all'}),matches=all44.filter(x=>!Shelf44.serial(x)),")
+    ui("const row=matches.filter", "const row=all44.filter")
+    ui("const rank=k=>pending28", "const rank=k=>Shelf44.serial(k)?6:pending28")
+    ui("'+hero28(p,id)+firstHearts34", "'+Shelf44.resume(p)+hero28(p,id)+firstHearts34")
+    ui("album?window.Season.collection(p):kept", "album?Shelf44.archives(p,true)+window.Season.collection(p):kept")
+    ui("'<p>'+info+'</p>'+(r?", """'<p>'+info+'</p>'+(Shelf44.record(id)?btn('restart44:'+id,ico('repeat')+'Rejouer','again28'):r?""")
+    ui('function invitation(id){','function invitation(id){\n if(Shelf44.serial(id))return Shelf44.invite(id);')
+    ui("if(k&&k!=='C'&&storyIds.includes(k))","if(k&&k!=='C'&&(storyIds.includes(k)||Shelf44.serial(k)))")
+    ui("if(storyIds.includes(first))invitation(first)","if(storyIds.includes(first)||Shelf44.serial(first))invitation(first)")
+    ui("pop('Préférences',small('reminder43'", "pop('Préférences',Shelf44.status()+small('sync44',Shelf44.translate('Actualiser la bibliothèque','Refresh library'))+small('reminder43'")
+    ui("pop('Archives','<div class=\"picker38\">'+search+", "pop('Archives','<div class=\"picker38\">'+search+Shelf44.archives(p)+")
+    ui("(!mine.length?'<p>Vos histoires", "(!mine.length&&!Shelf44.archives(p)?'<p>Vos histoires")
+    ui("const has=books38(p).length;", "const has=books38(p).length||Shelf44.archives(p);")
+    ui("function journal(p){", "function journal(p){\n if(p.read44&&Shelf44.record(p.read44))return Shelf44.notebook(p);")
+    ui("function render(stay=false){","function render(stay=false){\n Shelf44.setup();")
+    ui("(page==='read'&&r?storyView(p,r):","(page==='serial44'?Shelf44.reader(p):page==='read'&&r?(Shelf44.ready(r)?storyView(p,r):Shelf44.waiting()):")
+    ui("page!=='read'&&reading","page!=='read'&&page!=='serial44'&&reading")
+    ui("pg==='read'?'shelf:all'","pg==='read'||pg==='serial44'?'shelf:all'")
+    ui("case 'book':if(!storyIds", "case 'book':delete p.read44;if(!storyIds")
+    ui("case 'resume':if(!p.runs[k])return;", "case 'resume':if(!p.runs[k]||Shelf44.classicAction(a,k))return;delete p.read44;")
+    ui("case 'start':data.story=k;startRun(p,k);", """case 'sync44':modal.close();return Shelf44.refresh(true);
+  case 'new44':return Shelf44.open(k,true);
+  case 'open44':return Shelf44.open(k,false);
+  case 'restart44':return Shelf44.restart(k);
+  case 'move44':return Shelf44.move(k,n,stamp);
+  case 'start':if(!storyIds.includes(k)||Shelf44.classicAction(a,k))return;
+   delete p.read44;data.story=k;startRun(p,k);
+   if(Shelf44.cards.has(k))p.runs[k].edition44=Shelf44.cards.get(k);""")
+    with (dest/'ui.js').open('a') as f:f.write('\nShelf44.restore();Shelf44.boot();\n')
+    with (dest/'style.css').open('a') as f:f.write("""
+.fresh44{display:block;color:#ffdda0;font-size:.73rem;font-weight:700;letter-spacing:.04em}
+.jacket28 .fresh44{position:absolute;left:8px;top:44px;background:#501c39;color:#fff4db;z-index:2;padding:4px 8px;border-radius:4px}
+.front28>.quick28{margin:8px auto;width:100%;max-width:38rem}
+""")
+    ui("slot=+k;data=readSlot(slot)||initial();", "slot=+k;data=readSlot(slot)||initial();Shelf44.restore();")
