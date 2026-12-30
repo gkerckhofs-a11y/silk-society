@@ -1,0 +1,10 @@
+.reader .stage{justify-content:center}
+.reader .stage .cover,.reader.paris27 .stage .cover,.reader.intimate .stage .cover.portrait32{
+ position:static;aspect-ratio:auto;width:min(94%,calc((100svh - var(--bar) - var(--nav) - 32px)*var(--ratio50,1)));height:auto;max-width:94%;max-height:calc(100svh - var(--bar) - var(--nav) - 32px);
+ object-fit:contain;object-position:center;border-radius:4px;box-shadow:0 0 0 1px #cfab7259,0 16px 46px #0904089c}
+.reader .stage img.original50{display:none}
+@media(max-width:850px){
+ .reader .stage .cover,.reader.paris27 .stage .cover,.reader.intimate .stage .cover.portrait32{
+  width:min(100%,calc(min(42svh,420px)*var(--ratio50,1)));max-width:100%;height:auto;max-height:min(42svh,420px);margin:auto}
+ .reader.intimate .stage .cover,.reader.intimate .stage .cover.portrait32{width:min(100%,calc(57svh*var(--ratio50,1)));max-height:57svh}
+}

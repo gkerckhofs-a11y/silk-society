@@ -138,6 +138,13 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    click('start:F')
    assert ('boutique de réparation' if lang=='fr-BE' else 'repair shop') in p.inner_text('.reader .role48')
    assert p.evaluate("data.p.house==='Clairval'&&data.p.name==='Rose'")
+   p.wait_for_selector('.reader .stage canvas.enhanced50',state='visible')
+   assert p.evaluate('''()=>{
+    const img=document.querySelector('.reader .stage img'), canvas=img.nextElementSibling;
+    return canvas.width>=img.naturalWidth*2&&canvas.height>=img.naturalHeight*2&&
+      getComputedStyle(canvas).objectFit==='contain'&&canvas.clientWidth<=innerWidth&&
+      canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((x,i)=>i%4!==3&&x>80)
+   }''')
    result=p.evaluate("""async()=>{
     data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});data.p.earned.Fheart=true;
     const hints=[];
