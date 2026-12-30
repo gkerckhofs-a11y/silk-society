@@ -1,4 +1,4 @@
-// The crossing belongs to episode one. No buy action or link to a future book.
+// The crossing closes episode one and passes its contact to the London invitation.
 const crossing52=(()=>{
  const t=lang48;
  const routes={
@@ -16,7 +16,7 @@ const crossing52=(()=>{
    ['Lord de Winter · Tour de Londres','Lord de Winter · Tower of London']]
  };
  function panel(end,archived=false,p){
-  const prior=routes[p?.solved52?.lys?.[1]?.contact];
+  const prior=contact(p?.runs?.U?.prior53?.contact||p?.solved52?.lys?.[1]?.contact);
   const route=Object.hasOwn(routes,end.contact)?routes[end.contact]:null;
   const block=(artwork,body)=>'<div class="cross52" translate="no">'+art(artwork,'','wide')+body+'</div>';
   if(!route&&archived)return '';
@@ -26,7 +26,7 @@ const crossing52=(()=>{
    '<blockquote>'+t('« TUEZ LA ROSE. »','“TUEZ LA ROSE.” In English, “KILL THE ROSE.”')+'</blockquote>'+
    para(t('Vous pensez à votre apprentie. Athos blêmit. « Votre Rose est chez sa mère. La nôtre est à Londres. C’est le nom de notre agent au Bal des veuves, demain soir. Vous avez l’invitation qui vous ouvrira la porte. Voici le billet pour Calais. »','You think of your apprentice. Athos goes pale. “Your Rose is at her mother’s. Ours is in London. It’s the code name of our agent at tomorrow night’s Widows’ Ball. You have the invitation to get you in. Here’s your ticket to Calais.”'))+
    '<b>'+t('À qui confier l’ordre intercepté ?','Who should receive the intercepted order?')+'</b>'+
-   '<p>'+(end.caseWon?t('Votre choix sera enregistré pour votre arrivée à Londres dans l’épisode 2.','Your choice will be saved for your arrival in London in episode 2.'):t('Découvrez la traversée. Seule une enquête résolue permet de garder ce contact pour l’épisode 2.','Enjoy the crossing. Only a solved case lets you save this contact for episode 2.'))+'</p>'+
+   '<p>'+(end.caseWon&&p?.runs?.U?t('Ce choix sera pris en compte quand vous rejouerez l’épisode 2. Votre partie à Londres conserve son propre contact.','This choice takes effect when you replay episode 2. Your existing London reading keeps its own contact.'):end.caseWon?t('Votre choix sera enregistré pour votre arrivée à Londres dans l’épisode 2.','Your choice will be saved for your arrival in London in episode 2.'):t('Découvrez la traversée. Seule une enquête résolue permet de garder ce contact pour l’épisode 2.','Enjoy the crossing. Only a solved case lets you save this contact for episode 2.'))+'</p>'+
    Object.entries(routes).map(([id,line])=>small('relay52:'+id,t(...line[0]))).join(''));
   return block('Wcalais','<h3>'+t('Calais · Le dernier paquebot','Calais · The last packet boat')+'</h3>'+
    para(t(...route[0]))+para(t(...route[1]))+
@@ -34,7 +34,7 @@ const crossing52=(()=>{
    block('Wchannel',para(t('Une femme vous attend à la proue. Les boucles blondes, le lys d’or, jusqu’au grain de beauté sous l’œil… Elle a le visage de Milady. Une goutte d’eau glisse sur sa joue. Vous guettez une traînée d’encre.','A woman waits for you at the bow. The blonde curls, the golden lily, even the beauty spot beneath her eye… She has Milady’s face. A drop of water runs down her cheek. You watch for a streak of ink.'))+
    para(end.end>=4?t('Elle ouvre sa broche. Dans le minuscule miroir brille le lys que vous portez au col. Qui donc a fait copier le bijou ?','She opens her brooch. In the tiny mirror the lily at your own collar gleams. Who had the jewel copied?'):t('Elle ouvre sa broche. Le même miroir qu’à l’atelier. Si c’est la cadette, elle a poussé l’imitation jusque dans les détails qu’on ne voit pas.','She opens her brooch. The very same mirror you saw in the studio. If this is the younger sister, she’s copied even the details no one sees.'))+
    para(t('« Je suis Jeanne. Je vais vous demander une faveur. Demain, quand vous danserez avec ma sœur, dites-lui que vous m’avez vue tomber à la mer. »','“I’m Jeanne. I have a favour to ask. Tomorrow, when you dance with my sister, tell her you saw me fall overboard.”'))+
-   '<b>'+t('Ce voyage · ','This crossing · ')+t(...route[2])+'</b>')+Salon52.next(p,archived,prior?t(...prior[2]):null)
+   '<b>'+t('Ce voyage · ','This crossing · ')+t(...route[2])+'</b>')+Salon52.next(p,archived,prior)
  }
  function send(p,r,key){
   if(!r||p?.runs.W!==r||!r.end||r.feedback||r.private||r.end.contact||!Object.hasOwn(routes,key))return false;
@@ -43,5 +43,6 @@ const crossing52=(()=>{
   remember52(p,r);
   return true
  }
- return {panel,send}
+ function contact(key){return Object.hasOwn(routes,key)?t(...routes[key][2]):''}
+ return {panel,send,contact}
 })();

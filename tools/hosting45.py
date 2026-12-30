@@ -6,7 +6,7 @@ from urllib.request import build_opener
 from urllib.error import HTTPError, URLError
 from build import ROOT, build, digest, SOURCE
 from shared47 import web, WEB_FILES
-from art52 import ART52, stage_illustrations
+from art52 import SAGA_ART, stage_illustrations
 
 PROJECT='silk-society'
 PILOT='31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be'
@@ -19,6 +19,15 @@ PREVIOUS_51={
     "cloud.js": "6b0e4a9a4c4b9014a9f1e4ba79cf5254af04b70b5184af48bf202af07a39e792",
     "game.js": "1e87cb660bcc91f524caaa2e78e36a6efa655708cb52060759946a9dcb3eab7b",
     "season.js": "6990d2a6f577ddc2dc6961fe38223eb0fe8eff5ec2324eb850ef65191d2f4938"
+}
+PREVIOUS_52={
+    "index.html": "119eb43a0f19fd8defa94fde57a1f4ebf702257d267877a8af34287ef3b7b878",
+    "ui.js": "b8061e4d492a3ea4b280900780db38412e62062517690b0348f3797e334bd706",
+    "style.css": "f4f43434cd7898c1545df2320c495ec2283c22de0a02724334fee5e0182e72ad",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "6b0e4a9a4c4b9014a9f1e4ba79cf5254af04b70b5184af48bf202af07a39e792",
+    "game.js": "4e8f6b3a41993fa4cbe8e6970af430d89d7bf761304b283c610d877a36aa95cd",
+    "season.js": "15fd78a092b201e60fd9dbcf6fc86b1ea0072fcfcc944a48861c37d060a4b12e"
 }
 REQUEST=ROOT/'releases/request.json'
 INDEX='editions/v1/index.json'
@@ -33,7 +42,7 @@ def package(out):
     site=out/'site'
     m['version']=web(site)
     stage_illustrations(site)
-    m['files'].update({name:digest(site/name) for name in WEB_FILES|ATLASES|ART52})
+    m['files'].update({name:digest(site/name) for name in WEB_FILES|ATLASES|SAGA_ART})
     subprocess.run(['node',str(ROOT/'tools/catalog44.cjs')],check=True)
     (site/NOTICE).write_bytes(subprocess.check_output(['node',str(ROOT/'tools/privacy45.cjs')]))
     directory=ROOT/'editions/firebase/v1'
@@ -83,9 +92,9 @@ def compare(site,files):
     extra=set(files)-local
     print('Inventaire Hosting',len(files),'fichiers dont',len(extra),'supplémentaires conservés',flush=True)
     assert files and all(re.fullmatch('[a-f0-9]{64}',v) for v in files.values()),'Empreinte invalide'
-    missing={f for f in local-set(files) if f not in ATLASES|ART52|{NOTICE} and not f.startswith('editions/')}
+    missing={f for f in local-set(files) if f not in ATLASES|SAGA_ART|{NOTICE} and not f.startswith('editions/')}
     assert not missing,('Fichiers du pilote manquants',len(missing),sorted(missing)[:3],sorted(extra)[:3])
-    for n in (ATLASES|ART52)&files.keys():
+    for n in (ATLASES|SAGA_ART)&files.keys():
         assert public(n)==(site/n).read_bytes(),('Illustration distante différente',n)
     if INDEX in files:
         old=public(INDEX)
@@ -94,7 +103,7 @@ def compare(site,files):
         else:
             assert NOTICE in files and public(NOTICE)==(site/NOTICE).read_bytes(),'Notice modifiée'
             assert additions(site,files)=={INDEX,NOTICE},'Édition publique incomplète'
-            return (ATLASES|ART52)<=files.keys()
+            return (ATLASES|SAGA_ART)<=files.keys()
     else:
         assert NOTICE not in files,'Notice déjà présente sans catalogue'
     return False
@@ -108,7 +117,7 @@ class CatalogHosting(hosting.Hosting):
         files=self.original.copy()
         blobs={}
         # Add new illustrations only. Preserve existing hashes, including old atlases.
-        new_images=(ATLASES|ART52)-files.keys()
+        new_images=(ATLASES|SAGA_ART)-files.keys()
         for name in sorted(additions(root,files)|WEB_FILES|new_images):
             path=root/name
             assert digest(path)==manifest['files'][name]
@@ -127,7 +136,7 @@ def verify(site):
     for attempt in range(8):
         try:
             if all(public(f,host)==(site/f).read_bytes() for host in (PROJECT+'.web.app','silksociety.app')
-                   for f in [INDEX,NOTICE,'suppression.html',*sorted(WEB_FILES|ATLASES|ART52)]):
+                   for f in [INDEX,NOTICE,'suppression.html',*sorted(WEB_FILES|ATLASES|SAGA_ART)]):
                 print('SILK-45-OK · https://silk-society.web.app/'+INDEX,flush=True)
                 return
         except (HTTPError,URLError,OSError):pass
@@ -145,7 +154,8 @@ def publish(out,r,token):
     current={name:public(name) for name in WEB_FILES}
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
-        assert all(hashlib.sha256(current[n]).hexdigest()==PREVIOUS_51[n] for n in WEB_FILES),'Interface concurrente'
+        fingerprints={n:hashlib.sha256(current[n]).hexdigest() for n in WEB_FILES}
+        assert fingerprints in (PREVIOUS_51,PREVIOUS_52),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
             for name,body in current.items():

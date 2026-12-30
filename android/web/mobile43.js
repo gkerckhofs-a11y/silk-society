@@ -1,7 +1,7 @@
 'use strict';
 Object.assign(window.SilkEnglish,{
  'Mes rappels de lecture':'Reading reminders',
- 'The Social Season · V0.52 · Aucun paiement réel':'The Social Season · V0.52 · No real payments',
+ 'The Social Season · V0.53 · Aucun paiement réel':'The Social Season · V0.53 · No real payments',
  'Laboratoire Google Play · Carte de test uniquement.':'Google Play lab · Test card only.',
  'Vérifier mes achats Google Play':'Check my Google Play purchases'
 });

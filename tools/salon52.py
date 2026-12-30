@@ -18,11 +18,13 @@ def apply(change):
            "lang48('Découvrir les '+storyIds.length+' cœurs','Meet all '+storyIds.length+' characters')",0)
     change('ui.js',"'Découvrir les '+storyIds.length+' cœurs')+'</section>'",
            "lang48('Découvrir les '+storyIds.length+' cœurs','Meet all '+storyIds.length+' characters'))+'</section>'",0)
-    ui('const character28={',"const character28={W:'Milady',")
+    ui('const character28={',"const character28={W:'Milady',U:'Milady',")
     ui("const order28=[","const order28=['W',")
     ui("class=\"mini28\">'+['T','A','O']", "class=\"mini28\">'+['W','T','A']")
     ui('const groups29={',"const groups29={sagas:'Sagas',")
     ui("const roles={","""const roles={
+ U:['Vous êtes photographe. À Londres, une femme porte votre portrait au poignet comme si elle était votre veuve. Avant la dernière valse, retrouvez la Rose, l’agent qu’on veut tuer au bal.',
+    'You’re a photographer. In London, a woman wears your portrait on her wrist as though she were your widow. Before the last waltz, find the Rose, the agent marked for death at the ball.'],
  W:['Vous tenez un atelier de photographie à Paris. Sur votre méridienne, Milady de Winter fait la morte. À minuit, un messager viendra chercher une photographie truquée qui accuse votre apprentie Rose de meurtre.',
     'You run a photography studio in Paris. Milady de Winter is playing dead. At midnight, a messenger will collect a photograph that could get your apprentice Rose accused of murder.'],""")
     # Keep one shared difficulty guide per invitation, even before a profile exists.
@@ -30,7 +32,7 @@ def apply(change):
     def guide(prefix,preview):
         old=' const s=stories[id];\n pop(character28[id],art(s.portrait,\'\',\'wide storyPic28\')+\'<div class="kicker">\'+settingOf(id)+\'</div><p class="letter">'+prefix
         ui(old,old.replace(' const s=stories[id];',""" const s=stories[id],guide52=Mobile43.difficultyGuide(s);
- if(id==='W')return Salon52.invite(guide52,"""+preview+");"))
+ if(Salon52.isLily(id))return Salon52.invite(guide52,"""+preview+",id);"))
     guide("'+s.hint", 'true')
     guide("« '+s.quote", 'false')
     ui("k==='C'?'Après un cœur':stories[k].place",
@@ -39,43 +41,59 @@ def apply(change):
     # Home keeps the active reading first. A saga has its own area, outside the free pair.
     ui("available=k=>k!=='C'||canMeetC(p);","available=k=>k!=='W'&&(k!=='C'||canMeetC(p));")
     ui("filter(k=>k!==id&&!pair.includes(k))","filter(k=>k!==id&&k!=='W'&&!pair.includes(k))")
-    ui("+pair30(p,pair)+","+(id!=='W'&&gender!=='men'?Salon52.card(p):'')+pair30(p,pair)+")
-    ui("const lead=running?","const lead=id==='W'?'Saga · '+Salon52.sceneLabel():running?")
-    ui("r?count+' / 5 fins':s.place","r?count+' / 5 fins':id==='W'?Salon52.badge(p):s.place")
-    ui("const info=r?esc(subtitle28(r,p)):","const info=(id==='W'?'<b>Saga · '+Salon52.sceneLabel()+'</b><br>':'')+(r?esc(subtitle28(r,p)):")
+    ui("+pair30(p,pair)+","+(!Salon52.isLily(id)&&gender!=='men'?Salon52.card(p):'')+pair30(p,pair)+")
+    ui("const lead=running?","const lead=Salon52.isLily(id)?'Saga · '+Salon52.sceneLabel(id):running?")
+    ui("r?count+' / 5 fins':s.place","r?count+' / 5 fins':Salon52.isLily(id)?Salon52.badge(p,id):s.place")
+    ui("const info=r?esc(subtitle28(r,p)):","const info=(Salon52.isLily(id)?'<b>Saga · '+Salon52.sceneLabel(id)+'</b><br>':'')+(r?esc(subtitle28(r,p)):")
     ui("ouvrira sa loge à l’opéra.':s.hint;", "ouvrira sa loge à l’opéra.':s.hint);")
+    # A single catalogue card follows the most recent unfinished chapter.
+    ui("case 'ongoing':return pending28(p.runs[id]);", "case 'ongoing':return pending28(p.runs[id])||id==='W'&&pending28(p.runs.U);")
+    ui("list.map(id=>{\n  const r=p.runs[id],s=stories[id];", "list.map(heart=>{\n  const id=heart==='W'?Salon52.current(p):heart;\n  const r=p.runs[id],s=stories[id];")
+    ui("data-person=\"'+id+'\"", "data-person=\"'+heart+'\"")
+    ui("locked=id==='C'&&!canMeetC(p),won=p.earned[id+'heart'];","locked=id==='C'&&!canMeetC(p),won=p.earned[(id==='U'?'W':id)+'heart'];")
+    ui("btn('restart:'+id,ico('repeat')+'Rejouer','again28'):'')", "btn('restart:'+id,ico('repeat')+'Rejouer','again28'):'')+(heart==='W'?back('shelf:sagas',lang48('Tous les épisodes','All episodes')):'')")
     ui("(list.length?'<div class=\"catalog28\">'","(f.group==='sagas'&&list.length===1&&list[0]==='W'?Salon52.card(p,true):list.length?'<div class=\"catalog28\">'")
     ui("case 'shelf':\n   data.page='library';","""case 'shelf':
-   if(k==='sagas'&&libraryTab==='books')resetDiscovery29();
+   if(k==='sagas'&&!(modal.open&&modal.querySelector('.criteria29')))resetDiscovery29();
    data.page='library';""")
 
     # No shortcut (including a manual start or restart) may charge the player.
     ui("case 'invite':invitation(k);return;","""case 'invite':invitation(k);return;
-  case 'offerPass52':return Salon52.confirm(p);
-  case 'earnSaga52':if(p)showEarnings(p,true);return;
+  case 'offerPass52':return Salon52.confirm(p,k);
+  case 'earnSaga52':if(p)showEarnings(p,k==='U'?'U':'W');return;
   case 'easySaga52':
    if(!p)return;
    resetDiscovery29();data.discovery.difficulty='1/5';
    data.page='library';data.shelf=libraryTab='all';break;""")
-    ui("case 'start':","case 'start':if(k==='W'&&(!p||!hasPass52(p)))return p?invitation(k):browse28(k);")
-    ui("case 'restart':pop(","case 'restart':if(k==='W'&&(!p||!hasPass52(p)))return p?invitation(k):browse28(k);pop(")
-    ui("case 'wallet':data.page='shop';","case 'wallet':data.page='shop';if(k==='W')data.return52=true;else delete data.return52;")
+    ui("case 'start':","case 'start':if(Salon52.isLily(k)&&(!p||!hasPass52(p,stories[k])))return p?invitation(k):browse28(k);")
+    ui("case 'restart':pop(","case 'restart':if(Salon52.isLily(k)&&(!p||!hasPass52(p,stories[k])))return p?invitation(k):browse28(k);pop(")
+    ui("case 'wallet':data.page='shop';","case 'wallet':data.page='shop';if(Salon52.isLily(k))data.return52=k;else delete data.return52;")
     ui("if(a==='shop')storeTab='wear';","if(a==='shop'){storeTab='wear';delete data.return52}")
-    ui("const packsHTML=","const packsHTML=(data.return52?small('invite:W',lang48('Retour à Milady','Back to Milady')):'')+")
+    ui("const packsHTML=","const packsHTML=(data.return52?small(data.return52==='U'?'invite:U':'invite:W',lang48('Retour à Milady','Back to Milady')):'')+")
     ui("function showEarnings(p){pop('Gagner des perles',","""function showEarnings(p,saga=false){pop('Gagner des perles',
- (saga?'<div class="earn52" translate="no">'+small('invite:W',lang48('Retour à Milady','Back to Milady'))+
+ (saga?'<div class="earn52" translate="no">'+small(saga==='U'?'invite:U':'invite:W',lang48('Retour à Milady','Back to Milady'))+
  '<p>'+lang48('Chacune des six premières serrures rapporte 5 perles à sa première ouverture. Chaque nouvelle conquête en rapporte 120.',
  'Each new lock from 1 to 6 earns 5 pearls. Winning a heart for the first time earns 120.')+'</p>'+
  small('easySaga52',lang48('Choisir une aventure facile','Choose an easy adventure'))+'</div>':'')+""")
-    ui("render(true);showEarnings(p)}return","render(true);showEarnings(p,!!modal.querySelector('.earn52'))}return")
+    ui("render(true);showEarnings(p)}return","render(true);showEarnings(p,modal.querySelector('.earn52 [data-do=\"invite:U\"]')?'U':!!modal.querySelector('.earn52'))}return")
 
     # Keep the story identifiable in the journal and archived endings.
-    ui("const label=character28[id],details=", "const label=character28[id]+(id==='W'?' · '+Salon52.sceneLabel():''),details=")
-    ui("'+esc(s.title)+'</div></div>'+","'+(book==='W'?Salon52.sceneLabel()+' · ':'')+esc(s.title)+'</div></div>'+")
-    ui("function bilan(r){","function bilan(r){\n if(r.id==='W')return Salon52.review(r);")
-    ui("storyShelf(r.id)==='legends'&&stories[r.id].grade", "(r.id==='W'||storyShelf(r.id)==='legends')&&stories[r.id].grade")
-    ui("['S','V','F','X','Y','T','O','A'].includes(","['W','S','V','F','X','Y','T','O','A'].includes(")
-    ui("else{artwork=storyShelf(r.id)","else{artwork=r.id==='W'?'W17':storyShelf(r.id)")
-    ui("epilogueText(end)+","epilogueText(end)+(r.id==='W'?Salon52.next():'')+")
-    ui("epilogueText(e)+back(","epilogueText(e)+(id==='W'?Salon52.next():'')+back(")
-    ui("shown.endsWith('soir')||","r.id==='W'||shown.endsWith('soir')||")
+    ui("const label=character28[id],details=", "const label=character28[id]+(Salon52.isLily(id)?' · '+Salon52.sceneLabel(id):''),details=")
+    ui("'+esc(s.title)+'</div></div>'+","'+(Salon52.isLily(book)?Salon52.sceneLabel(book)+' · ':'')+esc(s.title)+'</div></div>'+")
+    ui("function bilan(r){","function bilan(r){\n if(Salon52.isLily(r.id))return Salon52.review(r);")
+    ui("storyShelf(r.id)==='legends'&&stories[r.id].grade", "(Salon52.isLily(r.id)||storyShelf(r.id)==='legends')&&stories[r.id].grade")
+    ui("['S','V','F','X','Y','T','O','A'].includes(","['W','U','S','V','F','X','Y','T','O','A'].includes(")
+    ui("else{artwork=storyShelf(r.id)","else{artwork=Salon52.isLily(r.id)?r.id+'17':storyShelf(r.id)")
+    ui("epilogueText(end)+","epilogueText(end)+(r.id==='W'?Salon52.next():'')+(r.id==='U'?Salon52.brussels(p,false):'')+")
+    ui("epilogueText(e)+back(","epilogueText(e)+(id==='W'?Salon52.next():'')+(id==='U'?Salon52.brussels(p,true):'')+back(")
+    ui("shown.endsWith('soir')||","Salon52.isLily(r.id)||shown.endsWith('soir')||")
+
+    ui("if(!storyIds.includes(k)||!p.runs[k])return;book=k;", "if((!storyIds.includes(k)&&k!=='U')||!p.runs[k])return;book=k;")
+    ui("if(!p||!storyIds.includes(k))return;", "if(!p||!storyIds.includes(k)&&k!=='U')return;")
+    ui("const order=[data.story,...storyIds.filter", "const order=[data.story,...[...storyIds,'U'].filter")
+    ui("storyIds.length*3+' portraits privés", "(storyIds.length+1)*3+' portraits privés")
+    ui("esc(stories[id].name)+'<small>'+n+' / 3", "esc(stories[id].name)+(Salon52.isLily(id)?' · '+Salon52.sceneLabel(id):'')+'<small>'+n+' / 3")
+    ui("main('soc:heart:'+r.id,", "main('soc:heart:'+(r.id==='U'?'W':r.id),")
+    change('season.js',"(r?small('resume:'+id,r.end?'Retrouver ma fin':'Poursuivre'):small('invite:'+id,'Voir l’invitation'))+",
+           "(id==='W'?small('shelf:sagas',lang48('Tous les épisodes','All episodes')):r?small('resume:'+id,r.end?'Retrouver ma fin':'Poursuivre'):small('invite:'+id,'Voir l’invitation'))+")
+    change('season.js',"(r?.end?small('restart:'+id,'Rejouer'):'')","(id!=='W'&&r?.end?small('restart:'+id,'Rejouer'):'')")

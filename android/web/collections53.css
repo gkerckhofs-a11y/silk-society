@@ -1,0 +1,20 @@
+.voyages53{margin:0 0 16px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(112deg,#512c3d66,#26182566);overflow-wrap:anywhere}
+.voyages53 summary{display:flex;align-items:center;gap:8px;list-style:none;padding:9px 0;min-height:46px;color:var(--gold);line-height:1.35;font-weight:bold}
+.voyages53 summary::-webkit-details-marker{display:none}
+.voyages53 summary>span{flex:1}
+.voyages53 summary::after{content:'+';font-size:1.25rem;width:1em;text-align:center}
+.voyages53[open]>summary::after,.voyages53 details[open]>summary::after{content:'−'}
+.voyages53 details{border-top:1px solid var(--line)}
+.voyages53 details summary{font:1.16rem/1.35 var(--serif);color:var(--ivory)}
+.voyages53 summary b{font:700 .95rem/1.35 Lato,sans-serif}
+.voyages53 svg{width:18px;color:var(--gold)}
+.voyages53 p{margin:0 0 12px;color:var(--quiet);font-size:.94rem}
+.ports53{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:10px;padding-bottom:14px}
+.port53{display:grid;grid-template-columns:clamp(48px,20%,72px) 1fr 16px;align-items:center;gap:10px;width:100%;text-align:left;background:#190f18a6;border:1px solid var(--line);padding:10px;border-radius:9px}
+.port53:hover,.port53:focus-visible{border-color:var(--gold)}
+.port53 img{aspect-ratio:3/4;border-radius:40%;object-position:center 25%}
+.port53>span{display:grid;gap:4px;line-height:1.35;font-size:.95rem}
+.port53 b{font:1.17rem/1.2 var(--serif)}
+.port53 i{color:var(--quiet)}
+.port53 small{color:var(--gold);margin:0}
+@media(max-width:380px){.voyages53{padding:0 8px}.port53{padding:9px 7px;gap:6px;grid-template-columns:42px 1fr 14px}}

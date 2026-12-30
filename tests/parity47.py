@@ -11,10 +11,11 @@ from release import prepare
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  out=Path(tmp)/'web'
  request,_=prepare(hosting.REQUEST,out)
- for name in hosting.ART52:
+ for name in hosting.SAGA_ART:
   assert (out/'site'/name).read_bytes()==(root/'android/build/bundled'/name).read_bytes()
  for edition in (out/'site',root/'android/build/bundled'):
-  subprocess.run(['node',str(root/'tests/milady52.cjs'),str(edition)],check=True)
+  for test in ('milady52.cjs','milady53.cjs'):
+   subprocess.run(['node',str(root/'tests'/test),str(edition)],check=True)
  browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  for lang in ('fr-BE','en-US'):
   samples=[]
@@ -37,7 +38,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
       const pic=new Image();pic.src=src;await pic.decode();
       if(!pic.naturalWidth||!pic.naturalHeight)throw Error(src)
      }
-    }""",sorted(hosting.ART52))
+    }""",sorted(hosting.SAGA_ART))
    assert p.evaluate("""()=>{
     const old=data;
     try{
@@ -214,6 +215,13 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     }
     const price=stories.W.price;
     if(price!==120||storyShelf('W')!=='sagas'||hasPass52(data.p))throw Error('Saga setup');
+    if(storyIds.includes('U')||order28.includes('U')||stories.U.episode!==2||stories.U.price!==120)
+     throw Error('A sequel is a separate episode of the same heart');
+    const balance=data.p.coins=250;
+    let locked=false;
+    try{startRun(data.p,'U')}catch{locked=true}
+    if(!locked||buyPass52(data.p,'U')||data.p.coins!==balance||data.p.runs.U)throw Error('London before Paris');
+    data.p.coins=100;
     let blocked=false;
     try{startRun(data.p,'W')}catch{blocked=true}
     if(!blocked||buyPass52(data.p)||hasPass52(data.p)||data.p.runs.W||data.p.coins!==100)throw Error('Saga gate');
@@ -293,9 +301,38 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.reload()
    assert 'Kitty' in p.inner_text('.next52')
    assert not p.locator('[data-do^="relay52:"]').count()
+   # The second purchase is optional, independent and retained after a reload.
+   p.evaluate("pay(data.p,240,'Test')")
+   before=p.evaluate('data.p.coins')
+   p.locator('.next52 [data-do="invite:U"]').click()
+   assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1&&!hasPass52(data.p,stories.U)")
+   p.locator('#modal [data-do="offerPass52:U"]').click()
+   p.locator('#modal [data-do="confirmPass52"]').click()
+   assert p.evaluate("data.page==='read'&&data.story==='U'&&data.p.runs.U.scene==='U00'&&hasPass52(data.p,stories.U)")
+   assert p.evaluate("data.p.coins") == before-120
+   p.reload()
+   assert p.evaluate("""()=>{
+    const saved=Vault.decode(Vault.snapshot(data));
+    return data.story==='U'&&saved.story==='U'&&saved.p.runs.W.end.contact==='rose'&&
+     saved.p.runs.U.scene==='U00'&&hasPass52(saved.p,stories.U)&&hasPass52(saved.p)&&
+     !!document.querySelector('.reader .role48')&&document.documentElement.scrollWidth<=innerWidth+1
+   }""")
+   result.append(p.inner_text('.reader .role48'))
+   p.evaluate("act('start:U')")
+   assert p.evaluate("data.p.coins") == before-120
+   p.evaluate("resetDiscovery29();act('shelf:all')")
+   p.locator('.voyages53 > summary').click()
+   assert p.locator('.voyages53 details summary b').all_text_contents()==['7','9','6']
+   p.locator('.voyages53 details summary').last.click()
+   assert p.locator('[data-do="journey53:W"]').is_visible()
+   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+   p.locator('[data-do="journey53:W"]').click()
+   assert p.locator('.serial52 .chapter52').count()==2
+   p.locator('.serial52 [data-do="resume:U"]').click()
+   assert p.evaluate("data.story==='U'&&data.page==='read'&&data.p.coins") == before-120
    assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
-  print(lang,'22 fiches, 22 invitations et code identiques sur les deux supports')
+  print(lang,'22 cœurs, les deux épisodes de Milady et le code de parrainage identiques sur les deux supports')
  browser.close()
