@@ -53,6 +53,20 @@ def apply_shared(dest):
     portraits(dest,change)
     from wardrobe50 import apply as wardrobe
     wardrobe(change)
+    # The Android edition layer still has the last word on downloaded chapters.
+    original='originalScene44' if 'function originalScene44(r,p){' in (dest/'game.js').read_text() else 'scene'
+    signature='function '+original+'(r,p){'
+    change('game.js',signature,(ROOT/'android/web/stories51.js').read_text()+'\n'+signature+'return edit51(r,source51(r,p))}\nfunction source51(r,p){')
+    ui("return '<div class=\"list\">'+sc.choices.map(q=>{", "const ordered=readingOrder51(r,sc.choices);return '<div class=\"list\">'+ordered.map((q,pos)=>{")
+    ui("'<span class=\"circle\">'+q.id+'</span><span>'+esc(q.label)", "'<span class=\"circle\">'+(ordered===sc.choices?q.id:String.fromCharCode(65+pos))+'</span><span>'+esc(q.label)")
+    ui('function promenade(p){',(ROOT/'android/web/outfits51.js').read_text()+'\nfunction promenade(p){')
+    ui('function goodsInfo(p,k,fromWardrobe=false){',"""function goodsInfo(p,k,fromWardrobe=false){
+ if(goods[k][2]==='wear')return outfit51(p,k,fromWardrobe);""")
+    ui('<span class="try24">Essayer</span>',"' +card51(p,k,cut)+'")
+    ui("""return '<section class="fashion24" ""","""return balance51(p,pieces)+'<section class="fashion24" """)
+    ui("case 'item':if(goods", "case 'ready51':ready51(p);return;\n  case 'item':if(goods")
+    ui("case 'buy':buy(p,k);", "case 'buy':if(p.owned.includes(k))return;buy(p,k);")
+    with (dest/'style.css').open('a') as f:f.write('\n'+(ROOT/'android/web/outfits51.css').read_text())
     reader=ROOT/'android/web'
     ui('function render(stay=false){',(reader/'reader50.js').read_text()+'\nfunction render(stay=false){')
     ui("if(page==='court')Referral47.paint(p);","if(page==='read')reader50(app.querySelector('.reader .stage img.cover'));\n if(page==='court')Referral47.paint(p);")

@@ -1,0 +1,11 @@
+.balance51,.offer51>div,.item51{display:flex;align-items:center;gap:12px}
+.balance51{justify-content:space-between;margin:10px 0;flex-wrap:wrap}
+.balance51 button{width:auto;margin:0;font-size:.95rem;flex:1}
+.balance51 b,.offer51 b,.item51 b{color:var(--gold)}
+.ready51 .item51{width:100%;margin:7px 0;text-align:left;background:#2c1822;border:1px solid var(--line);border-radius:11px;padding:8px;font-size:1rem}
+.item51 img{width:54px;height:68px;object-fit:contain}
+.item51 b{margin-left:auto;font-size:.9rem}
+dialog .offer51 img.detail{width:36%;max-height:150px;object-fit:contain;margin:0}
+.offer51 p{margin:8px 0;line-height:1.35}
+.offer51 button{min-height:44px;white-space:normal}
+.offer51 .primary{width:100%;margin:6px 0}
