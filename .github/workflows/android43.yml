@@ -2,7 +2,7 @@ name: Android Silk Society
 on:
   pull_request:
     branches: [main]
-    paths: ['android/**', 'tests/library44.py', 'tools/android43.py', 'tests/android43.py', 'tests/bundle43.py', '.github/workflows/android43.yml']
+    paths: ['android/**', 'public/pilot/**', 'tests/parity47.py', 'tests/library44.py', 'tools/shared47.py', 'tools/hosting45.py', 'tools/android43.py', 'tests/android43.py', 'tests/bundle43.py', '.github/workflows/android43.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +30,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/ss43"
           "$RUNNER_TEMP/ss43/bin/pip" install --disable-pip-version-check playwright==1.52.0
           "$RUNNER_TEMP/ss43/bin/python" tests/bundle43.py
+          "$RUNNER_TEMP/ss43/bin/python" tests/parity47.py
           "$RUNNER_TEMP/ss43/bin/python" tests/library44.py
       - name: Démarrage hors ligne sur Android 35
         run: |

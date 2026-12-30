@@ -36,11 +36,6 @@ with tempfile.TemporaryDirectory() as td:
         shutil.copyfile(src/name,dest/name)
     change('index.html','<script src="ui.js">','<script src="schema44.js"></script><script src="cache44.js"></script><script src="shelf44.js"></script><script src="ui.js">')
     def ui(a,b):change('ui.js',a,b)
-    # Les filtres indiquent l’échelle. Les fiches donnent un conseil adapté à la rencontre.
-    old_note=next(line for line in (dest/'ui.js').read_text().splitlines() if line.startswith('const difficultyNote34='))
-    ui(old_note, '')
-    ui("difficulties34)+difficultyNote34+", "difficulties34)+Mobile43.difficultyGuide()+")
-    change('ui.js', '+difficultyNote34+', '+Mobile43.difficultyGuide(s)+', 2)
     change('game.js','function scene(r,p){','function scene(r,p){return Shelf44.patch(r,originalScene44(r,p))}\nfunction originalScene44(r,p){')
     change('game.js',"['nacre','deck','report']","['nacre','deck','report','edition44']")
     change('game.js',"const canMeetC=p=>!!p.runs.C||","const canMeetC=p=>!!p.runs.C||Object.keys(p.serial44||{}).some(k=>Shelf44.serial(k)&&p.earned[k+'heart'])||")
@@ -103,33 +98,5 @@ with tempfile.TemporaryDirectory() as td:
     # Android referral codes reuse the historical parent and the existing scoring rules.
     shutil.copyfile(src/'referral47.js',dest/'referral47.js')
     change('index.html','<script src="society.js">','<script src="referral47.js"></script><script src="society.js">')
-    ui('characterGender38(d)+main(', 'characterGender38(d)+Referral47.field()+main(')
-    ui('if(page===\'shop\'&&storeTab', "if(page==='court')Referral47.paint(p);\n if(page==='shop'&&storeTab")
-    def court(a,b):change('society.js',a,b)
-    court("main('soc:join'", "Referral47.field()+main('soc:join'")
-    court("main('circle:open'", "Referral47.panel(p)+main('circle:open'")
-    court("if(k==='open'||k==='vote')", "if(['seen47','copy47'].includes(k))return Referral47.action(k,p);\n if(k==='open'||k==='vote')")
-    court("const done=Math.min", """if(p!==data.p)return;
- if(!old&&!join)return;
- if(!old&&join&&data.code47?.trim()){
-  const raw=data.code47;
-  parent=await Referral47.resolve(rows,id,raw);
-  if(p!==data.p||raw!==data.code47)return;
-  if(!parent)return toast(Referral47.t('Code invalide. Vérifiez-le ou effacez-le pour entrer sans parrain.','Invalid code. Check it or clear it to join without a sponsor.'));
- }
- const done=Math.min""")
-    court('const combined=[', """if(!old){p.member=id;delete data.code47;delete data.sponsor;data.seen47={member:id,children:[]};persist()}
- const combined=[""")
-    court("persist();if(data.page==='court')", """Referral47.notice(id,combined,Math.max(0,p.influence-prev),!old);
- persist();if(data.page==='court')""")
-    court("if(p.influence>prev)toast('Influence +'+(p.influence-prev)+' · '+rank(p));","")
-    court('function letter(p,heart,style=0)', 'async function letter(p,heart,style=0)')
-    court('const url=address({cour:p.member,...(heart?{heart}:{lettre:String(style),mois:month})});',
-          'const url=Referral47.invitation(await Referral47.code(p.member));')
-    court("text+' '+url)+'\" target=\"_blank\"","text+' '+url)+'\"")
-    with (dest/'style.css').open('a') as f:f.write("""
-.ref47{display:grid;gap:10px;margin:16px 0;text-align:left}
-.ref47 input{width:100%;min-width:0;box-sizing:border-box;font:inherit;letter-spacing:.08em;text-transform:uppercase;padding:12px;border:1px solid var(--line);border-radius:8px;color:inherit;background:#21121e}
-.ref47 output{font-size:1.35rem;letter-spacing:.1em;color:var(--gold);user-select:text}
-.ref47 small{line-height:1.45}
-""")
+    from shared47 import apply_shared
+    apply_shared(dest)
