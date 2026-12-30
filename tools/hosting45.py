@@ -4,7 +4,8 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import build_opener
 from urllib.error import HTTPError, URLError
-from build import ROOT, build, digest
+from build import ROOT, build, digest, SOURCE
+from shared47 import web, WEB_FILES
 
 PROJECT='silk-society'
 PILOT='31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be'
@@ -19,6 +20,8 @@ def package(out):
     m=build('pilot',out)
     assert digest(out/'manifest.json')==PILOT,'Version web différente du pilote vérifié'
     site=out/'site'
+    m['version']=web(site)
+    m['files'].update({name:digest(site/name) for name in WEB_FILES})
     subprocess.run(['node',str(ROOT/'tools/catalog44.cjs')],check=True)
     (site/NOTICE).write_bytes(subprocess.check_output(['node',str(ROOT/'tools/privacy45.cjs')]))
     directory=ROOT/'editions/firebase/v1'
@@ -32,7 +35,7 @@ def package(out):
     m['files'].update({f.relative_to(site).as_posix():digest(f) for f in [site/NOTICE,*dest.iterdir()]})
     (out/'manifest.json').write_text(json.dumps(m,sort_keys=True,indent=2)+'\n')
     return {'target':'pilot','expectedPilot':PILOT,'manifestSha256':digest(out/'manifest.json'),
-            'hostingMode':'preserve-live-v1','catalogRevision':json.loads((site/INDEX).read_bytes())['revision']}
+            'hostingMode':'preserve-live-v2','webVersion':m['version'],'catalogRevision':json.loads((site/INDEX).read_bytes())['revision']}
 
 def public(path,host=PROJECT+'.web.app'):
     with build_opener(hosting.NoRedirect).open('https://'+host+'/'+path,timeout=25) as r:
@@ -52,7 +55,7 @@ def listing(client,version):
         query['pageToken']=page['nextPageToken']
 
 def additions(site,files):
-    """Les seuls fichiers autorisés à changer proviennent du catalogue et de la notice."""
+    """Préserver chaque fichier hors interface, catalogue et notice."""
     allowed={NOTICE,INDEX}
     for path in (site/INDEX).parent.iterdir():
         if path.name=='index.json':continue
@@ -90,14 +93,14 @@ class CatalogHosting(hosting.Hosting):
         opts={'config':live['config'],'labels':live.get('labels',{})}
         files=self.original.copy()
         blobs={}
-        for name in sorted(additions(root,files)):
+        for name in sorted(additions(root,files)|WEB_FILES):
             path=root/name
             assert digest(path)==manifest['files'][name]
             content=gzip.compress(path.read_bytes(),compresslevel=9,mtime=0)
             sha=hashlib.sha256(content).hexdigest()
             files[name]=sha
             blobs[sha]=content
-        assert all(files[k]==v for k,v in self.original.items() if k not in (INDEX,NOTICE))
+        assert all(files[k]==v for k,v in self.original.items() if k not in WEB_FILES|{INDEX,NOTICE})
         version=self.upload_paths(opts,{'/'+k:v for k,v in files.items()},blobs)
         assert listing(self,version)==files,'Inventaire du brouillon différent, activation annulée'
         assert self.api(self.base+version)['config']==opts['config'],'Configuration du brouillon différente'
@@ -108,7 +111,7 @@ def verify(site):
     for attempt in range(8):
         try:
             if all(public(f,host)==(site/f).read_bytes() for host in (PROJECT+'.web.app','silksociety.app')
-                   for f in (INDEX,NOTICE,'suppression.html')):
+                   for f in [INDEX,NOTICE,'suppression.html',*sorted(WEB_FILES)]):
                 print('SILK-45-OK · https://silk-society.web.app/'+INDEX,flush=True)
                 return
         except (HTTPError,URLError,OSError):pass
@@ -122,9 +125,18 @@ def publish(out,r,token):
     assert previous and release.get('message')=='silk-society-pilot16'
     print('Version initiale',previous,flush=True)
     site=out/'site'
-    assert h.verify_public(site),'Pilote différent'
+    # Accept only the known pre-upgrade interface or the exact new one.
+    current={name:public(name) for name in WEB_FILES}
+    ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
+    if not ready:
+        assert all(current[n]==(SOURCE/n).read_bytes() for n in WEB_FILES),'Interface concurrente'
+        with tempfile.TemporaryDirectory() as td:
+            build('pilot',Path(td)/'baseline')
+            assert h.verify_public(Path(td)/'baseline/site'),'Pilote différent'
+    else:
+        assert h.verify_public(site),'Version distante différente'
     original=listing(h,previous)
-    if not compare(site,original):
+    if not compare(site,original) or not ready:
         def client(project,name,credential):
             instance=CatalogHosting(project,name,credential)
             instance.previous=previous
