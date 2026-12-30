@@ -20,7 +20,8 @@ function stage(b,ext){
 function verifyImage(id){
  if(!id)return;
  if(schema.local(id)){
-  ok(fs.existsSync(path.join(root,'public/pilot/assets',id+'.webp')));return
+  const folder=id.startsWith('W')?'android/web/milady52':'public/pilot/assets';
+  ok(fs.existsSync(path.join(root,folder,id+'.webp')));return
  }
  const b=readFile(id+'.webp');
  ok(b.length<=2097152&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP')

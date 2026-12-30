@@ -1,5 +1,5 @@
 """Both shipping builds must explain the same rules and resolve the same invitation."""
-import json, tempfile,sys
+import json, tempfile,sys,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse
@@ -11,6 +11,10 @@ from release import prepare
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  out=Path(tmp)/'web'
  request,_=prepare(hosting.REQUEST,out)
+ for name in hosting.ART52:
+  assert (out/'site'/name).read_bytes()==(root/'android/build/bundled'/name).read_bytes()
+ for edition in (out/'site',root/'android/build/bundled'):
+  subprocess.run(['node',str(root/'tests/milady52.cjs'),str(edition)],check=True)
  browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  for lang in ('fr-BE','en-US'):
   samples=[]
@@ -27,6 +31,13 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.add_init_script('window.localCourt=true')
    p.goto('https://'+host+'/index.html')
    assert 'V'+request['webVersion'] in p.inner_text('.fine')
+   if lang=='fr-BE':
+    p.evaluate("""async paths=>{
+     for(const src of paths){
+      const pic=new Image();pic.src=src;await pic.decode();
+      if(!pic.naturalWidth||!pic.naturalHeight)throw Error(src)
+     }
+    }""",sorted(hosting.ART52))
    assert p.evaluate("""()=>{
     const old=data;
     try{
@@ -201,16 +212,28 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
       if(modal.scrollWidth>modal.clientWidth+1)throw Error('overflow '+id);
       hints.push([el.textContent,more?.textContent||''])
     }
+    const price=stories.W.price;
+    if(price!==120||storyShelf('W')!=='sagas'||hasPass52(data.p))throw Error('Saga setup');
+    let blocked=false;
+    try{startRun(data.p,'W')}catch{blocked=true}
+    if(!blocked||buyPass52(data.p)||hasPass52(data.p)||data.p.runs.W||data.p.coins!==100)throw Error('Saga gate');
+    data.p.coins=price;
+    if(!buyPass52(data.p)||!hasPass52(data.p)||data.p.coins!==0)throw Error('First reading');
     const roles=storyIds.map(id=>{
       const r=startRun(data.p,id);
       const html=storyView(data.p,r);
       if(!html.includes('class="role48"')||!context48(id))throw Error(id);
       return context48(id)
     });
-    if(new Set(roles).size!==21)throw Error('Missing context');
+    if(new Set(roles).size!==22)throw Error('Missing context');
+    const saved=Vault.decode(Vault.snapshot({...data,story:'W'})).p;
+    if(!hasPass52(saved)||saved.runs.W.scene!=='W00')throw Error('Saga restore');
+    saved.coins=price;
+    buyPass52(saved);startRun(saved,'W');
+    if(saved.coins!==price)throw Error('Double debit');
     return [hints,roles,await Referral47.code('parity-tester-47')]
    }""")
-   assert len(result[0])==42 and all(('carnet' if lang=='fr-BE' else 'journal') in x[0] for x in result[0])
+   assert len(result[0])==44 and all(('carnet' if lang=='fr-BE' else 'journal') in x[0] for x in result[0])
    # Isolated local profile. No real purchase, no network or connected account.
    p.evaluate("""()=>{
     modal.close();
@@ -234,9 +257,45 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    click('viewcut:line0x0:f')
    click('equip:line0x0:f')
    assert p.evaluate("data.p.coins===75&&data.p.wornCut==='f'&&data.p.wear==='line0x0'")
+   # The second profile must not inherit the previous reader's entitlement.
+   p.evaluate("act('library');act('start:W')")
+   assert p.locator('#modal [data-do="earnSaga52"]').is_visible()
+   assert p.locator('#modal [data-do="wallet:W"]').is_visible()
+   assert not p.locator('#modal [data-do="offerPass52"]').count()
+   assert p.evaluate("!data.p.runs.W&&!hasPass52(data.p)&&data.p.coins===75")
+   p.evaluate("modal.close();pay(data.p,55,'Test');invitation('W')")
+   p.locator('#modal [data-do="offerPass52"]').click()
+   p.locator('#modal .pass52 [data-do="close"]').click()
+   assert p.evaluate("data.p.coins===130&&!hasPass52(data.p)")
+   p.evaluate("invitation('W')")
+   p.locator('#modal [data-do="offerPass52"]').click()
+   p.locator('#modal [data-do="confirmPass52"]').click()
+   assert p.evaluate("data.story==='W'&&data.p.runs.W.scene==='W00'&&hasPass52(data.p)&&data.p.coins===10")
+   p.reload()
+   assert p.evaluate("data.p.runs.W.scene==='W00'&&hasPass52(data.p)&&data.p.coins===10")
+   for width in (320,390):
+    p.set_viewport_size({'width':width,'height':785})
+    assert p.evaluate("""()=>{
+     data.large=innerWidth===320;render();
+     return document.documentElement.scrollWidth<=innerWidth+1&&!!document.querySelector('.reader .role48')
+    }""")
+   p.evaluate("""()=>{
+    const r=data.p.runs.W;
+    for(const l of 'ABCBCABAACABDBABBA'){
+     choose(data.p,r,l);
+     if(r.draw)throw Error('Unexpected draw');
+     delete r.feedback
+    }
+    historique35(data.p,r);render()
+   }""")
+   p.locator('[data-do="relay52:rose"]').click()
+   assert p.evaluate("eligible52(data.p,2)&&data.p.solved52.lys[1].contact==='rose'&&data.p.runs.W.end.end===5")
+   p.reload()
+   assert 'Kitty' in p.inner_text('.next52')
+   assert not p.locator('[data-do^="relay52:"]').count()
    assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
-  print(lang,'21 fiches, 21 invitations et code identiques sur les deux supports')
+  print(lang,'22 fiches, 22 invitations et code identiques sur les deux supports')
  browser.close()

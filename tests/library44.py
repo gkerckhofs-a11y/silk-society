@@ -62,7 +62,7 @@ with sync_playwright() as pw:
   tap('library')
   index.update(revision=2,cards=[first,patch],months={'2027-01':['ss0001','J']})
   sync()
-  assert run("Shelf44.list().length===22 && invitations30('2027-01-19')[0]==='ss0001'")
+  assert run("Shelf44.list().length===23 && Shelf44.list().includes('W') && invitations30('2027-01-19')[0]==='ss0001'")
   assert cover+'.webp' in sent and first['file']+'.json' not in sent and pic+'.webp' not in sent
   run("act('resume:R')")
   assert 'Incognito' not in p.inner_text('.reader')

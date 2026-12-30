@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as td:
     change('index.html','<script src="language.js">','<script src="mobile43.js"></script><script src="language.js">')
     change('ui.js',"case 'notices':","case 'reminder43':return SilkDevice.reminders(SilkLanguage.current());\n  case 'notices':")
     change('ui.js',"pop('Préférences',","pop('Préférences',small('reminder43','Mes rappels de lecture')+")
-    change('ui.js','V0.42','V0.51')
+    change('ui.js','V0.42','V0.52')
     change('cloud.js','const url=URL.createObjectURL','if(window.SilkDevice)return SilkDevice.exportCopy(JSON.stringify(file,null,2));\n  const url=URL.createObjectURL')
     change('wallet.js',"if(!window.SilkEnvironment?.emulator||location.protocol!=='http:'||location.port!=='8080')return;","if(!window.SilkDevice?.laboratory())return;")
     change('wallet.js',"if(!w.revision)h+=main('economy:welcome','Recevoir 130 perles de test · Gratuit');\n  else h+=", "if(w.account)h+=window.Mobile43.shop(w.account);\n  h+=")
@@ -100,3 +100,5 @@ with tempfile.TemporaryDirectory() as td:
     change('index.html','<script src="society.js">','<script src="referral47.js"></script><script src="society.js">')
     from shared47 import apply_shared
     apply_shared(dest)
+    from art52 import stage_illustrations
+    stage_illustrations(dest)

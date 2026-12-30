@@ -2,7 +2,7 @@
 from pathlib import Path
 from build import ROOT
 import re
-WEB_FILES={'index.html','ui.js','style.css','society.js','cloud.js','game.js'}
+WEB_FILES={'index.html','ui.js','style.css','society.js','cloud.js','game.js','season.js'}
 
 def apply_shared(dest):
     def change(file,a,b,minimum=1):
@@ -71,6 +71,9 @@ def apply_shared(dest):
     ui('function render(stay=false){',(reader/'reader50.js').read_text()+'\nfunction render(stay=false){')
     ui("if(page==='court')Referral47.paint(p);","if(page==='read')reader50(app.querySelector('.reader .stage img.cover'));\n if(page==='court')Referral47.paint(p);")
     with (dest/'style.css').open('a') as f:f.write('\n'+(reader/'reader50.css').read_text())
+
+    from saga52 import apply as saga
+    saga(change)
 
 def web(site):
     apply_shared(site)

@@ -2,9 +2,14 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse
-import shutil
-root=Path(__file__).resolve().parents[1]/'android/build/bundled'
-assert len(list((root/'assets').glob('*.webp')))==585
+import shutil,sys
+project=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(project/'tools'))
+from art52 import ART52
+root=project/'android/build/bundled'
+pilot={p.name for p in (project/'public/pilot/assets').glob('*.webp')}
+assert len(pilot)==585 and len(ART52)==28
+assert {p.name for p in (root/'assets').glob('*.webp')}==pilot|{Path(name).name for name in ART52}
 origin='https://silk-society.web.app'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
@@ -24,7 +29,20 @@ with sync_playwright() as pw:
   p.add_init_script('window.SilkDevice={laboratory:()=>false,reminders:l=>window.reminded=l}')
   p.goto(origin+'/index.html')
   assert not errors,errors
-  assert 'V0.51' in p.inner_text('.fine')
+  assert 'V0.52' in p.inner_text('.fine')
+  assert p.evaluate("""()=>{
+   if(storyIds.length!==22||!Schema44.classic('W')||Shelf44.list().filter(k=>k==='W').length!==1)return false;
+   const card={id:'W',level:4,file:'d'.repeat(64),cover:'W00'};
+   Schema44.card(card);
+   const edition=Schema44.book({id:'W',pictures:{W00:'W00'},scenes:{W00:{title:{fr:'Essai',en:'Preview'}}}},'W');
+   Shelf44.books.set(card.file,edition);
+   try{
+    const r={id:'W',scene:'W00',edition44:card};
+    return Shelf44.source('W00')==='assets/W00.webp'&&
+     Shelf44.patch(r,{title:'',choices:[]}).title===Shelf44.translate('Essai','Preview')&&
+     Shelf44.patch({...r,edition44:null},{title:'original'}).title==='original'
+   }finally{Shelf44.books.delete(card.file)}
+  }""")
   assert p.evaluate("!SilkEnvironment.study && !window.SilkStudy && SilkNotices.html(SilkLanguage.current(),'firebase').includes('https://silksociety.app/suppression.html')")
   assert p.evaluate("!window.Wallet41 && SilkEnvironment.enabled && !Mobile43.backPress()")
   def pick(action):p.locator('[data-do="'+action+'"]').first.click()
@@ -50,7 +68,7 @@ with sync_playwright() as pw:
   assert p.evaluate('window.reminded')==device[:2]
   assert p.evaluate('Mobile43.backPress() && Mobile43.backPress() && data.page==="library"')
   assert not errors,errors
-  print('Paquet Android',device,'· démarrage, 21 invitations, sauvegarde hors ligne, rappels et retour')
+  print('Paquet Android',device,'· démarrage, 22 invitations, édition de Milady, sauvegarde hors ligne, rappels et retour')
   # Two independent profiles using the local Court adapter, never production data.
   p.add_init_script('window.localCourt=true')
   p.reload()

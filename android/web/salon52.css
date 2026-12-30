@@ -1,0 +1,39 @@
+.serial52{margin:clamp(16px,2.4vw,27px) 0}
+.serial52 .line28{margin-bottom:7px;gap:8px;flex-wrap:wrap}
+.serial52 .see28{display:inline-flex;align-items:center}
+.chapter52{width:100%;display:grid;grid-template-columns:clamp(148px,23%,250px) 1fr auto;align-items:center;gap:14px;text-align:left;background:radial-gradient(ellipse at 86% 22%,#543245,transparent 65%),#291a2b;border:1px solid #d5ad706e;border-radius:15px;overflow:hidden;padding-right:24px}
+.chapter52:hover{border-color:var(--gold)}
+.chapter52 img{height:100%;max-height:210px;object-position:center 25%;mask-image:linear-gradient(to right,#000 77%,transparent)}
+.copy52{display:grid;gap:5px;padding:15px 0}
+.tag52{color:var(--gold);font:700 .77rem/1.35 Lato,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.copy52 strong{font:clamp(1.48rem,3vw,2.1rem)/1.15 var(--serif)}
+.copy52 em,.plate52 em{font:italic 1.12rem/1.35 var(--serif);color:var(--quiet)}
+.go52{display:flex;align-items:center;gap:4px;color:var(--gold);font-weight:bold;line-height:1.35}
+.go52 svg{width:16px}
+.intro52,.serial52,.pass52{overflow-wrap:anywhere}
+.plate52{display:grid;grid-template-columns:28% 1fr;align-items:center;gap:14px;margin:12px 0}
+.plate52 img{border-radius:8px;aspect-ratio:4/5;object-position:50% 24%}
+.plate52 h3,.next52 h3,.pass52 h3{margin:.28em 0;color:var(--ivory)}
+.intro52 .letter{font-size:1.11rem;margin:.75em 0}
+.pass52,.next52{padding:14px;margin:1em 0;border:1px solid #d5ad706e;background:linear-gradient(125deg,#4c2634a1,#36213266);border-radius:12px}
+.pass52 small,.next52 small{color:#e7d4cb;line-height:1.4;margin-top:8px}
+.balance52{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:12px}
+.pass52 b,.pass52 dl div:last-child{color:var(--gold);font-weight:bold}
+.pass52 .primary{margin-top:13px}
+.pass52 dd{margin:0}
+.pass52 dl div:last-child{border-top:1px solid var(--line);margin-top:7px;padding-top:7px}
+@media(max-width:680px){
+ .chapter52{grid-template-columns:33% 1fr;gap:0 10px;padding-right:11px}
+ .chapter52 img{grid-row:span 2;max-height:none;min-height:145px;object-position:50% 27%;mask-image:linear-gradient(to right,#000 87%,transparent)}
+ .copy52{padding:13px 0 0;gap:4px;line-height:1.3}
+ .copy52 strong{font-size:1.28rem}
+ .copy52 em{font-size:1rem}
+ .tag52{font-size:.73rem;letter-spacing:.045em}
+ .go52{padding:9px 0 13px;font-size:.94rem}
+}
+@media(max-width:380px){
+ .pass52{padding:10px}
+ .plate52{gap:9px}
+ .plate52 em{font-size:1rem}
+ .serial52 .see28{font-size:.86rem}
+}
