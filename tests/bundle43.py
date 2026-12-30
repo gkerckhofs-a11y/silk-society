@@ -24,7 +24,7 @@ with sync_playwright() as pw:
   p.add_init_script('window.SilkDevice={laboratory:()=>false,reminders:l=>window.reminded=l}')
   p.goto(origin+'/index.html')
   assert not errors,errors
-  assert 'V0.47' in p.inner_text('.fine')
+  assert 'V0.48' in p.inner_text('.fine')
   assert p.evaluate("!SilkEnvironment.study && !window.SilkStudy && SilkNotices.html(SilkLanguage.current(),'firebase').includes('https://silksociety.app/suppression.html')")
   assert p.evaluate("!window.Wallet41 && SilkEnvironment.enabled && !Mobile43.backPress()")
   def pick(action):p.locator('[data-do="'+action+'"]').first.click()

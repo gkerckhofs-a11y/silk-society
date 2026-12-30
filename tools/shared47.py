@@ -2,7 +2,7 @@
 from pathlib import Path
 from build import ROOT
 import re
-WEB_FILES={'index.html','ui.js','style.css','society.js'}
+WEB_FILES={'index.html','ui.js','style.css','society.js','cloud.js'}
 
 def apply_shared(dest):
     def change(file,a,b,minimum=1):
@@ -46,6 +46,9 @@ def apply_shared(dest):
 .ref47 output{font-size:1.35rem;letter-spacing:.1em;color:var(--gold);user-select:text}
 .ref47 small{line-height:1.45}
 """)
+
+    from onboarding48 import apply
+    apply(dest,change)
 
 def web(site):
     apply_shared(site)
