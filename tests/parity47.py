@@ -27,6 +27,32 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.add_init_script('window.localCourt=true')
    p.goto('https://'+host+'/index.html')
    assert 'V'+request['webVersion'] in p.inner_text('.fine')
+   assert p.evaluate("""()=>{
+    const old=data;
+    try{
+     for(const house of Object.keys(houses)){
+      for(const [gender,face,cut] of [['men',0,'m'],['women',1,'f'],[null,1,'m'],[null,0,'f'],[null,360,'m'],[null,344,'f']]){
+       const p=profile({house,gender,face,points:{cha:3,int:3},name:'Rose'});
+       data={...initial(),p};
+       const image=cut==='m'?'city-m.webp':'city.webp';
+       const has=(html,selector)=>{
+        const root=document.createElement('div');root.innerHTML=html;
+        return root.querySelector(selector)?.getAttribute('src')?.endsWith(image)
+       };
+       if(!has(boudoir(p),'[data-do="wardrobe:city"] img')||!has(promenade(p),'[data-do="item:city"] img'))return false;
+       goodsInfo(p,'city',true);
+       if(!modal.querySelector('[data-do="city:'+cut+'"]'))return false;
+       modal.close();
+       const other=cut==='m'?'f':'m';
+       data.cut=other;
+       if(previewCut50(p)!==other||wornCut50(p)!==cut)return false;
+       p.wornCut=other;
+       if(wornCut50(Vault.decode(Vault.snapshot(data)).p)!==other)return false;
+      }
+     }
+     return true
+    }finally{data=old;modal.close()}
+   }""")
    p.set_default_timeout(5000)
    def click(key):p.locator('[data-do="'+key+'"]').first.click()
    assert p.locator('.login48').inner_text().strip()==('Se connecter' if lang=='fr-BE' else 'Sign in')
@@ -43,10 +69,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    click('house:Clairval')
    click('faces')
    assert p.evaluate("""async()=>{
-    if(new Set(Gallery49.list({})).size!==88)return false;
-    for(const g of ['m','f'])if(Gallery49.list({filters49:[g]}).length!==44)return false;
+    if(new Set(Gallery49.list({})).size!==332)return false;
+    for(const g of ['m','f'])if(Gallery49.list({filters49:[g]}).length!==(g==='f'?164:168))return false;
     for(let i=0;i<4;i++){const img=new Image();img.src='portraits49/'+i+'.webp';await img.decode();if(img.width!==1254)return false}
-    for(let i=0;i<408;i++){
+    for(let i=0;i<9;i++){const img=new Image();img.src='portraits50/'+i+'.webp';await img.decode()}
+    for(const g of 'fm')for(const h of 'slcatu')for(const c of 'kdbrg')for(const t of '1234')
+      if(!Gallery49.list({filters49:[g,h,c,t]}).length)return false;
+    for(const t of '1234')if(!Gallery49.list({filters49:['m','x','n',t]}).length)return false;
+    if(Gallery49.paint(280)!==Gallery49.paint(24)||Gallery49.list({filters49:['f','x']}).length)return false;
+    for(let i=0;i<652;i++){
       const saved=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:i});
       if(Vault.decode(Vault.snapshot({...data,p:saved})).p.face!==i)return false;
       if(i>=24&&/NaN|undefined/.test(Gallery49.paint(i)))return false
@@ -56,14 +87,18 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    click('type49:m')
    click('page49:1')
    p.locator('[data-filter49="1"]').select_option('x')
-   assert p.locator('.atelier49 .faces button').count()==4
+   assert p.locator('.atelier49 .faces button').count()==8
+   click('type49:f')
+   assert p.locator('.filters49 option[value="x"],.filters49 option[value="n"]').count()==0
+   assert p.locator('.atelier49 .faces button').count()==12
    click('reset49')
    click('type49:f')
-   click('face:24')
-   click('iris49:4')
-   assert p.locator('.preview49 .paint49 i').count()==2
+   for i,v in enumerate('sk1',1):p.locator(f'[data-filter49="{i}"]').select_option(v)
+   click('face:408')
+   assert p.locator('.preview49 .paint49').count()==1
+   assert p.locator('.eyes49,.preview49 .paint49 i').count()==0
    p.reload()
-   assert p.evaluate('data.draft.face===280')
+   assert p.evaluate('data.draft.face===408')
    p.locator('#name').fill('Rose')
    for k in ('talents','profile:4','sign','seal','vault:register'):click(k)
    assert p.locator('#modal input[type=checkbox]').count()==1
@@ -96,13 +131,20 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.locator('[data-view38="saved"]').wait_for()
    assert p.evaluate("""()=>{
     const {p,receipt}=JSON.parse(copy48.payload);
-    return attempts48===1&&p.name==='Rose'&&p.face===280&&receipt.save&&receipt.adult&&
+    return attempts48===1&&p.name==='Rose'&&p.face===408&&receipt.save&&receipt.adult&&
       receipt.lang===SilkLanguage.current()&&!Vault.indicator()&&!copy48.payload.includes('demo-password')
    }""")
    click('vault:later')
    click('start:F')
    assert ('boutique de réparation' if lang=='fr-BE' else 'repair shop') in p.inner_text('.reader .role48')
    assert p.evaluate("data.p.house==='Clairval'&&data.p.name==='Rose'")
+   p.wait_for_selector('.reader .stage canvas.enhanced50',state='visible')
+   assert p.evaluate('''()=>{
+    const img=document.querySelector('.reader .stage img'), canvas=img.nextElementSibling;
+    return canvas.width>=img.naturalWidth*2&&canvas.height>=img.naturalHeight*2&&
+      getComputedStyle(canvas).objectFit==='contain'&&canvas.clientWidth<=innerWidth&&
+      canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((x,i)=>i%4!==3&&x>80)
+   }''')
    result=p.evaluate("""async()=>{
     data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});data.p.earned.Fheart=true;
     const hints=[];
