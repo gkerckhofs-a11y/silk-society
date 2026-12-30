@@ -211,6 +211,29 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     return [hints,roles,await Referral47.code('parity-tester-47')]
    }""")
    assert len(result[0])==42 and all(('carnet' if lang=='fr-BE' else 'journal') in x[0] for x in result[0])
+   # Isolated local profile. No real purchase, no network or connected account.
+   p.evaluate("""()=>{
+    modal.close();
+    data.p=profile({house:'Ravenshade',gender:'men',face:1,name:'Gilles',points:{cha:3,int:3}});
+    data.story='E';delete data.cut;act('shop')
+   }""")
+   click('ready51')
+   p.locator('#modal [data-do="item:line0x0"]').click()
+   purchase=p.locator('#modal [data-do="buy:line0x0:m"]')
+   assert ('Acheter et équiper' if lang=='fr-BE' else 'Buy & wear') in purchase.inner_text()
+   assert p.evaluate("data.p.coins===100&&!data.p.wear")
+   purchase.click()
+   assert p.evaluate("data.p.coins===75&&data.p.wear==='line0x0'&&data.p.wornCut==='m'")
+   p.reload()
+   assert p.evaluate("""()=>{
+    const saved=Vault.decode(Vault.snapshot(data)).p;
+    return saved.wear==='line0x0'&&saved.coins===75&&saved.wornCut==='m'&&saved.owned.filter(k=>k==='line0x0').length===1
+   }""")
+   p.evaluate("act('boudoir')")
+   click('wardrobe:line0x0')
+   click('viewcut:line0x0:f')
+   click('equip:line0x0:f')
+   assert p.evaluate("data.p.coins===75&&data.p.wornCut==='f'&&data.p.wear==='line0x0'")
    assert not errors,errors
    samples.append(result)
    p.close()
