@@ -1,6 +1,6 @@
 .atelier49 .gender29{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
 .atelier49 button,.filters49 select{min-height:44px}
-.atelier49 .gender29 button,.eyes49 button{border:1px solid var(--line);border-radius:24px;padding:7px 3px;font-size:.92rem}
+.atelier49 .gender29 button{border:1px solid var(--line);border-radius:24px;padding:7px 3px;font-size:.92rem}
 .atelier49 [aria-pressed=true]:not(.faces button){background:#f1ce95;color:#2d1421}
 .filters49{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .filters49 label{font-size:.84rem;color:var(--gold);min-width:0}
@@ -9,12 +9,9 @@
 .atelier49 .faces button{min-width:0;position:relative}
 .atelier49 .faces .chosen:after{content:'✓';position:absolute;bottom:4px;right:4px;border-radius:50%;background:#ffdfaa;color:#291622;width:22px;line-height:22px}
 .paint49{display:block;width:100%;aspect-ratio:1;position:relative;overflow:hidden;border-radius:8px;background-size:400% 400%;isolation:isolate}
-.paint49 i{position:absolute;width:3.85%;height:2.68%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffffffcc 0 7%,transparent 12%),radial-gradient(circle,#100d0b 0 29%,var(--iris) 41% 55%,#191312 78%);opacity:.78}
 .identity>.paint49,.miniFace>.paint49{width:clamp(54px,12vw,76px);flex:none;border-radius:50%;outline:1px solid var(--gold)}
 .miniFace>.paint49{width:34px}
 .preview49{display:grid;justify-items:center;gap:8px;padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:12px;color:var(--gold)}
 .preview49>.paint49,.preview49>img{width:min(100%,264px);border:1px solid var(--gold);border-radius:50% 50% 10px 10px}
-.eyes49{display:grid;width:100%;max-width:360px;grid-template-columns:repeat(3,1fr);gap:6px}
-.eyes49 button:before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--eye);margin-right:5px;border:1px solid currentColor}
 .mast28 .miniFace>.paint49{display:block}
 .atelier49 .pager49 button{padding-inline:6px}
