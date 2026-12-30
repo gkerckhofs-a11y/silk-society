@@ -24,7 +24,7 @@ with sync_playwright() as pw:
   p.add_init_script('window.SilkDevice={laboratory:()=>false,reminders:l=>window.reminded=l}')
   p.goto(origin+'/index.html')
   assert not errors,errors
-  assert 'V0.46' in p.inner_text('.fine')
+  assert 'V0.47' in p.inner_text('.fine')
   assert p.evaluate("!SilkEnvironment.study && !window.SilkStudy && SilkNotices.html(SilkLanguage.current(),'firebase').includes('https://silksociety.app/suppression.html')")
   assert p.evaluate("!window.Wallet41 && SilkEnvironment.enabled && !Mobile43.backPress()")
   def pick(action):p.locator('[data-do="'+action+'"]').first.click()
@@ -51,5 +51,42 @@ with sync_playwright() as pw:
   assert p.evaluate('Mobile43.backPress() && Mobile43.backPress() && data.page==="library"')
   assert not errors,errors
   print('Paquet Android',device,'· démarrage, 21 invitations, sauvegarde hors ligne, rappels et retour')
+  # Two independent profiles using the local Court adapter, never production data.
+  p.add_init_script('window.localCourt=true')
+  p.reload()
+  p.evaluate("""async()=>{
+    localStorage.removeItem(storeKey+'.1');slot=1;data=initial();data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});
+    data.page='court';render();await Society.sync(true);
+    window.host47=data;
+  }""")
+  p.wait_for_function("document.querySelector('#wa47')?.href")
+  code=p.inner_text('#myCode47')
+  assert len(code)==11 and code in p.get_attribute('#wa47','href')
+  assert '4700603173371163011' in p.get_attribute('#wa47','href')
+  assert p.evaluate("""async()=>await Referral47.resolve([{id:data.p.member}],data.p.member,document.querySelector('#myCode47').textContent)===null""")
+  pick('soc:letter')
+  assert code in p.locator('#letterText').input_value()
+  p.evaluate("modal.close();slot=2;data=initial();data.draft.house='Valrose';data.page='faces';render()")
+  p.locator('#ref47').fill('bad-code')
+  p.evaluate("""async()=>{
+   data.p=profile({house:'Valrose',points:{cha:3,int:3},name:'Iris',face:1});
+   data.page='court';render();await Society.sync(true)
+  }""")
+  assert p.evaluate("!data.p.member && document.querySelector('#ref47').value==='bad-code'")
+  p.locator('#ref47').fill(code.lower().replace('-',' '))
+  pick('soc:join')
+  p.wait_for_function("!!data.p.member")
+  assert p.evaluate("JSON.parse(localStorage.getItem('ss17-world')).members[data.p.member].parent===host47.p.member")
+  p.evaluate("""async()=>{
+   window.guest47=data;slot=1;data=host47;await Society.sync()
+  }""")
+  assert p.evaluate("data.alert47.count===1 && !data.p.influence")
+  pick('soc:seen47')
+  p.evaluate("""async()=>{
+   slot=2;data=guest47;data.p.archive.E[1]={};await Society.sync();
+   slot=1;data=host47;await Society.sync();await Society.sync()
+  }""")
+  assert p.evaluate("data.p.influence===100 && data.alert47.gain===100 && !data.alert47.count")
+  assert not errors,errors
   p.close()
  b.close()

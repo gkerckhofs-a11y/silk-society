@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as td:
     change('index.html','<script src="language.js">','<script src="mobile43.js"></script><script src="language.js">')
     change('ui.js',"case 'notices':","case 'reminder43':return SilkDevice.reminders(SilkLanguage.current());\n  case 'notices':")
     change('ui.js',"pop('Préférences',","pop('Préférences',small('reminder43','Mes rappels de lecture')+")
-    change('ui.js','V0.42','V0.46')
+    change('ui.js','V0.42','V0.47')
     change('cloud.js','const url=URL.createObjectURL','if(window.SilkDevice)return SilkDevice.exportCopy(JSON.stringify(file,null,2));\n  const url=URL.createObjectURL')
     change('wallet.js',"if(!window.SilkEnvironment?.emulator||location.protocol!=='http:'||location.port!=='8080')return;","if(!window.SilkDevice?.laboratory())return;")
     change('wallet.js',"if(!w.revision)h+=main('economy:welcome','Recevoir 130 perles de test · Gratuit');\n  else h+=", "if(w.account)h+=window.Mobile43.shop(w.account);\n  h+=")
@@ -100,3 +100,36 @@ with tempfile.TemporaryDirectory() as td:
     change('mentions.js',"return blocks.join('');", "return window.SilkPrivacy45(lang)+blocks.join('');")
     for name in ['mentions.js','cloud.js']:
         change(name,'"suppression.html"','"https://silksociety.app/suppression.html"')
+    # Android referral codes reuse the historical parent and the existing scoring rules.
+    shutil.copyfile(src/'referral47.js',dest/'referral47.js')
+    change('index.html','<script src="society.js">','<script src="referral47.js"></script><script src="society.js">')
+    ui('characterGender38(d)+main(', 'characterGender38(d)+Referral47.field()+main(')
+    ui('if(page===\'shop\'&&storeTab', "if(page==='court')Referral47.paint(p);\n if(page==='shop'&&storeTab")
+    def court(a,b):change('society.js',a,b)
+    court("main('soc:join'", "Referral47.field()+main('soc:join'")
+    court("main('circle:open'", "Referral47.panel(p)+main('circle:open'")
+    court("if(k==='open'||k==='vote')", "if(['seen47','copy47'].includes(k))return Referral47.action(k,p);\n if(k==='open'||k==='vote')")
+    court("const done=Math.min", """if(p!==data.p)return;
+ if(!old&&!join)return;
+ if(!old&&join&&data.code47?.trim()){
+  const raw=data.code47;
+  parent=await Referral47.resolve(rows,id,raw);
+  if(p!==data.p||raw!==data.code47)return;
+  if(!parent)return toast(Referral47.t('Code invalide. Vérifiez-le ou effacez-le pour entrer sans parrain.','Invalid code. Check it or clear it to join without a sponsor.'));
+ }
+ const done=Math.min""")
+    court('const combined=[', """if(!old){p.member=id;delete data.code47;delete data.sponsor;data.seen47={member:id,children:[]};persist()}
+ const combined=[""")
+    court("persist();if(data.page==='court')", """Referral47.notice(id,combined,Math.max(0,p.influence-prev),!old);
+ persist();if(data.page==='court')""")
+    court("if(p.influence>prev)toast('Influence +'+(p.influence-prev)+' · '+rank(p));","")
+    court('function letter(p,heart,style=0)', 'async function letter(p,heart,style=0)')
+    court('const url=address({cour:p.member,...(heart?{heart}:{lettre:String(style),mois:month})});',
+          'const url=Referral47.invitation(await Referral47.code(p.member));')
+    court("text+' '+url)+'\" target=\"_blank\"","text+' '+url)+'\"")
+    with (dest/'style.css').open('a') as f:f.write("""
+.ref47{display:grid;gap:10px;margin:16px 0;text-align:left}
+.ref47 input{width:100%;min-width:0;box-sizing:border-box;font:inherit;letter-spacing:.08em;text-transform:uppercase;padding:12px;border:1px solid var(--line);border-radius:8px;color:inherit;background:#21121e}
+.ref47 output{font-size:1.35rem;letter-spacing:.1em;color:var(--gold);user-select:text}
+.ref47 small{line-height:1.45}
+""")
