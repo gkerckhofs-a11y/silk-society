@@ -10,12 +10,7 @@ from shared47 import web, WEB_FILES
 PROJECT='silk-society'
 PILOT='31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be'
 from gallery49 import ATLASES
-PREVIOUS_49={'index.html': 'ae13a893b56ee41df8f44e317ebf23cf9aa325f1a18476f3e29f974a67ba3dc4',
-    'ui.js': 'c67ab141ca8849c2b03c1b07733a1d46daa3a48a2dd8350c7fe3c5fe2b671036',
-    'style.css': 'd4492fbaa8a1479bdc6c5625d0662aec459a51d7544e3e4c281bca55b00c2819',
-    'society.js': 'f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb',
-    'cloud.js': '4c479d7cb45ea1c29af7e55ce361be35fd634187bd03a1810f14733f2a4282c0',
-    'game.js': '95c9e7d3266965e5fd65bda0c9d3509dd5c10c504ed0a8022b761de6cd160077'}
+PREVIOUS_50={'index.html': 'aa21b2e9c3fd365c69ce6384818eeb06511e9e3322adde5def53935e3abbf3f0', 'ui.js': '1555d346577d56f985db0cc8f24a34879bd3284c8780b241e96322a8d05809fb', 'style.css': 'e432000ab6c0929399606f7798ee21f92f87deca5b255783085f9a8954fb9f07', 'society.js': 'f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb', 'cloud.js': '6b0e4a9a4c4b9014a9f1e4ba79cf5254af04b70b5184af48bf202af07a39e792', 'game.js': '216fc94205d4b81dcf99657dc07f880e462e1438728b33a2f64ff06a3c6c2253'}
 REQUEST=ROOT/'releases/request.json'
 INDEX='editions/v1/index.json'
 NOTICE='confidentialite.html'
@@ -138,7 +133,7 @@ def publish(out,r,token):
     current={name:public(name) for name in WEB_FILES}
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
-        assert all(hashlib.sha256(current[n]).hexdigest()==PREVIOUS_49[n] for n in WEB_FILES),'Interface concurrente'
+        assert all(hashlib.sha256(current[n]).hexdigest()==PREVIOUS_50[n] for n in WEB_FILES),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
             for name,body in current.items():

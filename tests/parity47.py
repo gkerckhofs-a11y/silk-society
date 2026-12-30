@@ -50,6 +50,51 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
        if(wornCut50(Vault.decode(Vault.snapshot(data)).p)!==other)return false;
       }
      }
+     const p=profile({house:'Ravenshade',gender:'men',face:1,name:'Gilles',points:{cha:3,int:3}});
+     data={...initial(),p};
+     ready51(p);
+     if(modal.querySelectorAll('.item51').length!==13)return false;
+     modal.close();
+     for(const k of Object.keys(fashion)){
+      if(k==='city')continue;
+      const price=goods[k][1],level=requiredLevel(k);
+      const buyer={...p,level,coins:price,owned:[],ledger:[]};
+      for(const cut of ['f','m']){
+       data.cut=cut;
+       goodsInfo({...buyer,coins:price-1},k);
+       if(!modal.querySelector('[data-do="earn"]')||modal.querySelector('[data-do^="buy:"]'))return false;
+       if(level>1){
+        goodsInfo({...buyer,level:level-1},k);
+        if(!modal.querySelector('[data-do="library"]')||modal.querySelector('[data-do^="buy:"]'))return false;
+       }
+       goodsInfo(buyer,k);
+       const b=modal.querySelector('[data-do="buy:'+k+':'+cut+'"]');
+       if(!b||b.getBoundingClientRect().bottom>innerHeight)return false
+      }
+      buy(buyer,k);buy(buyer,k);
+      if(buyer.coins!==0||buyer.owned.length!==1||buyer.wear!==k)return false
+     }
+     for(const row of [...Object.values(beats51),...Object.values(tests51),...Object.values(extra51)])
+      if(window.SilkEnglish[row.at(-2)]!==row.at(-1))return false;
+     for(const RED of [false,true])for(const HUSH of [false,true]){
+      const r=startRun(p,'X');r.scene='X11';r.flags={RED,HUSH};
+      const q=scene(r,p).choices.find(q=>q.id==='D');
+      if(q.ok.text===q.fail.text||!!q.ok.win!==(RED&&HUSH))return false
+     }
+     const paths=new Set();
+     for(const id of ['F','V','L']){
+      const r=startRun(p,id),answers=[];
+      for(const c of 'BACDBDACBDACDBA'){
+       const opts=readingOrder51(r,scene(r,p).choices);
+       answers.push(opts.findIndex(o=>o.id===c));
+       choose(p,r,c,()=>-3);
+       if(r.draw){r.draw.revealed=true;settle(p,r,'accept')}
+       delete r.feedback
+      }
+      if(r.end?.end!==5)return false;
+      paths.add(answers.join(','))
+     }
+     if(paths.size!==3)return false;
      return true
     }finally{data=old;modal.close()}
    }""")
