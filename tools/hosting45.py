@@ -9,11 +9,13 @@ from shared47 import web, WEB_FILES
 
 PROJECT='silk-society'
 PILOT='31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be'
-PREVIOUS_47={'index.html': '10741bb44406c6d9a52bfcab3c7e07621349928d04f2fbb6fd032ea026add72f',
-    'ui.js': 'bb99d5218e0a4853c1f3872a570de81945024ad2fdf1d245c36c6a2e0c4eff6a',
-    'style.css': '019bbaa719a89bf68a16eae24cbfddb4e3658db54c7047b12b874d92750bc86c',
+from gallery49 import ATLASES
+PREVIOUS_48={'index.html': '5467b8f4656146fab10cb992520dd88ab62e34e2751d8e903411e211e5dfb1e1',
+    'ui.js': '1d86aa4bcca9b7fa9aa567cb7dacd9e3b92860166a4a3c29ad55440de2cce94c',
+    'style.css': 'becbbfafde96dca51a7a9a60d79ceccd776702892663a05564e6fe9c079fe629',
     'society.js': 'f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb',
-    'cloud.js': '3d7a1f9b7c039c833d22aa9096ff56417f3dd12b76d58ac88245182a5d83de52'}
+    'cloud.js': 'ff9ef222054f4b1d9e5ce7cc7b115daf33685cedefa7427e4cf0d55e5b29079a',
+    'game.js': '4cf122af4a6d27ed1c0c90064d589108cfa4ea3d5b55b96f67c03047045d3967'}
 REQUEST=ROOT/'releases/request.json'
 INDEX='editions/v1/index.json'
 NOTICE='confidentialite.html'
@@ -26,7 +28,7 @@ def package(out):
     assert digest(out/'manifest.json')==PILOT,'Version web différente du pilote vérifié'
     site=out/'site'
     m['version']=web(site)
-    m['files'].update({name:digest(site/name) for name in WEB_FILES})
+    m['files'].update({name:digest(site/name) for name in WEB_FILES|ATLASES})
     subprocess.run(['node',str(ROOT/'tools/catalog44.cjs')],check=True)
     (site/NOTICE).write_bytes(subprocess.check_output(['node',str(ROOT/'tools/privacy45.cjs')]))
     directory=ROOT/'editions/firebase/v1'
@@ -76,8 +78,10 @@ def compare(site,files):
     extra=set(files)-local
     print('Inventaire Hosting',len(files),'fichiers dont',len(extra),'supplémentaires conservés',flush=True)
     assert files and all(re.fullmatch('[a-f0-9]{64}',v) for v in files.values()),'Empreinte invalide'
-    missing={f for f in local-set(files) if f!=NOTICE and not f.startswith('editions/')}
+    missing={f for f in local-set(files) if f not in ATLASES|{NOTICE} and not f.startswith('editions/')}
     assert not missing,('Fichiers du pilote manquants',len(missing),sorted(missing)[:3],sorted(extra)[:3])
+    for n in ATLASES&files.keys():
+        assert public(n)==(site/n).read_bytes(),'Portrait distant différent'
     if INDEX in files:
         old=public(INDEX)
         if old!=(site/INDEX).read_bytes():
@@ -85,7 +89,7 @@ def compare(site,files):
         else:
             assert NOTICE in files and public(NOTICE)==(site/NOTICE).read_bytes(),'Notice modifiée'
             assert additions(site,files)=={INDEX,NOTICE},'Édition publique incomplète'
-            return True
+            return ATLASES<=files.keys()
     else:
         assert NOTICE not in files,'Notice déjà présente sans catalogue'
     return False
@@ -98,7 +102,7 @@ class CatalogHosting(hosting.Hosting):
         opts={'config':live['config'],'labels':live.get('labels',{})}
         files=self.original.copy()
         blobs={}
-        for name in sorted(additions(root,files)|WEB_FILES):
+        for name in sorted(additions(root,files)|WEB_FILES|ATLASES):
             path=root/name
             assert digest(path)==manifest['files'][name]
             content=gzip.compress(path.read_bytes(),compresslevel=9,mtime=0)
@@ -116,7 +120,7 @@ def verify(site):
     for attempt in range(8):
         try:
             if all(public(f,host)==(site/f).read_bytes() for host in (PROJECT+'.web.app','silksociety.app')
-                   for f in [INDEX,NOTICE,'suppression.html',*sorted(WEB_FILES)]):
+                   for f in [INDEX,NOTICE,'suppression.html',*sorted(WEB_FILES|ATLASES)]):
                 print('SILK-45-OK · https://silk-society.web.app/'+INDEX,flush=True)
                 return
         except (HTTPError,URLError,OSError):pass
@@ -134,7 +138,7 @@ def publish(out,r,token):
     current={name:public(name) for name in WEB_FILES}
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
-        assert all(hashlib.sha256(current[n]).hexdigest()==PREVIOUS_47[n] for n in WEB_FILES),'Interface concurrente'
+        assert all(hashlib.sha256(current[n]).hexdigest()==PREVIOUS_48[n] for n in WEB_FILES),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
             for name,body in current.items():
