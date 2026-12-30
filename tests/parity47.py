@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  for name in hosting.SAGA_ART:
   assert (out/'site'/name).read_bytes()==(root/'android/build/bundled'/name).read_bytes()
  for edition in (out/'site',root/'android/build/bundled'):
-  for test in ('milady52.cjs','milady53.cjs'):
+  for test in ('milady52.cjs','milady53.cjs','sorel54.cjs'):
    subprocess.run(['node',str(root/'tests'/test),str(edition)],check=True)
  browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  for lang in ('fr-BE','en-US'):
@@ -221,6 +221,11 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     let locked=false;
     try{startRun(data.p,'U')}catch{locked=true}
     if(!locked||buyPass52(data.p,'U')||data.p.coins!==balance||data.p.runs.U)throw Error('London before Paris');
+    if(storyIds.includes('I')||order28.includes('I')||stories.I.episode!==2||stories.I.price!==120)
+     throw Error('Havana must share Gabriel’s heart');
+    locked=false;
+    try{startRun(data.p,'I')}catch{locked=true}
+    if(!locked||buyPass52(data.p,'I')||data.p.coins!==balance||data.p.runs.I)throw Error('Havana before Sainte-Luce');
     data.p.coins=100;
     let blocked=false;
     try{startRun(data.p,'W')}catch{blocked=true}
@@ -327,12 +332,48 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.locator('[data-do="journey53:W"]').is_visible()
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    p.locator('[data-do="journey53:W"]').click()
-   assert p.locator('.serial52 .chapter52').count()==2
+   for lead in ('W','P'):
+    assert p.locator(f'.serial52[data-saga="{lead}"] .chapter52').count()==2
+   assert p.locator('.serial52 [data-do="invite:I"]').is_disabled()
    p.locator('.serial52 [data-do="resume:U"]').click()
    assert p.evaluate("data.story==='U'&&data.page==='read'&&data.p.coins") == before-120
+   # The original Sorel story stays free. Its ending unlocks only Havana.
+   p.evaluate("act('start:P')")
+   assert p.evaluate("data.story==='P'&&data.p.runs.P.scene==='P00'&&data.p.coins") == before-120
+   p.evaluate("""()=>{
+    const r=data.p.runs.P;
+    for(const choice of 'BACDADCBCADBCAB'){
+     choose(data.p,r,choice);
+     if(!r.feedback||r.draw)throw Error(r.scene);
+     if(!r.end)delete r.feedback
+    }
+    if(!r.won||r.end?.end!==5)throw Error('Missing Sainte-Luce finale');
+    act('epilogue')
+   }""")
+   assert p.evaluate("eligible52(data.p,2,'indocile')&&!hasPass52(data.p,stories.I)")
+   before=p.evaluate('data.p.coins')
+   p.evaluate("resetDiscovery29();act('shelf:all')")
+   p.locator('.voyages53 > summary').click()
+   p.locator('.voyages53 details summary').last.click()
+   p.locator('[data-do="journey53:P"]').click()
+   p.locator('.serial52 [data-do="invite:I"]').click()
+   assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
+   p.locator('#modal [data-do="offerPass52:I"]').click()
+   p.locator('#modal [data-do="confirmPass52"]').click()
+   assert p.evaluate("data.story==='I'&&data.p.runs.I.scene==='I00'&&data.p.coins")==before-120
+   p.reload()
+   assert p.evaluate("""()=>{
+    const saved=Vault.decode(Vault.snapshot(data));
+    return data.story==='I'&&saved.story==='I'&&saved.p.runs.P.end.end===5&&
+     saved.p.runs.I.scene==='I00'&&hasPass52(saved.p,stories.I)&&hasPass52(saved.p,stories.U)&&
+     !!document.querySelector('.reader .role48')&&document.documentElement.scrollWidth<=innerWidth+1
+   }""")
+   result.append(p.inner_text('.reader .role48'))
+   p.evaluate("act('start:I')")
+   assert p.evaluate('data.p.coins')==before-120
    assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
-  print(lang,'22 cœurs, les deux épisodes de Milady et le code de parrainage identiques sur les deux supports')
+  print(lang,'22 cœurs, deux épisodes de Milady, deux de Sorel et le code de parrainage identiques sur les deux supports')
  browser.close()
