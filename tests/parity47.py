@@ -27,6 +27,32 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.add_init_script('window.localCourt=true')
    p.goto('https://'+host+'/index.html')
    assert 'V'+request['webVersion'] in p.inner_text('.fine')
+   assert p.evaluate("""()=>{
+    const old=data;
+    try{
+     for(const house of Object.keys(houses)){
+      for(const [gender,face,cut] of [['men',0,'m'],['women',1,'f'],[null,1,'m'],[null,0,'f'],[null,360,'m'],[null,344,'f']]){
+       const p=profile({house,gender,face,points:{cha:3,int:3},name:'Rose'});
+       data={...initial(),p};
+       const image=cut==='m'?'city-m.webp':'city.webp';
+       const has=(html,selector)=>{
+        const root=document.createElement('div');root.innerHTML=html;
+        return root.querySelector(selector)?.getAttribute('src')?.endsWith(image)
+       };
+       if(!has(boudoir(p),'[data-do="wardrobe:city"] img')||!has(promenade(p),'[data-do="item:city"] img'))return false;
+       goodsInfo(p,'city',true);
+       if(!modal.querySelector('[data-do="city:'+cut+'"]'))return false;
+       modal.close();
+       const other=cut==='m'?'f':'m';
+       data.cut=other;
+       if(previewCut50(p)!==other||wornCut50(p)!==cut)return false;
+       p.wornCut=other;
+       if(wornCut50(Vault.decode(Vault.snapshot(data)).p)!==other)return false;
+      }
+     }
+     return true
+    }finally{data=old;modal.close()}
+   }""")
    p.set_default_timeout(5000)
    def click(key):p.locator('[data-do="'+key+'"]').first.click()
    assert p.locator('.login48').inner_text().strip()==('Se connecter' if lang=='fr-BE' else 'Sign in')

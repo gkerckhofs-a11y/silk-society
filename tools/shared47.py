@@ -51,6 +51,8 @@ def apply_shared(dest):
     apply(dest,change)
     from gallery49 import apply as portraits
     portraits(dest,change)
+    from wardrobe50 import apply as wardrobe
+    wardrobe(change)
 
 def web(site):
     apply_shared(site)

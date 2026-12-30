@@ -54,5 +54,5 @@ const Gallery49=(()=>{
   const i=e.target.dataset?.filter49;
   if(i&&data.page==='faces'&&!data.p)act('filter49:'+i+':'+e.target.value)
  });
- return {base,shade,paint,gallery,list}
+ return {base,shade,paint,gallery,list,portraitCut:id=>tags[base(id)]?.[0]||'f'}
 })();
