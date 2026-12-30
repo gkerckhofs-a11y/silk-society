@@ -20,7 +20,8 @@ function stage(b,ext){
 function verifyImage(id){
  if(!id)return;
  if(schema.local(id)){
-  const folder=id.startsWith('W')?'android/web/milady52':id.startsWith('U')?'android/web/milady53':id.startsWith('I')?'android/web/sorel54':'public/pilot/assets';
+  const series={W:'milady52',U:'milady53',I:'sorel54',Q:'noor55'}[id[0]];
+  const folder=series?'android/web/'+series:'public/pilot/assets';
   ok(fs.existsSync(path.join(root,folder,id+'.webp')));return
  }
  const b=readFile(id+'.webp');

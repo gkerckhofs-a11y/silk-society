@@ -18,11 +18,13 @@ def apply(change):
            "lang48('Découvrir les '+storyIds.length+' cœurs','Meet all '+storyIds.length+' characters')",0)
     change('ui.js',"'Découvrir les '+storyIds.length+' cœurs')+'</section>'",
            "lang48('Découvrir les '+storyIds.length+' cœurs','Meet all '+storyIds.length+' characters'))+'</section>'",0)
-    ui('const character28={',"const character28={W:'Milady',U:'Milady',I:'Capitaine Sorel',")
+    ui('const character28={',"const character28={W:'Milady',U:'Milady',I:'Capitaine Sorel',Q:'Lady Noor Grey',")
     ui("const order28=[","const order28=['W',")
     ui("class=\"mini28\">'+['T','A','O']", "class=\"mini28\">'+['W','T','A']")
     ui('const groups29={',"const groups29={sagas:'Sagas',")
     ui("const roles={","""const roles={
+ Q:['À Madère, vous retrouvez la cartographe Lady Noor Grey. Douze maisons ont disparu de son plan de Funchal. Avant midi, prouvez au juge que la rue du Jasmin existe ou ses habitants perdront leur droit à l’eau de la source.',
+    'In Madeira, you meet the mapmaker Lady Noor Grey again. Twelve homes have vanished from her map of Funchal. Prove to the judge that Jasmine Street exists before noon or its residents will lose the right to draw water from their spring.'],
  I:['Vous peignez les décors du théâtre de Sainte-Luce. À La Havane, Gabriel reconnaît sur une vieille toile la maison où il est né. Deux feux trompeurs vont jeter L’Indocile sur les récifs. Avec lui, sauvez Inès et son équipage avant minuit.',
     'You paint scenery for the Sainte-Luce theatre. In Havana, Gabriel spots his birthplace in an old painting. Two false beacons will drive L’Indocile onto the reef. Help him save Inès and her crew before midnight.'],
  U:['Vous êtes photographe. À Londres, une femme porte votre portrait au poignet comme si elle était votre veuve. Avant la dernière valse, retrouvez la Rose, l’agent qu’on veut tuer au bal.',
@@ -50,11 +52,11 @@ def apply(change):
     ui("r?count+' / 5 fins':s.place","r?count+' / 5 fins':Salon52.isSaga(id)?Salon52.badge(p,id):s.place")
     ui("const info=r?esc(subtitle28(r,p)):","const info=(Salon52.isSaga(id)?'<b>Saga · '+Salon52.sceneLabel(id)+'</b><br>':'')+(r?esc(subtitle28(r,p)):")
     ui("ouvrira sa loge à l’opéra.':s.hint;", "ouvrira sa loge à l’opéra.':s.hint);")
-    # P remains a free legend and an eligible monthly invitation.
-    ui("if(group!=='all'&&storyShelf(id)!==","if(group!=='all'&&!(group==='sagas'&&id==='P')&&storyShelf(id)!==")
+    # P and N stay in their original collections and in the monthly rotation.
+    ui("if(group!=='all'&&storyShelf(id)!==","if(group!=='all'&&!(group==='sagas'&&Salon52.isSaga(id))&&storyShelf(id)!==")
     ui("row.map(k=>cover28(p,k))", "row.map(k=>cover28(p,Salon52.current(p,k)))")
     # A single catalogue card follows the most recent unfinished chapter.
-    ui("case 'ongoing':return pending28(p.runs[id]);", "case 'ongoing':return pending28(p.runs[id])||id==='W'&&pending28(p.runs.U)||id==='P'&&pending28(p.runs.I);")
+    ui("case 'ongoing':return pending28(p.runs[id]);", "case 'ongoing':return pending28(p.runs[Salon52.current(p,id)]);")
     ui("list.map(id=>{\n  const r=p.runs[id],s=stories[id];", "list.map(heart=>{\n  const id=Salon52.current(p,heart);\n  const r=p.runs[id],s=stories[id];")
     ui("data-person=\"'+id+'\"", "data-person=\"'+heart+'\"")
     ui("locked=id==='C'&&!canMeetC(p),won=p.earned[id+'heart'];","locked=id==='C'&&!canMeetC(p),won=p.earned[Salon52.heart(id)+'heart'];")
@@ -78,27 +80,27 @@ def apply(change):
     ui("if(a==='shop')storeTab='wear';","if(a==='shop'){storeTab='wear';delete data.return52}")
     ui("const packsHTML=","const packsHTML=(data.return52?Salon52.returnLink(data.return52):'')+")
     ui("function showEarnings(p){pop('Gagner des perles',","""function showEarnings(p,saga=false){pop('Gagner des perles',
- (saga?'<div class="earn52" translate="no">'+Salon52.returnLink(saga)+
+ (saga?'<div class="earn52" translate="no" data-saga="'+saga+'">'+Salon52.returnLink(saga)+
  '<p>'+lang48('Chacune des six premières serrures rapporte 5 perles à sa première ouverture. Chaque nouvelle conquête en rapporte 120.',
  'Each new lock from 1 to 6 earns 5 pearls. Winning a heart for the first time earns 120.')+'</p>'+
  small('easySaga52',lang48('Choisir une aventure facile','Choose an easy adventure'))+'</div>':'')+""")
-    ui("render(true);showEarnings(p)}return","render(true);showEarnings(p,modal.querySelector('.earn52 [data-do=\"invite:I\"]')?'I':modal.querySelector('.earn52 [data-do=\"invite:U\"]')?'U':!!modal.querySelector('.earn52'))}return")
+    ui("render(true);showEarnings(p)}return","render(true);showEarnings(p,modal.querySelector('.earn52')?.dataset.saga)}return")
 
     # Keep the story identifiable in the journal and archived endings.
     ui("const label=character28[id],details=", "const label=character28[id]+(Salon52.isSaga(id)?' · '+Salon52.sceneLabel(id):''),details=")
     ui("'+esc(s.title)+'</div></div>'+","'+(Salon52.isSaga(book)?Salon52.sceneLabel(book)+' · ':'')+esc(s.title)+'</div></div>'+")
     ui("function bilan(r){","function bilan(r){\n if(Salon52.paid(r.id))return Salon52.review(r);")
     ui("storyShelf(r.id)==='legends'&&stories[r.id].grade", "(Salon52.isSaga(r.id)||storyShelf(r.id)==='legends')&&stories[r.id].grade")
-    ui("['S','V','F','X','Y','T','O','A'].includes(","['W','U','I','P','S','V','F','X','Y','T','O','A'].includes(")
+    ui("['S','V','F','X','Y','T','O','A'].includes(","['W','U','I','P','Q','N','S','V','F','X','Y','T','O','A'].includes(")
     ui("else{artwork=storyShelf(r.id)","else{artwork=Salon52.paid(r.id)?r.id+'17':storyShelf(r.id)")
-    ui("epilogueText(end)+","epilogueText(end)+(r.id==='W'?Salon52.next():'')+(r.id==='U'?Salon52.brussels(p,false):r.id==='P'?Salon52.havana(p,false):r.id==='I'?Salon52.cartagena(p,false):'')+")
-    ui("epilogueText(e)+back(","epilogueText(e)+(id==='W'?Salon52.next():'')+(id==='U'?Salon52.brussels(p,true):id==='P'?Salon52.havana(p,true):id==='I'?Salon52.cartagena(p,true):'')+back(")
+    ui("epilogueText(end)+","epilogueText(end)+(r.id==='W'?Salon52.next():'')+Salon52.onward(p,false,r.id)+")
+    ui("epilogueText(e)+back(","epilogueText(e)+(id==='W'?Salon52.next():'')+Salon52.onward(p,true,id)+back(")
     ui("shown.endsWith('soir')||","Salon52.isSaga(r.id)||shown.endsWith('soir')||")
 
     ui("if(!storyIds.includes(k)||!p.runs[k])return;book=k;", "if((!storyIds.includes(k)&&!Salon52.isSaga(k))||!p.runs[k])return;book=k;")
     ui("if(!p||!storyIds.includes(k))return;", "if(!p||!storyIds.includes(k)&&!Salon52.isSaga(k))return;")
-    ui("const order=[data.story,...storyIds.filter", "const order=[data.story,...[...storyIds,'U','I'].filter")
-    ui("storyIds.length*3+' portraits privés", "(storyIds.length+2)*3+' portraits privés")
+    ui("const order=[data.story,...storyIds.filter", "const order=[data.story,...[...storyIds,...Salon52.sequels].filter")
+    ui("storyIds.length*3+' portraits privés", "(storyIds.length+Salon52.sequels.length)*3+' portraits privés")
     ui("esc(stories[id].name)+'<small>'+n+' / 3", "esc(stories[id].name)+(Salon52.isSaga(id)?' · '+Salon52.sceneLabel(id):'')+'<small>'+n+' / 3")
     ui("main('soc:heart:'+r.id,", "main('soc:heart:'+Salon52.heart(r.id),")
     change('season.js',"(r?small('resume:'+id,r.end?'Retrouver ma fin':'Poursuivre'):small('invite:'+id,'Voir l’invitation'))+",

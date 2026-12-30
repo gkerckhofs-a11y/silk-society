@@ -1,0 +1,14 @@
+.linen55{margin:1rem 0;color:#edd1a6}
+.linen55 summary{cursor:pointer;color:inherit;line-height:1.45}
+.linen55 fieldset{margin:.65rem 0;padding:0;min-width:0;border:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;position:relative}
+.linen55 legend,.linen55 fieldset>div{color:#f5e4ce;font:normal .88rem/1.36 system-ui,sans-serif;letter-spacing:normal}
+.linen55 legend{margin-bottom:.55rem;padding:0}
+.linen55 fieldset input{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0}
+.linen55 fieldset label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;font:normal .82rem/1.25 system-ui,sans-serif;cursor:pointer;letter-spacing:0;border:1px solid #cfa96973;border-radius:8px;color:#fae3c9;padding:.35rem .15rem;overflow-wrap:anywhere}
+.linen55 fieldset input:checked+label{color:#291923;background:#f0d2a3}
+.linen55 fieldset input:focus-visible+label{outline:2px solid #fff;outline-offset:1px}
+.linen55 fieldset>svg,.linen55 fieldset>div{grid-column:1/-1;width:100%;height:auto;max-width:100%;margin:.3rem 0 0;border-radius:8px}
+.linen55 .needle55,.linen55 fieldset>div>span{display:none}
+.linen55 #linen55-1:checked~svg .needle55{display:inline;transform:translate(-35px,34px)}
+.linen55 #linen55-2:checked~svg .needle55{display:inline}
+.linen55 #linen55-0:checked~div span:first-child,.linen55 #linen55-1:checked~div span:nth-child(2),.linen55 #linen55-2:checked~div span:last-child{display:block}

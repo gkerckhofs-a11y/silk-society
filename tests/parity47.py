@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  for name in hosting.SAGA_ART:
   assert (out/'site'/name).read_bytes()==(root/'android/build/bundled'/name).read_bytes()
  for edition in (out/'site',root/'android/build/bundled'):
-  for test in ('milady52.cjs','milady53.cjs','sorel54.cjs'):
+  for test in ('milady52.cjs','milady53.cjs','sorel54.cjs','noor55.cjs'):
    subprocess.run(['node',str(root/'tests'/test),str(edition)],check=True)
  browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  for lang in ('fr-BE','en-US'):
@@ -226,6 +226,11 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     locked=false;
     try{startRun(data.p,'I')}catch{locked=true}
     if(!locked||buyPass52(data.p,'I')||data.p.coins!==balance||data.p.runs.I)throw Error('Havana before Sainte-Luce');
+    if(storyIds.includes('Q')||order28.includes('Q')||stories.Q.episode!==2||stories.Q.price!==120)
+     throw Error('Madeira must share Noor’s heart');
+    locked=false;
+    try{startRun(data.p,'Q')}catch{locked=true}
+    if(!locked||buyPass52(data.p,'Q')||data.p.coins!==balance||data.p.runs.Q)throw Error('Madeira before London');
     data.p.coins=100;
     let blocked=false;
     try{startRun(data.p,'W')}catch{blocked=true}
@@ -332,48 +337,75 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.locator('[data-do="journey53:W"]').is_visible()
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    p.locator('[data-do="journey53:W"]').click()
-   for lead in ('W','P'):
+   for lead in ('W','P','N'):
     assert p.locator(f'.serial52[data-saga="{lead}"] .chapter52').count()==2
-   assert p.locator('.serial52 [data-do="invite:I"]').is_disabled()
+   for sequel in ('I','Q'):
+    assert p.locator(f'.serial52 [data-do="invite:{sequel}"]').is_disabled()
    p.locator('.serial52 [data-do="resume:U"]').click()
    assert p.evaluate("data.story==='U'&&data.page==='read'&&data.p.coins") == before-120
-   # The original Sorel story stays free. Its ending unlocks only Havana.
-   p.evaluate("act('start:P')")
-   assert p.evaluate("data.story==='P'&&data.p.runs.P.scene==='P00'&&data.p.coins") == before-120
-   p.evaluate("""()=>{
-    const r=data.p.runs.P;
-    for(const choice of 'BACDADCBCADBCAB'){
+   # The two original adventures stay free. A successful ending unlocks only
+   # its own sequel and preserves every earlier invitation across a reload.
+   for lead,sequel,series,route in (
+    ('P','I','indocile','BACDADCBCADBCAB'),
+    ('N','Q','orimara','BCADBADCBADCABC')):
+    before=p.evaluate('data.p.coins')
+    p.evaluate("lead=>act('start:'+lead)",lead)
+    assert p.evaluate("lead=>data.story===lead&&data.p.runs[lead].scene===lead+'00'&&data.p.coins",lead)==before
+    p.evaluate("""([lead,route])=>{
+     const r=data.p.runs[lead];
+     for(const choice of route){
+      choose(data.p,r,choice);
+      if(!r.feedback||r.draw)throw Error(r.scene);
+      if(!r.end)delete r.feedback
+     }
+     if(!r.won||r.end?.end!==5)throw Error('Missing finale for '+lead);
+     act('epilogue')
+    }""",[lead,route])
+    assert p.evaluate("([s,k])=>eligible52(data.p,2,s)&&!hasPass52(data.p,stories[k])",[series,sequel])
+    if lead=='P':
+     assert p.evaluate("!eligible52(data.p,2,'orimara')&&!buyPass52(data.p,'Q')")
+    before=p.evaluate('data.p.coins')
+    p.evaluate("resetDiscovery29();act('shelf:all')")
+    p.locator('.voyages53 > summary').click()
+    p.locator('.voyages53 details summary').last.click()
+    p.locator(f'[data-do="journey53:{lead}"]').click()
+    p.locator(f'.serial52 [data-do="invite:{sequel}"]').click()
+    assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
+    p.locator(f'#modal [data-do="offerPass52:{sequel}"]').click()
+    p.locator('#modal [data-do="confirmPass52"]').click()
+    assert p.evaluate("k=>data.story===k&&data.p.runs[k].scene===k+'00'&&data.p.coins",sequel)==before-120
+    p.reload()
+    assert p.evaluate("""([lead,k])=>{
+     const saved=Vault.decode(Vault.snapshot(data));
+     return data.story===k&&saved.story===k&&saved.p.runs[lead].end.end===5&&
+      saved.p.runs[k].scene===k+'00'&&[k,'I','U','W'].every(id=>hasPass52(saved.p,stories[id]))&&
+      !!document.querySelector('.reader .role48')&&document.documentElement.scrollWidth<=innerWidth+1
+    }""",[lead,sequel])
+    result.append(p.inner_text('.reader .role48'))
+    p.evaluate("k=>act('start:'+k)",sequel)
+    assert p.evaluate('data.p.coins')==before-120
+   # The two positions of Rosa's embroidery can be compared without committing a choice.
+   assert p.evaluate("""()=>{
+    const r=data.p.runs.Q;
+    for(const choice of 'BCABACAB'){
      choose(data.p,r,choice);
      if(!r.feedback||r.draw)throw Error(r.scene);
-     if(!r.end)delete r.feedback
+     delete r.feedback
     }
-    if(!r.won||r.end?.end!==5)throw Error('Missing Sainte-Luce finale');
-    act('epilogue')
+    render();
+    return r.scene==='Q08'
    }""")
-   assert p.evaluate("eligible52(data.p,2,'indocile')&&!hasPass52(data.p,stories.I)")
-   before=p.evaluate('data.p.coins')
-   p.evaluate("resetDiscovery29();act('shelf:all')")
-   p.locator('.voyages53 > summary').click()
-   p.locator('.voyages53 details summary').last.click()
-   p.locator('[data-do="journey53:P"]').click()
-   p.locator('.serial52 [data-do="invite:I"]').click()
-   assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
-   p.locator('#modal [data-do="offerPass52:I"]').click()
-   p.locator('#modal [data-do="confirmPass52"]').click()
-   assert p.evaluate("data.story==='I'&&data.p.runs.I.scene==='I00'&&data.p.coins")==before-120
-   p.reload()
-   assert p.evaluate("""()=>{
-    const saved=Vault.decode(Vault.snapshot(data));
-    return data.story==='I'&&saved.story==='I'&&saved.p.runs.P.end.end===5&&
-     saved.p.runs.I.scene==='I00'&&hasPass52(saved.p,stories.I)&&hasPass52(saved.p,stories.U)&&
-     !!document.querySelector('.reader .role48')&&document.documentElement.scrollWidth<=innerWidth+1
-   }""")
-   result.append(p.inner_text('.reader .role48'))
-   p.evaluate("act('start:I')")
-   assert p.evaluate('data.p.coins')==before-120
+   p.locator('.linen55 summary').click()
+   assert not p.locator('.linen55 .needle55').is_visible()
+   for position in (1,2):
+    p.locator(f'.linen55 label[for="linen55-{position}"]').click()
+    assert p.locator('.linen55 .needle55').is_visible()
+    assert p.locator('.linen55 fieldset > div > span:visible').count()==1
+    assert p.evaluate("data.p.runs.Q.scene==='Q08'&&data.p.runs.Q.history.length===8&&document.documentElement.scrollWidth<=innerWidth+1")
+    result.append(p.locator('.linen55 fieldset > div > span:visible').inner_text())
    assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
-  print(lang,'22 cœurs, deux épisodes de Milady, deux de Sorel et le code de parrainage identiques sur les deux supports')
+  print(lang,'22 cœurs, deux épisodes de Milady, de Sorel et de Noor, et le code de parrainage identiques sur les deux supports')
  browser.close()

@@ -5,6 +5,7 @@ import re, shutil
 SOURCE52=ROOT/'android/web/milady52'
 SOURCE53=ROOT/'android/web/milady53'
 SOURCE54=ROOT/'android/web/sorel54'
+SOURCE55=ROOT/'android/web/noor55'
 ART52={f'assets/W{i:02}.webp' for i in range(18)}|{
     f'assets/W{s}.webp' for s in ('14b','athos','calais','channel','15soir','16soir','passion','amour','tendre','lys')
 }
@@ -19,13 +20,15 @@ def required(prefix,extras):
 
 ART53=chapter_art(SOURCE53,'U')
 ART54=chapter_art(SOURCE54,'I')
-SAGA_ART=ART52|ART53|ART54
+ART55=chapter_art(SOURCE55,'Q')
+SAGA_ART=ART52|ART53|ART54|ART55
 
 def stage_illustrations(site):
     for names,needed in ((ART53,required('U',('quai','01r','01w','barque','bruxelles'))),
-                         (ART54,required('I',('carthagene',)))):
+                         (ART54,required('I',('carthagene',))),
+                         (ART55,required('Q',('lisbonne',)))):
         assert needed<=names, ('Illustrations manquantes',sorted(needed-names))
-    for folder,expected in ((SOURCE52,ART52),(SOURCE53,ART53),(SOURCE54,ART54)):
+    for folder,expected in ((SOURCE52,ART52),(SOURCE53,ART53),(SOURCE54,ART54),(SOURCE55,ART55)):
         assert folder.is_dir() and not folder.is_symlink()
         files={'assets/'+p.name for p in folder.iterdir()}
         assert files==expected, ('Illustrations de saga à vérifier',sorted(files^expected))

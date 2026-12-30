@@ -38,6 +38,15 @@ PREVIOUS_53={
     "game.js": "d433f8bd16d70419141f40f397276086ab03f9e3923b72f1a0f4dc168bc39595",
     "season.js": "bc62e362aad970b2f72807ce63ac3c1a905cd9edd142efcbce234755f1288e5b"
 }
+PREVIOUS_54={
+    "index.html": "ee851fa8f23a901f475b2ee38bf34d25a24c7b4f4357bdc3adcd1545dcf2e783",
+    "ui.js": "a982cfa21d1844eccf5a2aa54c119800351edd3990cb23fc19f478d20d677333",
+    "style.css": "7e3b5bfc89ed61b81ad1ab2ef1b2f726dba047caf62af5d152878ffeb0054284",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "c3253740291f10e7597f574b5d84c7c28c036fb74b20374c49ced20da40177ff",
+    "game.js": "933e855c637b83f383eecc2d1d29323bf3b8bb6d259695e7242cc6c47e749ca6",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
 REQUEST=ROOT/'releases/request.json'
 INDEX='editions/v1/index.json'
 NOTICE='confidentialite.html'
@@ -164,7 +173,7 @@ def publish(out,r,token):
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
         fingerprints={n:hashlib.sha256(current[n]).hexdigest() for n in WEB_FILES}
-        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53),'Interface concurrente'
+        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
             for name,body in current.items():

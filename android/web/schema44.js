@@ -1,7 +1,7 @@
 'use strict';
 // Shared by the phone, authoring tool and CI. A book contains data only.
 const Schema44=(()=>{
- const classic=id=>typeof id==='string'&&/^[EBDCMHGSRNJKLPVFXYTOAWUI]$/.test(id);
+ const classic=id=>typeof id==='string'&&/^[EBDCMHGSRNJKLPVFXYTOAWUIQ]$/.test(id);
  const serial=id=>typeof id==='string'&&/^ss[0-9]{4,8}$/.test(id);
  const hash=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
  const local=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(x);
@@ -39,7 +39,7 @@ const Schema44=(()=>{
    list(pair,2,2).forEach((id,i)=>{
     const sex=i?'men':'women';
     // Neither a gated heart nor a paid saga can be a free monthly invitation.
-    ok(classic(id)?!['C','W','U','I'].includes(id)&&('ASLFERN'.includes(id)?'women':'men')===sex:serial(id)&&ids.get(id)?.gender===sex)
+    ok(classic(id)?!['C','W','U','I','Q'].includes(id)&&('ASLFERN'.includes(id)?'women':'men')===sex:serial(id)&&ids.get(id)?.gender===sex)
    })
   }
   return x

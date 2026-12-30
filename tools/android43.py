@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as td:
     change('index.html','<script src="language.js">','<script src="mobile43.js"></script><script src="language.js">')
     change('ui.js',"case 'notices':","case 'reminder43':return SilkDevice.reminders(SilkLanguage.current());\n  case 'notices':")
     change('ui.js',"pop('Préférences',","pop('Préférences',small('reminder43','Mes rappels de lecture')+")
-    change('ui.js','V0.42','V0.54')
+    change('ui.js','V0.42','V0.55')
     change('cloud.js','const url=URL.createObjectURL','if(window.SilkDevice)return SilkDevice.exportCopy(JSON.stringify(file,null,2));\n  const url=URL.createObjectURL')
     change('wallet.js',"if(!window.SilkEnvironment?.emulator||location.protocol!=='http:'||location.port!=='8080')return;","if(!window.SilkDevice?.laboratory())return;")
     change('wallet.js',"if(!w.revision)h+=main('economy:welcome','Recevoir 130 perles de test · Gratuit');\n  else h+=", "if(w.account)h+=window.Mobile43.shop(w.account);\n  h+=")
@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory() as td:
   case 'open44':return Shelf44.open(k,false);
   case 'restart44':return Shelf44.restart(k);
   case 'move44':return Shelf44.move(k,n,stamp);
-  case 'start':if((!storyIds.includes(k)&&k!=='U'&&k!=='I')||Shelf44.classicAction(a,k))return;
+  case 'start':if((!storyIds.includes(k)&&!Salon52.isSaga(k))||Shelf44.classicAction(a,k))return;
    delete p.read44;data.story=k;startRun(p,k);
    if(Shelf44.cards.has(k))p.runs[k].edition44=Shelf44.cards.get(k);""")
     with (dest/'ui.js').open('a') as f:f.write('\nShelf44.restore();Shelf44.boot();\n')

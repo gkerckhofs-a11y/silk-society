@@ -26,7 +26,7 @@ const Voyages53=(()=>{
   O:['Un portrait à contre-jour au carnaval','A silhouette at the carnival','Corfou','Corfu'],
   W:['Une espionne à séduire. Deux épisodes disponibles sur dix.','One spy to woo. Two of ten episodes available.','Bruxelles','Brussels'],
   P:['Un capitaine en cavale. Deux épisodes disponibles sur six.','A captain on the run. Two of six episodes available.','Carthagène','Cartagena'],
-  N:['Une île à nommer à deux','Name an island together','Madère','Madeira'],
+  N:['Une cartographe en quête de vérité. Deux épisodes disponibles sur six.','A mapmaker in search of the truth. Two of six episodes available.','Lisbonne','Lisbon'],
   T:['Une nuit à bord du Nautilus','A night aboard the Nautilus','Maldives','Maldives'],
   M:['Un dimanche à deux vaut-il une fortune ?','Is a Sunday together worth a fortune?','Monte-Cristo','Monte Cristo'],
   R:['Un scandale à étouffer avant la fin du bal','Quell a scandal before the ball ends','Versailles','Versailles']
@@ -34,10 +34,14 @@ const Voyages53=(()=>{
  function stop(p,id){
   const [fr,en,port,engPort]=paths[id],s=stories[id];
   const local=value=>esc(t(value,window.SilkEnglish?.[value]||value));
-  const milady=id==='W',pirate=id==='P',locked=id==='C'&&!canMeetC(p);
-  const city=milady?t('Paris · Calais · Londres','Paris · Calais · London'):pirate?t('Sainte-Luce · La Havane','Sainte-Luce · Havana'):local(s.place);
-  const name=milady?'Milady de Winter':local(character28[id]);
-  const title=milady?t('Les dix visages du lys','The Ten Faces of the Lily'):pirate?t('Les Amants des Caraïbes','Lovers of the Caribbean'):local(s.title.split(' · ')[0]);
+  const locked=id==='C'&&!canMeetC(p);
+  const city=({
+   W:t('Paris · Calais · Londres','Paris · Calais · London'),
+   P:t('Sainte-Luce · La Havane','Sainte-Luce · Havana'),
+   N:t('Londres · Madère','London · Madeira')
+  })[id]||local(s.place);
+  const name=id==='W'?'Milady de Winter':local(character28[id]);
+  const title=Salon52.isSaga(id)?Salon52.series(id):local(s.title.split(' · ')[0]);
   const note=locked?t('Après une première conquête','After winning your first heart'):
    port?t('Escale en projet · ','Planned stop · ')+t(port,engPort):'';
   return btn('journey53:'+id,art(s.portrait)+'<span><small>'+city+'</small><b>'+name+'</b><i>'+title+
