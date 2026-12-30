@@ -39,12 +39,44 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.reload()
    click('browse')
    click('browse:F')
-   click('quick48:F')
-   assert p.locator('[data-do="seal"]').is_disabled()
+   click('begin:F')
+   click('house:Clairval')
+   click('faces')
    p.locator('#name').fill('Rose')
-   click('face:12')
-   click('seal')
-   assert p.locator('[data-do="vault:register"]').is_visible()
+   for k in ('face:12','talents','profile:4','sign','seal','vault:register'):click(k)
+   assert p.locator('#modal input[type=checkbox]').count()==1
+   assert not p.locator('#adult38').is_checked()
+   assert p.locator('#modal input[type=password]').count()==1
+   assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
+   p.evaluate("""()=>{
+    window.attempts48=0;
+    window.silkSdk38=async()=>({projectId:'demo-48'});
+    const auth={setPersistence:async()=>{},onAuthStateChanged:f=>{queueMicrotask(f);return ()=>{}},
+      createUserWithEmailAndPassword:async()=>{attempts48++;auth.currentUser={uid:'demo'}}};
+    const doc={get:async()=>({data:()=>window.copy48})};
+    const db={collection:()=>({doc:()=>doc}),runTransaction:async f=>f({
+      get:doc.get,set:(_,copy)=>{window.copy48=copy}
+    })};
+    window.firebase={apps:[{name:'vault21',auth:()=>auth,firestore:()=>db}],
+      auth:{Auth:{Persistence:{NONE:'none'}}},firestore:{FieldValue:{serverTimestamp:()=>1}}};
+   }""")
+   p.locator('#mail21').fill('rose@example.invalid')
+   p.locator('#pass21').fill('demo-password-48')
+   p.locator('#pass21').press('Enter')
+   assert p.evaluate('!attempts48&&!document.getElementById("adult38").checked')
+   click('vault:accept48')
+   assert p.evaluate('!attempts48&&document.getElementById("policy38").open')
+   click('vault:read')
+   click('vault:accept48')
+   assert p.evaluate('!attempts48')
+   p.locator('#adult38').check()
+   click('vault:accept48')
+   p.locator('[data-view38="saved"]').wait_for()
+   assert p.evaluate("""()=>{
+    const {p,receipt}=JSON.parse(copy48.payload);
+    return attempts48===1&&p.name==='Rose'&&receipt.save&&receipt.adult&&
+      receipt.lang===SilkLanguage.current()&&!Vault.indicator()&&!copy48.payload.includes('demo-password')
+   }""")
    click('vault:later')
    click('start:F')
    assert ('boutique de réparation' if lang=='fr-BE' else 'repair shop') in p.inner_text('.reader .role48')

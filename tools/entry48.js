@@ -27,14 +27,3 @@ function context48(id,preview=false){
  const text=lang48(...roles[id]);
  return '<p class="role48" translate="no">'+(preview?text.split('. ')[0].replace(/[.]$/,'')+'.':text)+'</p>'
 }
-function quick48(d){
- const portraits=[12,13,14,15,16,17];
- if(d.face>=0&&!portraits.includes(d.face))portraits[5]=d.face;
- return title(lang48('Création rapide','Quick start'),'Créer mon personnage')+
- '<label for="name">Votre prénom</label><div class="input"><input id="name" maxlength="24" autocomplete="off" placeholder="Camille" value="'+esc(d.name)+'"><span>de Clairval</span></div>'+
- '<p translate="no">'+lang48('Choisissez votre portrait','Choose your portrait')+'</p><div class="faces">'+portraits.map(i=>btn('face:'+i,art('face'+i,'Portrait '+(i+1)),d.face===i?'chosen':'',false,'aria-pressed="'+(d.face===i)+'"')).join('')+'</div>'+
- characterGender38(d)+Referral47.field()+
- '<p translate="no">'+lang48('Maison Clairval · Un point dans chacun des six talents. En signant, vous confirmez votre nom, votre portrait, votre Maison et vos talents de départ. Vous pourrez ensuite créer un compte ou jouer sans compte.','House Clairval · One point in each of six talents. Signing locks in your name, portrait, House and starting talents. You can then create an account or play without one.')+'</p>'+
- main('seal','Signer le registre',d.face<0||!d.name.trim())+
- back('begin:'+(d.firstStory||''),lang48('Choisir ma Maison, mon portrait et mes talents','Choose my House, portrait and talents'))
-}
