@@ -27,6 +27,28 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.add_init_script('window.localCourt=true')
    p.goto('https://'+host+'/index.html')
    assert 'V'+request['webVersion'] in p.inner_text('.fine')
+   p.set_default_timeout(5000)
+   def click(key):p.locator('[data-do="'+key+'"]').first.click()
+   assert p.locator('.login48').inner_text().strip()==('Se connecter' if lang=='fr-BE' else 'Sign in')
+   click('vault:open')
+   assert p.locator('#mail21').is_visible() and p.locator('#pass21').is_visible()
+   click('vault:reveal')
+   assert p.locator('#pass21').get_attribute('type')=='text'
+   click('vault:forgot')
+   assert p.locator('#mail21').is_visible()
+   p.reload()
+   click('browse')
+   click('browse:F')
+   click('quick48:F')
+   assert p.locator('[data-do="seal"]').is_disabled()
+   p.locator('#name').fill('Rose')
+   click('face:12')
+   click('seal')
+   assert p.locator('[data-do="vault:register"]').is_visible()
+   click('vault:later')
+   click('start:F')
+   assert ('boutique de réparation' if lang=='fr-BE' else 'repair shop') in p.inner_text('.reader .role48')
+   assert p.evaluate("data.p.house==='Clairval'&&data.p.name==='Rose'")
    result=p.evaluate("""async()=>{
     data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});data.p.earned.Fheart=true;
     const hints=[];
@@ -38,7 +60,14 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
       if(modal.scrollWidth>modal.clientWidth+1)throw Error('overflow '+id);
       hints.push([el.textContent,more?.textContent||''])
     }
-    return [hints,await Referral47.code('parity-tester-47')]
+    const roles=storyIds.map(id=>{
+      const r=startRun(data.p,id);
+      const html=storyView(data.p,r);
+      if(!html.includes('class="role48"')||!context48(id))throw Error(id);
+      return context48(id)
+    });
+    if(new Set(roles).size!==21)throw Error('Missing context');
+    return [hints,roles,await Referral47.code('parity-tester-47')]
    }""")
    assert len(result[0])==42 and all(('carnet' if lang=='fr-BE' else 'journal') in x[0] for x in result[0])
    assert not errors,errors

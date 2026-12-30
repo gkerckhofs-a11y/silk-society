@@ -9,6 +9,11 @@ from shared47 import web, WEB_FILES
 
 PROJECT='silk-society'
 PILOT='31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be'
+PREVIOUS_47={'index.html': '10741bb44406c6d9a52bfcab3c7e07621349928d04f2fbb6fd032ea026add72f',
+    'ui.js': 'bb99d5218e0a4853c1f3872a570de81945024ad2fdf1d245c36c6a2e0c4eff6a',
+    'style.css': '019bbaa719a89bf68a16eae24cbfddb4e3658db54c7047b12b874d92750bc86c',
+    'society.js': 'f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb',
+    'cloud.js': '3d7a1f9b7c039c833d22aa9096ff56417f3dd12b76d58ac88245182a5d83de52'}
 REQUEST=ROOT/'releases/request.json'
 INDEX='editions/v1/index.json'
 NOTICE='confidentialite.html'
@@ -129,9 +134,11 @@ def publish(out,r,token):
     current={name:public(name) for name in WEB_FILES}
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
-        assert all(current[n]==(SOURCE/n).read_bytes() for n in WEB_FILES),'Interface concurrente'
+        assert all(hashlib.sha256(current[n]).hexdigest()==PREVIOUS_47[n] for n in WEB_FILES),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
+            for name,body in current.items():
+                (Path(td)/'baseline/site'/name).write_bytes(body)
             assert h.verify_public(Path(td)/'baseline/site'),'Pilote différent'
     else:
         assert h.verify_public(site),'Version distante différente'
