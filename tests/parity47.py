@@ -42,8 +42,30 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    click('begin:F')
    click('house:Clairval')
    click('faces')
+   assert p.evaluate("""async()=>{
+    if(new Set(Gallery49.list({})).size!==88)return false;
+    for(const g of ['m','f'])if(Gallery49.list({filters49:[g]}).length!==44)return false;
+    for(let i=0;i<4;i++){const img=new Image();img.src='portraits49/'+i+'.webp';await img.decode();if(img.width!==1254)return false}
+    for(let i=0;i<408;i++){
+      const saved=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:i});
+      if(Vault.decode(Vault.snapshot({...data,p:saved})).p.face!==i)return false;
+      if(i>=24&&/NaN|undefined/.test(Gallery49.paint(i)))return false
+    }
+    return document.documentElement.scrollWidth<=innerWidth+1
+   }""")
+   click('type49:m')
+   click('page49:1')
+   p.locator('[data-filter49="1"]').select_option('x')
+   assert p.locator('.atelier49 .faces button').count()==4
+   click('reset49')
+   click('type49:f')
+   click('face:24')
+   click('iris49:4')
+   assert p.locator('.preview49 .paint49 i').count()==2
+   p.reload()
+   assert p.evaluate('data.draft.face===280')
    p.locator('#name').fill('Rose')
-   for k in ('face:12','talents','profile:4','sign','seal','vault:register'):click(k)
+   for k in ('talents','profile:4','sign','seal','vault:register'):click(k)
    assert p.locator('#modal input[type=checkbox]').count()==1
    assert not p.locator('#adult38').is_checked()
    assert p.locator('#modal input[type=password]').count()==1
@@ -74,7 +96,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.locator('[data-view38="saved"]').wait_for()
    assert p.evaluate("""()=>{
     const {p,receipt}=JSON.parse(copy48.payload);
-    return attempts48===1&&p.name==='Rose'&&receipt.save&&receipt.adult&&
+    return attempts48===1&&p.name==='Rose'&&p.face===280&&receipt.save&&receipt.adult&&
       receipt.lang===SilkLanguage.current()&&!Vault.indicator()&&!copy48.payload.includes('demo-password')
    }""")
    click('vault:later')

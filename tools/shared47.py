@@ -2,7 +2,7 @@
 from pathlib import Path
 from build import ROOT
 import re
-WEB_FILES={'index.html','ui.js','style.css','society.js','cloud.js'}
+WEB_FILES={'index.html','ui.js','style.css','society.js','cloud.js','game.js'}
 
 def apply_shared(dest):
     def change(file,a,b,minimum=1):
@@ -49,6 +49,8 @@ def apply_shared(dest):
 
     from onboarding48 import apply
     apply(dest,change)
+    from gallery49 import apply as portraits
+    portraits(dest,change)
 
 def web(site):
     apply_shared(site)
