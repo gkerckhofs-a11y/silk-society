@@ -64,9 +64,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
      }
      const p=profile({house:'Ravenshade',gender:'men',face:1,name:'Gilles',points:{cha:3,int:3}});
      data={...initial(),p};
-     ready51(p);
-     if(modal.querySelectorAll('.item51').length!==13)return false;
-     modal.close();
+     const shelf=document.createElement('div');
+     shelf.innerHTML=promenade(p);
+     if(shelf.querySelectorAll('[data-stock="ready"] .piece75').length!==13)return false;
+     if(shelf.querySelectorAll('.piece75').length!==Object.keys(fashion).length)return false;
+     if(shelf.querySelector('.rail24,.pins24'))return false;
+     for(const category of ['access','scent','jewel','bag']){
+      shelf.innerHTML=promenade(p,category);
+      if(shelf.querySelectorAll('.piece75').length!==Object.values(goods).filter(v=>v[1]&&v[2]===category).length)return false
+     }
      for(const k of Object.keys(fashion)){
       if(k==='city')continue;
       const price=goods[k][1],level=requiredLevel(k);
@@ -273,8 +279,17 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     data.p=profile({house:'Ravenshade',gender:'men',face:1,name:'Gilles',points:{cha:3,int:3}});
     data.story='E';delete data.cut;act('shop')
    }""")
-   click('ready51')
-   p.locator('#modal [data-do="item:line0x0"]').click()
+   for width in (320,390,900):
+    p.set_viewport_size({'width':width,'height':785})
+    for category in ('wear','access','jewel','scent','bag'):
+     click('tab:'+category)
+     assert p.locator('.piece75').count()>0
+     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1&&[...document.querySelectorAll('.piece75')].every(b=>b.scrollWidth<=b.clientWidth+1)")
+   p.set_viewport_size({'width':360,'height':785})
+   p.evaluate("act('talentShop75:mys')")
+   assert p.evaluate("focusStat==='mys'&&[...document.querySelectorAll('.piece75')].every(b=>goods[b.dataset.do.split(':')[1]][3].mys)")
+   p.evaluate("act('filter:all')")
+   p.locator('[data-stock="ready"] [data-do="item:line0x0"]').click()
    purchase=p.locator('#modal [data-do="buy:line0x0:m"]')
    assert ('Acheter et équiper' if lang=='fr-BE' else 'Buy & wear') in purchase.inner_text()
    assert p.evaluate("data.p.coins===80&&!data.p.wear")
@@ -374,14 +389,14 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.evaluate("data.p.coins") == before-150
    p.evaluate("resetDiscovery29();act('shelf:all')")
    p.locator('.voyages53 > summary').click()
-   assert p.locator('.voyages53 details summary b').all_text_contents()==['9','7','6']
+   assert p.locator('.voyages53 details summary b').all_text_contents()==['8','8','6']
    p.locator('.voyages53 details summary').last.click()
    assert p.locator('[data-do="journey53:W"]').is_visible()
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    p.locator('[data-do="journey53:W"]').click()
-   for lead in 'WPNTMREBFVLKG':
+   for lead in 'WPNTMREBFVLKGH':
     assert p.locator(f'.serial52[data-saga="{lead}"] .chapter52').count()==2
-   assert p.locator('.serial52 .soon58').count()==13
+   assert p.locator('.serial52 .soon58').count()==14
    for soon in p.locator('.serial52 .soon58').all():
     assert ('À venir' if lang=='fr-BE' else 'Coming soon').lower() in soon.text_content().lower()
     assert soon.locator('[data-do^="invite:"],[data-do^="offerPass52:"]').count()==0
@@ -601,8 +616,18 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.locator('.read69 .choice69').first.click()
    assert p.evaluate("data.p.books69.F.i===1&&!data.p.books69.F.reply")
    assert not errors,errors
+   p.evaluate("()=>{(data.p.tomorrow69??={}).H=4;pay(data.p,150,'Test');act('library')}")
+   before=p.evaluate('data.p.coins')
+   p.locator('[data-heart="H"] [data-do="read69:H"]').click()
+   p.locator('#modal [data-do="buy69"]').click()
+   assert p.locator('.read69 h2').inner_text()==('La grise se souvient' if lang=='fr-BE' else 'The grey remembers')
+   p.locator('.read69 .choice69').first.click()
+   p.reload()
+   assert p.evaluate("data.p.books69.H.origin===4&&data.p.books69.H.locks[0]===1")
+   assert p.evaluate('data.p.coins')==before-150
+   assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
-  print(lang,'22 cœurs, treize sagas à deux épisodes, la presse d’Arthur, la loupe d’Eleanor et le code de parrainage identiques sur les deux supports')
+  print(lang,'22 cœurs, quatorze sagas à deux épisodes, la presse d’Arthur, la loupe d’Eleanor et le code de parrainage identiques sur les deux supports')
  browser.close()
