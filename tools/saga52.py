@@ -155,3 +155,6 @@ def apply(change):
     patch("!open?ico('lock')+locked(id)","!open?ico('lock')+locked(id)+' · '+price51(s.price)")
     patch("return '<section class=\"front28 shelves28 gallery29\">'+head+controls29(p,f)+firstHearts34(p,f)","""return '<section class="front28 shelves28 gallery29">'+head+controls29(p,f)+(f.group==='sagas'?'<p translate="no">'+lang48('Une ligne par épisode. Les achats restent sur ce profil. Les suites marquées FR sont en français.','One row per episode. Purchases stay on this profile. Sequels marked FR are in French.')+'</p>':firstHearts34(p,f))""")
     patch("case 'ongoing':return pending28(p.runs[Salon52.current(p,id)])","case 'ongoing':return (p.books69?.[id]&&!p.books69[id].end)||pending28(p.runs[Salon52.current(p,id)])")
+    patch("k==='C'?'Après un cœur':stories[k].place","k==='C'?'Après un cœur':Books69.label(null,k)")
+    patch("main('begin:'+id,'Séduire '+s.short)","main('begin:'+id,'Séduire '+s.short+' · '+Books69.label(null,id))")
+    patch("s.grade==='Facile'?'<p class=\"muted\">Pour bien débuter","s.grade==='Facile'&&!Books69.price(data.p,id)?'<p class=\"muted\">Pour bien débuter")

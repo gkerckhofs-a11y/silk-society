@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  for name in hosting.SAGA_ART:
   assert (out/'site'/name).read_bytes()==(root/'android/build/bundled'/name).read_bytes()
  for edition in (out/'site',root/'android/build/bundled'):
-  for test in ('milady52.cjs','milady53.cjs','sorel54.cjs','noor55.cjs','nemo56.cjs','sagas58.cjs'):
+  for test in ('milady52.cjs','milady53.cjs','sorel54.cjs','noor55.cjs','nemo56.cjs','sagas58.cjs','library69.cjs'):
    subprocess.run(['node',str(root/'tests'/test),str(edition)],check=True)
  browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  for lang in ('fr-BE','en-US'):
@@ -337,14 +337,14 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.evaluate("data.p.coins") == before-120
    p.evaluate("resetDiscovery29();act('shelf:all')")
    p.locator('.voyages53 > summary').click()
-   assert p.locator('.voyages53 details summary b').all_text_contents()==['7','9','6']
+   assert p.locator('.voyages53 details summary b').all_text_contents()==['9','7','6']
    p.locator('.voyages53 details summary').last.click()
    assert p.locator('[data-do="journey53:W"]').is_visible()
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    p.locator('[data-do="journey53:W"]').click()
-   for lead in ('W','P','N','T','M','R','E','B'):
+   for lead in 'WPNTMREBFVLKG':
     assert p.locator(f'.serial52[data-saga="{lead}"] .chapter52').count()==2
-   assert p.locator('.serial52 .soon58').count()==8
+   assert p.locator('.serial52 .soon58').count()==13
    for soon in p.locator('.serial52 .soon58').all():
     assert ('À venir' if lang=='fr-BE' else 'Coming soon').lower() in soon.text_content().lower()
     assert soon.locator('[data-do^="invite:"],[data-do^="offerPass52:"]').count()==0
@@ -352,7 +352,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     assert p.locator(f'.serial52 [data-do="invite:{sequel}"]').is_disabled()
    p.locator('.serial52 [data-do="resume:U"]').click()
    assert p.evaluate("data.story==='U'&&data.page==='read'&&data.p.coins") == before-120
-   # The seven original adventures stay free. A successful ending unlocks only
+   # Check rotating invitations and paid introductions. A successful ending unlocks only
    # its own sequel and preserves every earlier invitation across a reload.
    acquired=['U','W']
    for lead,sequel,series,route in (
@@ -370,8 +370,16 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
      p.evaluate("()=>{pay(data.p,240,'Test');data.p.owned.push('monocle');equip(data.p,'monocle')}")
     if lead=='R':
      p.evaluate("()=>{data.p.access=null}")
+    cost=p.evaluate("lead=>Books69.price(data.p,lead)",lead)
+    if cost:
+     assert cost==60
+     p.evaluate("pay(data.p,60,'Test')")
     before=p.evaluate('data.p.coins')
     p.evaluate("lead=>act('start:'+lead)",lead)
+    if cost:
+     assert p.evaluate('data.p.coins')==before
+     p.locator('#modal [data-do="buy69"]').click()
+     before-=cost
     assert p.evaluate("lead=>data.story===lead&&data.p.runs[lead].scene===lead+'00'&&data.p.coins",lead)==before
     p.evaluate("""([lead,route])=>{
      const r=data.p.runs[lead];
@@ -526,9 +534,31 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
      assert p.locator('.linen55 fieldset > div > span:visible').count()==1
      assert p.evaluate("data.p.runs.Q.scene==='Q08'&&data.p.runs.Q.history.length===8&&document.documentElement.scrollWidth<=innerWidth+1")
      result.append(p.locator('.linen55 fieldset > div > span:visible').inner_text())
+   p.evaluate('''()=>{
+    const r=startRun(data.p,'F');
+    for(const c of 'BACDBDACBDACDBA'){
+     choose(data.p,r,c,()=>-3);
+     if(r.draw){r.draw.revealed=true;settle(data.p,r,'accept')}
+     delete r.feedback
+    }
+    pay(data.p,150,'Test');act('library')
+   }''')
+   before=p.evaluate('data.p.coins')
+   p.locator('.home69 .go69').click()
+   p.locator('.serial52 [data-do="read69:F"]').click()
+   p.locator('#modal [data-do="close"]').first.click()
+   assert p.evaluate('data.p.coins')==before
+   p.locator('.serial52 [data-do="read69:F"]').click()
+   p.locator('#modal [data-do="buy69"]').click()
+   p.locator('.read69 .choice69').first.click()
+   p.reload()
+   assert p.evaluate('data.p.coins')==before-120
+   assert p.evaluate("!!Vault.decode(Vault.snapshot(data)).p.books69.F.reply")
+   p.locator('.read69 .choice69').first.click()
+   assert p.evaluate("data.p.books69.F.i===1&&!data.p.books69.F.reply")
    assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
-  print(lang,'22 cœurs, huit sagas à deux épisodes, la presse d’Arthur, la loupe d’Eleanor et le code de parrainage identiques sur les deux supports')
+  print(lang,'22 cœurs, treize sagas à deux épisodes, la presse d’Arthur, la loupe d’Eleanor et le code de parrainage identiques sur les deux supports')
  browser.close()

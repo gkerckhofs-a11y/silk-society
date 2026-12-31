@@ -77,7 +77,13 @@ with sync_playwright() as pw:
   p.locator('#modal details summary').click()
   assert ('Charme' if device=='fr-BE' else 'Charm') in p.inner_text('#modal details')
   assert p.evaluate('modal.scrollWidth<=modal.clientWidth+1')
-  pick('start:R');pick('pick:B')
+  cost=p.evaluate("Books69.price(data.p,'R')")
+  pick('start:R')
+  if cost:
+   assert cost==60 and p.evaluate('data.p.coins')==100
+   pick('buy69')
+  assert p.evaluate('data.p.coins')==100-cost
+  pick('pick:B')
   p.reload()
   assert p.evaluate("data.p.name==='Rose' && data.p.runs.R.history.length===1")
   pick('settings');pick('reminder43')
