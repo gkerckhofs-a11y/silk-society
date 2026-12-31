@@ -29,7 +29,7 @@ with sync_playwright() as pw:
   p.add_init_script('window.SilkDevice={laboratory:()=>false,reminders:l=>window.reminded=l}')
   p.goto(origin+'/index.html')
   assert not errors,errors
-  assert 'V0.72' in p.inner_text('.fine')
+  assert 'V0.73' in p.inner_text('.fine')
   assert p.evaluate("""()=>{
    if(storyIds.length!==22||!Schema44.classic('W')||Shelf44.list().filter(k=>k==='W').length!==1)return false;
    if(Shelf44.list().includes('6')||stories['6'].series!=='blackwood'||stories['6'].episode!==2||Shelf44.list().filter(k=>k==='B').length!==1)return false;
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
   pick('begin');pick('house:Ravenshade');pick('faces')
   p.locator('#name').fill('Rose')
   for a in ('face:23','talents','profile:4','sign','seal','vault:later'):pick(a)
-  p.evaluate("data.p.level=9;invitation('R')")
+  p.evaluate("data.p.level=9;data.p.rep=200;for(const k of Object.keys(STATS))data.p.base[k]=9;for(const id of 'FVLA')data.p.earned[id+'heart']=true;invitation('R')")
   assert hint in p.inner_text('#modal .difficultyNote34')
   p.locator('#modal details summary').click()
   assert ('Charme' if device=='fr-BE' else 'Charm') in p.inner_text('#modal details')

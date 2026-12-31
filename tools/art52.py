@@ -43,7 +43,7 @@ def stage_illustrations(site):
                          (ART59,required('9',('secret','suite','fail','sky','case'))),
                          (ART60,required('6',('secret','suite','fail','double','flight')))):
         assert needed<=names, ('Illustrations manquantes',sorted(needed-names))
-    for folder,expected in ((SOURCE52,ART52),(SOURCE53,ART53),(SOURCE54,ART54),(SOURCE55,ART55),(SOURCE56,ART56),(SOURCE57,ART57),(SOURCE58,ART58),(SOURCE59,ART59),(SOURCE60,ART60),(NEXT69,ART69)):
+    for folder,expected in ((SOURCE52,ART52),(SOURCE53,ART53),(SOURCE54,ART54),(SOURCE55,ART55),(SOURCE56,ART56),(SOURCE57,ART57),(SOURCE58,ART58),(SOURCE59,ART59),(SOURCE60,ART60),(NEXT69,ART69),(LEGEND73,ART73)):
         assert folder.is_dir() and not folder.is_symlink()
         files={'assets/'+p.name for p in folder.iterdir()}
         assert files==expected, ('Illustrations de saga à vérifier',sorted(files^expected))
@@ -61,3 +61,6 @@ def stage_illustrations(site):
 NEXT69=ROOT/'android/web/next69'
 ART69={f'assets/{lead}{n}.webp' for lead in 'FVLKG' for n in range(15,43)}
 SAGA_ART.update(ART69)
+LEGEND73=ROOT/'android/web/legend73'
+ART73={'assets/prince73.webp','assets/comtesse73.webp'}
+SAGA_ART.update(ART73)

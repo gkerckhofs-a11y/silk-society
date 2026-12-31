@@ -11,6 +11,15 @@ from art52 import SAGA_ART, stage_illustrations
 PROJECT='silk-society'
 PILOT='31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be'
 from gallery49 import ATLASES
+PREVIOUS_72={
+    "index.html": "1c049d34f4715d5118d3541dd2fce1f938b30e3c73913f722dcdcbd2801c0d79",
+    "ui.js": "3e6df68ca676790d0e1f0ff66bb270e15c7acee18477ccfd9bb0cd88b0100ac4",
+    "style.css": "bc3c8777e4e3d2313970226de93d02c4c1e386167fd05c170c883069365781bc",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "8e8e7bdae5d8aa1ee08436f51d74004c5434b4efa935821a811e64c765ef780d",
+    "game.js": "151b796073da35b0653c9b76f484c267f49aad7f9523b137873c657d6c315431",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
 PREVIOUS_70={
     "index.html": "c974ea347829b564baa993844c5dc816668bbad580eb0c2a6cb11699fb787eae",
     "ui.js": "8d6c3375121f960102fc18195bfb3ddbe2b81fa0428c4def3010d82d55821a3b",
@@ -227,7 +236,7 @@ def publish(out,r,token):
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
         fingerprints={n:hashlib.sha256(current[n]).hexdigest() for n in WEB_FILES}
-        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54,PREVIOUS_55,PREVIOUS_56,PREVIOUS_58,PREVIOUS_59,PREVIOUS_69,PREVIOUS_70),'Interface concurrente'
+        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54,PREVIOUS_55,PREVIOUS_56,PREVIOUS_58,PREVIOUS_59,PREVIOUS_69,PREVIOUS_70,PREVIOUS_72),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
             for name,body in current.items():

@@ -30,3 +30,13 @@
 .hearts72 .continue72 button{margin:12px 0 0;width:100%}
 @media(min-width:800px){.turn72{display:none}.track72>button{flex:1 1 36%}.track72 .soon72{flex:0 0 130px}.heart72{padding:16px}.track72>button:only-child{flex:1}}
 @media(max-width:420px){.hearts72 .album72{font-size:.72rem}.identity72 strong{font-size:1.07rem}.heart72{padding:9px}.identity72 img{width:44px;height:44px}.track72 b{font-size:1.04rem}.track72>button{padding:11px}.track72 .ep72 span{width:78%}}
+.legends73{max-width:980px;margin:16px auto;padding:12px 8px;text-align:center;border:3px double #b98947;border-radius:18px;background:radial-gradient(ellipse at top,#573221,#231420 68%);box-shadow:inset 0 0 18px #130a14}
+.legends73 h2,.legend73 h3{margin:0;color:#ffdf9a;font:normal 1.24rem Georgia,serif}
+.legends73 small{color:#f3ce96;text-transform:uppercase;letter-spacing:.16em;font:600 .68rem/2 sans-serif}
+.legends73>div{display:flex;justify-content:center;gap:6px;margin-top:5px}
+.legends73 .cameo73{flex:1;min-width:0;max-width:300px;display:flex;align-items:center;justify-content:center;gap:10px;background:none;color:#fff0d4;border:0;padding:4px;font:normal 1rem/1.2 Georgia,serif;text-wrap:balance}
+.cameo73 img,.legend73 img{width:74px;aspect-ratio:1;border:3px double #f4c778;border-radius:50%;box-shadow:0 0 0 3px #71461e,0 5px 16px #100812}
+.cameo73:hover img,.cameo73:focus-visible img{box-shadow:0 0 15px #e4ad55}
+.legend73{text-align:center}.legend73 img{width:min(65%,240px);margin:8px auto 16px;display:block}
+.checks73{list-style:none;padding:0;text-align:left}.checks73 li{padding:9px 4px;border-bottom:1px solid #ac925466}.checks73 svg{width:16px;height:16px;margin-right:6px;vertical-align:middle}.checks73 .met73{color:#abdcb9}
+@media(max-width:600px){.legends73 .cameo73{flex-direction:column;font-size:.94rem;justify-content:flex-start}.cameo73 img{width:64px}}
