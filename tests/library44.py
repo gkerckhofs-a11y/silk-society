@@ -57,7 +57,7 @@ with sync_playwright() as pw:
   tap('begin');tap('house:Ravenshade');tap('faces')
   p.locator('#name').fill('Rose')
   for a in ('face:23','talents','profile:4','sign','seal','vault:later'):tap(a)
-  run("data.p.level=9;invitation('R')");tap('start:R')
+  run("data.p.level=9;data.p.rep=200;for(const k of Object.keys(STATS))data.p.base[k]=9;for(const id of 'FVLA')data.p.earned[id+'heart']=true;invitation('R')");tap('start:R')
   if run("Books69.price(data.p,'R')"):tap('buy69')
   assert 'Incognito' not in p.inner_text('.reader')
   tap('library')

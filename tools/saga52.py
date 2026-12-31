@@ -179,7 +179,7 @@ def apply(change):
  '</div></div>'
 }
 function intro(){""")
-    patch("<br>Qui séduirez-vous en premier ?</p>'+","</p>'+welcome70()+")
+    patch("<br>Qui séduirez-vous en premier ?</p>'+","</p>'+welcome70()+Hearts72.legends(null,'all')+")
     patch("html=title('Le testament d’Agatha'", """html=('<div class="start70" translate="no">'+
     (['F','V','L'].includes(d.firstStory)?lang48('Votre première rencontre · ','Your first encounter · ')+esc(stories[d.firstStory].short):
     lang48('80 perles pour vos premières rencontres','80 pearls for your first encounters'))+'</div>')+title('Le testament d’Agatha'""")

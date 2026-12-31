@@ -7,8 +7,8 @@ android {
         applicationId 'app.silksociety.game'
         minSdk 26
         targetSdk 36
-        versionCode 72
-        versionName '0.72.0'
+        versionCode 73
+        versionName '0.73.0'
         buildConfigField 'boolean', 'LICENSE_LAB', 'false'
     }
     buildFeatures { buildConfig true }

@@ -207,7 +207,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
       canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((x,i)=>i%4!==3&&x>80)
    }''')
    result=p.evaluate("""async()=>{
-    data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});data.p.earned.Fheart=true;data.p.level=9;
+    data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});data.p.level=9;data.p.rep=200;for(const k of Object.keys(STATS))data.p.base[k]=9;for(const id of 'FVLA')data.p.earned[id+'heart']=true;
     const hints=[];
     for(const id of storyIds)for(const show of [browse28,invitation]){
       show(id);SilkLanguage.localize(modal);
@@ -288,14 +288,21 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.evaluate("act('library')")
    assert p.locator('.heart72').count()==22
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+   assert p.locator('.cameo73').count()==2
+   click('legend73:prince73')
+   assert p.locator('.legend73 li').count()==5
+   assert p.evaluate("data.p.coins===55&&modal.scrollWidth<=modal.clientWidth+1")
+   p.evaluate('modal.close()')
    click('gender:men')
+   assert p.locator('.cameo73').count()==1
    assert p.locator('.heart72').count()==13
    click('gender:women')
+   assert p.locator('.cameo73').count()==1
    assert p.locator('.heart72').count()==9
    click('gender:all')
    p.evaluate("act('start:W')")
    assert p.evaluate("!data.p.runs.W&&data.p.coins===55&&!modal.querySelector('[data-do=offerPass52]')")
-   p.evaluate("modal.close();data.p.level=9;act('start:W')")
+   p.evaluate("modal.close();data.p.level=9;data.p.rep=50;data.p.base.rus=8;act('start:W')")
    assert p.locator('#modal [data-do="earnSaga52"]').is_visible()
    assert p.locator('#modal [data-do="wallet:W"]').is_visible()
    assert not p.locator('#modal [data-do="offerPass52"]').count()
