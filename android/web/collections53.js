@@ -2,8 +2,8 @@
 const Voyages53=(()=>{
  const t=lang48;
  const groups=[
-  ['book',['Les Rencontres','Encounters'],['Une histoire complète pour une soirée à deux.','A complete romance for an evening together.'],'CJHDXSYAO'],
-  ['heart',['En tête-à-tête','Intimate encounters'],['De Spa à Venise, qui aimeriez-vous retrouver ?','From Spa to Venice, who would you like to meet again?'],'EBFVLGK'],
+  ['book',['Les Rencontres','Encounters'],['Une histoire complète pour une soirée à deux.','A complete romance for an evening together.'],'CJDXSYAO'],
+  ['heart',['En tête-à-tête','Intimate encounters'],['Du Yorkshire à Venise, qui aimeriez-vous retrouver ?','From Yorkshire to Venice, who would you like to meet again?'],'EBFVLGKH'],
   ['crown',['Au-delà des frontières','Across borders'],['À Londres, à La Havane ou à Madère, le passé vous rattrape.','In London, Havana or Madeira, your past catches up with you.'],'WPNTMR']
  ];
  // A planned port is plain text. The invitation always leads to the current adventure.
@@ -12,7 +12,7 @@ const Voyages53=(()=>{
   V:['Un gant de trop au bal des hussards','One glove too many at the hussars’ ball'],
   C:['Un secret dans une loge de l’opéra','A secret in an opera box'],
   J:['Voler une valse au compositeur','Steal a waltz from its composer'],
-  H:['Une nuit à deux sur la lande','One night together on the moors'],
+  H:['Des Hauts à la dernière valse de l’auberge','From the Heights to the last waltz at the inn'],
   D:['Le prix d’un premier baiser','The price of a first kiss'],
   X:['Inverser les rôles au théâtre privé','Turn the tables in his private theatre'],
   E:['Un cygne de papier dans une vitrine à Londres. Un cygne de verre entre les mains d’un imposteur à Venise.','A paper swan in a London shop window. A glass swan in the hands of an impostor in Venice.'],

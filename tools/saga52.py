@@ -111,7 +111,7 @@ def apply(change):
 """)
     # Shared interface, after the older episode adapters.
     def patch(a,b):change('ui.js',a,b)
-    library='\n'.join(read('book69'+lead+'.js') for lead in 'FVLKG')+'\n'+read('library69.js')
+    library='\n'.join(read('book69'+lead+'.js') for lead in 'FVLKGH')+'\n'+read('library69.js')
     patch('function pending28(r){',library+'\nfunction pending28(r){')
     change('style.css','.reader .stage{justify-content:center}',read('library69.css')+'\n.reader .stage{justify-content:center}')
     patch("case 'start':if(Salon52.paid(k)", """case 'earn69':return showEarnings(p);

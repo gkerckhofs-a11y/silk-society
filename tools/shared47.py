@@ -62,9 +62,6 @@ def apply_shared(dest):
     ui('function promenade(p){',(ROOT/'android/web/outfits51.js').read_text()+'\nfunction promenade(p){')
     ui('function goodsInfo(p,k,fromWardrobe=false){',"""function goodsInfo(p,k,fromWardrobe=false){
  if(goods[k][2]==='wear')return outfit51(p,k,fromWardrobe);""")
-    ui('<span class="try24">Essayer</span>',"' +card51(p,k,cut)+'")
-    ui("""return '<section class="fashion24" ""","""return balance51(p,pieces)+'<section class="fashion24" """)
-    ui("case 'item':if(goods", "case 'ready51':ready51(p);return;\n  case 'item':if(goods")
     ui("case 'buy':buy(p,k);", "case 'buy':if(p.owned.includes(k))return;buy(p,k);")
     with (dest/'style.css').open('a') as f:f.write('\n'+(ROOT/'android/web/outfits51.css').read_text())
     reader=ROOT/'android/web'
@@ -79,6 +76,18 @@ def apply_shared(dest):
     def block(start,end,new):
         i=generated.index(start)
         ui(generated[i:generated.index(end,i)],new+'\n')
+    block('function card51(', 'function outfit51(', '')
+    block('function promenade(p){','function price42(price){',(source/'boutique75.js').read_text())
+    block(' const listing=Object.entries(goods)', ' const packsHTML=', '')
+    block("  case 'step':{const rail=", "  case 'city':", '')
+    ui("if(page==='shop'&&storeTab==='wear')initLooks();","")
+    ui("case 'item':if(goods[k][2]==='wear')data.look=k;goodsInfo(p,k);", "case 'item':goodsInfo(p,k);")
+    ui("if(a==='shop'){storeTab='wear';", "if(a==='shop'){focusStat='all';storeTab='wear';")
+    ui("r.shopping=true;storeTab='wear'", "r.shopping=true;focusStat='all';storeTab='wear'")
+    ui(next(x for x in generated.splitlines() if x.startswith(" chips('tab',tabs,storeTab)")), """ chips('tab',tabs,storeTab)+'<div class="controls24">'+(storeTab==='wear'?styleChoice(p):'')+filters+'</div>'+(pack?packsHTML:promenade(p,storeTab))+'</section>'""")
+    ui("case 'filter':focusStat=k;", """case 'talentShop75':if(!p||!keys.includes(k))return;data.page='shop';storeTab='wear';focusStat=k;delete data.return52;break;
+  case 'filter':focusStat=k;""")
+    with (dest/'style.css').open('a') as f:f.write('\n'+(source/'boutique75.css').read_text())
     block('function home28(p){','function initStories28()', (source/'hearts72.js').read_text()+"\nfunction home28(p){return Hearts72.home(p)}")
     block('function pair30(p,ids){','function month28(p){','')
     ui(next(x for x in generated.splitlines() if "case 'pairInfo':" in x),"  case 'turn72':return Hearts72.turn(k,n);\n  case 'available74':if(p)return Hearts72.available(p);return;\n  case 'legend73':return Hearts72.preview(p,k);")

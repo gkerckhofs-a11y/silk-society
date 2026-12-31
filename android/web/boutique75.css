@@ -1,0 +1,20 @@
+.shop24 .counter75,.shop24 .shelf75 h3{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.shop24 .counter75{background:#2b1825;border:1px solid #795064;border-radius:16px;padding:8px 12px;color:#f6cb90}
+.shop24 .counter75 button{margin:0;width:auto;min-height:44px}
+.shop24 .hint75{font:normal .96rem/1.45 system-ui;color:#e3cfc5;text-align:left;margin:12px 0}
+.shop24 .shelf75 h3{text-align:left;font:normal clamp(1.25rem,3vw,1.66rem)/1.2 Georgia,serif;color:#ffe7c0;margin:24px 0 12px}
+.shelf75 h3 small{font:600 .85rem system-ui;color:#e5bc86}
+.shelf75 .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:12px}
+.shop24 .piece75{display:flex;align-items:stretch;flex-direction:column;gap:6px;min-width:0;width:100%;margin:0;padding:9px 9px 12px;border:1px solid #865564;border-radius:16px;background:linear-gradient(155deg,#39202e,#20141e);text-align:left;color:#fff0dd;white-space:normal;overflow-wrap:anywhere;box-shadow:none}
+.shop24 .piece75 img{width:100%;height:auto;aspect-ratio:1;display:block;object-fit:contain;background:#160f19;border-radius:10px;margin:0 0 4px}
+.shop24 .piece75 strong{font:normal 1.12rem/1.16 Georgia,serif}
+.shop24 .piece75 span,.shop24 .piece75 small,.shop24 .piece75 b{font:normal .86rem/1.35 system-ui;color:#ead6cb}
+.shop24 .piece75 b{margin-top:auto;padding-top:5px;color:#ffd392;font-weight:650}
+.shop24 .piece75 small{border-top:1px solid #684759;padding-top:7px;color:#ffddbb}
+.shop24 .piece75 svg{height:15px;width:15px;vertical-align:middle;margin-right:4px}
+.shop24 .piece75.equipped75{border-color:#9fc6ab}
+.shop24 .equipped75 b{color:#b6ecc7}
+.shop24 .piece75:hover,.shop24 .piece75:focus-visible{outline:2px solid #ecc184;outline-offset:2px}
+.shop24>.tabs button,.shop24 .controls24 button{min-height:44px;white-space:normal}
+.shop24 .controls24 .cuts b{display:block;color:#edd0a6;font-size:.95rem}
+@media(max-width:550px){.shelf75 .shopgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shop24 .piece75{padding:7px}.shop24 .controls24 .cuts{display:flex;flex-wrap:wrap;gap:6px}.shop24 .controls24 .filter summary{padding:11px 0}}
