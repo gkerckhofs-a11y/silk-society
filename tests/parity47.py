@@ -504,10 +504,14 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
      atLens=p.evaluate("JSON.stringify(data.p)")
      for position in (1,0,2):
       p.locator(f'.optics56 label[for="lens56-{position}"]').click()
-      p.wait_for_function("""i=>{
+      assert p.evaluate("""async i=>{
+       for(let frame=0;frame<120;frame++){
+       await new Promise(resolve=>requestAnimationFrame(resolve));
        const style=getComputedStyle(document.querySelector('.optics56 .image56'));
        const flip=style.transform==='none'?1:new DOMMatrix(style.transform).a;
-       return i===0 ? +style.opacity===0 : +style.opacity===1 && (i===1?flip<-.99:flip>.99)
+       if(i===0 ? +style.opacity===0 : +style.opacity===1 && (i===1?flip<-.99:flip>.99))return true
+       }
+       return false
       }""",arg=position)
       detail=p.locator('.optics56 fieldset > div > span:visible')
       assert detail.count()==1
