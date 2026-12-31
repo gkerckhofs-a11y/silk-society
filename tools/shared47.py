@@ -74,6 +74,25 @@ def apply_shared(dest):
 
     from saga52 import apply as saga
     saga(change)
+    source=ROOT/'android/web'
+    generated=(dest/'ui.js').read_text()
+    def block(start,end,new):
+        i=generated.index(start)
+        ui(generated[i:generated.index(end,i)],new+'\n')
+    block('function home28(p){','function initStories28()', (source/'hearts72.js').read_text()+"\nfunction home28(p){return Hearts72.home(p)}")
+    block('function pair30(p,ids){','function month28(p){','')
+    ui(next(x for x in generated.splitlines() if "case 'pairInfo':" in x),"  case 'turn72':return Hearts72.turn(k,n);")
+    ui("const list=visible29(null,f);","const list=Hearts72.sorted(visible29(null,f));")
+    ui("case 'available':return !p.earned[id+'heart']", "case 'available':return !Hearts72.gate(p,id)&&!p.earned[id+'heart']")
+    ui("function invitation(id){","function invitation(id){\n if(data.p&&Hearts72.gate(data.p,id))return Hearts72.locked(data.p,id);")
+    ui("if(p&&Books69.price(p,k))", "if(p&&Hearts72.gate(p,k))return Hearts72.locked(p,k);\n   if(p&&Books69.price(p,k))")
+    ui("sagas:'Sagas'","sagas:lang48('Plusieurs épisodes','Multiple episodes')")
+    ui("Cœurs à conquérir","Cœurs à prendre")
+    ui("Saga · ", "")
+    ui("k==='C'?'Après un cœur':Books69.label(null,k)","Books69.label(null,k)")
+    ui("if(Salon52.isSaga(id))return Salon52.invite(guide52,true,id);","if(Hearts72.gate(null,id))guide52+='<p translate=\"no\">'+ico('lock')+Hearts72.gate(null,id)+'</p>';\n if(Salon52.isSaga(id))return Salon52.invite(guide52,true,id);")
+    ui("const s=stories[id],guide52=Mobile43.difficultyGuide(s);","const s=stories[id];let guide52=Mobile43.difficultyGuide(s);")
+    change('style.css','.reader .stage{justify-content:center}',(source/'hearts72.css').read_text()+'\n.reader .stage{justify-content:center}')
 
 def web(site):
     apply_shared(site)

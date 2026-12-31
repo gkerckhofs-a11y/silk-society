@@ -3,8 +3,8 @@ const Voyages53=(()=>{
  const t=lang48;
  const groups=[
   ['book',['Les Rencontres','Encounters'],['Une histoire complète pour une soirée à deux.','A complete romance for an evening together.'],'CJHDXSYAO'],
-  ['heart',['Les mini-sagas','Mini-sagas'],['De Spa à Venise, qui aimeriez-vous retrouver ?','From Spa to Venice, who would you like to meet again?'],'EBFVLGK'],
-  ['crown',['Les grandes sagas','Grand sagas'],['À Londres, à La Havane ou à Madère, le passé vous rattrape.','In London, Havana or Madeira, your past catches up with you.'],'WPNTMR']
+  ['heart',['En tête-à-tête','Intimate encounters'],['De Spa à Venise, qui aimeriez-vous retrouver ?','From Spa to Venice, who would you like to meet again?'],'EBFVLGK'],
+  ['crown',['Au-delà des frontières','Across borders'],['À Londres, à La Havane ou à Madère, le passé vous rattrape.','In London, Havana or Madeira, your past catches up with you.'],'WPNTMR']
  ];
  // A planned port is plain text. The invitation always leads to the current adventure.
  const paths={
@@ -60,7 +60,7 @@ const Voyages53=(()=>{
     '<p>'+t(...description)+'</p><div class="ports53">'+ids.map(id=>stop(p,id)).join('')+'</div></details>'
   }).join('');
   return content?'<details class="voyages53" translate="no"><summary>'+ico('star')+'<span>'+
-   t('Rencontres et sagas · Où partir ce soir ?','Encounters and sagas · Where to tonight?')+'</span></summary>'+content+'</details>':''
+   t('Où partir ce soir ?','Where to tonight?')+'</span></summary>'+content+'</details>':''
  }
  function open(p,id){
   if(!p||!Object.hasOwn(paths,id))return;

@@ -122,7 +122,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.reload()
    assert p.locator('.welcome70 button').count()==3
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-   click('free70:F')
+   click('meet72:F')
    assert p.evaluate("data.draft.firstStory==='F'")
    click('house:Clairval')
    click('faces')
@@ -194,6 +194,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    }""")
    click('vault:later')
    click('start:F')
+   assert p.evaluate("data.p.coins===80")
+   click('buy69')
+   assert p.evaluate("data.p.coins===65")
    assert ('boutique de réparation' if lang=='fr-BE' else 'repair shop') in p.inner_text('.reader .role48')
    assert p.evaluate("data.p.house==='Clairval'&&data.p.name==='Rose'")
    p.wait_for_selector('.reader .stage canvas.enhanced50',state='visible')
@@ -204,7 +207,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
       canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((x,i)=>i%4!==3&&x>80)
    }''')
    result=p.evaluate("""async()=>{
-    data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});data.p.earned.Fheart=true;
+    data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});data.p.earned.Fheart=true;data.p.level=9;
     const hints=[];
     for(const id of storyIds)for(const show of [browse28,invitation]){
       show(id);SilkLanguage.localize(modal);
@@ -282,7 +285,17 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    click('equip:line0x0:f')
    assert p.evaluate("data.p.coins===55&&data.p.wornCut==='f'&&data.p.wear==='line0x0'")
    # The second profile must not inherit the previous reader's entitlement.
-   p.evaluate("act('library');act('start:W')")
+   p.evaluate("act('library')")
+   assert p.locator('.heart72').count()==22
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+   click('gender:men')
+   assert p.locator('.heart72').count()==13
+   click('gender:women')
+   assert p.locator('.heart72').count()==9
+   click('gender:all')
+   p.evaluate("act('start:W')")
+   assert p.evaluate("!data.p.runs.W&&data.p.coins===55&&!modal.querySelector('[data-do=offerPass52]')")
+   p.evaluate("modal.close();data.p.level=9;act('start:W')")
    assert p.locator('#modal [data-do="earnSaga52"]').is_visible()
    assert p.locator('#modal [data-do="wallet:W"]').is_visible()
    assert not p.locator('#modal [data-do="offerPass52"]').count()
@@ -373,7 +386,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
      p.evaluate("()=>{data.p.access=null}")
     cost=p.evaluate("lead=>Books69.price(data.p,lead)",lead)
     if cost:
-     assert cost==80
+     assert cost in (15,25,45,80)
      p.evaluate("pay(data.p,80,'Test')")
     before=p.evaluate('data.p.coins')
     p.evaluate("lead=>act('start:'+lead)",lead)
@@ -550,7 +563,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     pay(data.p,150,'Test');act('library')
    }''')
    before=p.evaluate('data.p.coins')
-   p.locator('.home69 .go69').click()
+   p.locator('[data-heart="F"] .identity72').click()
    p.locator('.serial52 [data-do="read69:F"]').click()
    p.locator('#modal [data-do="close"]').first.click()
    assert p.evaluate('data.p.coins')==before

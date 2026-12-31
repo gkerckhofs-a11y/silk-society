@@ -148,7 +148,7 @@ def apply(change):
     patch("main('start:'+id,'Séduire '+s.short)","main('start:'+id,'Séduire '+s.short+' · '+Books69.label(data.p,id))")
     patch("if(!paid(id)){\n   const r=p?.runs[id]", """if(!paid(id)){
    if(Books69.price(p,id))return '<div class="pass52" translate="no">'+para(locked(id))+
-    main((p?'start:':'begin:')+id,t('Épisode 1 · ','Episode 1 · ')+price51(80))+'</div>';
+    main((p?'start:':'begin:')+id,t('Épisode 1 · ','Episode 1 · ')+price51(Books69.price(p,id)))+'</div>';
    const r=p?.runs[id]""")
     patch("!paid(id)?t('Jouer gratuitement','Play for free')","!paid(id)?Books69.label(p,id)")
     patch("!paid(id)?t('Gratuit','Free'):p&&hasPass52","!paid(id)?Books69.label(p,id):p&&hasPass52")
@@ -171,15 +171,15 @@ def apply(change):
     patch('un jeton et 25 perles','un jeton et 10 perles')
     patch('rapporte 5 perles à sa première ouverture. Chaque nouvelle conquête en rapporte 120.', 'rapporte 3 perles à sa première ouverture. Chaque nouvelle conquête en rapporte 25.')
     patch('earns 5 pearls. Winning a heart for the first time earns 120.', 'earns 3 pearls. Winning a heart for the first time earns 25.')
-    patch("case 'begin':","case 'free70':return act('begin:'+k);\n  case 'begin':")
+    patch("case 'begin':","case 'meet72':return act('begin:'+k);\n  case 'begin':")
     patch("function intro(){","""function welcome70(){
  const t=lang48;
- return '<div class="welcome70" translate="no"><strong>'+t('Trois premières aventures gratuites','Three free first adventures')+'</strong><div>'+
- ['F','V','L'].map(id=>btn('free70:'+id,art(stories[id].portrait)+'<span>'+esc(stories[id].short)+'</span>','')).join('')+
+ return '<div class="welcome70" translate="no"><strong>'+t('Cœurs à prendre · 80 perles de départ','Hearts to win · 80 starting pearls')+'</strong><div>'+
+ ['F','V','L'].map(id=>btn('meet72:'+id,art(stories[id].portrait)+'<span>'+esc(stories[id].short)+'</span><small>'+price51(Hearts72.cost(id))+'</small>','')).join('')+
  '</div></div>'
 }
 function intro(){""")
     patch("<br>Qui séduirez-vous en premier ?</p>'+","</p>'+welcome70()+")
     patch("html=title('Le testament d’Agatha'", """html=('<div class="start70" translate="no">'+
-    (['F','V','L'].includes(d.firstStory)?lang48('Votre première rencontre gratuite · ','Your free first encounter · ')+esc(stories[d.firstStory].short):
-    lang48('Louise, Adrien et Leyla · Trois aventures gratuites','Louise, Adrien and Leyla · Three free adventures'))+'</div>')+title('Le testament d’Agatha'""")
+    (['F','V','L'].includes(d.firstStory)?lang48('Votre première rencontre · ','Your first encounter · ')+esc(stories[d.firstStory].short):
+    lang48('80 perles pour vos premières rencontres','80 pearls for your first encounters'))+'</div>')+title('Le testament d’Agatha'""")

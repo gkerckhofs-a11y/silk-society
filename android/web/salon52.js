@@ -84,11 +84,11 @@ const Salon52=(()=>{
     (archived?small('kept:'+second+':'+saved.ending,t('Retrouver l’introduction dans mes archives','Read the opening in my archives')):
      t('Extrait après la résolution de l’épisode 2 et son épilogue.','Preview after solving episode 2 and finishing its epilogue.'))+'</div>');
   return '<section class="serial52" data-saga="'+lead+'" translate="no" aria-label="'+series(lead)+'">'+
-   (full?'<div class="heading53"><span class="tag52">'+(lead==='E'||lead==='B'?'Mini-saga · ':'')+name(lead)+'</span><h2>'+series(lead)+'</h2>'+
+   (full?'<div class="heading53"><span class="tag52">'+name(lead)+'</span><h2>'+series(lead)+'</h2>'+
      '<span class="tag52">'+t('Intrigues résolues','Cases solved')+' · '+solved+' / '+episodes[lead].length+'</span>'+
      '</div>'+
      chapter(p,first,true)+chapter(p,second,true)+preview:
-    '<div class="line28"><h2>Sagas</h2>'+btn('shelf:sagas',t('Tous les épisodes','All episodes')+ico('next'),'see28')+'</div>'+chapter(p,current(p,lead),false))+'</section>'
+    '<div class="line28"><h2>'+t('Épisodes','Episodes')+'</h2>'+btn('shelf:sagas',t('Tous les épisodes','All episodes')+ico('next'),'see28')+'</div>'+chapter(p,current(p,lead),false))+'</section>'
  }
  function shelf(p,list){
   const sorted=list.filter(isSaga).sort((a,b)=>Number(b===data.sagaFocus54)-Number(a===data.sagaFocus54));
@@ -110,7 +110,7 @@ const Salon52=(()=>{
   const balance=p?t('Solde · ','Balance · ')+price51(p.coins):'';
   if(!paid(id)){
    const r=p?.runs[id],sequel=stories[episodes[id][1]];
-   return '<div class="pass52" translate="no"><b>'+t('Épisode 1 gratuit','Episode 1 is free')+'</b>'+
+   return '<div class="pass52" translate="no"><b>'+t('Épisode 1 acquis','Episode 1 owned')+'</b>'+
     para(locked(id)+' '+t('Vous pourrez alors acheter le second épisode pour ','You can then buy episode two for ')+price51(sequel.price)+'.')+
     (!p?main('begin:'+id,t('Créer mon personnage','Create my character')):r?main('resume:'+id,pending28(r)?t('Reprendre','Resume'):t('Revoir la fin','Read the ending')):main('start:'+id,t('Séduire ','Woo ')+s.short))+'</div>'
   }
@@ -119,8 +119,8 @@ const Salon52=(()=>{
    return '<div class="pass52" translate="no"><b>'+t('Épisode '+number(id)+' acquis · Relectures gratuites','Episode '+number(id)+' owned · Free replays')+'</b>'+
     main((r?'resume:':'start:')+id,pending28(r)?t('Reprendre','Resume'):r?t('Revoir la fin','Read the ending'):t('Retrouver ','Meet ')+s.short)+'</div>'
   }
-  const action=!p?'<small>'+t('Vous commencez avec 80 perles. Vous pouvez gagner les perles manquantes en jouant gratuitement.',
-    'You start with 80 pearls. You can earn the rest by playing free adventures.')+'</small>'+main('begin:W',t('Créer mon personnage','Create my character')):
+  const action=!p?'<small>'+t('Vous commencez avec 80 perles. Vous pouvez gagner les perles manquantes dans le courrier de la Cour.',
+    'You start with 80 pearls. You can earn the rest through Court mail.')+'</small>'+main('begin:W',t('Créer mon personnage','Create my character')):
     p.coins>=price?main('offerPass52'+suffix,t('Débloquer l’épisode ','Unlock episode ')+number(id)):
     '<p role="status">'+t('Il vous manque ','You need another ')+price51(price-p.coins)+'.</p>'+
     main('earnSaga52'+suffix,t('Gagner des perles','Earn pearls'))+
@@ -257,7 +257,7 @@ const Salon52=(()=>{
  }
  function invite(guide,preview,id){
   const s=stories[id],p=preview?null:data.p;
-  if(number(id)>1&&!eligible(p,id))return pop(title(id),para(locked(id))+main(p?'shelf:sagas:'+heart(id):'browse:'+heart(id),t('Voir la saga','Explore the saga')));
+  if(number(id)>1&&!eligible(p,id))return pop(title(id),para(locked(id))+main(p?'shelf:sagas:'+heart(id):'browse:'+heart(id),t('Voir les épisodes','View episodes')));
   pop(s.name,'<div class="intro52"><div class="plate52">'+art(s.portrait)+
    '<div translate="no"><span class="tag52">'+episode(id)+'</span><h3>'+title(id)+'</h3><em>'+series(id)+'</em></div></div>'+
    '<p class="letter">'+esc(s.quote)+'</p>'+context48(id)+previously(p,id)+
@@ -267,7 +267,7 @@ const Salon52=(()=>{
    (preview?back('browse','Voir les autres cœurs'):readingOptions42(id)+small('shelf:sagas:'+heart(id),t('Tous les épisodes','All episodes'))+back('close','Plus tard'))+'</div>')
  }
  function confirm(p,id='W'){
-  if(!p||!paid(id))return;
+  if(!p||!paid(id)||Hearts72.gate(p,id))return;
   const s=stories[id],price=s.price,before=p.coins;
   if(!eligible(p,id)||hasPass52(p,s)||before<price)return invitation(id);
   pop(t('Confirmer l’achat','Confirm purchase'),'<section class="pass52" translate="no"><span class="tag52">'+s.short+' · '+episode(id)+'</span><h3>'+title(id)+'</h3>'+
@@ -421,5 +421,5 @@ const Salon52=(()=>{
   if(event.target.closest?.('[data-language42]')&&(modal.open||typeof Shelf44==='undefined')&&
      ['intro','library','journal','read'].includes(data.page))render(true)
  });
- return {shelf,featured,card,badge,sceneLabel,invite,confirm,next,review,onward,isSaga,paid,current,heart,returnLink,series,sequels,coming}
+ return {title,eligible,shelf,featured,card,badge,sceneLabel,invite,confirm,next,review,onward,isSaga,paid,current,heart,returnLink,series,sequels,coming}
 })();
