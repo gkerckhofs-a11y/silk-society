@@ -1,7 +1,7 @@
 {
   "target": "pilot",
   "expectedPilot": "31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be",
-  "manifestSha256": "8a85863fd47dec2cf81e40c34a96727943436fd9888b237693f9c70c2e2bca39",
+  "manifestSha256": "b5b141253898ffbd264953d5008967d10a16bdb7988495a15a2b64f0d6ee569f",
   "hostingMode": "preserve-live-v2",
   "webVersion": "0.73",
   "catalogRevision": 2

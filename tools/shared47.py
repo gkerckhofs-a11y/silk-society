@@ -83,6 +83,7 @@ def apply_shared(dest):
     block('function pair30(p,ids){','function month28(p){','')
     ui(next(x for x in generated.splitlines() if "case 'pairInfo':" in x),"  case 'turn72':return Hearts72.turn(k,n);\n  case 'legend73':return Hearts72.preview(p,k);")
     ui("legends:'Cœurs de légende'","legends:lang48('Figures littéraires','Literary figures')")
+    ui("'<div class=\"sample28\">'+", "(f.difficulty==='all'?Hearts72.legends(null,f.gender):'')+'<div class=\"sample28\">'+")
     ui("const list=visible29(null,f);","const list=Hearts72.sorted(visible29(null,f));")
     ui("case 'available':return !p.earned[id+'heart']", "case 'available':return !Hearts72.gate(p,id)&&!p.earned[id+'heart']")
     ui("function invitation(id){","function invitation(id){\n if(data.p&&Hearts72.gate(data.p,id))return Hearts72.locked(data.p,id);")
