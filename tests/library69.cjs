@@ -22,18 +22,29 @@ const mk=()=>profile({name:'Sam',house:'Bellamy',points:{cha:3,int:3},face:0});
 Object.assign(Shelf44,{badge:()=>'',month:()=>null,list:()=>storyIds,record:()=>null})
 if(!String(art).includes('Shelf44')&&!String(invitations30).includes('Shelf44'))delete window.Shelf44;
 let p=data.p=mk();assert.equal(p.coins,80);assert.equal(p.ledger[0][1],80);
+assert.equal(Books69.price(p,'F'),15);assert.equal(Books69.price(p,'L'),25);
+assert.equal(Books69.price(p,'K'),45);assert.equal(Books69.price(p,'R'),80);
+assert(Hearts72.gate(p,'R'));assert(!Books69.buy(p,'R',false,80));
+const all=Hearts72.home(p);
+assert.equal(all.split('data-heart=').length,23);assert(!/undefined|NaN|Gratuit|Sagas/.test(all));
+assert.equal(all.split('class="soon72"').length,14);
+assert(Books69.buy(p,'F',false,80));assert.equal(p.coins,65);
 const testRun=startRun(p,'F');
 for(const c of 'BACDBDACBDACDBA'){choose(p,testRun,c,()=>-3);delete testRun.feedback}
-assert.equal(p.coins,153);assert.equal(p.level,4);assert(p.earned.Fheart);
+assert.equal(p.coins,138);assert.equal(p.level,4);assert(p.earned.Fheart);
 p=data.p=mk();p.coins=500;
 const list=visible29(p,{gender:'all',progress:'all',group:'sagas'});
 assert.equal(list.length,13);
 assert.equal(Books69.shelf(p,list).split('data-saga=').length,14);
 for(const id of storyIds)assert(!cover28(p,id).includes('undefined'));
-for(const id of ['F','V','L','C',...invitations30()])assert.equal(Books69.price(p,id),0);
-const first=storyIds.find(id=>Books69.price(p,id));
-assert(first);assert(!Books69.buy(p,first,false,490));assert(Books69.buy(p,first,false,500));assert.equal(p.coins,420);
-assert(!Books69.buy(p,first,false,420));
+for(const id of storyIds)assert(Hearts72.cost(id)>0);
+assert(!Hearts72.gate(p,'F'));assert(Hearts72.gate(p,'K'));assert(Hearts72.gate(p,'W'));
+p.level=4;assert(!Hearts72.gate(p,'K'));assert(Hearts72.gate(p,'W'));
+p.level=6;assert(!Hearts72.gate(p,'W'));assert(Hearts72.gate(p,'G'));
+p.level=9;assert(!Hearts72.gate(p,'G'));p.level=1;
+p.earned.Fheart=true;p.earned.Vheart=true;assert(!Hearts72.gate(p,'W'));assert(Hearts72.gate(p,'G'));
+const first='L';assert(!Books69.buy(p,first,false,490));assert(Books69.buy(p,first,false,500));assert.equal(p.coins,475);
+assert(!Books69.buy(p,first,false,475));
 for(const id of 'FVLKG'){
  assert(!Books69.buy(p,id,true,p.coins));
  for(let k=1;k<=5;k++)for(let j=1;j<=5;j++)for(let route=0;route<4;route++){

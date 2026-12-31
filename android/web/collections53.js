@@ -3,8 +3,8 @@ const Voyages53=(()=>{
  const t=lang48;
  const groups=[
   ['book',['Les Rencontres','Encounters'],['Une histoire complète pour une soirée à deux.','A complete romance for an evening together.'],'CJHDXSYAO'],
-  ['heart',['Les mini-sagas','Mini-sagas'],['Découvrez gratuitement Louise, Adrien ou Leyla. Suites à 150 perles ou 180 pour After Midnight.','Start with Louise, Adrien or Leyla for free. Sequels cost 150 pearls or 180 for After Midnight.'],'EBFVLGK'],
-  ['crown',['Les grandes sagas','Grand sagas'],['Deux épisodes par saga. Résolvez la deuxième intrigue et lisez l’épilogue pour découvrir le début de la troisième.','Two episodes per saga. Solve the second case and read the epilogue for a glimpse of the third.'],'WPNTMR']
+  ['heart',['En tête-à-tête','Intimate encounters'],['De Spa à Venise, qui aimeriez-vous retrouver ?','From Spa to Venice, who would you like to meet again?'],'EBFVLGK'],
+  ['crown',['Au-delà des frontières','Across borders'],['À Londres, à La Havane ou à Madère, le passé vous rattrape.','In London, Havana or Madeira, your past catches up with you.'],'WPNTMR']
  ];
  // A planned port is plain text. The invitation always leads to the current adventure.
  const paths={
@@ -48,7 +48,7 @@ const Voyages53=(()=>{
   const name=id==='W'?'Milady de Winter':local(character28[id]);
   const title=Salon52.isSaga(id)?Salon52.series(id):local(s.title.split(' · ')[0]);
   const note=locked?t('Après une première conquête','After winning your first heart'):
-   Books69.extra(id)?t('Deux épisodes · Suite en français','Two episodes · Sequel in French'):Salon52.isSaga(id)?Salon52.coming():port?t('Escale en projet · ','Planned stop · ')+t(port,engPort):'';
+   Books69.extra(id)?t('Deux épisodes','Two episodes · Sequel in French'):Salon52.isSaga(id)?Salon52.coming():port?t('Escale en projet · ','Planned stop · ')+t(port,engPort):'';
   return btn('journey53:'+id,art(s.portrait)+'<span><small>'+city+'</small><b>'+name+'</b><i>'+title+
    '</i><span>'+t(fr,en)+'</span>'+(note?'<small>'+note+'</small>':'')+'</span>'+ico(locked?'lock':'next'),'port53')
  }
@@ -60,7 +60,7 @@ const Voyages53=(()=>{
     '<p>'+t(...description)+'</p><div class="ports53">'+ids.map(id=>stop(p,id)).join('')+'</div></details>'
   }).join('');
   return content?'<details class="voyages53" translate="no"><summary>'+ico('star')+'<span>'+
-   t('Rencontres et sagas · Où partir ce soir ?','Encounters and sagas · Where to tonight?')+'</span></summary>'+content+'</details>':''
+   t('Où partir ce soir ?','Where to tonight?')+'</span></summary>'+content+'</details>':''
  }
  function open(p,id){
   if(!p||!Object.hasOwn(paths,id))return;

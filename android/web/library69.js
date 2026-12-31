@@ -13,14 +13,14 @@ const Books69=(()=>{
  const sequelPrice=id=>midnight(id)?180:150;
  const edition=id=>midnight(id)?'After Midnight · ':'';
  function price(p,id){
-  if(!storyIds.includes(id)||id==='W'||spent(p,id)||['F','V','L','C'].includes(id)||invitations30().includes(id))return 0;
-  return 80
+  if(!storyIds.includes(id)||id==='W'||spent(p,id)||p?.earned?.[id+'heart'])return 0;
+  return Hearts72.cost(id)
  }
  function label(p,id){
   if(Salon52.paid(id))return Salon52.badge(p,id);
   if(spent(p,id))return t('Acquis','Owned');
-  if(id==='C')return t('Offert après un cœur','Free after one heart');
-  return price(p,id)?price51(price(p,id)):t('Gratuit','Free')
+  if(!storyIds.includes(id))return '';
+  return price(p,id)?price51(price(p,id)):t('Acquis','Owned')
  }
  const last=(p,id)=>{
   let r=p.runs[id];
@@ -34,7 +34,7 @@ const Books69=(()=>{
  function buy(p,id,second,expected){
   if(!p||p.coins!==expected||!Number.isSafeInteger(expected))return false;
   const cost=second?sequelPrice(id):price(p,id);
-  if(!cost||expected<cost)return false;
+  if(!cost||expected<cost||(!second&&Hearts72.gate(p,id)))return false;
   if(second&&(!extra(id)||!last(p,id)||p.books69?.[id]))return false;
   pay(p,-cost,stories[id].short+' · '+(second?catalog[id][2]:stories[id].title));
   if(second)(p.books69??={})[id]=fresh(p,id);
@@ -48,9 +48,9 @@ const Books69=(()=>{
   if(!cost||second&&p.books69?.[id])return;
   const title=second?catalog[id][2]:stories[id].title;
   pop(title,art(second?id+'15':stories[id].portrait,title,'wide storyPic28')+
-   '<div class="pass52" translate="no">'+(second?'<p lang="fr">'+catalog[id][3]+'</p><small>'+edition(id)+t('Épisode 2 · Français','Episode 2 · French text only')+'</small>':'')+
+   '<div class="pass52" translate="no">'+(second?'<p lang="fr">'+catalog[id][3]+'</p><small>'+edition(id)+t('Épisode 2','Episode 2 · French text only')+'</small>':'')+
    '<h3>'+price51(cost)+'</h3><p>'+t('Solde actuel','Balance')+' · '+price51(balance)+'</p>'+
-   '<p>'+t('Déblocage sur ce profil, relectures incluses. Aucun paiement en euros.','Unlock on this profile, with free replays. No real payment.')+'</p>'+
+   '<p>'+t('Relectures offertes. Aucun paiement en euros.','Unlock on this profile, with free replays. No real payment.')+'</p>'+
    (balance>=cost?'<p>'+t('Après achat','Remaining')+' · '+price51(balance-cost)+'</p>'+main('buy69',t('Confirmer et lire','Confirm and read')+' · '+price51(cost)):
    '<p>'+t('Il vous manque ','You need another ')+price51(cost-balance)+'.</p>'+main('earn69',t('Gagner des perles','Earn pearls')))+back('close',t('Annuler','Cancel'))+'</div>');
   const b=modal.querySelector('[data-do="buy69"]');
@@ -67,7 +67,7 @@ const Books69=(()=>{
   return '<section class="serial52" data-saga="'+id+'" translate="no"><div class="heading53"><span class="tag52">'+s.short+'</span><h2>'+name+'</h2><p>'+hint+'</p></div>'+
    row(1,s.portrait,s.title,s.place+' · '+label(p,id),p.runs[id]?pending28(p.runs[id])?t('Reprendre','Continue'):t('Revoir la fin','Read ending'):t('Découvrir','Explore'),coverAction28(p,id))+
    (p.runs[id]?small('restart:'+id,t('Rejouer le premier épisode','Replay episode one')):'')+
-   row(2,id+'15',title,edition(id)+(r?t('Acquis','Owned'):price51(sequelPrice(id)))+' · '+count+t(' scènes · FR',' scenes · French only'),r?r.end?t('Revoir','Review'):t('Reprendre','Continue'):ready?t('Débloquer','Unlock'):t('Finir le 1','Finish part 1'),'read69:'+id,!ready)+
+   row(2,id+'15',title,edition(id)+(r?t('Acquis','Owned'):price51(sequelPrice(id)))+' · '+count+t(' scènes',' scenes · French only'),r?r.end?t('Revoir','Review'):t('Reprendre','Continue'):ready?t('Débloquer','Unlock'):t('Finir le 1','Finish part 1'),'read69:'+id,!ready)+
    (r?small('reset69:'+id,t('Rejouer gratuitement','Free replay')):'')+
    '<div class="soon58"><span class="tag52">'+t('Épisode 3 · À venir','Episode 3 · Coming soon')+'</span>'+book.thirdTitle+
    (r?.end&&r.after?small('preview69:'+id,t('Lire l’extrait','Read preview')):'')+'</div></section>'
@@ -76,16 +76,10 @@ const Books69=(()=>{
   const priority=k=>data.sagaFocus54===k?10:p.books69?.[k]&&!p.books69[k].end?8:extra(k)&&last(p,k)?7:['F','V','L'].includes(k)?5:0;
   return [...list].sort((a,b)=>priority(b)-priority(a)).map(k=>extra(k)?section(p,k):Salon52.card(p,true,k)).join('')
  }
- function home(p){
-  let k=p.current69,r=p.books69?.[k];
-  return '<aside class="home69" translate="no">'+(extra(k)&&r&&!r.end?main('read69:'+k,t('Reprendre · ','Continue · ')+catalog[k][2]):'')+
-  btn('shelf:sagas','<span><strong>'+t('Les 13 sagas','13 series')+'</strong><small>'+t('Tous les épisodes et leurs prix','All episodes and prices')+'</small></span>'+ico('next'),'go69')+
-  '<p>'+t('Pour commencer gratuitement','Free first episodes')+'</p><div>'+['F','V','L'].map(id=>btn(coverAction28(p,id),art(stories[id].portrait)+esc(stories[id].short),'free69')).join('')+'</div></aside>'
- }
  function onward(p,id){
   if(!extra(id))return '';
   const row=catalog[id],r=p.books69?.[id];
-  return '<aside class="next52" translate="no">'+art(id+'15',row[2],'wide')+'<span class="tag52">'+edition(id)+t('Épisode 2 · Français','Episode 2 · French only')+'</span><h3>'+row[2]+'</h3><p>'+row[3]+'</p>'+
+  return '<aside class="next52" translate="no">'+art(id+'15',row[2],'wide')+'<span class="tag52">'+edition(id)+t('Épisode 2','Episode 2 · French only')+'</span><h3>'+row[2]+'</h3><p>'+row[3]+'</p>'+
    main('read69:'+id,r?t('Retrouver ma suite','Open my sequel'):t('Découvrir · ','Explore · ')+price51(sequelPrice(id)))+
    small('shelf:sagas:'+id,t('Tous les épisodes','All episodes'))+'</aside>'
  }
@@ -133,5 +127,5 @@ const Books69=(()=>{
   }
   r.step++;return true
  }
- return {extra,price,label,keep,ask,buy,section,shelf,home,onward,read,move,fresh,last}
+ return {extra,price,label,keep,ask,buy,section,shelf,catalog,sequelPrice,edition,onward,read,move,fresh,last}
 })();
