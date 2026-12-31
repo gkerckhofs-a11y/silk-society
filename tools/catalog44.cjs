@@ -20,7 +20,7 @@ function stage(b,ext){
 function verifyImage(id){
  if(!id)return;
  if(schema.local(id)){
-  const series={W:'milady52',U:'milady53',I:'sorel54',Q:'noor55'}[id[0]];
+  const series={W:'milady52',U:'milady53',I:'sorel54',Q:'noor55',Z:'nemo56','7':'dantes57','8':'merteuil58','9':'eleanor59','6':'arthur60'}[id[0]];
   const folder=series?'android/web/'+series:'public/pilot/assets';
   ok(fs.existsSync(path.join(root,folder,id+'.webp')));return
  }

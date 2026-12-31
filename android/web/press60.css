@@ -1,0 +1,12 @@
+.press60 fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+.press60 .matrix60{color:#41202b}
+.press60 .plate60,.press60 .hand60{fill:url(#copper60)}
+.press60 .hatch60{stroke:#f2bd8c}
+.press60 #print60-1:checked~svg .matrix60{transform:translate(180px,189px) scaleX(-1);color:#18203a}
+.press60 #print60-1:checked~svg .plate60,.press60 #print60-1:checked~svg .hand60{fill:#fff0c9}
+.press60 #print60-1:checked~svg .hatch60{stroke:#fff0c9}
+.press60 #print60-0:checked~div span:first-child,.press60 #print60-1:checked~div span:last-child{display:block}
+.press60 fieldset>div{min-height:2.8em}
+.press60 .where60{grid-column:1/-1;color:inherit;font:normal .85rem/1.4 system-ui,sans-serif;letter-spacing:normal}
+.press60 .ruby60{fill:#8a142a}
+.press60 #print60-1:checked~svg .ruby60{fill:currentColor}

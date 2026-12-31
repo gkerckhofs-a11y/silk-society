@@ -1,0 +1,4 @@
+.loupe59 .thread59,.loupe59 .dent59{display:none}
+.loupe59 #swan59-0:checked~svg .thread59,.loupe59 #swan59-1:checked~svg .dent59{display:inline}
+.loupe59 #swan59-0:checked~div span:first-child,.loupe59 #swan59-1:checked~div span:nth-child(2),.loupe59 #swan59-2:checked~div span:last-child{display:block}
+.loupe59 fieldset>div{min-height:4.1em}

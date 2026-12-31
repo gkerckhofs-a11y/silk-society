@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  for name in hosting.SAGA_ART:
   assert (out/'site'/name).read_bytes()==(root/'android/build/bundled'/name).read_bytes()
  for edition in (out/'site',root/'android/build/bundled'):
-  for test in ('milady52.cjs','milady53.cjs','sorel54.cjs','noor55.cjs'):
+  for test in ('milady52.cjs','milady53.cjs','sorel54.cjs','noor55.cjs','nemo56.cjs','sagas58.cjs'):
    subprocess.run(['node',str(root/'tests'/test),str(edition)],check=True)
  browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  for lang in ('fr-BE','en-US'):
@@ -231,6 +231,11 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     locked=false;
     try{startRun(data.p,'Q')}catch{locked=true}
     if(!locked||buyPass52(data.p,'Q')||data.p.coins!==balance||data.p.runs.Q)throw Error('Madeira before London');
+    if(storyIds.includes('Z')||order28.includes('Z')||stories.Z.episode!==2||stories.Z.price!==120)
+     throw Error('The Maldives must share Nemo’s heart');
+    locked=false;
+    try{startRun(data.p,'Z')}catch{locked=true}
+    if(!locked||buyPass52(data.p,'Z')||data.p.coins!==balance||data.p.runs.Z)throw Error('Maldives before Bombay');
     data.p.coins=100;
     let blocked=false;
     try{startRun(data.p,'W')}catch{blocked=true}
@@ -337,24 +342,42 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.locator('[data-do="journey53:W"]').is_visible()
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    p.locator('[data-do="journey53:W"]').click()
-   for lead in ('W','P','N'):
+   for lead in ('W','P','N','T','M','R','E','B'):
     assert p.locator(f'.serial52[data-saga="{lead}"] .chapter52').count()==2
-   for sequel in ('I','Q'):
+   assert p.locator('.serial52 .soon58').count()==8
+   for soon in p.locator('.serial52 .soon58').all():
+    assert ('À venir' if lang=='fr-BE' else 'Coming soon').lower() in soon.text_content().lower()
+    assert soon.locator('[data-do^="invite:"],[data-do^="offerPass52:"]').count()==0
+   for sequel in ('I','Q','Z','7','8','9','6'):
     assert p.locator(f'.serial52 [data-do="invite:{sequel}"]').is_disabled()
    p.locator('.serial52 [data-do="resume:U"]').click()
    assert p.evaluate("data.story==='U'&&data.page==='read'&&data.p.coins") == before-120
-   # The two original adventures stay free. A successful ending unlocks only
+   # The seven original adventures stay free. A successful ending unlocks only
    # its own sequel and preserves every earlier invitation across a reload.
+   acquired=['U','W']
    for lead,sequel,series,route in (
     ('P','I','indocile','BACDADCBCADBCAB'),
-    ('N','Q','orimara','BCADBADCBADCABC')):
+    ('N','Q','orimara','BCADBADCBADCABC'),
+    ('T','Z','nautilus','CADBCABDCAABCCA'),
+    ('M','7','montecristo','ACABBACBABBBAE'),
+    ('R','8','merteuil','BDCACDABCADCADB'),
+    ('E','9','minuit','EAAABAAAAAAAAE'),
+    ('B','6','blackwood','BACABDCBBBBB')):
+    if lead=='B':p.evaluate("pay(data.p,120,'Test')")
+    if lead=='E':
+     p.evaluate("()=>{pay(data.p,120,'Test');data.p.house='Bellamy';data.p.base.cha=6}")
+    if lead=='M':
+     p.evaluate("()=>{pay(data.p,240,'Test');data.p.owned.push('monocle');equip(data.p,'monocle')}")
+    if lead=='R':
+     p.evaluate("()=>{data.p.access=null}")
     before=p.evaluate('data.p.coins')
     p.evaluate("lead=>act('start:'+lead)",lead)
     assert p.evaluate("lead=>data.story===lead&&data.p.runs[lead].scene===lead+'00'&&data.p.coins",lead)==before
     p.evaluate("""([lead,route])=>{
      const r=data.p.runs[lead];
      for(const choice of route){
-      choose(data.p,r,choice);
+      choose(data.p,r,choice,()=>3);
+      if(lead==='E'&&r.draw){r.draw.revealed=true;settle(data.p,r,'accept')}
       if(!r.feedback||r.draw)throw Error(r.scene);
       if(!r.end)delete r.feedback
      }
@@ -362,12 +385,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
      act('epilogue')
     }""",[lead,route])
     assert p.evaluate("([s,k])=>eligible52(data.p,2,s)&&!hasPass52(data.p,stories[k])",[series,sequel])
+    if lead in ('P','N'):
+     assert p.evaluate("!eligible52(data.p,2,'nautilus')&&!buyPass52(data.p,'Z')")
     if lead=='P':
      assert p.evaluate("!eligible52(data.p,2,'orimara')&&!buyPass52(data.p,'Q')")
     before=p.evaluate('data.p.coins')
     p.evaluate("resetDiscovery29();act('shelf:all')")
     p.locator('.voyages53 > summary').click()
-    p.locator('.voyages53 details summary').last.click()
+    if lead in ('E','B'):p.locator('.voyages53 details summary').nth(1).click()
+    else:p.locator('.voyages53 details summary').last.click()
     p.locator(f'[data-do="journey53:{lead}"]').click()
     p.locator(f'.serial52 [data-do="invite:{sequel}"]').click()
     assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
@@ -375,37 +401,134 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     p.locator('#modal [data-do="confirmPass52"]').click()
     assert p.evaluate("k=>data.story===k&&data.p.runs[k].scene===k+'00'&&data.p.coins",sequel)==before-120
     p.reload()
-    assert p.evaluate("""([lead,k])=>{
+    acquired.append(sequel)
+    assert p.evaluate("""([lead,k,books])=>{
      const saved=Vault.decode(Vault.snapshot(data));
      return data.story===k&&saved.story===k&&saved.p.runs[lead].end.end===5&&
-      saved.p.runs[k].scene===k+'00'&&[k,'I','U','W'].every(id=>hasPass52(saved.p,stories[id]))&&
+      saved.p.runs[k].scene===k+'00'&&books.every(id=>hasPass52(saved.p,stories[id]))&&
       !!document.querySelector('.reader .role48')&&document.documentElement.scrollWidth<=innerWidth+1
-    }""",[lead,sequel])
+    }""",[lead,sequel,acquired])
     result.append(p.inner_text('.reader .role48'))
     p.evaluate("k=>act('start:'+k)",sequel)
     assert p.evaluate('data.p.coins')==before-120
-   # The two positions of Rosa's embroidery can be compared without committing a choice.
-   assert p.evaluate("""()=>{
-    const r=data.p.runs.Q;
-    for(const choice of 'BCABACAB'){
-     choose(data.p,r,choice);
-     if(!r.feedback||r.draw)throw Error(r.scene);
-     delete r.feedback
-    }
-    render();
-    return r.scene==='Q08'
-   }""")
-   p.locator('.linen55 summary').click()
-   assert not p.locator('.linen55 .needle55').is_visible()
-   for position in (1,2):
-    p.locator(f'.linen55 label[for="linen55-{position}"]').click()
-    assert p.locator('.linen55 .needle55').is_visible()
-    assert p.locator('.linen55 fieldset > div > span:visible').count()==1
-    assert p.evaluate("data.p.runs.Q.scene==='Q08'&&data.p.runs.Q.history.length===8&&document.documentElement.scrollWidth<=innerWidth+1")
-    result.append(p.locator('.linen55 fieldset > div > span:visible').inner_text())
+    if sequel=='9':
+     p.evaluate("""()=>{
+      const r=data.p.runs['9'];
+      for(const choice of 'BCABCABCBA'){
+       choose(data.p,r,choice);
+       if(!r.feedback||r.draw)throw Error(r.scene);
+       delete r.feedback
+      }
+      render();
+     }""")
+     beforeLoupe=p.evaluate("JSON.stringify(data.p)")
+     for i in [2,0,1]:
+      p.locator(f'.loupe59 label[for="swan59-{i}"]').click()
+      assert p.locator('.loupe59 fieldset > div > span:visible').count()==1
+      assert p.locator('.loupe59 svg .dent59:visible').count()==(2 if i==1 else 0)
+      assert p.locator('.loupe59 svg .thread59:visible').count()==(1 if i==0 else 0)
+      assert p.evaluate("JSON.stringify(data.p)")==beforeLoupe
+      assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+      result.append(p.locator('.loupe59 fieldset > div > span:visible').inner_text())
+    if sequel=='6':
+     # A combined eyebrow may otherwise be split at the middle dot before translation.
+     assert p.evaluate("""()=>{
+      const r=data.p.runs['6'];
+      return Array.from({length:18},(_,i)=>{
+       const sc=scene({...r,scene:'6'+String(i).padStart(2,'0')},data.p);
+       const label='Arthur · '+sc.timeLabel;
+       const en=window.SilkEnglish[sc.timeLabel];
+       return en && SilkLanguage.text(label)===(SilkLanguage.current()==='en'?'Arthur · '+en:label)
+      }).every(Boolean)
+     }""")
+     p.evaluate("""()=>{
+      const r=data.p.runs['6'];
+      for(const choice of 'ACBBCABCBA'){
+       choose(data.p,r,choice);
+       if(!r.feedback||r.draw)throw Error(r.scene);
+       delete r.feedback
+      }
+      render();
+     }""")
+     beforePrint=p.evaluate("JSON.stringify(data.p)")
+     info=p.locator('.press60 fieldset > div > span:visible')
+     facade=p.locator('.press60 .boxes60').bounding_box()
+     for i in [1,0,1]:
+      p.locator(f'.press60 label[for="print60-{i}"]').click()
+      assert info.count()==1
+      assert ('droite' if i else 'gauche') in info.inner_text() if lang=='fr-BE' else ('right' if i else 'left') in info.inner_text()
+      assert p.locator('.press60 .matrix60').evaluate('el=>new DOMMatrix(getComputedStyle(el).transform).a')==(-1 if i else 1)
+      assert p.locator('.press60 .boxes60').bounding_box()['x']==facade['x']
+      assert p.evaluate("JSON.stringify(data.p)")==beforePrint
+      assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+      result.append(info.inner_text())
+    if sequel in ('7','8','9','6'):
+     script={'7':'BAACBCACBABACBABCA','8':'BCABACBACBACBBACBA','9':'CBABCABA','6':'CBACBCAA'}[sequel]
+     p.evaluate("""([k,script])=>{
+      const r=data.p.runs[k];
+      for(const choice of script){
+       choose(data.p,r,choice);
+       if(!r.feedback||r.draw)throw Error(r.scene);
+       if(!r.end)delete r.feedback
+      }
+      if(!r.end?.caseWon)throw Error(k);
+      act('epilogue')
+     }""",[sequel,script])
+     teaser=p.locator('.reader .opening58')
+     assert teaser.count()==1 and teaser.locator('button').count()==0
+     teaser.locator('summary').click()
+     assert teaser.locator('details p').first.is_visible()
+     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+     result.append(teaser.inner_text())
+    if sequel=='Z':
+     # Rotating the glass must neither consume a choice nor spend any pearls.
+     assert p.evaluate("""()=>{
+      const r=data.p.runs.Z;
+      for(const choice of 'CBACBAB'){
+       choose(data.p,r,choice);
+       if(!r.feedback||r.draw)throw Error(r.scene);
+       delete r.feedback
+      }
+      render();
+      return r.scene==='Z07'
+     }""")
+     # The seven preceding choices may earn a level reward. Isolate the lens itself.
+     atLens=p.evaluate("JSON.stringify(data.p)")
+     for position in (1,0,2):
+      p.locator(f'.optics56 label[for="lens56-{position}"]').click()
+      p.wait_for_function("""i=>{
+       const style=getComputedStyle(document.querySelector('.optics56 .image56'));
+       const flip=style.transform==='none'?1:new DOMMatrix(style.transform).a;
+       return i===0 ? +style.opacity===0 : +style.opacity===1 && (i===1?flip<-.99:flip>.99)
+      }""",arg=position)
+      detail=p.locator('.optics56 fieldset > div > span:visible')
+      assert detail.count()==1
+      assert p.evaluate("data.p.runs.Z.scene==='Z07'&&data.p.runs.Z.history.length===7&&document.documentElement.scrollWidth<=innerWidth+1")
+      assert p.evaluate('JSON.stringify(data.p)')==atLens
+      result.append(detail.inner_text())
+    if sequel!='Q':continue
+    # The two positions of Rosa's embroidery can be compared without committing a choice.
+    assert p.evaluate("""()=>{
+     const r=data.p.runs.Q;
+     for(const choice of 'BCABACAB'){
+      choose(data.p,r,choice);
+      if(!r.feedback||r.draw)throw Error(r.scene);
+      delete r.feedback
+     }
+     render();
+     return r.scene==='Q08'
+    }""")
+    p.locator('.linen55 summary').click()
+    assert not p.locator('.linen55 .needle55').is_visible()
+    for position in (1,2):
+     p.locator(f'.linen55 label[for="linen55-{position}"]').click()
+     assert p.locator('.linen55 .needle55').is_visible()
+     assert p.locator('.linen55 fieldset > div > span:visible').count()==1
+     assert p.evaluate("data.p.runs.Q.scene==='Q08'&&data.p.runs.Q.history.length===8&&document.documentElement.scrollWidth<=innerWidth+1")
+     result.append(p.locator('.linen55 fieldset > div > span:visible').inner_text())
    assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
-  print(lang,'22 cœurs, deux épisodes de Milady, de Sorel et de Noor, et le code de parrainage identiques sur les deux supports')
+  print(lang,'22 cœurs, huit sagas à deux épisodes, la presse d’Arthur, la loupe d’Eleanor et le code de parrainage identiques sur les deux supports')
  browser.close()

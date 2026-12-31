@@ -1,0 +1,51 @@
+// Exercise both packaged engines offline. No network, player account or real currency.
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const assert=require('node:assert/strict');
+const root=process.argv[2]||'android/build/bundled';
+const stub={addEventListener(){},showModal(){},close(){}};
+const ctx=vm.createContext({document:{...stub,querySelector(){return stub}},localStorage:{getItem(){return null}},console,assert,crypto:require('crypto').webcrypto,...stub,SilkLanguage:{current:()=>process.argv[3]||'fr',locale:()=>process.argv[3]||'fr'},Shelf44:{serial:id=>false,source:id=>'assets/'+id+'.webp',patch:(r,s)=>s}});
+ctx.window=ctx;
+const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+for(const [,f] of read('index.html').matchAll(/src="(.*?)"/g)){
+ const file=f.split('?')[0];
+ if(file==='eleanor.js')ctx.on=true;
+ if(ctx.on||file.startsWith('en42-'))vm.runInContext(read(file),ctx);
+ if(file==='game.js')break
+}
+vm.runInContext(read('cloud.js'),ctx);
+vm.runInContext(read('ui.js').split('\nrestoreJournal38();')[0],ctx);
+vm.runInContext(`(()=>{
+
+const lang=lang48('fr','en');
+const mk=()=>profile({name:'Sam',house:'Bellamy',points:{cha:3,int:3},face:0});
+Object.assign(Shelf44,{badge:()=>'',month:()=>null,list:()=>storyIds,record:()=>null})
+if(!String(art).includes('Shelf44')&&!String(invitations30).includes('Shelf44'))delete window.Shelf44;
+const p=data.p=mk();p.coins=500;
+const list=visible29(p,{gender:'all',progress:'all',group:'sagas'});
+assert.equal(list.length,13);
+assert.equal(Books69.shelf(p,list).split('data-saga=').length,14);
+for(const id of storyIds)assert(!cover28(p,id).includes('undefined'));
+for(const id of ['F','V','L','C',...invitations30()])assert.equal(Books69.price(p,id),0);
+const first=storyIds.find(id=>Books69.price(p,id));
+assert(first);assert(!Books69.buy(p,first,false,490));assert(Books69.buy(p,first,false,500));assert.equal(p.coins,440);
+assert(!Books69.buy(p,first,false,440));
+for(const id of 'FVLKG'){
+ assert(!Books69.buy(p,id,true,p.coins));
+ for(let k=1;k<=5;k++)for(let j=1;j<=5;j++)for(let route=0;route<4;route++){
+  p.coins=119;p.books69={};p.runs[id]={id,end:{end:k},flags:{}};
+  assert(!Books69.buy(p,id,true,119));p.coins=300;
+  assert(Books69.buy(p,id,true,300));assert.equal(p.coins,180);
+  assert(!Books69.buy(p,id,true,180));
+  let r=p.books69[id];
+  const move=c=>{assert(!Books69.read(p,id).includes('undefined'),id+r.i);assert(Books69.move(id,r,String(c),String(r.step)),id+r.i+' '+c);r=p.books69[id]=JSON.parse(JSON.stringify(r))};
+  const picks=id==='F'?{4:route%2,15:route>>1,16:j===2?1:0}:id==='V'?{1:1,2:route%2,6:1,12:route>>1,13:route>>1,17:j===2?1:0}:{4:route%2,[id==='K'?10:11]:route>>1,16:j===2?1:0};
+  for(let n=0;n<(id==='V'?18:17);n++){move(picks[n]||0);assert(r.reply);move('continue')}
+  assert.equal(r.locks.length,7);move(j-1);assert.equal(r.end,j);
+  if(id!=='F'&&j>=3){move('private');move('after')}
+  move('preview');move('back');assert.equal(p.coins,180)
+ }
+}
+console.log('13 sagas, 500 routes, achats et relectures OK',lang)
+})()
+`,ctx)

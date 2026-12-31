@@ -5,6 +5,13 @@
 .serial52+.serial52{border-top:1px solid var(--line);padding-top:clamp(18px,3vw,32px)}
 .serial52[data-saga="P"] .chapter52{background:radial-gradient(ellipse at 86% 22%,#254451,transparent 65%),#18262e}
 .serial52[data-saga="N"] .chapter52{background:radial-gradient(ellipse at 86% 22%,#24534d,transparent 65%),#142c2b}
+.serial52[data-saga="T"] .chapter52{background:radial-gradient(ellipse at 86% 22%,#24506b,transparent 65%),#0f2036}
+.serial52[data-saga="M"] .chapter52{background:radial-gradient(ellipse at 86% 22%,#31524b,transparent 65%),#16262a}
+.serial52[data-saga="R"] .chapter52{background:radial-gradient(ellipse at 86% 22%,#632838,transparent 65%),#281125}
+.serial52[data-saga="E"] .chapter52{background:radial-gradient(ellipse at 86% 22%,#3b466b,transparent 65%),#18172e}
+.serial52[data-saga="B"] .chapter52{background:radial-gradient(ellipse at 86% 22%,#603722,transparent 65%),#26171b}
+.soon58{display:grid;gap:6px;line-height:1.45;color:var(--quiet);font-size:.92rem;margin:14px 0 0;padding-left:12px;border-left:2px solid #d5ad706e}
+.soon58 button{min-height:44px;white-space:normal;line-height:1.4;margin:0;justify-self:start}
 .chapter52:focus-visible,.recap53 summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .chapter52:hover{border-color:var(--gold)}
 .chapter52 img{height:100%;max-height:210px;object-position:center 25%;mask-image:linear-gradient(to right,#000 77%,transparent)}
@@ -57,3 +64,5 @@
 @media(min-width:681px){.chapter52:disabled{grid-template-columns:clamp(148px,23%,250px) 1fr 30%}}
 
 .next52 .destination53{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1;border-radius:.65rem;margin:.75rem 0}
+
+img.wide.arrival60{display:block;width:100%;height:auto;max-height:none;max-width:28rem;aspect-ratio:1;border-radius:.75rem;margin:1.15rem auto}

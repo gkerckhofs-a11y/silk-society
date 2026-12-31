@@ -47,6 +47,42 @@ PREVIOUS_54={
     "game.js": "933e855c637b83f383eecc2d1d29323bf3b8bb6d259695e7242cc6c47e749ca6",
     "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
 }
+PREVIOUS_55={
+    "index.html": "93c78fae57b1e60128bb060272f98b892883851d00b1dc574e502f0ba35d3962",
+    "ui.js": "b262370ab7985a02922ef6e8d1434f6701084be8d3b6bdfa1626ebaf929cdf1e",
+    "style.css": "5e703b0fa08494b7b2b6a5c93e88150fe6590b5175be74468f3080bc88f4a8af",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "91cccc9467282cbbf1f515693532dfd90b04954f13fe8da2379754ad89154d45",
+    "game.js": "94a1bae069a59b42213a7ee1dbef524fab052bbad44625c5c7648134ea2cc7a1",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
+PREVIOUS_56={
+    "index.html": "87af7830d5deee9ca4161b72738320f7d0e6afa7ca495bd25bddd79d706ec3b2",
+    "ui.js": "767379c754a08cff06b0f4a9467bcf3b3ec11fc3baba659e7eb3979b29812a8e",
+    "style.css": "198ad32e57d810eed900b8ae5f3980bf01975edda33976390f9726e0a8070d26",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "f195dc8fc64a5a38511421b13c70d61b402f8475676cbc345e2d7d041f14cd02",
+    "game.js": "ed072ab746c2aeaa3e10ced0804c137b60d7d114194f730e965b1489cf796d8e",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
+PREVIOUS_58={
+    "index.html": "9bffbc5d23811e3245de0c46ee416f4416bb0ee20267c268896985069823a58d",
+    "ui.js": "d0ed8fc1ab983e6989e1b9b3afd9e865f13aa7bd6be09a84e65c7e6ac6815992",
+    "style.css": "4f6707ff90f04eb4516c000974d87e3f88be201d1ede73475c7c14ac7a2f5101",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "4f18e8e446a670957f5a726bb5110ee00ec3713acf24f0f76a2b1c25ae3340ff",
+    "game.js": "7c81c9c1785af3fb5ab314d14aa91886a6322f2ff5ed00e538dd5565c0c06056",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
+PREVIOUS_59={
+    "index.html": "9bb0338f14d813d3917827a98708c68583ddd06f3a663846c7044821e641515f",
+    "ui.js": "7cc8801124f446e53dc4eb5f19f769016d0d4078077fd555f0711b5a77f270ed",
+    "style.css": "e046e581479135b107f09153c103f4bdf5cf5b667c4a38afca1a61b274f1deca",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "802f93efed95006d854fa2305a565a41add1585cab98ae54af5acc1c5b01c807",
+    "game.js": "3368fb64a8ef6b5ea2ab4bbd4e3fb8e629672f18b429068c0903820df7f692e8",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
 REQUEST=ROOT/'releases/request.json'
 INDEX='editions/v1/index.json'
 NOTICE='confidentialite.html'
@@ -173,7 +209,7 @@ def publish(out,r,token):
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
         fingerprints={n:hashlib.sha256(current[n]).hexdigest() for n in WEB_FILES}
-        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54),'Interface concurrente'
+        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54,PREVIOUS_55,PREVIOUS_56,PREVIOUS_58,PREVIOUS_59),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
             for name,body in current.items():

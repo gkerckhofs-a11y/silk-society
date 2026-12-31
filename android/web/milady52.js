@@ -10,10 +10,11 @@ const gift52=['Le lys à charnière',0,'access',{rus:1,emp:1},'La broche de Mila
 // Only a solved case AND its closing choice open the next purchase.
 // A permanent, per-episode record keeps failed replays from revoking progress.
 function eligible52(p,n,series='lys'){
- const count=series==='lys'?episode52.count:series==='indocile'?episode54.count:series==='orimara'?episode55.count:0;
+ const journey=voyages56.find(row=>row.series===series);
+ const count=series==='lys'?episode52.count:journey?stories[journey.next].count:0;
  if(!p||!Number.isInteger(n)||n<1||n>count)return false;
  for(let k=1;k<n;k++){
-  const prior=series==='indocile'&&k===1?prior54(p):series==='orimara'&&k===1?prior55(p):p.solved52?.[series]?.[k];
+  const prior=journey&&k===1?journey.prior(p):p.solved52?.[series]?.[k];
   if(prior?.exposed!==true)return false
  }
  return true
