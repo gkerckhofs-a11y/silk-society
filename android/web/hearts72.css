@@ -40,3 +40,11 @@
 .legend73{text-align:center}.legend73 img{width:min(65%,240px);margin:8px auto 16px;display:block}
 .checks73{list-style:none;padding:0;text-align:left}.checks73 li{padding:9px 4px;border-bottom:1px solid #ac925466}.checks73 svg{width:16px;height:16px;margin-right:6px;vertical-align:middle}.checks73 .met73{color:#abdcb9}
 @media(max-width:600px){.legends73 .cameo73{flex-direction:column;font-size:.94rem;justify-content:flex-start}.cameo73 img{width:64px}}
+.hearts72 .need74,.hearts72 .now74,.path74 .choice74{display:block;width:100%;border-radius:12px;padding:11px 12px;border:1px solid #926747;background:#34202a;color:#ffe1b3;font:600 .92rem/1.45 system-ui;text-align:left;white-space:normal;overflow-wrap:anywhere;margin:8px 0}
+.hearts72 .need74 svg,.path74 svg{width:16px;height:16px;vertical-align:middle;margin-right:6px}
+.hearts72 .now74{text-align:center;border-radius:22px}
+.path74{text-align:left;line-height:1.5;overflow-wrap:anywhere}
+.path74 .step74{margin:12px 0;padding:4px 0 4px 12px;border-left:2px solid #d5ab74}
+.path74 .step74 strong{display:block;margin-bottom:4px;color:#ffda9d}
+.path74 .step74 p{margin:6px 0}
+.path74 button{white-space:normal;max-width:100%}

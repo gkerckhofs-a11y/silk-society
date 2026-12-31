@@ -34,7 +34,7 @@ const Voyages53=(()=>{
  function stop(p,id){
   const [fr,en,port,engPort]=paths[id],s=stories[id];
   const local=value=>esc(t(value,window.SilkEnglish?.[value]||value));
-  const locked=id==='C'&&!canMeetC(p);
+  const locked=!!Hearts72.gate(p,id);
   const city=({
    W:t('Paris · Calais · Londres','Paris · Calais · London'),
    P:t('Sainte-Luce · La Havane','Sainte-Luce · Havana'),
@@ -47,7 +47,7 @@ const Voyages53=(()=>{
   })[id]||local(s.place);
   const name=id==='W'?'Milady de Winter':local(character28[id]);
   const title=Salon52.isSaga(id)?Salon52.series(id):local(s.title.split(' · ')[0]);
-  const note=locked?t('Après une première conquête','After winning your first heart'):
+  const note=locked?t('Voir les conditions','See requirements'):
    Books69.extra(id)?t('Deux épisodes','Two episodes · Sequel in French'):Salon52.isSaga(id)?Salon52.coming():port?t('Escale en projet · ','Planned stop · ')+t(port,engPort):'';
   return btn('journey53:'+id,art(s.portrait)+'<span><small>'+city+'</small><b>'+name+'</b><i>'+title+
    '</i><span>'+t(fr,en)+'</span>'+(note?'<small>'+note+'</small>':'')+'</span>'+ico(locked?'lock':'next'),'port53')
@@ -64,6 +64,7 @@ const Voyages53=(()=>{
  }
  function open(p,id){
   if(!p||!Object.hasOwn(paths,id))return;
+  if(Hearts72.gate(p,id))return Hearts72.locked(p,id);
   return act((Salon52.isSaga(id)||Books69.extra(id))?'shelf:sagas:'+id:coverAction28(p,id))
  }
  return {guide,open}

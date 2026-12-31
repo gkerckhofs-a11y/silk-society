@@ -122,6 +122,12 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.reload()
    assert p.locator('.welcome70 button').count()==3
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+   click('browse')
+   assert p.evaluate("!!modal.querySelector('.sample28 + .legends73')")
+   click('browse:K')
+   assert p.locator('#modal .path74 li').count()==2
+   assert not p.locator('#modal [data-do="begin:K"]').count()
+   p.evaluate('modal.close()')
    click('meet72:F')
    assert p.evaluate("data.draft.firstStory==='F'")
    click('house:Clairval')
@@ -289,6 +295,16 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.locator('.heart72').count()==22
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
    assert p.locator('.cameo73').count()==2
+   assert p.evaluate("!!document.querySelector('.tier72 + .legends73')")
+   for width in (320,390):
+    p.set_viewport_size({'width':width,'height':785})
+    p.locator('[data-heart="K"] .need74').click()
+    assert p.locator('#modal .step74').count()>=1
+    assert p.evaluate("data.p.coins===55&&modal.scrollWidth<=modal.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1")
+    p.locator('#modal [data-do="available74"]').click()
+    assert p.locator('#modal .choice74').count()==6
+    p.evaluate('modal.close()')
+   p.set_viewport_size({'width':360,'height':785})
    click('legend73:prince73')
    assert p.locator('.legend73 li').count()==5
    assert p.evaluate("data.p.coins===55&&modal.scrollWidth<=modal.clientWidth+1")

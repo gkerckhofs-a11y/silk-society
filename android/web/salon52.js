@@ -65,7 +65,7 @@ const Salon52=(()=>{
  }
  function chapter(p,id,full){
   const s=stories[id],r=p.runs[id],open=eligible(p,id),owned=paid(id)&&hasPass52(p,s);
-  const label=!open?ico('lock')+locked(id):pending28(r)?t('Reprendre','Continue'):r?t('Revoir la fin','Read the ending'):
+  const label=Hearts72.gate(p,id)?ico('lock')+t('Voir les conditions','See requirements'):!open?ico('lock')+locked(id):pending28(r)?t('Reprendre','Continue'):r?t('Revoir la fin','Read the ending'):
    !paid(id)?t('Jouer gratuitement','Play for free'):owned?t('Commencer','Start'):t('Découvrir','Explore')+' · '+price51(s.price);
   return btn(coverAction28(p,id),art(s.portrait)+'<span class="copy52"><span class="tag52">'+episode(id)+' · '+place(id)+'</span>'+
    '<strong>'+(full?title(id):name(id))+'</strong><em>'+(full?owned?t('Acquis · Relecture offerte','Owned · Free replay'):s.difficulty:series(id))+'</em>'+

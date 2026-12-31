@@ -27,6 +27,18 @@ assert.equal(Books69.price(p,'K'),45);assert.equal(Books69.price(p,'R'),80);
 assert(Hearts72.gate(p,'R'));assert(!Books69.buy(p,'R',false,80));
 const all=Hearts72.home(p);
 assert.equal(all.split('data-heart=').length,23);assert(!/undefined|NaN|Gratuit|Sagas/.test(all));
+assert(all.lastIndexOf('data-heart=')<all.indexOf('class="legends73"'));
+assert.equal(all.split('class="need74"').length-1,16);
+for(const id of storyIds){
+ if(!Hearts72.gate(p,id))continue;
+ Hearts72.locked(p,id);assert(!/undefined|NaN|data-do="buy69"/.test(modal.innerHTML));
+ assert(modal.innerHTML.includes('available74'));assert(modal.innerHTML.includes('boudoir'));
+ Hearts72.publicInfo(id,'');assert(!modal.innerHTML.includes('begin:'+id));
+}
+p.coins=15;Hearts72.available(p);
+assert.equal(modal.innerHTML.split('class="choice74"').length-1,6);
+assert(modal.innerHTML.includes(lang==='fr'?'Il manque 10 perles':'Short by 10 pearls'));
+p.coins=80;
 assert.equal(all.split('class="soon72"').length,14);
 assert(Books69.buy(p,'F',false,80));assert.equal(p.coins,65);
 const testRun=startRun(p,'F');
