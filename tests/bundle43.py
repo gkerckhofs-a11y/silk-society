@@ -29,7 +29,7 @@ with sync_playwright() as pw:
   p.add_init_script('window.SilkDevice={laboratory:()=>false,reminders:l=>window.reminded=l}')
   p.goto(origin+'/index.html')
   assert not errors,errors
-  assert 'V0.69' in p.inner_text('.fine')
+  assert 'V0.70' in p.inner_text('.fine')
   assert p.evaluate("""()=>{
    if(storyIds.length!==22||!Schema44.classic('W')||Shelf44.list().filter(k=>k==='W').length!==1)return false;
    if(Shelf44.list().includes('6')||stories['6'].series!=='blackwood'||stories['6'].episode!==2||Shelf44.list().filter(k=>k==='B').length!==1)return false;
@@ -80,9 +80,9 @@ with sync_playwright() as pw:
   cost=p.evaluate("Books69.price(data.p,'R')")
   pick('start:R')
   if cost:
-   assert cost==60 and p.evaluate('data.p.coins')==100
+   assert cost==80 and p.evaluate('data.p.coins')==80
    pick('buy69')
-  assert p.evaluate('data.p.coins')==100-cost
+  assert p.evaluate('data.p.coins')==80-cost
   pick('pick:B')
   p.reload()
   assert p.evaluate("data.p.name==='Rose' && data.p.runs.R.history.length===1")

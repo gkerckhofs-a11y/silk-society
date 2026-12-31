@@ -173,7 +173,7 @@ const Shelf44=(()=>{
     const endingKey=r.card.file+':'+end.minimum;
     if(!r.ends.includes(endingKey))r.ends.push(endingKey);
     if(end.heart&&!p.earned[id+'heart']){
-     p.earned[id+'heart']=true;p.xp+=250;p.rep+=25;pay(p,120,'Cœur · '+label(r.card.name));advanceLevels(p,[]);
+     p.earned[id+'heart']=true;p.xp+=250;p.rep+=25;pay(p,25,'Cœur · '+label(r.card.name));advanceLevels(p,[]);
      r.reward=true
     }
    }
@@ -195,7 +195,7 @@ const Shelf44=(()=>{
   }else if(end){
    pic=end.art;
    page=title(person+' · '+(end.heart?translate('Cœur conquis','Heart won'):translate('Épilogue','Epilogue')),label(end.title))+txt(label(end.body))+
-    (r.reward?'<p>+250 XP · +120 '+translate('perles','pearls')+'</p>':'')+main('shelf:all',translate('Voir les cœurs','Discover more'))+small('restart44:'+id,translate('Rejouer','Play again'))
+    (r.reward?'<p>+250 XP · +25 '+translate('perles','pearls')+'</p>':'')+main('shelf:all',translate('Voir les cœurs','Discover more'))+small('restart44:'+id,translate('Rejouer','Play again'))
   }else{
    pic=scene.art;
    page=title(person,label(scene.title))+txt(label(scene.body))+scene.choices.map((q,i)=>small('move44:'+id+':'+i+':'+r.path.length,esc(label(q.label)))).join('')

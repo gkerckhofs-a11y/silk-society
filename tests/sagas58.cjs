@@ -61,7 +61,7 @@ for(const id of Salon52.sequels){
   const h=opening58(id,{episode:2,ending:n,exposed:true});
   assert(h.includes(status));assert(h.includes('<summary>'));assert(!h.includes('data-do='));
   assert(h.includes(departures58[id].art));assert(!h.includes('undefined'));
-  assert(!h.includes('120'));assert(!h.includes('<button'));variants.add(h)
+  assert(!h.includes('150'));assert(!h.includes('<button'));variants.add(h)
  }
  assert.equal(variants.size,5,id)
 }
@@ -73,8 +73,8 @@ for(const [first,id,series,v,route,last,sequence] of configs){
    assert.equal(Salon52.heart(id),first);assert.equal(Salon52.heart(first),first);
    assert.equal(stories[id].gift,stories[first].gift);
    assert(!storyIds.includes(id));return p};
- const beforePass=p=>{let bal=p.coins;p.coins=119;assert(!buyPass52(p,id));assert.equal(p.coins,119);
-  p.coins=bal;assert(buyPass52(p,id));assert(buyPass52(p,id));assert.equal(p.coins,bal-120)};
+ const beforePass=p=>{let bal=p.coins;p.coins=149;assert(!buyPass52(p,id));assert.equal(p.coins,149);
+  p.coins=bal;assert(buyPass52(p,id));assert(buyPass52(p,id));assert.equal(p.coins,bal-150)};
  for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){
   const p=create(),one=readBook(p,first,first==='B'&&a===1?'BACABDBBAAABA':ending(route,last[a-1]));
   assert(one.won);assert.equal(one.end.end,a);assert(!eligible52(p,2,series));assert(!buyPass52(p,id));

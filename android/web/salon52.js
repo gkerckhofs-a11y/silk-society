@@ -126,8 +126,8 @@ const Salon52=(()=>{
    return '<div class="pass52" translate="no"><b>'+t('Épisode '+number(id)+' acquis · Relectures gratuites','Episode '+number(id)+' owned · Free replays')+'</b>'+
     main((r?'resume:':'start:')+id,pending28(r)?t('Reprendre','Resume'):r?t('Revoir la fin','Read the ending'):t('Retrouver ','Meet ')+s.short)+'</div>'
   }
-  const action=!p?'<small>'+t('Vous commencez avec 100 perles. Vous pouvez gagner les perles manquantes en jouant gratuitement.',
-    'You start with 100 pearls. You can earn the rest by playing free adventures.')+'</small>'+main('begin:W',t('Créer mon personnage','Create my character')):
+  const action=!p?'<small>'+t('Vous commencez avec 80 perles. Vous pouvez gagner les perles manquantes en jouant gratuitement.',
+    'You start with 80 pearls. You can earn the rest by playing free adventures.')+'</small>'+main('begin:W',t('Créer mon personnage','Create my character')):
     p.coins>=price?main('offerPass52'+suffix,t('Débloquer l’épisode ','Unlock episode ')+number(id)):
     '<p role="status">'+t('Il vous manque ','You need another ')+price51(price-p.coins)+'.</p>'+
     main('earnSaga52'+suffix,t('Gagner des perles','Earn pearls'))+

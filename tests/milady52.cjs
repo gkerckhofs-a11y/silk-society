@@ -18,7 +18,7 @@ vm.runInContext(read('ui.js').split('\nrestoreJournal38();')[0],ctx);
 vm.runInContext(`
 const mk=()=>profile({name:'Sam',house:'Clairval',points:{cha:3,int:3},face:0});
 function buy(){
- const p=mk();assert(!buyPass52(p));assert.throws(()=>startRun(p,'W'));
+ const p=mk();assert.equal(p.coins,80);pay(p,-20,'test');assert(!buyPass52(p));assert.throws(()=>startRun(p,'W'));
  pay(p,20,'test');assert(buyPass52(p));assert(hasPass52(p));
  assert(!hasPass52(p,{series:'lys',episode:2}));assert.equal(p.coins,0);
  pay(p,160,'test');assert(buyPass52(p));assert.equal(p.coins,160);
@@ -91,10 +91,10 @@ r=run(p,variations({14:'B'}));assert(!r.won);assert(crossing52.send(p,r,'rose'))
 assert(eligible52(p,2));assert.equal(p.solved52.lys[1].contact,'athos');
 pay(p,1500,'test');
 for(let n=2;n<=10;n++){
- stories.Q={...episode52,episode:n};
+ stories.Q={...episode53,episode:n};
  const before=p.coins;
  assert(eligible52(p,n));assert(!hasPass52(p,stories.Q));
- assert(buyPass52(p,'Q'));assert(buyPass52(p,'Q'));assert.equal(p.coins,before-120);
+ assert(buyPass52(p,'Q'));assert(buyPass52(p,'Q'));assert.equal(p.coins,before-150);
  assert(!eligible52(p,n+1));p.solved52.lys[n]={exposed:true}
 }
 delete stories.Q;assert(!eligible52(p,11));assert(!eligible52(p,0));

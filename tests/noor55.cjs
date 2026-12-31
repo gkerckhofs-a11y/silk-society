@@ -42,12 +42,12 @@ function closeBook(p,r){
  assert(!pending28(r))
 }
 function admission(p){
- const before=p.coins;assert(before>=120);assert(buyPass52(p,'Q'));assert(buyPass52(p,'Q'));
- assert.equal(p.coins,before-120);assert(hasPass52(p,stories.Q));assert(!hasPass52(p,stories.U));assert(!hasPass52(p,stories.I))
+ const before=p.coins;assert(before>=150);assert(buyPass52(p,'Q'));assert(buyPass52(p,'Q'));
+ assert.equal(p.coins,before-150);assert(hasPass52(p,stories.Q));assert(!hasPass52(p,stories.U));assert(!hasPass52(p,stories.I))
 }
 function client(){
  const p=mk();pay(p,300,'Test');assert.throws(()=>startRun(p,'Q'));assert(!buyPass52(p,'Q'));
- assert(!prior55(p));assert(!hasMadeira(p));assert.equal(p.coins,400);return p
+ assert(!prior55(p));assert(!hasMadeira(p));assert.equal(p.coins,380);return p
 }
 const firsts=['E','B','A','D','C'],seconds=['C','E','D','B','A'];
 for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){
@@ -97,7 +97,7 @@ const old=client(),s=book(old,'N',route(london,{14:'B'}));delete s.edition55;
 assert(!hasMadeira(old));delete s.feedback;assert(hasMadeira(old));assert.equal(prior55(old).ending,2);
 startRun(old,'N');assert(hasMadeira(old));admission(old);assert.equal(startRun(old,'Q').prior55.ending,2);
 const young=client(),letter=book(young,'N',london);closeBook(young,letter);
-pay(young,119-young.coins,'Test');assert(!buyPass52(young,'Q'));assert.equal(young.coins,119);
+pay(young,149-young.coins,'Test');assert(!buyPass52(young,'Q'));assert.equal(young.coins,149);
 pay(young,1,'Test');admission(young);
 const wrong=book(young,'Q',route(island,{10:'B',11:'A'}));assert(!wrong.won);
 closeBook(young,wrong);assert(!hasLisbon(young));

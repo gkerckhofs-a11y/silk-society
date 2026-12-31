@@ -3,7 +3,7 @@ const Voyages53=(()=>{
  const t=lang48;
  const groups=[
   ['book',['Les Rencontres','Encounters'],['Une histoire complète pour une soirée à deux.','A complete romance for an evening together.'],'CJHDXSYAO'],
-  ['heart',['Les mini-sagas','Mini-sagas'],['Découvrez gratuitement Louise, Adrien ou Leyla. Les suites coûtent 120 perles chacune.','Start with Louise, Adrien or Leyla for free. Each sequel costs 120 pearls.'],'EBFVLGK'],
+  ['heart',['Les mini-sagas','Mini-sagas'],['Découvrez gratuitement Louise, Adrien ou Leyla. Suites à 150 perles ou 180 pour After Midnight.','Start with Louise, Adrien or Leyla for free. Sequels cost 150 pearls or 180 for After Midnight.'],'EBFVLGK'],
   ['crown',['Les grandes sagas','Grand sagas'],['Deux épisodes par saga. Résolvez la deuxième intrigue et lisez l’épilogue pour découvrir le début de la troisième.','Two episodes per saga. Solve the second case and read the epilogue for a glimpse of the third.'],'WPNTMR']
  ];
  // A planned port is plain text. The invitation always leads to the current adventure.

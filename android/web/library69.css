@@ -14,3 +14,13 @@
 .read69 .choice69:hover,.read69 .choice69:focus-visible{background:#693754}
 .read69 .tag52{font-size:.84em;letter-spacing:.04em}
 .serial52 .heading53 p{line-height:1.5}.home69 p{margin:12px 0 8px}
+.start28 .welcome70{width:min(100%,360px);margin:0 auto 15px;color:#ffe4b2}
+.start28 .welcome70 strong{font:1.16rem Georgia,serif}
+.start28 .welcome70>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.start28 .welcome70 button{display:grid;gap:4px;padding:0 0 7px;min-width:0;background:#281622;border:1px solid #ba9460;border-radius:12px;color:#fff0d9;font:1rem Georgia,serif;overflow:hidden}
+.start28 .welcome70 button:hover,.start28 .welcome70 button:focus-visible{background:#533045;border-color:#ffe2ae}
+.start28 .welcome70 img{height:clamp(58px,10svh,97px);width:100%;object-fit:cover;object-position:50% 28%}
+.start28 .welcome70 small{display:block;color:#ecd9cc;font-size:.86rem;line-height:1.35}
+.start70{font:1.04rem/1.35 Georgia,serif;color:#f6d29a;padding:10px;text-align:center;border-block:1px solid #b397685e;margin:8px 0 14px}
+.entry.start28 .letter{margin:12px auto 8px;font-size:1.05rem}
+@media(max-width:760px){.entry.start28{padding-top:clamp(95px,19svh,200px)}.entry.start28:before{background:linear-gradient(0deg,#130b15 0%,#130b15 58%,#130b15e6 71%,transparent 100%)}}

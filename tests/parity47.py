@@ -120,9 +120,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    click('vault:forgot')
    assert p.locator('#mail21').is_visible()
    p.reload()
-   click('browse')
-   click('browse:F')
-   click('begin:F')
+   assert p.locator('.welcome70 button').count()==3
+   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+   click('free70:F')
+   assert p.evaluate("data.draft.firstStory==='F'")
    click('house:Clairval')
    click('faces')
    assert p.evaluate("""async()=>{
@@ -214,32 +215,32 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
       hints.push([el.textContent,more?.textContent||''])
     }
     const price=stories.W.price;
-    if(price!==120||storyShelf('W')!=='sagas'||hasPass52(data.p))throw Error('Saga setup');
-    if(storyIds.includes('U')||order28.includes('U')||stories.U.episode!==2||stories.U.price!==120)
+    if(price!==80||storyShelf('W')!=='sagas'||hasPass52(data.p))throw Error('Saga setup');
+    if(storyIds.includes('U')||order28.includes('U')||stories.U.episode!==2||stories.U.price!==150)
      throw Error('A sequel is a separate episode of the same heart');
     const balance=data.p.coins=250;
     let locked=false;
     try{startRun(data.p,'U')}catch{locked=true}
     if(!locked||buyPass52(data.p,'U')||data.p.coins!==balance||data.p.runs.U)throw Error('London before Paris');
-    if(storyIds.includes('I')||order28.includes('I')||stories.I.episode!==2||stories.I.price!==120)
+    if(storyIds.includes('I')||order28.includes('I')||stories.I.episode!==2||stories.I.price!==150)
      throw Error('Havana must share Gabriel’s heart');
     locked=false;
     try{startRun(data.p,'I')}catch{locked=true}
     if(!locked||buyPass52(data.p,'I')||data.p.coins!==balance||data.p.runs.I)throw Error('Havana before Sainte-Luce');
-    if(storyIds.includes('Q')||order28.includes('Q')||stories.Q.episode!==2||stories.Q.price!==120)
+    if(storyIds.includes('Q')||order28.includes('Q')||stories.Q.episode!==2||stories.Q.price!==150)
      throw Error('Madeira must share Noor’s heart');
     locked=false;
     try{startRun(data.p,'Q')}catch{locked=true}
     if(!locked||buyPass52(data.p,'Q')||data.p.coins!==balance||data.p.runs.Q)throw Error('Madeira before London');
-    if(storyIds.includes('Z')||order28.includes('Z')||stories.Z.episode!==2||stories.Z.price!==120)
+    if(storyIds.includes('Z')||order28.includes('Z')||stories.Z.episode!==2||stories.Z.price!==150)
      throw Error('The Maldives must share Nemo’s heart');
     locked=false;
     try{startRun(data.p,'Z')}catch{locked=true}
     if(!locked||buyPass52(data.p,'Z')||data.p.coins!==balance||data.p.runs.Z)throw Error('Maldives before Bombay');
-    data.p.coins=100;
+    data.p.coins=79;
     let blocked=false;
     try{startRun(data.p,'W')}catch{blocked=true}
-    if(!blocked||buyPass52(data.p)||hasPass52(data.p)||data.p.runs.W||data.p.coins!==100)throw Error('Saga gate');
+    if(!blocked||buyPass52(data.p)||hasPass52(data.p)||data.p.runs.W||data.p.coins!==79)throw Error('Saga gate');
     data.p.coins=price;
     if(!buyPass52(data.p)||!hasPass52(data.p)||data.p.coins!==0)throw Error('First reading');
     const roles=storyIds.map(id=>{
@@ -267,29 +268,29 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.locator('#modal [data-do="item:line0x0"]').click()
    purchase=p.locator('#modal [data-do="buy:line0x0:m"]')
    assert ('Acheter et équiper' if lang=='fr-BE' else 'Buy & wear') in purchase.inner_text()
-   assert p.evaluate("data.p.coins===100&&!data.p.wear")
+   assert p.evaluate("data.p.coins===80&&!data.p.wear")
    purchase.click()
-   assert p.evaluate("data.p.coins===75&&data.p.wear==='line0x0'&&data.p.wornCut==='m'")
+   assert p.evaluate("data.p.coins===55&&data.p.wear==='line0x0'&&data.p.wornCut==='m'")
    p.reload()
    assert p.evaluate("""()=>{
     const saved=Vault.decode(Vault.snapshot(data)).p;
-    return saved.wear==='line0x0'&&saved.coins===75&&saved.wornCut==='m'&&saved.owned.filter(k=>k==='line0x0').length===1
+    return saved.wear==='line0x0'&&saved.coins===55&&saved.wornCut==='m'&&saved.owned.filter(k=>k==='line0x0').length===1
    }""")
    p.evaluate("act('boudoir')")
    click('wardrobe:line0x0')
    click('viewcut:line0x0:f')
    click('equip:line0x0:f')
-   assert p.evaluate("data.p.coins===75&&data.p.wornCut==='f'&&data.p.wear==='line0x0'")
+   assert p.evaluate("data.p.coins===55&&data.p.wornCut==='f'&&data.p.wear==='line0x0'")
    # The second profile must not inherit the previous reader's entitlement.
    p.evaluate("act('library');act('start:W')")
    assert p.locator('#modal [data-do="earnSaga52"]').is_visible()
    assert p.locator('#modal [data-do="wallet:W"]').is_visible()
    assert not p.locator('#modal [data-do="offerPass52"]').count()
-   assert p.evaluate("!data.p.runs.W&&!hasPass52(data.p)&&data.p.coins===75")
-   p.evaluate("modal.close();pay(data.p,55,'Test');invitation('W')")
+   assert p.evaluate("!data.p.runs.W&&!hasPass52(data.p)&&data.p.coins===55")
+   p.evaluate("modal.close();pay(data.p,35,'Test');invitation('W')")
    p.locator('#modal [data-do="offerPass52"]').click()
    p.locator('#modal .pass52 [data-do="close"]').click()
-   assert p.evaluate("data.p.coins===130&&!hasPass52(data.p)")
+   assert p.evaluate("data.p.coins===90&&!hasPass52(data.p)")
    p.evaluate("invitation('W')")
    p.locator('#modal [data-do="offerPass52"]').click()
    p.locator('#modal [data-do="confirmPass52"]').click()
@@ -324,7 +325,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.locator('#modal [data-do="offerPass52:U"]').click()
    p.locator('#modal [data-do="confirmPass52"]').click()
    assert p.evaluate("data.page==='read'&&data.story==='U'&&data.p.runs.U.scene==='U00'&&hasPass52(data.p,stories.U)")
-   assert p.evaluate("data.p.coins") == before-120
+   assert p.evaluate("data.p.coins") == before-150
    p.reload()
    assert p.evaluate("""()=>{
     const saved=Vault.decode(Vault.snapshot(data));
@@ -334,7 +335,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    }""")
    result.append(p.inner_text('.reader .role48'))
    p.evaluate("act('start:U')")
-   assert p.evaluate("data.p.coins") == before-120
+   assert p.evaluate("data.p.coins") == before-150
    p.evaluate("resetDiscovery29();act('shelf:all')")
    p.locator('.voyages53 > summary').click()
    assert p.locator('.voyages53 details summary b').all_text_contents()==['9','7','6']
@@ -351,7 +352,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    for sequel in ('I','Q','Z','7','8','9','6'):
     assert p.locator(f'.serial52 [data-do="invite:{sequel}"]').is_disabled()
    p.locator('.serial52 [data-do="resume:U"]').click()
-   assert p.evaluate("data.story==='U'&&data.page==='read'&&data.p.coins") == before-120
+   assert p.evaluate("data.story==='U'&&data.page==='read'&&data.p.coins") == before-150
    # Check rotating invitations and paid introductions. A successful ending unlocks only
    # its own sequel and preserves every earlier invitation across a reload.
    acquired=['U','W']
@@ -372,8 +373,8 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
      p.evaluate("()=>{data.p.access=null}")
     cost=p.evaluate("lead=>Books69.price(data.p,lead)",lead)
     if cost:
-     assert cost==60
-     p.evaluate("pay(data.p,60,'Test')")
+     assert cost==80
+     p.evaluate("pay(data.p,80,'Test')")
     before=p.evaluate('data.p.coins')
     p.evaluate("lead=>act('start:'+lead)",lead)
     if cost:
@@ -397,6 +398,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
      assert p.evaluate("!eligible52(data.p,2,'nautilus')&&!buyPass52(data.p,'Z')")
     if lead=='P':
      assert p.evaluate("!eligible52(data.p,2,'orimara')&&!buyPass52(data.p,'Q')")
+    p.evaluate("pay(data.p,150,'Test sequel')")
     before=p.evaluate('data.p.coins')
     p.evaluate("resetDiscovery29();act('shelf:all')")
     p.locator('.voyages53 > summary').click()
@@ -407,7 +409,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
     p.locator(f'#modal [data-do="offerPass52:{sequel}"]').click()
     p.locator('#modal [data-do="confirmPass52"]').click()
-    assert p.evaluate("k=>data.story===k&&data.p.runs[k].scene===k+'00'&&data.p.coins",sequel)==before-120
+    assert p.evaluate("k=>data.story===k&&data.p.runs[k].scene===k+'00'&&data.p.coins",sequel)==before-150
     p.reload()
     acquired.append(sequel)
     assert p.evaluate("""([lead,k,books])=>{
@@ -418,7 +420,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     }""",[lead,sequel,acquired])
     result.append(p.inner_text('.reader .role48'))
     p.evaluate("k=>act('start:'+k)",sequel)
-    assert p.evaluate('data.p.coins')==before-120
+    assert p.evaluate('data.p.coins')==before-150
     if sequel=='9':
      p.evaluate("""()=>{
       const r=data.p.runs['9'];
@@ -556,7 +558,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.locator('#modal [data-do="buy69"]').click()
    p.locator('.read69 .choice69').first.click()
    p.reload()
-   assert p.evaluate('data.p.coins')==before-120
+   assert p.evaluate('data.p.coins')==before-150
    assert p.evaluate("!!Vault.decode(Vault.snapshot(data)).p.books69.F.reply")
    p.locator('.read69 .choice69').first.click()
    assert p.evaluate("data.p.books69.F.i===1&&!data.p.books69.F.reply")

@@ -18,7 +18,7 @@ vm.runInContext(read('ui.js').split('\nrestoreJournal38();')[0],ctx);
 vm.runInContext(`
 const mk=()=>profile({name:'Sam',house:'Clairval',points:{cha:3,int:3},face:0});
 function buy(){
- const p=mk();assert(!buyPass52(p));assert.throws(()=>startRun(p,'W'));
+ const p=mk();assert.equal(p.coins,80);pay(p,-20,'test');assert(!buyPass52(p));assert.throws(()=>startRun(p,'W'));
  pay(p,20,'test');assert(buyPass52(p));assert(hasPass52(p));
  assert(!hasPass52(p,{series:'lys',episode:2}));assert.equal(p.coins,0);
  pay(p,160,'test');assert(buyPass52(p));assert.equal(p.coins,160);
@@ -52,7 +52,7 @@ function openBall(p,contact,ending='A'){
  assert(crossing52.send(p,paris,contact));
  pay(p,300,'Test');const before=p.coins;
  assert(buyPass52(p,'U')&&buyPass52(p,'U'));
- assert.equal(p.coins,before-120);assert.equal(storyIds.length,22);
+ assert.equal(p.coins,before-150);assert.equal(storyIds.length,22);
  assert(hasPass52(p,stories.U));return p
 }
 const route53=changes=>Object.assign([...london],changes);
