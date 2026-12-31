@@ -384,13 +384,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     ('R','8','merteuil','BDCACDABCADCADB'),
     ('E','9','minuit','EAAABAAAAAAAAE'),
     ('B','6','blackwood','BACABDCBBBBB')):
+    if lead=='T':p.evaluate("data.p.base.int=8")
     if lead=='B':p.evaluate("pay(data.p,120,'Test')")
     if lead=='E':
      p.evaluate("()=>{pay(data.p,120,'Test');data.p.house='Bellamy';data.p.base.cha=6}")
     if lead=='M':
      p.evaluate("()=>{pay(data.p,240,'Test');data.p.owned.push('monocle');equip(data.p,'monocle')}")
     if lead=='R':
-     p.evaluate("()=>{data.p.access=null}")
+     p.evaluate("()=>{data.p.access=null;data.p.base.rus=9}")
+    assert not p.evaluate("lead=>Hearts72.gate(data.p,lead)",lead),lead
     cost=p.evaluate("lead=>Books69.price(data.p,lead)",lead)
     if cost:
      assert cost in (15,25,45,80)
