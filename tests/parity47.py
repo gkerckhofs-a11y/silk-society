@@ -338,6 +338,23 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.locator('#modal [data-do="wallet:W"]').is_visible()
    assert not p.locator('#modal [data-do="offerPass52"]').count()
    assert p.evaluate("!data.p.runs.W&&!hasPass52(data.p)&&data.p.coins===55")
+   for entry in ['earnSaga52','earn','earn69']:
+    if entry=='earnSaga52':
+     p.locator('#modal [data-do="earnSaga52"]').click()
+    else:
+     p.evaluate("entry=>act(entry)",entry)
+    offer=p.locator('#modal .offer78')
+    assert offer.locator('summary').inner_text().startswith('Acheter des perles' if lang=='fr-BE' else 'Buy pearls')
+    assert p.locator('#modal [data-do^="claim:"]').count()>0
+    assert not offer.locator('.pack').first.is_visible()
+    offer.locator('summary').click()
+    assert offer.locator('.pack').count()==6
+    assert offer.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+    offer.locator('.pack').first.click()
+    assert p.evaluate("data.p.coins===55&&!data.p.runs.W")
+    assert p.locator('#modal [data-do="packYes:0"]').is_visible()
+    p.locator('#modal [data-do="close"]').last.click()
+    assert p.evaluate("data.p.coins===55&&!data.p.runs.W")
    p.evaluate("modal.close();pay(data.p,35,'Test');invitation('W')")
    p.locator('#modal [data-do="offerPass52"]').click()
    p.locator('#modal .pass52 [data-do="close"]').click()

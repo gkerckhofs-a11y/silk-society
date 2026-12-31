@@ -98,7 +98,19 @@ def apply_shared(dest):
     ui("locked=id==='C'&&!canMeetC(p),won=","locked=!!Hearts72.gate(p,id),won=")
     ui("locked?'Après un cœur':","locked?lang48('À débloquer','Locked'):")
     ui("stats(p,r,true)+'<details><summary>Que change mon niveau ?", "stats(p,null,true)+'<div translate=\"no\">'+Hearts72.experience(p)+'</div><details><summary>Que change mon niveau ?")
-    ui("function showEarnings(p,saga=false){pop('Gagner des perles',","function showEarnings(p,saga=false){pop('Gagner des perles', (saga?'':'<p translate=\"no\">'+lang48('Ouvrez une nouvelle serrure parmi les six premières pour gagner 3 perles. Un nouveau cœur rapporte 25 perles et chaque niveau gagné en rapporte 10.','Each new lock from 1 to 6 earns 3 pearls. A new heart earns 25 pearls and each level earns 10.')+'</p>')+")
+    # Share the shop's pack selector, prices and confirmation with the rewards dialog.
+    ui("function shop(p){", """function pearlPacks78(){
+ return '<div class="list">'+packs.map(([name,value,cost],i)=>btn('pack:'+i,coin(value)+'<b>'+name+'</b><span>'+price42(cost)+'</span>','pack')).join('')+'</div>'
+}
+function earnOffer78(p){
+ const t=lang48;
+ return '<section class="offer78"><div class="split"><span translate="no">'+t('Mon solde','My balance')+'</span>'+coin(p.coins)+'</div>'+
+ '<details><summary class="primary" translate="no">'+t('Acheter des perles','Buy pearls')+'<small>'+t('Simulation · Aucun débit réel','Simulation · No real charge')+'</small></summary>'+
+ pearlPacks78()+'</details><h3 translate="no">'+t('Mes récompenses','My rewards')+'</h3></section>'
+}
+function shop(p){""")
+    ui("""<div class="list">'+packs.map(([n,v,c],i)=>btn('pack:'+i,coin(v)+'<b>'+n+'</b><span>'+price42(c)+'</span>','pack')).join('')+'</div>'""","'+pearlPacks78()")
+    ui("function showEarnings(p,saga=false){pop('Gagner des perles',","function showEarnings(p,saga=false){pop('Gagner des perles', earnOffer78(p)+(saga?'':'<p translate=\"no\">'+lang48('Ouvrez une nouvelle serrure parmi les six premières pour gagner 3 perles. Un nouveau cœur rapporte 25 perles et chaque niveau gagné en rapporte 10.','Each new lock from 1 to 6 earns 3 pearls. A new heart earns 25 pearls and each level earns 10.')+'</p>')+")
     ui("const list=visible29(null,f);","const list=Hearts72.sorted(visible29(null,f));")
     ui("case 'available':return !p.earned[id+'heart']", "case 'available':return !Hearts72.gate(p,id)&&!p.earned[id+'heart']")
     ui("function invitation(id){","function invitation(id){\n if(data.p&&Hearts72.gate(data.p,id))return Hearts72.locked(data.p,id);")
