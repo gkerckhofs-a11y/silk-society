@@ -39,15 +39,15 @@ p.coins=15;Hearts72.available(p);
 assert.equal(modal.innerHTML.split('class="choice74"').length-1,6);
 assert(modal.innerHTML.includes(lang==='fr'?'Il manque 10 perles':'Short by 10 pearls'));
 p.coins=80;
-assert.equal(all.split('class="soon72"').length,15);
+assert.equal(all.split('class="soon72"').length,16);
 assert(Books69.buy(p,'F',false,80));assert.equal(p.coins,65);
 const testRun=startRun(p,'F');
 for(const c of 'BACDBDACBDACDBA'){choose(p,testRun,c,()=>-3);delete testRun.feedback}
 assert.equal(p.coins,138);assert.equal(p.level,4);assert(p.earned.Fheart);
 p=data.p=mk();p.coins=500;
 const list=visible29(p,{gender:'all',progress:'all',group:'sagas'});
-assert.equal(list.length,14);
-assert.equal(Books69.shelf(p,list).split('data-saga=').length,15);
+assert.equal(list.length,15);
+assert.equal(Books69.shelf(p,list).split('data-saga=').length,16);
 for(const id of storyIds)assert(!cover28(p,id).includes('undefined'));
 for(const id of storyIds)assert(Hearts72.cost(id)>0);
 assert(!Hearts72.gate(p,'F'));assert(Hearts72.gate(p,'K'));assert(Hearts72.gate(p,'W'));
@@ -69,7 +69,7 @@ p.library69={K:true};assert(!Hearts72.gate(p,'K'));delete p.library69.K;
 p.earned.Fheart=true;p.earned.Vheart=true;assert(!Hearts72.gate(p,'W'));assert(Hearts72.gate(p,'G'));
 const first='L';assert(!Books69.buy(p,first,false,490));assert(Books69.buy(p,first,false,500));assert.equal(p.coins,475);
 assert(!Books69.buy(p,first,false,475));
-for(const id of 'FVLKGH'){
+for(const id of 'FVLKGHO'){
  assert(!Books69.buy(p,id,true,p.coins));
  for(let k=1;k<=5;k++)for(let j=1;j<=5;j++)for(let route=0;route<4;route++){
   const cost='KG'.includes(id)?180:150;
@@ -79,12 +79,18 @@ for(const id of 'FVLKGH'){
   assert(!Books69.buy(p,id,true,300-cost));
   let r=p.books69[id];
   const move=c=>{assert(!Books69.read(p,id).includes('undefined'),id+r.i);assert(Books69.move(id,r,String(c),String(r.step)),id+r.i+' '+c);r=p.books69[id]=JSON.parse(JSON.stringify(r))};
-  const picks=id==='H'?{4:route%2,11:route>>1,16:route%2}:id==='F'?{4:route%2,15:route>>1,16:j===2?1:0}:id==='V'?{1:1,2:route%2,6:1,12:route>>1,13:route>>1,17:j===2?1:0}:{4:route%2,[id==='K'?10:11]:route>>1,16:j===2?1:0};
+  const picks=id==='O'?{2:1,4:route%2,5:1,10:1,11:route>>1,14:1,16:route%2}:id==='H'?{4:route%2,11:route>>1,16:route%2}:id==='F'?{4:route%2,15:route>>1,16:j===2?1:0}:id==='V'?{1:1,2:route%2,6:1,12:route>>1,13:route>>1,17:j===2?1:0}:{4:route%2,[id==='K'?10:11]:route>>1,16:j===2?1:0};
   for(let n=0;n<(id==='V'?18:17);n++){move(picks[n]||0);assert(r.reply);move('continue')}
   assert.equal(r.locks.length,7);move(j-1);assert.equal(r.end,j);
-  if(id!=='F'&&j>=3){move('private');if(id==='H'){move('deeper');assert(Books69.read(p,id).includes('H42.webp'))}move('after')}
+  if(id!=='F'&&j>=3){move('private');if('HO'.includes(id)){move('deeper');assert(Books69.read(p,id).includes(id+'42.webp'))}move('after')}
   move('preview');move('back');assert.equal(p.coins,300-cost)
  }
+}
+const o=Books69.catalog.O[0];
+assert.equal(new Set([1,2,3,4,5].map(origin=>o.chapter({i:0,origin,f:{}}).body)).size,5);
+for(const signal of [false,true])for(const count of [6,7]){
+ const r={i:17,f:{signal},locks:Array(count),step:0};
+ assert.equal(Books69.move('O',r,'4','0'),signal&&count===7)
 }
 const h=Books69.catalog.H[0];
 assert.equal(new Set([1,2,3,4,5].map(origin=>h.chapter({i:0,origin,f:{}}).body)).size,5);
@@ -97,6 +103,6 @@ for(const cmd of [0,1,2]){
 }
 data.quiet=true;const privateRun={step:0,end:5};
 assert(!Books69.move('H',privateRun,'private','0'));data.quiet=false;
-console.log('14 sagas, 600 routes, achats et relectures OK',lang)
+console.log('15 sagas, 700 routes, achats et relectures OK',lang)
 })()
 `,ctx)

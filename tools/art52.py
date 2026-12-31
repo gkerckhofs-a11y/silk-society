@@ -59,7 +59,7 @@ def stage_illustrations(site):
 
 # These self-contained sequels use unused picture numbers above the lead's first 15.
 NEXT69=ROOT/'android/web/next69'
-ART69={f'assets/{lead}{n}.webp' for lead in 'FVLKGH' for n in range(15,43)}
+ART69={f'assets/{lead}{n}.webp' for lead in 'FVLKGHO' for n in range(15,43)}
 SAGA_ART.update(ART69)
 LEGEND73=ROOT/'android/web/legend73'
 ART73={'assets/prince73.webp','assets/comtesse73.webp'}

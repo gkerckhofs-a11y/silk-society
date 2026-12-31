@@ -2,9 +2,9 @@
 const Voyages53=(()=>{
  const t=lang48;
  const groups=[
-  ['book',['Les Rencontres','Encounters'],['Une histoire complète pour une soirée à deux.','A complete romance for an evening together.'],'CJDXSYAO'],
+  ['book',['Les Rencontres','Encounters'],['Une histoire complète pour une soirée à deux.','A complete romance for an evening together.'],'CJDXSYA'],
   ['heart',['En tête-à-tête','Intimate encounters'],['Du Yorkshire à Venise, qui aimeriez-vous retrouver ?','From Yorkshire to Venice, who would you like to meet again?'],'EBFVLGKH'],
-  ['crown',['Au-delà des frontières','Across borders'],['À Londres, à La Havane ou à Madère, le passé vous rattrape.','In London, Havana or Madeira, your past catches up with you.'],'WPNTMR']
+  ['crown',['Au-delà des frontières','Across borders'],['À Londres, à La Havane ou à Madère, le passé vous rattrape.','In London, Havana or Madeira, your past catches up with you.'],'WPNTMRO']
  ];
  // A planned port is plain text. The invitation always leads to the current adventure.
  const paths={
@@ -23,7 +23,7 @@ const Voyages53=(()=>{
   S:['Un dernier bal avant le départ','One last dance before you leave','Rouen','Rouen'],
   Y:['Une minute dans le cœur d’un vampire','One minute in a vampire’s heart','Natchez','Natchez'],
   A:['Le premier matin libre d’une diva','A diva’s first morning off','Memphis','Memphis'],
-  O:['Un portrait à contre-jour au carnaval','A silhouette at the carnival','Corfou','Corfu'],
+  O:['Du carnaval à la loge sept','From carnival to Box Seven'],
   W:['Au bras d’une espionne qui a commandé le portrait de sa propre mort.','On the arm of a spy who commissioned a portrait of her own death.'],
   P:['Un pirate en cavale vous demande de peindre le décor de son évasion.','A pirate on the run asks you to paint the scenery for his escape.'],
   N:['Une cartographe à séduire et une île à retrouver.','A mapmaker to woo and an island to find.'],
@@ -36,6 +36,7 @@ const Voyages53=(()=>{
   const local=value=>esc(t(value,window.SilkEnglish?.[value]||value));
   const locked=!!Hearts72.gate(p,id);
   const city=({
+   O:t('Venise · Corfou · 2 épisodes','Venice · Corfu · 2 episodes'),
    W:t('Paris · Calais · Londres','Paris · Calais · London'),
    P:t('Sainte-Luce · La Havane','Sainte-Luce · Havana'),
    N:t('Londres · Madère','London · Madeira'),
@@ -48,7 +49,7 @@ const Voyages53=(()=>{
   const name=id==='W'?'Milady de Winter':local(character28[id]);
   const title=Salon52.isSaga(id)?Salon52.series(id):local(s.title.split(' · ')[0]);
   const note=locked?t('Voir les conditions','See requirements'):
-   Books69.extra(id)?t('Deux épisodes','Two episodes · Sequel in French'):Salon52.isSaga(id)?Salon52.coming():port?t('Escale en projet · ','Planned stop · ')+t(port,engPort):'';
+   Books69.extra(id)?t('Deux épisodes','HO'.includes(id)?'Two episodes':'Two episodes · Sequel in French'):Salon52.isSaga(id)?Salon52.coming():port?t('Escale en projet · ','Planned stop · ')+t(port,engPort):'';
   return btn('journey53:'+id,art(s.portrait)+'<span><small>'+city+'</small><b>'+name+'</b><i>'+title+
    '</i><span>'+t(fr,en)+'</span>'+(note?'<small>'+note+'</small>':'')+'</span>'+ico(locked?'lock':'next'),'port53')
  }
