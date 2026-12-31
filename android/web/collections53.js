@@ -2,9 +2,9 @@
 const Voyages53=(()=>{
  const t=lang48;
  const groups=[
-  ['book',['Les Rencontres','Encounters'],['Une histoire complète pour une soirée à deux.','A complete romance for an evening together.'],'CJDXSYA'],
+  ['book',['Les Rencontres','Encounters'],['Une histoire complète pour une soirée à deux.','A complete romance for an evening together.'],'CJXSYA'],
   ['heart',['En tête-à-tête','Intimate encounters'],['Du Yorkshire à Venise, qui aimeriez-vous retrouver ?','From Yorkshire to Venice, who would you like to meet again?'],'EBFVLGKH'],
-  ['crown',['Au-delà des frontières','Across borders'],['À Londres, à La Havane ou à Madère, le passé vous rattrape.','In London, Havana or Madeira, your past catches up with you.'],'WPNTMRO']
+  ['crown',['Au-delà des frontières','Across borders'],['À Londres, à La Havane ou à Madère, le passé vous rattrape.','In London, Havana or Madeira, your past catches up with you.'],'WPNTMROD']
  ];
  // A planned port is plain text. The invitation always leads to the current adventure.
  const paths={
@@ -13,7 +13,7 @@ const Voyages53=(()=>{
   C:['Un secret dans une loge de l’opéra','A secret in an opera box'],
   J:['Voler une valse au compositeur','Steal a waltz from its composer'],
   H:['Des Hauts à la dernière valse de l’auberge','From the Heights to the last waltz at the inn'],
-  D:['Le prix d’un premier baiser','The price of a first kiss'],
+  D:['Une valse entre les Carpates et Londres','A waltz from the Carpathians to London'],
   X:['Inverser les rôles au théâtre privé','Turn the tables in his private theatre'],
   E:['Un cygne de papier dans une vitrine à Londres. Un cygne de verre entre les mains d’un imposteur à Venise.','A paper swan in a London shop window. A glass swan in the hands of an impostor in Venice.'],
   B:['À Londres, on vendait des estampes. À Venise, sous les masques, on vend des alibis. Quelqu’un vient d’acheter votre témoignage.','In London, they sold prints. In Venice, behind masks, they sell alibis. Someone just bought your testimony.'],
@@ -36,6 +36,7 @@ const Voyages53=(()=>{
   const local=value=>esc(t(value,window.SilkEnglish?.[value]||value));
   const locked=!!Hearts72.gate(p,id);
   const city=({
+   D:t('Carpates · Londres · 2 épisodes','Carpathians · London · 2 episodes'),
    O:t('Venise · Corfou · 2 épisodes','Venice · Corfu · 2 episodes'),
    W:t('Paris · Calais · Londres','Paris · Calais · London'),
    P:t('Sainte-Luce · La Havane','Sainte-Luce · Havana'),
@@ -49,7 +50,7 @@ const Voyages53=(()=>{
   const name=id==='W'?'Milady de Winter':local(character28[id]);
   const title=Salon52.isSaga(id)?Salon52.series(id):local(s.title.split(' · ')[0]);
   const note=locked?t('Voir les conditions','See requirements'):
-   Books69.extra(id)?t('Deux épisodes','HO'.includes(id)?'Two episodes':'Two episodes · Sequel in French'):Salon52.isSaga(id)?Salon52.coming():port?t('Escale en projet · ','Planned stop · ')+t(port,engPort):'';
+   Books69.extra(id)?t('Deux épisodes','HOD'.includes(id)?'Two episodes':'Two episodes · Sequel in French'):Salon52.isSaga(id)?Salon52.coming():port?t('Escale en projet · ','Planned stop · ')+t(port,engPort):'';
   return btn('journey53:'+id,art(s.portrait)+'<span><small>'+city+'</small><b>'+name+'</b><i>'+title+
    '</i><span>'+t(fr,en)+'</span>'+(note?'<small>'+note+'</small>':'')+'</span>'+ico(locked?'lock':'next'),'port53')
  }

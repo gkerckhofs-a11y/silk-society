@@ -389,14 +389,14 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.evaluate("data.p.coins") == before-150
    p.evaluate("resetDiscovery29();act('shelf:all')")
    p.locator('.voyages53 > summary').click()
-   assert p.locator('.voyages53 details summary b').all_text_contents()==['7','8','7']
+   assert p.locator('.voyages53 details summary b').all_text_contents()==['6','8','8']
    p.locator('.voyages53 details summary').last.click()
    assert p.locator('[data-do="journey53:W"]').is_visible()
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
    p.locator('[data-do="journey53:W"]').click()
-   for lead in 'WPNTMREBFVLKGHO':
+   for lead in 'WPNTMREBFVLKGHOD':
     assert p.locator(f'.serial52[data-saga="{lead}"] .chapter52').count()==2
-   assert p.locator('.serial52 .soon58').count()==15
+   assert p.locator('.serial52 .soon58').count()==16
    for soon in p.locator('.serial52 .soon58').all():
     assert ('À venir' if lang=='fr-BE' else 'Coming soon').lower() in soon.text_content().lower()
     assert soon.locator('[data-do^="invite:"],[data-do^="offerPass52:"]').count()==0
@@ -636,8 +636,18 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.evaluate("data.p.books69.O.origin===4&&data.p.books69.O.locks[0]===1")
    assert p.evaluate('data.p.coins')==before-150
    assert not errors,errors
+   p.evaluate("()=>{(data.p.tomorrow69??={}).D=4;pay(data.p,150,'Test');act('library')}")
+   before=p.evaluate('data.p.coins')
+   p.locator('[data-heart="D"] [data-do="read69:D"]').click()
+   p.locator('#modal [data-do="buy69"]').click()
+   assert p.locator('.read69 h2').inner_text()==('Une minute de neige' if lang=='fr-BE' else 'A minute of snow')
+   p.locator('.read69 .choice69').first.click()
+   p.reload()
+   assert p.evaluate("data.p.books69.D.origin===4&&data.p.books69.D.locks[0]===1")
+   assert p.evaluate('data.p.coins')==before-150
+   assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
-  print(lang,'22 cœurs, quinze sagas à deux épisodes, la presse d’Arthur, la loupe d’Eleanor et le code de parrainage identiques sur les deux supports')
+  print(lang,'22 cœurs, seize sagas à deux épisodes, la presse d’Arthur, la loupe d’Eleanor et le code de parrainage identiques sur les deux supports')
  browser.close()

@@ -130,7 +130,7 @@ const Hearts72=(()=>{
    const state=b?(extra?!b.end:pending28(b))?t('Reprendre','Continue'):t('Revoir la fin','Read ending'):owned?t('Acquis','Owned'):price51(price);
    cards+=ep(2,extra?id+'15':stories[second].portrait,extra?Books69.catalog[id][2]:Salon52.title(second),
     !ready?details:extra?'read69:'+id:coverAction28(p,second),
-    (ready?'':ico('lock')+(extra?t('Finir l’épisode 1','Finish episode 1'):t('Voir les conditions','See requirements'))+' · ')+(extra?Books69.edition(id)+((id==='H'||id==='O')?'':t('','FR · ')):'')+state,!ready);
+    (ready?'':ico('lock')+(extra?t('Finir l’épisode 1','Finish episode 1'):t('Voir les conditions','See requirements'))+' · ')+(extra?Books69.edition(id)+((id==='H'||id==='O'||id==='D')?'':t('','FR · ')):'')+state,!ready);
    cards+=btn(details,'<span>'+t('Épisode 3','Episode 3')+'</span><b>'+t('À venir','Coming soon')+'</b>','soon72')
   }
   return '<article class="heart72" data-heart="'+id+'"><div class="name72">'+btn(gateText?action:many?details:action,art(s.portrait)+'<span><strong>'+esc(local(character28[id]))+'</strong><small>'+(won?ico('heart')+t('Conquis','Won'):esc(local(s.place)))+'</small></span>','identity72')+

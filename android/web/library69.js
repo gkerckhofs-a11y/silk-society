@@ -1,11 +1,12 @@
 // The first stories use their existing run IDs. Extra episodes live in the same profile.
 const Books69=(()=>{
- const bilingual=id=>id==='H'||id==='O';
+ const bilingual=id=>id==='H'||id==='O'||id==='D';
  const t=lang48, catalog={
  F:[book69F,'Le Brin de lilas','La treizième sonnette','Douze chambres, treize sonnettes. Qui a réservé une nuit à votre nom ?',18],
  V:[book69V,'Les Carnets de Valsay','Les fiancés de papier','La fiancée du lieutenant vous demande de lui présenter son futur mari.',19],
  L:[book69L,'Les Secrets de Leyla','L’Encre des trois ombrelles','Une lettre porte son parfum. Leyla jure ne jamais l’avoir écrite.',18],
  K:[book69K,'Les Deux Rives','L’Ombre du sultan','Nadir vous invite au théâtre. À votre arrivée, son ombre prend la parole.',18],
+ D:[book69D,t('Les Heures du comte','The Count’s Hours'),t('La Treizième Heure','The Thirteenth Hour'),t('À minuit, Londres se fige. Dracula frappe à votre fenêtre. « Je vous dois une minute. »','At midnight London stands still. Dracula taps on your window. “I owe you a minute.”'),18],
  O:[book69O,t('Les Ombres de Venise','Shadows of Venice'),t('La Voix de la loge sept','The Voice in Box Seven'),t('À Corfou, la cantatrice s’effondre. Sa voix continue de chanter dans la loge d’Othello.','In Corfu the diva collapses. Her voice goes on singing in Othello’s box.'),18],
  H:[book69H,t('Les Hauts de Hurlevent','Wuthering Heights'),t('Le Lot n° 13','Lot No. 13'),t('Ce soir, on vend la première valse de Heathcliff. Il vous supplie de ne pas enchérir.','Heathcliff’s first waltz goes under the hammer tonight. He begs you not to bid.'),18],
  G:[book69G,'Les Nuits de Casanova','La Septième Nuit','Un livre raconte votre nuit avec Giacomo. Elle aura lieu demain.',18]
@@ -127,7 +128,7 @@ const Books69=(()=>{
    if(e.end){r.end=e.end;r.after=true}
    else{
     r.reply=e.text;r.title=a.title;r.unlock=e.lock||0;r.pic=(id==='F'?{flirt:39,veil:40,pins:41,kiss:42}[e.key]:e.key==='kiss'?id==='V'?42:41:0)||a.pic;
-    if(bilingual(id)){r.lastChoice=+cmd;r.pic=({boots:40,under:38,cat:38,lion:40,kiss:41})[e.key]||a.pic}
+    if(bilingual(id)){r.lastChoice=+cmd;r.pic=({boots:40,under:38,cat:38,lion:40,tiny:38,glass:40,kiss:41})[e.key]||a.pic}
     if(e.key)r.f[e.key]=true;if(e.lock)r.locks.push(e.lock);r.i++
    }
   }
