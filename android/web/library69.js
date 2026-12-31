@@ -48,9 +48,9 @@ const Books69=(()=>{
   if(!cost||second&&p.books69?.[id])return;
   const title=second?catalog[id][2]:stories[id].title;
   pop(title,art(second?id+'15':stories[id].portrait,title,'wide storyPic28')+
-   '<div class="pass52" translate="no">'+(second?'<p lang="fr">'+catalog[id][3]+'</p><small>'+edition(id)+t('Épisode 2 · Français','Episode 2 · French text only')+'</small>':'')+
+   '<div class="pass52" translate="no">'+(second?'<p lang="fr">'+catalog[id][3]+'</p><small>'+edition(id)+t('Épisode 2','Episode 2 · French text only')+'</small>':'')+
    '<h3>'+price51(cost)+'</h3><p>'+t('Solde actuel','Balance')+' · '+price51(balance)+'</p>'+
-   '<p>'+t('Déblocage sur ce profil, relectures incluses. Aucun paiement en euros.','Unlock on this profile, with free replays. No real payment.')+'</p>'+
+   '<p>'+t('Relectures offertes. Aucun paiement en euros.','Unlock on this profile, with free replays. No real payment.')+'</p>'+
    (balance>=cost?'<p>'+t('Après achat','Remaining')+' · '+price51(balance-cost)+'</p>'+main('buy69',t('Confirmer et lire','Confirm and read')+' · '+price51(cost)):
    '<p>'+t('Il vous manque ','You need another ')+price51(cost-balance)+'.</p>'+main('earn69',t('Gagner des perles','Earn pearls')))+back('close',t('Annuler','Cancel'))+'</div>');
   const b=modal.querySelector('[data-do="buy69"]');
@@ -67,7 +67,7 @@ const Books69=(()=>{
   return '<section class="serial52" data-saga="'+id+'" translate="no"><div class="heading53"><span class="tag52">'+s.short+'</span><h2>'+name+'</h2><p>'+hint+'</p></div>'+
    row(1,s.portrait,s.title,s.place+' · '+label(p,id),p.runs[id]?pending28(p.runs[id])?t('Reprendre','Continue'):t('Revoir la fin','Read ending'):t('Découvrir','Explore'),coverAction28(p,id))+
    (p.runs[id]?small('restart:'+id,t('Rejouer le premier épisode','Replay episode one')):'')+
-   row(2,id+'15',title,edition(id)+(r?t('Acquis','Owned'):price51(sequelPrice(id)))+' · '+count+t(' scènes · FR',' scenes · French only'),r?r.end?t('Revoir','Review'):t('Reprendre','Continue'):ready?t('Débloquer','Unlock'):t('Finir le 1','Finish part 1'),'read69:'+id,!ready)+
+   row(2,id+'15',title,edition(id)+(r?t('Acquis','Owned'):price51(sequelPrice(id)))+' · '+count+t(' scènes',' scenes · French only'),r?r.end?t('Revoir','Review'):t('Reprendre','Continue'):ready?t('Débloquer','Unlock'):t('Finir le 1','Finish part 1'),'read69:'+id,!ready)+
    (r?small('reset69:'+id,t('Rejouer gratuitement','Free replay')):'')+
    '<div class="soon58"><span class="tag52">'+t('Épisode 3 · À venir','Episode 3 · Coming soon')+'</span>'+book.thirdTitle+
    (r?.end&&r.after?small('preview69:'+id,t('Lire l’extrait','Read preview')):'')+'</div></section>'
@@ -79,13 +79,13 @@ const Books69=(()=>{
  function home(p){
   let k=p.current69,r=p.books69?.[k];
   return '<aside class="home69" translate="no">'+(extra(k)&&r&&!r.end?main('read69:'+k,t('Reprendre · ','Continue · ')+catalog[k][2]):'')+
-  btn('shelf:sagas','<span><strong>'+t('Les 13 sagas','13 series')+'</strong><small>'+t('Tous les épisodes et leurs prix','All episodes and prices')+'</small></span>'+ico('next'),'go69')+
+  btn('shelf:sagas','<span><strong>'+t('Les 13 sagas','13 series')+'</strong></span>'+ico('next'),'go69')+
   '<p>'+t('Pour commencer gratuitement','Free first episodes')+'</p><div>'+['F','V','L'].map(id=>btn(coverAction28(p,id),art(stories[id].portrait)+esc(stories[id].short),'free69')).join('')+'</div></aside>'
  }
  function onward(p,id){
   if(!extra(id))return '';
   const row=catalog[id],r=p.books69?.[id];
-  return '<aside class="next52" translate="no">'+art(id+'15',row[2],'wide')+'<span class="tag52">'+edition(id)+t('Épisode 2 · Français','Episode 2 · French only')+'</span><h3>'+row[2]+'</h3><p>'+row[3]+'</p>'+
+  return '<aside class="next52" translate="no">'+art(id+'15',row[2],'wide')+'<span class="tag52">'+edition(id)+t('Épisode 2','Episode 2 · French only')+'</span><h3>'+row[2]+'</h3><p>'+row[3]+'</p>'+
    main('read69:'+id,r?t('Retrouver ma suite','Open my sequel'):t('Découvrir · ','Explore · ')+price51(sequelPrice(id)))+
    small('shelf:sagas:'+id,t('Tous les épisodes','All episodes'))+'</aside>'
  }

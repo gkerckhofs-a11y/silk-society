@@ -150,12 +150,10 @@ def apply(change):
    if(Books69.price(p,id))return '<div class="pass52" translate="no">'+para(locked(id))+
     main((p?'start:':'begin:')+id,t('Épisode 1 · ','Episode 1 · ')+price51(80))+'</div>';
    const r=p?.runs[id]""")
-    patch("function firstFree(p,id){","""function firstFree(p,id){
-  if(Books69.price(p,id))return t('Épisode 1 · 80 perles. Épisode 2 · 150 perles après résolution. Relectures offertes.','Episode 1 · 80 pearls. Episode 2 · 150 pearls after solving the case. Free replays.');""")
     patch("!paid(id)?t('Jouer gratuitement','Play for free')","!paid(id)?Books69.label(p,id)")
     patch("!paid(id)?t('Gratuit','Free'):p&&hasPass52","!paid(id)?Books69.label(p,id):p&&hasPass52")
     patch("!open?ico('lock')+locked(id)","!open?ico('lock')+locked(id)+' · '+price51(s.price)")
-    patch("return '<section class=\"front28 shelves28 gallery29\">'+head+controls29(p,f)+firstHearts34(p,f)","""return '<section class="front28 shelves28 gallery29">'+head+controls29(p,f)+(f.group==='sagas'?'<p translate="no">'+lang48('Une ligne par épisode. Les achats restent sur ce profil. Les suites marquées FR sont en français.','One row per episode. Purchases stay on this profile. Sequels marked FR are in French.')+'</p>':firstHearts34(p,f))""")
+    patch("return '<section class=\"front28 shelves28 gallery29\">'+head+controls29(p,f)+firstHearts34(p,f)","""return '<section class="front28 shelves28 gallery29">'+head+controls29(p,f)+(f.group==='sagas'?'':firstHearts34(p,f))""")
     patch("case 'ongoing':return pending28(p.runs[Salon52.current(p,id)])","case 'ongoing':return (p.books69?.[id]&&!p.books69[id].end)||pending28(p.runs[Salon52.current(p,id)])")
     patch("k==='C'?'Après un cœur':stories[k].place","k==='C'?'Après un cœur':Books69.label(null,k)")
     patch("main('begin:'+id,'Séduire '+s.short)","main('begin:'+id,'Séduire '+s.short+' · '+Books69.label(null,id))")
@@ -178,7 +176,7 @@ def apply(change):
  const t=lang48;
  return '<div class="welcome70" translate="no"><strong>'+t('Trois premières aventures gratuites','Three free first adventures')+'</strong><div>'+
  ['F','V','L'].map(id=>btn('free70:'+id,art(stories[id].portrait)+'<span>'+esc(stories[id].short)+'</span>','')).join('')+
- '</div><small>'+t('Choisissez votre première rencontre avant de créer votre personnage.','Pick your first encounter before creating your character.')+'</small></div>'
+ '</div></div>'
 }
 function intro(){""")
     patch("<br>Qui séduirez-vous en premier ?</p>'+","</p>'+welcome70()+")

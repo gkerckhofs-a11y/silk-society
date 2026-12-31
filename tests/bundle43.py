@@ -29,7 +29,7 @@ with sync_playwright() as pw:
   p.add_init_script('window.SilkDevice={laboratory:()=>false,reminders:l=>window.reminded=l}')
   p.goto(origin+'/index.html')
   assert not errors,errors
-  assert 'V0.70' in p.inner_text('.fine')
+  assert 'V0.71' in p.inner_text('.fine')
   assert p.evaluate("""()=>{
    if(storyIds.length!==22||!Schema44.classic('W')||Shelf44.list().filter(k=>k==='W').length!==1)return false;
    if(Shelf44.list().includes('6')||stories['6'].series!=='blackwood'||stories['6'].episode!==2||Shelf44.list().filter(k=>k==='B').length!==1)return false;

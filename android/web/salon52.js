@@ -52,12 +52,6 @@ const Salon52=(()=>{
   E:['Libérez l’otage à Londres, puis lisez l’épilogue.','Free the hostage in London, then read the epilogue.'],
   B:['À Londres, sauvez la plaque de cuivre de l’atelier, puis lisez l’épilogue.','Save the workshop’s copper plate in London, then read the epilogue.']
  }[heart(id)]);
- function firstFree(p,id){
-  const second=stories[episodes[id][1]];
-  return hasPass52(p,second)?t('Vous pouvez rejouer les deux épisodes gratuitement.','You can replay both episodes for free.'):
-   t('Le premier épisode est gratuit. Le deuxième coûte ','The first episode is free. The second costs ')+
-   price51(second.price)+t(', relectures comprises.',', including replays.')
- }
  const replay=id=>t('Rejouer l’épisode '+number(id)+' gratuitement','Replay episode '+number(id)+' for free');
  function current(p,lead){
   if(!isSaga(lead))return lead;
@@ -88,12 +82,11 @@ const Salon52=(()=>{
   const preview=full&&(saved&&!archived?opening58(second,saved):
    '<div class="soon58"><span class="tag52">'+coming()+'</span>'+
     (archived?small('kept:'+second+':'+saved.ending,t('Retrouver l’introduction dans mes archives','Read the opening in my archives')):
-     t('Pour lire l’introduction, résolvez l’intrigue de l’épisode 2 et terminez son épilogue.','Solve the second case and finish its epilogue to read the opening.'))+'</div>');
+     t('Extrait après la résolution de l’épisode 2 et son épilogue.','Preview after solving episode 2 and finishing its epilogue.'))+'</div>');
   return '<section class="serial52" data-saga="'+lead+'" translate="no" aria-label="'+series(lead)+'">'+
    (full?'<div class="heading53"><span class="tag52">'+(lead==='E'||lead==='B'?'Mini-saga · ':'')+name(lead)+'</span><h2>'+series(lead)+'</h2>'+
      '<span class="tag52">'+t('Intrigues résolues','Cases solved')+' · '+solved+' / '+episodes[lead].length+'</span>'+
-     '<p>'+(!paid(lead)?firstFree(p,lead):
-     t('Deux épisodes disponibles. Chaque épisode s’achète séparément après la résolution du précédent.','Two episodes available. Each episode is sold separately once you solve the previous case.'))+'</p></div>'+
+     '</div>'+
      chapter(p,first,true)+chapter(p,second,true)+preview:
     '<div class="line28"><h2>Sagas</h2>'+btn('shelf:sagas',t('Tous les épisodes','All episodes')+ico('next'),'see28')+'</div>'+chapter(p,current(p,lead),false))+'</section>'
  }
