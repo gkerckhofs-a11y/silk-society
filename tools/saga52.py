@@ -20,6 +20,8 @@ def apply(change):
     for part in ('a','b'):
         for chapter in ('sorel54','noor55','nemo56','dantes57','merteuil58','eleanor59','arthur60'):
             pairs.update(json.loads(read(chapter+part+'.json')))
+    pairs['1 point, 1 jeton et 10 perles']='1 point, 1 token and 10 pearls'
+    pairs['Chaque niveau vous donne un point à attribuer, un jeton et 10 perles. Réussir cinq épreuves différentes avec le même talent le fait aussi progresser. Chaque talent, équipement inclus, est plafonné à 10.']='Each level grants one skill point, one token and 10 pearls. Pass five different tests with the same skill to improve it. Each skill is capped at 10 including equipment.'
     tips={}
     reveals={}
     def translate(pair):
@@ -146,10 +148,10 @@ def apply(change):
     patch("main('start:'+id,'Séduire '+s.short)","main('start:'+id,'Séduire '+s.short+' · '+Books69.label(data.p,id))")
     patch("if(!paid(id)){\n   const r=p?.runs[id]", """if(!paid(id)){
    if(Books69.price(p,id))return '<div class="pass52" translate="no">'+para(locked(id))+
-    main((p?'start:':'begin:')+id,t('Épisode 1 · ','Episode 1 · ')+price51(60))+'</div>';
+    main((p?'start:':'begin:')+id,t('Épisode 1 · ','Episode 1 · ')+price51(80))+'</div>';
    const r=p?.runs[id]""")
     patch("function firstFree(p,id){","""function firstFree(p,id){
-  if(Books69.price(p,id))return t('Épisode 1 · 60 perles. Épisode 2 · 120 perles après résolution. Relectures offertes.','Episode 1 · 60 pearls. Episode 2 · 120 pearls after solving the case. Free replays.');""")
+  if(Books69.price(p,id))return t('Épisode 1 · 80 perles. Épisode 2 · 150 perles après résolution. Relectures offertes.','Episode 1 · 80 pearls. Episode 2 · 150 pearls after solving the case. Free replays.');""")
     patch("!paid(id)?t('Jouer gratuitement','Play for free')","!paid(id)?Books69.label(p,id)")
     patch("!paid(id)?t('Gratuit','Free'):p&&hasPass52","!paid(id)?Books69.label(p,id):p&&hasPass52")
     patch("!open?ico('lock')+locked(id)","!open?ico('lock')+locked(id)+' · '+price51(s.price)")
@@ -158,3 +160,28 @@ def apply(change):
     patch("k==='C'?'Après un cœur':stories[k].place","k==='C'?'Après un cœur':Books69.label(null,k)")
     patch("main('begin:'+id,'Séduire '+s.short)","main('begin:'+id,'Séduire '+s.short+' · '+Books69.label(null,id))")
     patch("s.grade==='Facile'?'<p class=\"muted\">Pour bien débuter","s.grade==='Facile'&&!Books69.price(data.p,id)?'<p class=\"muted\">Pour bien débuter")
+    # Future grants only. Saved balances and purchased passes are authoritative.
+    game("coins:100,ledger:[['Testament',100]]","coins:80,ledger:[['Testament',80]]")
+    game("grant('lock'+k,25,5,0","grant('lock'+k,25,3,0")
+    game("grant('heart',250,120,25","grant('heart',250,25,25")
+    game("pay(p,25,'Niveau '","pay(p,10,'Niveau '")
+    game('1 jeton et 25 perles','1 jeton et 10 perles')
+    game('price:120,','price:150,')
+    game('episode:1,count:10,price:150','episode:1,count:10,price:80')
+    game('...episode52,episode:2,place:', '...episode52,episode:2,price:150,place:')
+    patch('coin(100)','coin(80)')
+    patch('un jeton et 25 perles','un jeton et 10 perles')
+    patch('rapporte 5 perles à sa première ouverture. Chaque nouvelle conquête en rapporte 120.', 'rapporte 3 perles à sa première ouverture. Chaque nouvelle conquête en rapporte 25.')
+    patch('earns 5 pearls. Winning a heart for the first time earns 120.', 'earns 3 pearls. Winning a heart for the first time earns 25.')
+    patch("case 'begin':","case 'free70':return act('begin:'+k);\n  case 'begin':")
+    patch("function intro(){","""function welcome70(){
+ const t=lang48;
+ return '<div class="welcome70" translate="no"><strong>'+t('Trois premières aventures gratuites','Three free first adventures')+'</strong><div>'+
+ ['F','V','L'].map(id=>btn('free70:'+id,art(stories[id].portrait)+'<span>'+esc(stories[id].short)+'</span>','')).join('')+
+ '</div><small>'+t('Choisissez votre première rencontre avant de créer votre personnage.','Pick your first encounter before creating your character.')+'</small></div>'
+}
+function intro(){""")
+    patch("<br>Qui séduirez-vous en premier ?</p>'+","</p>'+welcome70()+")
+    patch("html=title('Le testament d’Agatha'", """html=('<div class="start70" translate="no">'+
+    (['F','V','L'].includes(d.firstStory)?lang48('Votre première rencontre gratuite · ','Your free first encounter · ')+esc(stories[d.firstStory].short):
+    lang48('Louise, Adrien et Leyla · Trois aventures gratuites','Louise, Adrien and Leyla · Three free adventures'))+'</div>')+title('Le testament d’Agatha'""")

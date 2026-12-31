@@ -42,12 +42,12 @@ function closeBook(p,r){
  assert(!pending28(r))
 }
 function admission(p){
- const before=p.coins;assert(before>=120);assert(buyPass52(p,'I'));assert(buyPass52(p,'I'));
- assert.equal(p.coins,before-120);assert(hasPass52(p,stories.I));assert(!hasPass52(p,stories.U))
+ const before=p.coins;assert(before>=150);assert(buyPass52(p,'I'));assert(buyPass52(p,'I'));
+ assert.equal(p.coins,before-150);assert(hasPass52(p,stories.I));assert(!hasPass52(p,stories.U))
 }
 function client(){
  const p=mk();pay(p,300,'Test');assert.throws(()=>startRun(p,'I'));assert(!buyPass52(p,'I'));
- assert(!prior54(p));assert(!hasHavana(p));assert.equal(p.coins,400);return p
+ assert(!prior54(p));assert(!hasHavana(p));assert.equal(p.coins,380);return p
 }
 const firsts=['D','C','E','A','B'],seconds=['C','E','D','B','A'];
 for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){

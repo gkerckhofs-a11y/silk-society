@@ -42,12 +42,12 @@ function closeBook(p,r){
  assert(!pending28(r))
 }
 function admission(p){
- const before=p.coins;assert(before>=120);assert(buyPass52(p,'Z'));assert(buyPass52(p,'Z'));
- assert.equal(p.coins,before-120);assert(hasPass52(p,stories.Z));assert(!hasPass52(p,stories.U));assert(!hasPass52(p,stories.I));assert(!hasPass52(p,stories.Q))
+ const before=p.coins;assert(before>=150);assert(buyPass52(p,'Z'));assert(buyPass52(p,'Z'));
+ assert.equal(p.coins,before-150);assert(hasPass52(p,stories.Z));assert(!hasPass52(p,stories.U));assert(!hasPass52(p,stories.I));assert(!hasPass52(p,stories.Q))
 }
 function client(){
  const p=mk();pay(p,300,'Test');assert.throws(()=>startRun(p,'Z'));assert(!buyPass52(p,'Z'));
- assert(!prior56(p));assert(!hasMaldives(p));assert.equal(p.coins,400);return p
+ assert(!prior56(p));assert(!hasMaldives(p));assert.equal(p.coins,380);return p
 }
 const firsts=['C','E','D','B','A'],seconds=['C','E','D','B','A'];
 for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){
@@ -97,7 +97,7 @@ const old=client(),s=book(old,'T',route(bombay,{14:'E'}));delete s.edition56;
 assert(!hasMaldives(old));delete s.feedback;assert(hasMaldives(old));assert.equal(prior56(old).ending,2);
 startRun(old,'T');assert(hasMaldives(old));admission(old);assert.equal(startRun(old,'Z').prior56.ending,2);
 const young=client(),letter=book(young,'T',bombay);closeBook(young,letter);
-pay(young,119-young.coins,'Test');assert(!buyPass52(young,'Z'));assert.equal(young.coins,119);
+pay(young,149-young.coins,'Test');assert(!buyPass52(young,'Z'));assert.equal(young.coins,149);
 pay(young,1,'Test');admission(young);
 const wrong=book(young,'Z',route(lagoon,{10:'C',11:'C'}));assert(!wrong.won);
 closeBook(young,wrong);assert(!hasZanzibar(young));
