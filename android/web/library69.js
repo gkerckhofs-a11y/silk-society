@@ -65,7 +65,7 @@ const Books69=(()=>{
   const [book,name,title,hint,count]=catalog[id],s=stories[id],r=p.books69?.[id],ready=!!last(p,id)||!!r;
   const row=(num,pic,caption,note,cta,action,off=false)=>btn(action,art(pic)+'<span class="copy52"><span class="tag52">'+t('Épisode ','Episode ')+num+'</span><strong>'+esc(caption)+'</strong><em>'+note+'</em></span><span class="go52">'+cta+'</span>','chapter52',off);
   return '<section class="serial52" data-saga="'+id+'" translate="no"><div class="heading53"><span class="tag52">'+s.short+'</span><h2>'+name+'</h2><p>'+hint+'</p></div>'+
-   row(1,s.portrait,s.title,s.place+' · '+label(p,id),p.runs[id]?pending28(p.runs[id])?t('Reprendre','Continue'):t('Revoir la fin','Read ending'):t('Découvrir','Explore'),coverAction28(p,id))+
+   row(1,s.portrait,s.title,s.place+' · '+label(p,id),Hearts72.gate(p,id)?t('Voir les conditions','See requirements'):p.runs[id]?pending28(p.runs[id])?t('Reprendre','Continue'):t('Revoir la fin','Read ending'):t('Découvrir','Explore'),coverAction28(p,id))+
    (p.runs[id]?small('restart:'+id,t('Rejouer le premier épisode','Replay episode one')):'')+
    row(2,id+'15',title,edition(id)+(r?t('Acquis','Owned'):price51(sequelPrice(id)))+' · '+count+t(' scènes',' scenes · French only'),r?r.end?t('Revoir','Review'):t('Reprendre','Continue'):ready?t('Débloquer','Unlock'):t('Finir le 1','Finish part 1'),'read69:'+id,!ready)+
    (r?small('reset69:'+id,t('Rejouer gratuitement','Free replay')):'')+
