@@ -58,11 +58,12 @@ with sync_playwright() as pw:
   p.locator('#name').fill('Rose')
   for a in ('face:23','talents','profile:4','sign','seal','vault:later'):tap(a)
   run("invitation('R')");tap('start:R')
+  if run("Books69.price(data.p,'R')"):tap('buy69')
   assert 'Incognito' not in p.inner_text('.reader')
   tap('library')
   index.update(revision=2,cards=[first,patch],months={'2027-01':['ss0001','J']})
   sync()
-  assert run("Shelf44.list().length===22 && invitations30('2027-01-19')[0]==='ss0001'")
+  assert run("Shelf44.list().length===23 && Shelf44.list().includes('W') && invitations30('2027-01-19')[0]==='ss0001'")
   assert cover+'.webp' in sent and first['file']+'.json' not in sent and pic+'.webp' not in sent
   run("act('resume:R')")
   assert 'Incognito' not in p.inner_text('.reader')

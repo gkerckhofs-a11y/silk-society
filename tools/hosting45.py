@@ -6,11 +6,83 @@ from urllib.request import build_opener
 from urllib.error import HTTPError, URLError
 from build import ROOT, build, digest, SOURCE
 from shared47 import web, WEB_FILES
+from art52 import SAGA_ART, stage_illustrations
 
 PROJECT='silk-society'
 PILOT='31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be'
 from gallery49 import ATLASES
-PREVIOUS_50={'index.html': 'aa21b2e9c3fd365c69ce6384818eeb06511e9e3322adde5def53935e3abbf3f0', 'ui.js': '1555d346577d56f985db0cc8f24a34879bd3284c8780b241e96322a8d05809fb', 'style.css': 'e432000ab6c0929399606f7798ee21f92f87deca5b255783085f9a8954fb9f07', 'society.js': 'f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb', 'cloud.js': '6b0e4a9a4c4b9014a9f1e4ba79cf5254af04b70b5184af48bf202af07a39e792', 'game.js': '216fc94205d4b81dcf99657dc07f880e462e1438728b33a2f64ff06a3c6c2253'}
+PREVIOUS_51={
+    "index.html": "d729f4997306d8787506fab08753c90bb927af9712e391e7e61185b90007d678",
+    "ui.js": "834a3f9db0602a0c41d7d7c285325c33f320cf9249adbeb43b5311ea95f49bd8",
+    "style.css": "2dc60f0e8d043c7bf05857cf4a02bbfa632342a0a554334480ec09f1ba94c99e",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "6b0e4a9a4c4b9014a9f1e4ba79cf5254af04b70b5184af48bf202af07a39e792",
+    "game.js": "1e87cb660bcc91f524caaa2e78e36a6efa655708cb52060759946a9dcb3eab7b",
+    "season.js": "6990d2a6f577ddc2dc6961fe38223eb0fe8eff5ec2324eb850ef65191d2f4938"
+}
+PREVIOUS_52={
+    "index.html": "119eb43a0f19fd8defa94fde57a1f4ebf702257d267877a8af34287ef3b7b878",
+    "ui.js": "b8061e4d492a3ea4b280900780db38412e62062517690b0348f3797e334bd706",
+    "style.css": "f4f43434cd7898c1545df2320c495ec2283c22de0a02724334fee5e0182e72ad",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "6b0e4a9a4c4b9014a9f1e4ba79cf5254af04b70b5184af48bf202af07a39e792",
+    "game.js": "4e8f6b3a41993fa4cbe8e6970af430d89d7bf761304b283c610d877a36aa95cd",
+    "season.js": "15fd78a092b201e60fd9dbcf6fc86b1ea0072fcfcc944a48861c37d060a4b12e"
+}
+PREVIOUS_53={
+    "index.html": "0780e4f54daddf74b216ed91f5ff7aea10b2fba8cf2096a17e1b6e4c13ee9559",
+    "ui.js": "d960978c49f73e5b1af849424612e266ce615a2fef0e300f07852ec4b8ac4211",
+    "style.css": "8c07ea4361a89483598a9b4baced2230b63641c229a025c3f8424df1729be91b",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "a68e05dde80aff42b1d1a6cca147caa7bfd567d286800211548e8d9672f1b138",
+    "game.js": "d433f8bd16d70419141f40f397276086ab03f9e3923b72f1a0f4dc168bc39595",
+    "season.js": "bc62e362aad970b2f72807ce63ac3c1a905cd9edd142efcbce234755f1288e5b"
+}
+PREVIOUS_54={
+    "index.html": "ee851fa8f23a901f475b2ee38bf34d25a24c7b4f4357bdc3adcd1545dcf2e783",
+    "ui.js": "a982cfa21d1844eccf5a2aa54c119800351edd3990cb23fc19f478d20d677333",
+    "style.css": "7e3b5bfc89ed61b81ad1ab2ef1b2f726dba047caf62af5d152878ffeb0054284",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "c3253740291f10e7597f574b5d84c7c28c036fb74b20374c49ced20da40177ff",
+    "game.js": "933e855c637b83f383eecc2d1d29323bf3b8bb6d259695e7242cc6c47e749ca6",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
+PREVIOUS_55={
+    "index.html": "93c78fae57b1e60128bb060272f98b892883851d00b1dc574e502f0ba35d3962",
+    "ui.js": "b262370ab7985a02922ef6e8d1434f6701084be8d3b6bdfa1626ebaf929cdf1e",
+    "style.css": "5e703b0fa08494b7b2b6a5c93e88150fe6590b5175be74468f3080bc88f4a8af",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "91cccc9467282cbbf1f515693532dfd90b04954f13fe8da2379754ad89154d45",
+    "game.js": "94a1bae069a59b42213a7ee1dbef524fab052bbad44625c5c7648134ea2cc7a1",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
+PREVIOUS_56={
+    "index.html": "87af7830d5deee9ca4161b72738320f7d0e6afa7ca495bd25bddd79d706ec3b2",
+    "ui.js": "767379c754a08cff06b0f4a9467bcf3b3ec11fc3baba659e7eb3979b29812a8e",
+    "style.css": "198ad32e57d810eed900b8ae5f3980bf01975edda33976390f9726e0a8070d26",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "f195dc8fc64a5a38511421b13c70d61b402f8475676cbc345e2d7d041f14cd02",
+    "game.js": "ed072ab746c2aeaa3e10ced0804c137b60d7d114194f730e965b1489cf796d8e",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
+PREVIOUS_58={
+    "index.html": "9bffbc5d23811e3245de0c46ee416f4416bb0ee20267c268896985069823a58d",
+    "ui.js": "d0ed8fc1ab983e6989e1b9b3afd9e865f13aa7bd6be09a84e65c7e6ac6815992",
+    "style.css": "4f6707ff90f04eb4516c000974d87e3f88be201d1ede73475c7c14ac7a2f5101",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "4f18e8e446a670957f5a726bb5110ee00ec3713acf24f0f76a2b1c25ae3340ff",
+    "game.js": "7c81c9c1785af3fb5ab314d14aa91886a6322f2ff5ed00e538dd5565c0c06056",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
+PREVIOUS_59={
+    "index.html": "9bb0338f14d813d3917827a98708c68583ddd06f3a663846c7044821e641515f",
+    "ui.js": "7cc8801124f446e53dc4eb5f19f769016d0d4078077fd555f0711b5a77f270ed",
+    "style.css": "e046e581479135b107f09153c103f4bdf5cf5b667c4a38afca1a61b274f1deca",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "802f93efed95006d854fa2305a565a41add1585cab98ae54af5acc1c5b01c807",
+    "game.js": "3368fb64a8ef6b5ea2ab4bbd4e3fb8e629672f18b429068c0903820df7f692e8",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
 REQUEST=ROOT/'releases/request.json'
 INDEX='editions/v1/index.json'
 NOTICE='confidentialite.html'
@@ -23,7 +95,8 @@ def package(out):
     assert digest(out/'manifest.json')==PILOT,'Version web différente du pilote vérifié'
     site=out/'site'
     m['version']=web(site)
-    m['files'].update({name:digest(site/name) for name in WEB_FILES|ATLASES})
+    stage_illustrations(site)
+    m['files'].update({name:digest(site/name) for name in WEB_FILES|ATLASES|SAGA_ART})
     subprocess.run(['node',str(ROOT/'tools/catalog44.cjs')],check=True)
     (site/NOTICE).write_bytes(subprocess.check_output(['node',str(ROOT/'tools/privacy45.cjs')]))
     directory=ROOT/'editions/firebase/v1'
@@ -73,10 +146,10 @@ def compare(site,files):
     extra=set(files)-local
     print('Inventaire Hosting',len(files),'fichiers dont',len(extra),'supplémentaires conservés',flush=True)
     assert files and all(re.fullmatch('[a-f0-9]{64}',v) for v in files.values()),'Empreinte invalide'
-    missing={f for f in local-set(files) if f not in ATLASES|{NOTICE} and not f.startswith('editions/')}
+    missing={f for f in local-set(files) if f not in ATLASES|SAGA_ART|{NOTICE} and not f.startswith('editions/')}
     assert not missing,('Fichiers du pilote manquants',len(missing),sorted(missing)[:3],sorted(extra)[:3])
-    for n in ATLASES&files.keys():
-        assert public(n)==(site/n).read_bytes(),'Portrait distant différent'
+    for n in (ATLASES|SAGA_ART)&files.keys():
+        assert public(n)==(site/n).read_bytes(),('Illustration distante différente',n)
     if INDEX in files:
         old=public(INDEX)
         if old!=(site/INDEX).read_bytes():
@@ -84,7 +157,7 @@ def compare(site,files):
         else:
             assert NOTICE in files and public(NOTICE)==(site/NOTICE).read_bytes(),'Notice modifiée'
             assert additions(site,files)=={INDEX,NOTICE},'Édition publique incomplète'
-            return ATLASES<=files.keys()
+            return (ATLASES|SAGA_ART)<=files.keys()
     else:
         assert NOTICE not in files,'Notice déjà présente sans catalogue'
     return False
@@ -97,7 +170,9 @@ class CatalogHosting(hosting.Hosting):
         opts={'config':live['config'],'labels':live.get('labels',{})}
         files=self.original.copy()
         blobs={}
-        for name in sorted(additions(root,files)|WEB_FILES|ATLASES):
+        # Add new illustrations only. Preserve existing hashes, including old atlases.
+        new_images=(ATLASES|SAGA_ART)-files.keys()
+        for name in sorted(additions(root,files)|WEB_FILES|new_images):
             path=root/name
             assert digest(path)==manifest['files'][name]
             content=gzip.compress(path.read_bytes(),compresslevel=9,mtime=0)
@@ -115,7 +190,7 @@ def verify(site):
     for attempt in range(8):
         try:
             if all(public(f,host)==(site/f).read_bytes() for host in (PROJECT+'.web.app','silksociety.app')
-                   for f in [INDEX,NOTICE,'suppression.html',*sorted(WEB_FILES|ATLASES)]):
+                   for f in [INDEX,NOTICE,'suppression.html',*sorted(WEB_FILES|ATLASES|SAGA_ART)]):
                 print('SILK-45-OK · https://silk-society.web.app/'+INDEX,flush=True)
                 return
         except (HTTPError,URLError,OSError):pass
@@ -133,7 +208,8 @@ def publish(out,r,token):
     current={name:public(name) for name in WEB_FILES}
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
-        assert all(hashlib.sha256(current[n]).hexdigest()==PREVIOUS_50[n] for n in WEB_FILES),'Interface concurrente'
+        fingerprints={n:hashlib.sha256(current[n]).hexdigest() for n in WEB_FILES}
+        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54,PREVIOUS_55,PREVIOUS_56,PREVIOUS_58,PREVIOUS_59),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
             for name,body in current.items():

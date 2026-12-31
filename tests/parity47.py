@@ -1,5 +1,5 @@
 """Both shipping builds must explain the same rules and resolve the same invitation."""
-import json, tempfile,sys
+import json, tempfile,sys,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse
@@ -11,6 +11,11 @@ from release import prepare
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  out=Path(tmp)/'web'
  request,_=prepare(hosting.REQUEST,out)
+ for name in hosting.SAGA_ART:
+  assert (out/'site'/name).read_bytes()==(root/'android/build/bundled'/name).read_bytes()
+ for edition in (out/'site',root/'android/build/bundled'):
+  for test in ('milady52.cjs','milady53.cjs','sorel54.cjs','noor55.cjs','nemo56.cjs','sagas58.cjs','library69.cjs'):
+   subprocess.run(['node',str(root/'tests'/test),str(edition)],check=True)
  browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
  for lang in ('fr-BE','en-US'):
   samples=[]
@@ -27,6 +32,13 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.add_init_script('window.localCourt=true')
    p.goto('https://'+host+'/index.html')
    assert 'V'+request['webVersion'] in p.inner_text('.fine')
+   if lang=='fr-BE':
+    p.evaluate("""async paths=>{
+     for(const src of paths){
+      const pic=new Image();pic.src=src;await pic.decode();
+      if(!pic.naturalWidth||!pic.naturalHeight)throw Error(src)
+     }
+    }""",sorted(hosting.SAGA_ART))
    assert p.evaluate("""()=>{
     const old=data;
     try{
@@ -201,16 +213,50 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
       if(modal.scrollWidth>modal.clientWidth+1)throw Error('overflow '+id);
       hints.push([el.textContent,more?.textContent||''])
     }
+    const price=stories.W.price;
+    if(price!==120||storyShelf('W')!=='sagas'||hasPass52(data.p))throw Error('Saga setup');
+    if(storyIds.includes('U')||order28.includes('U')||stories.U.episode!==2||stories.U.price!==120)
+     throw Error('A sequel is a separate episode of the same heart');
+    const balance=data.p.coins=250;
+    let locked=false;
+    try{startRun(data.p,'U')}catch{locked=true}
+    if(!locked||buyPass52(data.p,'U')||data.p.coins!==balance||data.p.runs.U)throw Error('London before Paris');
+    if(storyIds.includes('I')||order28.includes('I')||stories.I.episode!==2||stories.I.price!==120)
+     throw Error('Havana must share Gabriel’s heart');
+    locked=false;
+    try{startRun(data.p,'I')}catch{locked=true}
+    if(!locked||buyPass52(data.p,'I')||data.p.coins!==balance||data.p.runs.I)throw Error('Havana before Sainte-Luce');
+    if(storyIds.includes('Q')||order28.includes('Q')||stories.Q.episode!==2||stories.Q.price!==120)
+     throw Error('Madeira must share Noor’s heart');
+    locked=false;
+    try{startRun(data.p,'Q')}catch{locked=true}
+    if(!locked||buyPass52(data.p,'Q')||data.p.coins!==balance||data.p.runs.Q)throw Error('Madeira before London');
+    if(storyIds.includes('Z')||order28.includes('Z')||stories.Z.episode!==2||stories.Z.price!==120)
+     throw Error('The Maldives must share Nemo’s heart');
+    locked=false;
+    try{startRun(data.p,'Z')}catch{locked=true}
+    if(!locked||buyPass52(data.p,'Z')||data.p.coins!==balance||data.p.runs.Z)throw Error('Maldives before Bombay');
+    data.p.coins=100;
+    let blocked=false;
+    try{startRun(data.p,'W')}catch{blocked=true}
+    if(!blocked||buyPass52(data.p)||hasPass52(data.p)||data.p.runs.W||data.p.coins!==100)throw Error('Saga gate');
+    data.p.coins=price;
+    if(!buyPass52(data.p)||!hasPass52(data.p)||data.p.coins!==0)throw Error('First reading');
     const roles=storyIds.map(id=>{
       const r=startRun(data.p,id);
       const html=storyView(data.p,r);
       if(!html.includes('class="role48"')||!context48(id))throw Error(id);
       return context48(id)
     });
-    if(new Set(roles).size!==21)throw Error('Missing context');
+    if(new Set(roles).size!==22)throw Error('Missing context');
+    const saved=Vault.decode(Vault.snapshot({...data,story:'W'})).p;
+    if(!hasPass52(saved)||saved.runs.W.scene!=='W00')throw Error('Saga restore');
+    saved.coins=price;
+    buyPass52(saved);startRun(saved,'W');
+    if(saved.coins!==price)throw Error('Double debit');
     return [hints,roles,await Referral47.code('parity-tester-47')]
    }""")
-   assert len(result[0])==42 and all(('carnet' if lang=='fr-BE' else 'journal') in x[0] for x in result[0])
+   assert len(result[0])==44 and all(('carnet' if lang=='fr-BE' else 'journal') in x[0] for x in result[0])
    # Isolated local profile. No real purchase, no network or connected account.
    p.evaluate("""()=>{
     modal.close();
@@ -234,9 +280,289 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    click('viewcut:line0x0:f')
    click('equip:line0x0:f')
    assert p.evaluate("data.p.coins===75&&data.p.wornCut==='f'&&data.p.wear==='line0x0'")
+   # The second profile must not inherit the previous reader's entitlement.
+   p.evaluate("act('library');act('start:W')")
+   assert p.locator('#modal [data-do="earnSaga52"]').is_visible()
+   assert p.locator('#modal [data-do="wallet:W"]').is_visible()
+   assert not p.locator('#modal [data-do="offerPass52"]').count()
+   assert p.evaluate("!data.p.runs.W&&!hasPass52(data.p)&&data.p.coins===75")
+   p.evaluate("modal.close();pay(data.p,55,'Test');invitation('W')")
+   p.locator('#modal [data-do="offerPass52"]').click()
+   p.locator('#modal .pass52 [data-do="close"]').click()
+   assert p.evaluate("data.p.coins===130&&!hasPass52(data.p)")
+   p.evaluate("invitation('W')")
+   p.locator('#modal [data-do="offerPass52"]').click()
+   p.locator('#modal [data-do="confirmPass52"]').click()
+   assert p.evaluate("data.story==='W'&&data.p.runs.W.scene==='W00'&&hasPass52(data.p)&&data.p.coins===10")
+   p.reload()
+   assert p.evaluate("data.p.runs.W.scene==='W00'&&hasPass52(data.p)&&data.p.coins===10")
+   for width in (320,390):
+    p.set_viewport_size({'width':width,'height':785})
+    assert p.evaluate("""()=>{
+     data.large=innerWidth===320;render();
+     return document.documentElement.scrollWidth<=innerWidth+1&&!!document.querySelector('.reader .role48')
+    }""")
+   p.evaluate("""()=>{
+    const r=data.p.runs.W;
+    for(const l of 'ABCBCABAACABDBABBA'){
+     choose(data.p,r,l);
+     if(r.draw)throw Error('Unexpected draw');
+     delete r.feedback
+    }
+    historique35(data.p,r);render()
+   }""")
+   p.locator('[data-do="relay52:rose"]').click()
+   assert p.evaluate("eligible52(data.p,2)&&data.p.solved52.lys[1].contact==='rose'&&data.p.runs.W.end.end===5")
+   p.reload()
+   assert 'Kitty' in p.inner_text('.next52')
+   assert not p.locator('[data-do^="relay52:"]').count()
+   # The second purchase is optional, independent and retained after a reload.
+   p.evaluate("pay(data.p,240,'Test')")
+   before=p.evaluate('data.p.coins')
+   p.locator('.next52 [data-do="invite:U"]').click()
+   assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1&&!hasPass52(data.p,stories.U)")
+   p.locator('#modal [data-do="offerPass52:U"]').click()
+   p.locator('#modal [data-do="confirmPass52"]').click()
+   assert p.evaluate("data.page==='read'&&data.story==='U'&&data.p.runs.U.scene==='U00'&&hasPass52(data.p,stories.U)")
+   assert p.evaluate("data.p.coins") == before-120
+   p.reload()
+   assert p.evaluate("""()=>{
+    const saved=Vault.decode(Vault.snapshot(data));
+    return data.story==='U'&&saved.story==='U'&&saved.p.runs.W.end.contact==='rose'&&
+     saved.p.runs.U.scene==='U00'&&hasPass52(saved.p,stories.U)&&hasPass52(saved.p)&&
+     !!document.querySelector('.reader .role48')&&document.documentElement.scrollWidth<=innerWidth+1
+   }""")
+   result.append(p.inner_text('.reader .role48'))
+   p.evaluate("act('start:U')")
+   assert p.evaluate("data.p.coins") == before-120
+   p.evaluate("resetDiscovery29();act('shelf:all')")
+   p.locator('.voyages53 > summary').click()
+   assert p.locator('.voyages53 details summary b').all_text_contents()==['9','7','6']
+   p.locator('.voyages53 details summary').last.click()
+   assert p.locator('[data-do="journey53:W"]').is_visible()
+   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+   p.locator('[data-do="journey53:W"]').click()
+   for lead in 'WPNTMREBFVLKG':
+    assert p.locator(f'.serial52[data-saga="{lead}"] .chapter52').count()==2
+   assert p.locator('.serial52 .soon58').count()==13
+   for soon in p.locator('.serial52 .soon58').all():
+    assert ('À venir' if lang=='fr-BE' else 'Coming soon').lower() in soon.text_content().lower()
+    assert soon.locator('[data-do^="invite:"],[data-do^="offerPass52:"]').count()==0
+   for sequel in ('I','Q','Z','7','8','9','6'):
+    assert p.locator(f'.serial52 [data-do="invite:{sequel}"]').is_disabled()
+   p.locator('.serial52 [data-do="resume:U"]').click()
+   assert p.evaluate("data.story==='U'&&data.page==='read'&&data.p.coins") == before-120
+   # Check rotating invitations and paid introductions. A successful ending unlocks only
+   # its own sequel and preserves every earlier invitation across a reload.
+   acquired=['U','W']
+   for lead,sequel,series,route in (
+    ('P','I','indocile','BACDADCBCADBCAB'),
+    ('N','Q','orimara','BCADBADCBADCABC'),
+    ('T','Z','nautilus','CADBCABDCAABCCA'),
+    ('M','7','montecristo','ACABBACBABBBAE'),
+    ('R','8','merteuil','BDCACDABCADCADB'),
+    ('E','9','minuit','EAAABAAAAAAAAE'),
+    ('B','6','blackwood','BACABDCBBBBB')):
+    if lead=='B':p.evaluate("pay(data.p,120,'Test')")
+    if lead=='E':
+     p.evaluate("()=>{pay(data.p,120,'Test');data.p.house='Bellamy';data.p.base.cha=6}")
+    if lead=='M':
+     p.evaluate("()=>{pay(data.p,240,'Test');data.p.owned.push('monocle');equip(data.p,'monocle')}")
+    if lead=='R':
+     p.evaluate("()=>{data.p.access=null}")
+    cost=p.evaluate("lead=>Books69.price(data.p,lead)",lead)
+    if cost:
+     assert cost==60
+     p.evaluate("pay(data.p,60,'Test')")
+    before=p.evaluate('data.p.coins')
+    p.evaluate("lead=>act('start:'+lead)",lead)
+    if cost:
+     assert p.evaluate('data.p.coins')==before
+     p.locator('#modal [data-do="buy69"]').click()
+     before-=cost
+    assert p.evaluate("lead=>data.story===lead&&data.p.runs[lead].scene===lead+'00'&&data.p.coins",lead)==before
+    p.evaluate("""([lead,route])=>{
+     const r=data.p.runs[lead];
+     for(const choice of route){
+      choose(data.p,r,choice,()=>3);
+      if(lead==='E'&&r.draw){r.draw.revealed=true;settle(data.p,r,'accept')}
+      if(!r.feedback||r.draw)throw Error(r.scene);
+      if(!r.end)delete r.feedback
+     }
+     if(!r.won||r.end?.end!==5)throw Error('Missing finale for '+lead);
+     act('epilogue')
+    }""",[lead,route])
+    assert p.evaluate("([s,k])=>eligible52(data.p,2,s)&&!hasPass52(data.p,stories[k])",[series,sequel])
+    if lead in ('P','N'):
+     assert p.evaluate("!eligible52(data.p,2,'nautilus')&&!buyPass52(data.p,'Z')")
+    if lead=='P':
+     assert p.evaluate("!eligible52(data.p,2,'orimara')&&!buyPass52(data.p,'Q')")
+    before=p.evaluate('data.p.coins')
+    p.evaluate("resetDiscovery29();act('shelf:all')")
+    p.locator('.voyages53 > summary').click()
+    if lead in ('E','B'):p.locator('.voyages53 details summary').nth(1).click()
+    else:p.locator('.voyages53 details summary').last.click()
+    p.locator(f'[data-do="journey53:{lead}"]').click()
+    p.locator(f'.serial52 [data-do="invite:{sequel}"]').click()
+    assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
+    p.locator(f'#modal [data-do="offerPass52:{sequel}"]').click()
+    p.locator('#modal [data-do="confirmPass52"]').click()
+    assert p.evaluate("k=>data.story===k&&data.p.runs[k].scene===k+'00'&&data.p.coins",sequel)==before-120
+    p.reload()
+    acquired.append(sequel)
+    assert p.evaluate("""([lead,k,books])=>{
+     const saved=Vault.decode(Vault.snapshot(data));
+     return data.story===k&&saved.story===k&&saved.p.runs[lead].end.end===5&&
+      saved.p.runs[k].scene===k+'00'&&books.every(id=>hasPass52(saved.p,stories[id]))&&
+      !!document.querySelector('.reader .role48')&&document.documentElement.scrollWidth<=innerWidth+1
+    }""",[lead,sequel,acquired])
+    result.append(p.inner_text('.reader .role48'))
+    p.evaluate("k=>act('start:'+k)",sequel)
+    assert p.evaluate('data.p.coins')==before-120
+    if sequel=='9':
+     p.evaluate("""()=>{
+      const r=data.p.runs['9'];
+      for(const choice of 'BCABCABCBA'){
+       choose(data.p,r,choice);
+       if(!r.feedback||r.draw)throw Error(r.scene);
+       delete r.feedback
+      }
+      render();
+     }""")
+     beforeLoupe=p.evaluate("JSON.stringify(data.p)")
+     for i in [2,0,1]:
+      p.locator(f'.loupe59 label[for="swan59-{i}"]').click()
+      assert p.locator('.loupe59 fieldset > div > span:visible').count()==1
+      assert p.locator('.loupe59 svg .dent59:visible').count()==(2 if i==1 else 0)
+      assert p.locator('.loupe59 svg .thread59:visible').count()==(1 if i==0 else 0)
+      assert p.evaluate("JSON.stringify(data.p)")==beforeLoupe
+      assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+      result.append(p.locator('.loupe59 fieldset > div > span:visible').inner_text())
+    if sequel=='6':
+     # A combined eyebrow may otherwise be split at the middle dot before translation.
+     assert p.evaluate("""()=>{
+      const r=data.p.runs['6'];
+      return Array.from({length:18},(_,i)=>{
+       const sc=scene({...r,scene:'6'+String(i).padStart(2,'0')},data.p);
+       const label='Arthur · '+sc.timeLabel;
+       const en=window.SilkEnglish[sc.timeLabel];
+       return en && SilkLanguage.text(label)===(SilkLanguage.current()==='en'?'Arthur · '+en:label)
+      }).every(Boolean)
+     }""")
+     p.evaluate("""()=>{
+      const r=data.p.runs['6'];
+      for(const choice of 'ACBBCABCBA'){
+       choose(data.p,r,choice);
+       if(!r.feedback||r.draw)throw Error(r.scene);
+       delete r.feedback
+      }
+      render();
+     }""")
+     beforePrint=p.evaluate("JSON.stringify(data.p)")
+     info=p.locator('.press60 fieldset > div > span:visible')
+     facade=p.locator('.press60 .boxes60').bounding_box()
+     for i in [1,0,1]:
+      p.locator(f'.press60 label[for="print60-{i}"]').click()
+      assert info.count()==1
+      assert ('droite' if i else 'gauche') in info.inner_text() if lang=='fr-BE' else ('right' if i else 'left') in info.inner_text()
+      assert p.locator('.press60 .matrix60').evaluate('el=>new DOMMatrix(getComputedStyle(el).transform).a')==(-1 if i else 1)
+      assert p.locator('.press60 .boxes60').bounding_box()['x']==facade['x']
+      assert p.evaluate("JSON.stringify(data.p)")==beforePrint
+      assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+      result.append(info.inner_text())
+    if sequel in ('7','8','9','6'):
+     script={'7':'BAACBCACBABACBABCA','8':'BCABACBACBACBBACBA','9':'CBABCABA','6':'CBACBCAA'}[sequel]
+     p.evaluate("""([k,script])=>{
+      const r=data.p.runs[k];
+      for(const choice of script){
+       choose(data.p,r,choice);
+       if(!r.feedback||r.draw)throw Error(r.scene);
+       if(!r.end)delete r.feedback
+      }
+      if(!r.end?.caseWon)throw Error(k);
+      act('epilogue')
+     }""",[sequel,script])
+     teaser=p.locator('.reader .opening58')
+     assert teaser.count()==1 and teaser.locator('button').count()==0
+     teaser.locator('summary').click()
+     assert teaser.locator('details p').first.is_visible()
+     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+     result.append(teaser.inner_text())
+    if sequel=='Z':
+     # Rotating the glass must neither consume a choice nor spend any pearls.
+     assert p.evaluate("""()=>{
+      const r=data.p.runs.Z;
+      for(const choice of 'CBACBAB'){
+       choose(data.p,r,choice);
+       if(!r.feedback||r.draw)throw Error(r.scene);
+       delete r.feedback
+      }
+      render();
+      return r.scene==='Z07'
+     }""")
+     # The seven preceding choices may earn a level reward. Isolate the lens itself.
+     atLens=p.evaluate("JSON.stringify(data.p)")
+     for position in (1,0,2):
+      p.locator(f'.optics56 label[for="lens56-{position}"]').click()
+      assert p.evaluate("""async i=>{
+       for(let frame=0;frame<120;frame++){
+       await new Promise(resolve=>requestAnimationFrame(resolve));
+       const style=getComputedStyle(document.querySelector('.optics56 .image56'));
+       const flip=style.transform==='none'?1:new DOMMatrix(style.transform).a;
+       if(i===0 ? +style.opacity===0 : +style.opacity===1 && (i===1?flip<-.99:flip>.99))return true
+       }
+       return false
+      }""",arg=position)
+      detail=p.locator('.optics56 fieldset > div > span:visible')
+      assert detail.count()==1
+      assert p.evaluate("data.p.runs.Z.scene==='Z07'&&data.p.runs.Z.history.length===7&&document.documentElement.scrollWidth<=innerWidth+1")
+      assert p.evaluate('JSON.stringify(data.p)')==atLens
+      result.append(detail.inner_text())
+    if sequel!='Q':continue
+    # The two positions of Rosa's embroidery can be compared without committing a choice.
+    assert p.evaluate("""()=>{
+     const r=data.p.runs.Q;
+     for(const choice of 'BCABACAB'){
+      choose(data.p,r,choice);
+      if(!r.feedback||r.draw)throw Error(r.scene);
+      delete r.feedback
+     }
+     render();
+     return r.scene==='Q08'
+    }""")
+    p.locator('.linen55 summary').click()
+    assert not p.locator('.linen55 .needle55').is_visible()
+    for position in (1,2):
+     p.locator(f'.linen55 label[for="linen55-{position}"]').click()
+     assert p.locator('.linen55 .needle55').is_visible()
+     assert p.locator('.linen55 fieldset > div > span:visible').count()==1
+     assert p.evaluate("data.p.runs.Q.scene==='Q08'&&data.p.runs.Q.history.length===8&&document.documentElement.scrollWidth<=innerWidth+1")
+     result.append(p.locator('.linen55 fieldset > div > span:visible').inner_text())
+   p.evaluate('''()=>{
+    const r=startRun(data.p,'F');
+    for(const c of 'BACDBDACBDACDBA'){
+     choose(data.p,r,c,()=>-3);
+     if(r.draw){r.draw.revealed=true;settle(data.p,r,'accept')}
+     delete r.feedback
+    }
+    pay(data.p,150,'Test');act('library')
+   }''')
+   before=p.evaluate('data.p.coins')
+   p.locator('.home69 .go69').click()
+   p.locator('.serial52 [data-do="read69:F"]').click()
+   p.locator('#modal [data-do="close"]').first.click()
+   assert p.evaluate('data.p.coins')==before
+   p.locator('.serial52 [data-do="read69:F"]').click()
+   p.locator('#modal [data-do="buy69"]').click()
+   p.locator('.read69 .choice69').first.click()
+   p.reload()
+   assert p.evaluate('data.p.coins')==before-120
+   assert p.evaluate("!!Vault.decode(Vault.snapshot(data)).p.books69.F.reply")
+   p.locator('.read69 .choice69').first.click()
+   assert p.evaluate("data.p.books69.F.i===1&&!data.p.books69.F.reply")
    assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
-  print(lang,'21 fiches, 21 invitations et code identiques sur les deux supports')
+  print(lang,'22 cœurs, treize sagas à deux épisodes, la presse d’Arthur, la loupe d’Eleanor et le code de parrainage identiques sur les deux supports')
  browser.close()

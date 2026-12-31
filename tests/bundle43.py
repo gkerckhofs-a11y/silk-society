@@ -2,9 +2,14 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse
-import shutil
-root=Path(__file__).resolve().parents[1]/'android/build/bundled'
-assert len(list((root/'assets').glob('*.webp')))==585
+import shutil,sys
+project=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(project/'tools'))
+from art52 import ART52, ART53, ART54, ART55, ART56, ART57, ART58, ART59, ART60, SAGA_ART
+root=project/'android/build/bundled'
+pilot={p.name for p in (project/'public/pilot/assets').glob('*.webp')}
+assert len(pilot)==585 and len(ART52)==28 and len(ART53)>=21 and len(ART54)>=24 and len(ART55)>=24 and len(ART56)>=28 and min(len(ART57),len(ART58))>=25 and len(ART59)==len(ART60)==28
+assert {p.name for p in (root/'assets').glob('*.webp')}==pilot|{Path(name).name for name in SAGA_ART}
 origin='https://silk-society.web.app'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
@@ -24,7 +29,36 @@ with sync_playwright() as pw:
   p.add_init_script('window.SilkDevice={laboratory:()=>false,reminders:l=>window.reminded=l}')
   p.goto(origin+'/index.html')
   assert not errors,errors
-  assert 'V0.51' in p.inner_text('.fine')
+  assert 'V0.69' in p.inner_text('.fine')
+  assert p.evaluate("""()=>{
+   if(storyIds.length!==22||!Schema44.classic('W')||Shelf44.list().filter(k=>k==='W').length!==1)return false;
+   if(Shelf44.list().includes('6')||stories['6'].series!=='blackwood'||stories['6'].episode!==2||Shelf44.list().filter(k=>k==='B').length!==1)return false;
+   if(Shelf44.list().includes('9')||stories['9'].series!=='minuit'||stories['9'].episode!==2||Shelf44.list().filter(k=>k==='E').length!==1)return false;
+   if(Shelf44.list().includes('U')||stories.U.series!==stories.W.series||stories.U.episode!==2)return false;
+   if(Shelf44.list().includes('I')||stories.I.series!=='indocile'||stories.I.episode!==2||Shelf44.list().filter(k=>k==='P').length!==1)return false;
+   if(Shelf44.list().includes('Q')||stories.Q.series!=='orimara'||stories.Q.episode!==2||Shelf44.list().filter(k=>k==='N').length!==1)return false;
+   if(Shelf44.list().includes('Z')||stories.Z.series!=='nautilus'||stories.Z.episode!==2||Shelf44.list().filter(k=>k==='T').length!==1)return false;
+   Schema44.index({schema:1,revision:1,months:{'2027-01':['A','P'],'2027-02':['N','P'],'2027-03':['E','T']},cards:[]});
+   for(const [lead,id] of [['M','7'],['R','8'],['E','9'],['B','6']]){
+    if(!Schema44.classic(id)||Shelf44.list().includes(id)||stories[id].episode!==2||Shelf44.list().filter(k=>k===lead).length!==1)return false;
+   }
+   for(const id of ['W','U','I','Q','Z','7','8','9','6']){
+    const cover=id+'00';
+    const card=Schema44.card({id,level:id==='6'?3:['I','Q'].includes(id)?2:4,file:'d'.repeat(64),cover});
+    for (const pair of [[id,'J'],['A',id]]){
+     try{Schema44.index({schema:1,revision:1,months:{'2027-01':pair},cards:[card]});return false}catch{}
+    }
+    const edition=Schema44.book({id,pictures:{[cover]:cover},scenes:{[cover]:{title:{fr:'Essai',en:'Preview'}}}},id);
+    Shelf44.books.set(card.file,edition);
+    try{
+     const r={id,scene:cover,edition44:card};
+     if(Shelf44.source(cover)!=='assets/'+cover+'.webp'||
+        Shelf44.patch(r,{title:'',choices:[]}).title!==Shelf44.translate('Essai','Preview')||
+        Shelf44.patch({...r,edition44:null},{title:'original'}).title!=='original')return false
+    }finally{Shelf44.books.delete(card.file)}
+   }
+   return true
+  }""")
   assert p.evaluate("!SilkEnvironment.study && !window.SilkStudy && SilkNotices.html(SilkLanguage.current(),'firebase').includes('https://silksociety.app/suppression.html')")
   assert p.evaluate("!window.Wallet41 && SilkEnvironment.enabled && !Mobile43.backPress()")
   def pick(action):p.locator('[data-do="'+action+'"]').first.click()
@@ -43,14 +77,20 @@ with sync_playwright() as pw:
   p.locator('#modal details summary').click()
   assert ('Charme' if device=='fr-BE' else 'Charm') in p.inner_text('#modal details')
   assert p.evaluate('modal.scrollWidth<=modal.clientWidth+1')
-  pick('start:R');pick('pick:B')
+  cost=p.evaluate("Books69.price(data.p,'R')")
+  pick('start:R')
+  if cost:
+   assert cost==60 and p.evaluate('data.p.coins')==100
+   pick('buy69')
+  assert p.evaluate('data.p.coins')==100-cost
+  pick('pick:B')
   p.reload()
   assert p.evaluate("data.p.name==='Rose' && data.p.runs.R.history.length===1")
   pick('settings');pick('reminder43')
   assert p.evaluate('window.reminded')==device[:2]
   assert p.evaluate('Mobile43.backPress() && Mobile43.backPress() && data.page==="library"')
   assert not errors,errors
-  print('Paquet Android',device,'· démarrage, 21 invitations, sauvegarde hors ligne, rappels et retour')
+  print('Paquet Android',device,'· démarrage, 22 invitations, éditions de Milady, de Sorel, de Noor et de Nemo, sauvegarde hors ligne, rappels et retour')
   # Two independent profiles using the local Court adapter, never production data.
   p.add_init_script('window.localCourt=true')
   p.reload()

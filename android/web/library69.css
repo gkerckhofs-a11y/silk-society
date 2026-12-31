@@ -1,0 +1,16 @@
+.home69,.read69{box-sizing:border-box;margin:1rem auto;border:1px solid #c29a654f;background:linear-gradient(139deg,#361e34,#160f1c);border-radius:18px;padding:clamp(12px,3vw,26px);color:#fff3dd}
+.home69 .go69{display:flex;width:100%;align-items:center;text-align:left;justify-content:space-between;padding:6px;min-height:44px;background:transparent;color:var(--gold);border:none}
+.go69 strong{display:block;font:normal 1.55rem Georgia,serif}.go69 small{color:#eadacb}.go69 svg{width:24px}
+.home69>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home69 .free69{display:grid;justify-items:center;gap:7px;min-width:0;padding:6px;background:#1a1021;border:1px solid #ca99654f;border-radius:12px;color:#ffe8ca;white-space:normal}
+.free69 img{width:100%;aspect-ratio:1.28;object-fit:cover;object-position:50% 30%;border-radius:9px}
+.read69{max-width:620px;width:calc(100% - 16px);text-align:left;margin-bottom:110px}
+.read69>img{display:block;margin:10px auto 16px;width:min(100%,440px);aspect-ratio:1;object-fit:cover;border-radius:1rem}
+.read69 h2{color:#f7d99d;margin:.55em 0;font:normal 1.85em Georgia,serif}
+.read69 p,.read69 details{font:1.14em/1.58 Georgia,serif;white-space:pre-line;overflow-wrap:anywhere}
+.read69 details{font-size:1em;padding:12px 0;color:#e8cba7}.read69 summary{cursor:pointer}
+.read69 button{display:block;height:auto;white-space:normal;line-height:1.4;padding:12px;margin:9px auto;width:100%;min-height:44px}
+.read69 .choice69{background:#4e2a41;border:1px solid #af805b;color:#fff4db;border-radius:12px;font:1.05em/1.4 Georgia,serif}
+.read69 .choice69:hover,.read69 .choice69:focus-visible{background:#693754}
+.read69 .tag52{font-size:.84em;letter-spacing:.04em}
+.serial52 .heading53 p{line-height:1.5}.home69 p{margin:12px 0 8px}

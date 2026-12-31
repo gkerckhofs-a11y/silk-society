@@ -1,0 +1,5 @@
+.optics56 .image56{transform-origin:180px 109px;transition:opacity .2s,transform .28s ease-out}
+.optics56 #lens56-0:checked~svg .image56{opacity:0}
+.optics56 #lens56-1:checked~svg .image56{transform:scaleX(-1)}
+.optics56 #lens56-0:checked~div span:first-child,.optics56 #lens56-1:checked~div span:nth-child(2),.optics56 #lens56-2:checked~div span:last-child{display:block}
+@media (prefers-reduced-motion:reduce){.optics56 .image56{transition:none}}
