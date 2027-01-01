@@ -95,7 +95,24 @@ with sync_playwright() as pw:
   pick('beta80:leave')
   pick('beta80:delete')
   assert p.evaluate("events80.at(-1)==='delete' && !localStorage.getItem('silk.beta80')")
-  p.evaluate("window.SilkSession=original80")
+  p.evaluate("""()=>{
+   window.SilkSession=original80;
+   window.previousFirebase80=window.firebase;
+   const user={emailVerified:true,isAnonymous:false};
+   const records=new Map();
+   const collection={get:async()=>({forEach:fn=>records.forEach((v,id)=>fn({data:()=>v,id}))}),
+    doc:id=>({set:async d=>records.set(id,d)})};
+   window.firebase={apps:[{name:'vault21',auth:()=>({currentUser:user}),firestore:()=>({collection:()=>collection})}],
+    firestore:{FieldValue:{serverTimestamp:()=>({toMillis:()=>Date.now()})}}};
+  }""")
+  pick('beta80:menu')
+  pick('beta80:admin')
+  pick('beta80:issue')
+  assert len(p.locator('#modal .b80 code').inner_text())==32
+  assert p.locator('#modal .b80 table').count()>=5
+  assert p.evaluate('modal.scrollWidth<=modal.clientWidth+1')
+  p.locator('#modal [data-do="close"]').click()
+  p.evaluate("()=>{window.firebase=previousFirebase80}")
   pick('browse')
   assert p.locator('#modal').is_visible()
   pick('browse:F')
