@@ -11,13 +11,13 @@ for(const lang of ['fr','en']){
  d.p.runs.F.end=true;b.record(one,d,t+day);
  d.story='U';d.p.runs.U={scene:'U01'};b.record(one,d,t+day);
  d.page='read69';d.p.current69='F';d.p.books69={F:{i:4,end:3}};b.record(one,d,t+7*day);
- b.money(one,'pack','0',0);b.money(one,'packYes','0',40);b.money(one,'choice','0',-15);
+ b.money(one,'pack','0',0);b.money(one,'packYes','0',40);one.spent=15;
  one.answers=[5,4,0,3];one.notes=[{text:'<script>',where:'<svg>'}];
  const a=b.aggregate([one,two],t+8*day);
  assert.equal(a.stats.d1.join(), '1,1');assert.equal(a.stats.d7.join(),'1,1');
  assert.equal(a.stats.creation.join(),'1,1');assert.equal(a.stats.more.join(),'1,2');
  assert.equal(a.hearts.F.join(),'1,1,2');assert.equal(a.scenes['W2 · U01'].join(),'1,1');
- assert.equal(a.spent,15);assert.equal(a.packs80[0].join(),'1,1');assert.equal(a.responses[2].length,0);
+ assert.equal(a.trend[1],2);assert.equal(a.stats.finish.join(),'1,1');assert.equal(a.spent,15);assert.equal(a.packs80[0].join(),'1,1');assert.equal(a.responses[2].length,0);
  assert(!b.report(a).includes('<script>'));assert(!b.report(a).includes('<svg>'));
  assert(!b.report(b.aggregate([],t)).includes('NaN'));
 }

@@ -123,6 +123,8 @@ function shop(p){""")
     ui("const s=stories[id],guide52=Mobile43.difficultyGuide(s);","const s=stories[id];let guide52=Mobile43.difficultyGuide(s);")
     change('style.css','.reader .stage{justify-content:center}',(source/'hearts72.css').read_text()+'\n.reader .stage{justify-content:center}')
 
+    # All debits pass here, including purchases confirmed outside act().
+    change('game.js','p.coins+=n;p.ledger.unshift', 'p.coins+=n;if(n<0&&typeof Beta80!=="undefined")Beta80.debit(p,-n);p.ledger.unshift')
     # Session privée commune, indépendante des études historiques.
     ui("function act(action){", (source/'beta80.js').read_text()+"""
 function act(action){

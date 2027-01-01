@@ -76,6 +76,14 @@ with sync_playwright() as pw:
   assert p.evaluate("!events80.length && !localStorage.getItem('silk.beta80')")
   p.locator('#b80ok').check()
   pick('beta80:join')
+  assert p.evaluate('''()=>{
+   const before=data.p;
+   try{
+    const p=data.p={coins:80,ledger:[]};
+    pay(p,-15,'test');pay(p,3,'bonus');
+    return JSON.parse(localStorage.getItem('silk.beta80')).s.spent===15
+   }finally{data.p=before}
+  }''')
   pick('beta80:note')
   p.locator('#b80text').fill('<img src=x onerror=alert(1)>')
   pick('beta80:send')

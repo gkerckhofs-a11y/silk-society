@@ -30,13 +30,16 @@ const Beta80=(()=>{
   if(delta>=0&&delta<=30&&!s.days.includes(delta))s.days.push(delta);
   if(d.p)s.profile=true;
   const a=sceneNow(d);if(!a)return;
+  s.first??=a.key;
   const b=s.books[a.key]??={seen:[],done:false};
   if(!b.seen.includes(a.scene)&&b.seen.length<50)b.seen.push(a.scene);
   if(b.last!==a.scene||!b.time)b.time=now;
   b.last=a.scene;b.done||=a.done;
  }
+ function debit(p,amount){
+  if(active()&&data.p===p){local.s.spent+=amount;changed()}
+ }
  function money(s,a,k,delta){
-  if(delta<0)s.spent-=delta;
   if(!packs[k]||!/^\d$/.test(k))return;
   if(a==='pack')s.opened[k]=(s.opened[k]||0)+1;
   if(a==='packYes'&&delta===packs[k][1])s.confirmed[k]=(s.confirmed[k]||0)+1;
@@ -53,12 +56,13 @@ const Beta80=(()=>{
   record(s,data,Date.now());if(before!==JSON.stringify(s))changed()
  }
  function action(raw,run){
+  if(raw==='wipe'&&local?.slot===slot){removed=true;local.stopped=true;try{cache()}catch{}}
   if(!active())return run();
   const p=data.p,coins=p?.coins,[a,k]=raw.split(':');
   const result=run();
   if(active()&&p&&data.p===p){
    const delta=p.coins-coins;
-   if(delta<0||a==='pack'||a==='packYes'){money(local.s,a,k,delta);changed()}
+   if(a==='pack'||a==='packYes'){money(local.s,a,k,delta);changed()}
   }
   tick();return result
  }
@@ -81,10 +85,11 @@ const Beta80=(()=>{
  function init(){
   if(study)return;
   try{const x=JSON.parse(localStorage.getItem(store));
-   if(x&&codeOK(x.code)&&x.uid&&x.s&&x.until>Date.now())local=x;
+   if(x&&codeOK(x.code)&&x.uid&&x.s?.books&&Array.isArray(x.s.days)&&x.until>Date.now())local=x;
    else if(x)localStorage.removeItem(store)
   }catch{}
   if(local){
+   removed=!!local.stopped;
    window.addEventListener?.('online',sync);
    tick();sync()
   }
@@ -108,6 +113,7 @@ const Beta80=(()=>{
   let h='';
   if(local){
    h+='<p>'+T('Bêta associée au profil ','Beta linked to profile ')+local.slot+' · '+(active()?T('active','active'):T('en pause','paused'))+'</p>';
+   if(removed)h+='<p>'+T('Suivi arrêté. Confirmez le retrait pour supprimer les données en ligne.','Tracking stopped. Confirm withdrawal to delete the online data.')+'</p>';
    if(active()){
     h+='<p>'+(failed?T('Envoi à réessayer','Retry needed'):local.seq===local.sent?T('Données synchronisées','Data synced'):T('En attente d’envoi','Pending sync'))+'</p>'+
     button('retry',T('Synchroniser','Sync'))+button('note',T('Donner un avis ou signaler un problème','Send feedback or report a problem'));
@@ -117,8 +123,8 @@ const Beta80=(()=>{
   }else{
    h+='<p>'+T('Sur invitation individuelle, dès 18 ans. Vous pouvez jouer sans participer.','By personal invitation, ages 18+. You can play without joining.')+'</p>'+
     field('code',T('Code personnel','Personal code'))+
-    '<p>'+T('Pour améliorer le jeu, l’équipe Silk Society reçoit sur Firebase un identifiant pseudonyme, les jours de visite, le support, la création du personnage, les cœurs, scènes et fins atteints, les dépenses de perles, simulations et avis. Ces lectures peuvent révéler vos goûts intimes. Aucun nom, texte de choix ou paiement réel.','To improve the game, the Silk Society team receives a pseudonymous ID, visit days, device type, character creation, hearts, scenes and endings reached, pearl spending, simulations and feedback on Firebase. Reading patterns may reveal intimate preferences. No name, choice text or real payment.')+'</p>'+
-    '<p>'+T('Participation de 30 jours sur ce profil et cet appareil. Copie locale pour les envois hors ligne. Retrait dans Bêta privée, sans perdre la partie.','30 days on this profile and device. Local copy for offline syncing. Withdraw under Private beta without losing your game.')+'</p>'+
+    '<p>'+T('Pour améliorer le jeu, l’équipe Silk Society reçoit sur Firebase un identifiant pseudonyme, les jours de visite, le support, la création du personnage, les cœurs, scènes et fins atteints, les dépenses de perles, simulations et avis. Ces lectures peuvent révéler vos goûts intimes. Aucun nom de personnage, texte de choix ou paiement réel.','To improve the game, the Silk Society team receives a pseudonymous ID, visit days, device type, character creation, hearts, scenes and endings reached, pearl spending, simulations and feedback on Firebase. Reading patterns may reveal intimate preferences. No name, choice text or real payment.')+'</p>'+
+    '<p>'+T('Participation de 30 jours sur ce profil et cet appareil. Copie locale pour les envois hors ligne. Retrait dans Bêta privée, sans perdre la partie. Les données expirées sont retirées des statistiques et purgées manuellement par l’équipe.','30 days on this profile and device. Local copy for offline syncing. Withdraw under Private beta without losing your game. Expired data is excluded from reports and cleared manually by the team.')+'</p>'+
     field('ok',T('J’ai 18 ans ou plus et j’accepte explicitement cette collecte facultative.','I am 18+ and explicitly agree to this optional collection.'),'checkbox')+
     button('join',T('Rejoindre le test','Join beta'))+button('close',T('Continuer sans participer','Continue without joining'))
   }
@@ -144,7 +150,7 @@ const Beta80=(()=>{
   show('<p>'+T('1 · Pas du tout → 5 · Tout à fait. Vous pouvez passer une question.','1 · Strongly disagree → 5 · Strongly agree. You can skip questions.')+'</p>'+questions().map((v,i)=>'<label>'+v+'<select id="b80a'+i+'"><option value="0">—</option>'+[1,2,3,4,5].map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+button('submit',T('Enregistrer mon bilan','Save responses')))
  }
  function aggregate(list,now){
-  const today=Math.floor(now/day),stats={},hearts={},scenes={},notes=[],responses=questions().map(()=>[]),packs80=packs.map(()=>[0,0]);
+  const today=Math.floor(now/day),trend=Array(7).fill(0),stats={},hearts={},scenes={},notes=[],responses=questions().map(()=>[]),packs80=packs.map(()=>[0,0]);
   const count=(key,yes)=>{stats[key]??=[0,0];stats[key][1]++;if(yes)stats[key][0]++};
   let spent=0,total=0;
   for(const s of list){
@@ -154,6 +160,7 @@ const Beta80=(()=>{
    for(const i of [1,7])if(age>i)count('d'+i,s.days.includes(i));
    count('week',s.days.some(x=>Number.isInteger(x)&&age>=x&&age-x<7));
    count('today',s.days.includes(age));
+   for(let i=0;i<7;i++)if(age>=i&&s.days.includes(age-i))trend[i]++;
    const seen=new Set();let done=0,read=0;
    for(const [key,b] of Object.entries(s.books)){
     if(!/^[A-Z][12]$/.test(key)||!b||!Array.isArray(b.seen))continue;
@@ -166,25 +173,27 @@ const Beta80=(()=>{
      if(!b.done&&sc===b.last&&Number.isFinite(b.time)&&now-b.time>=day)a[0]++
     }
    }
-   count('first',read>0);if(read)count('finish',done>0);count('more',read>=2);
+   count('first',read>0);if(read)count('finish',!!s.books[s.first]?.done);count('more',read>=2);
    spent+=n(s.spent);let buyer=false;
    packs80.forEach((v,i)=>{v[0]+=n(s.opened?.[i]);v[1]+=n(s.confirmed?.[i]);buyer||=n(s.confirmed?.[i])>0});
    count('buyer',buyer);
    responses.forEach((v,i)=>{const a=n(s.answers?.[i]);if(a&&a<=5)v.push(a)});
    if(Array.isArray(s.notes))for(const m of s.notes.slice(-12))if(typeof m?.text==='string')notes.push(m)
   }
-  return {total,stats,spent,hearts,scenes,packs80,notes,responses}
+  return {total,stats,trend,today,spent,hearts,scenes,packs80,notes,responses}
  }
  function report(a){
   const pct=([x,y]=[])=>y?Math.round(100*x/y)+' % · '+x+'/'+y:'—';
   const table=(headers,body)=>'<div class="scroll80"><table><thead><tr>'+headers.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(c=>'<td>'+esc(String(c))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-  const labels=T({today:'Actives aujourd’hui',week:'Actives sur 7 jours',creation:'Personnage créé · nouvelles',first:'Une aventure commencée',finish:'Une fin atteinte · lectrices',more:'Deux aventures commencées',d1:'Retour J+1',d7:'Retour J+7',buyer:'Achat simulé confirmé'},
-   {today:'Active today',week:'Active in 7 days',creation:'Character created · new',first:'Started a story',finish:'Reached an ending · readers',more:'Started two stories',d1:'Day 1 return',d7:'Day 7 return',buyer:'Confirmed simulation'});
+  const labels=T({today:'Actives aujourd’hui',week:'Actives sur 7 jours',creation:'Personnage créé · nouvelles',first:'Une aventure commencée',finish:'Première aventure terminée · lectrices',more:'Deux aventures commencées',d1:'Retour J+1',d7:'Retour J+7',buyer:'Achat simulé confirmé'},
+   {today:'Active today',week:'Active in 7 days',creation:'Character created · new',first:'Started a story',finish:'First story finished · readers',more:'Started two stories',d1:'Day 1 return',d7:'Day 7 return',buyer:'Confirmed simulation'});
   const top=(m)=>Object.entries(m).sort((a,b)=>b[1][0]-a[1][0]);
   const h=t=>'<h3>'+t+'</h3>';
   return '<p class="lead80">'+a.total+T(' participations · ',' participants · ')+a.spent+T(' perles dépensées',' pearls spent')+'</p>'+
    table(T(['Parcours','Taux · effectifs'],['Journey','Rate · counts']),Object.entries(labels).map(([k,v])=>[v,pct(a.stats[k])]))+
    '<p>'+T('Jours UTC depuis l’inscription à la bêta. J+1 et J+7 portent sur les journées révolues. Une aventure correspond à un épisode distinct ouvert pendant le test.','UTC days since joining. D1 and D7 include completed days only. Stories count distinct episodes opened during testing.')+'</p>'+
+   h(T('Fréquentation · 7 jours UTC','Visits · 7 UTC days'))+
+   table(T(['Jour','Participantes actives'],['Day','Active participants']),a.trend.map((v,i)=>[new Date((a.today-i)*day).toISOString().slice(0,10),v]))+
    h(T('Cœurs à prendre','Hearts'))+table(T(['Personnage','Lectrices','Ép. 2','Épisodes finis'],['Character','Readers','Ep. 2','Episodes finished']),top(a.hearts).map(([id,v])=>[label(id),...v]))+
    h(T('Dernières scènes sans progression depuis 24 h','No progress for 24 hours'))+
    '<p>'+T('Pauses possibles, rapportées aux lectrices de la scène.','Possible pauses among readers who reached the scene.')+'</p>'+
@@ -242,13 +251,14 @@ const Beta80=(()=>{
    if(!local)return;
    if(k==='leave')return show('<p>'+T('Les données de test seront supprimées et le code invalidé. La partie reste intacte.','Test data and code will be deleted. Your game stays intact.')+'</p>'+button('delete',T('Confirmer le retrait','Confirm withdrawal'))+button('menu',T('Annuler','Cancel')));
    if(k==='delete'){
-    removed=true;clearTimeout(timer);
+    removed=true;clearTimeout(timer);local.stopped=true;try{cache()}catch{}
     const s=await session();await s.db.collection('beta80').doc(local.code).delete();
-    local=undefined;localStorage.removeItem(store);modal.close();render(true);return toast(T('Données de test supprimées','Test data deleted'))
+    local=undefined;failed=false;localStorage.removeItem(store);modal.close();render(true);return toast(T('Données de test supprimées','Test data deleted'))
    }
    if(!active())return;
    if(k==='retry'){await sync();return menu()}
    if(k==='note')return feedback();
+   if((k==='survey'||k==='submit')&&(local.s.answers.length||Object.values(local.s.books).filter(b=>b.done).length<2))return;
    if(k==='survey')return survey();
    if(k==='send'){
     const text=q('text')?.value.trim().slice(0,300);if(!text||local.s.notes.length>=12)return;
@@ -265,5 +275,5 @@ const Beta80=(()=>{
    toast(k==='join'?T('Code refusé ou connexion impossible. Vérifiez que le code est valide et inutilisé.','Unable to join. Check your connection and unused code.'):T('Opération non confirmée. Vérifiez la connexion et réessayez.','Unconfirmed. Check connection and retry.'))
   }finally{busy=false}
  }
- return {init,action,handle,bar,tick,button,menu,aggregate,report,fresh,record,money}
+ return {debit,init,action,handle,bar,tick,button,menu,aggregate,report,fresh,record,money}
 })();
