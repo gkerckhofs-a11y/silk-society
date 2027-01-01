@@ -80,11 +80,28 @@ for(const id of 'FVLKGHOD'){
   let r=p.books69[id];
   const move=c=>{assert(!Books69.read(p,id).includes('undefined'),id+r.i);assert(Books69.move(id,r,String(c),String(r.step)),id+r.i+' '+c);r=p.books69[id]=JSON.parse(JSON.stringify(r))};
   const picks=id==='D'?{1:route%2,2:1,4:route>>1,7:1,11:2,16:route%2}:id==='O'?{2:1,4:route%2,5:1,10:1,11:route>>1,14:1,16:route%2}:id==='H'?{4:route%2,11:route>>1,16:route%2}:id==='F'?{4:route%2,15:route>>1,16:j===2?1:0}:id==='V'?{1:1,2:route%2,6:1,12:route>>1,13:route>>1,17:j===2?1:0}:{4:route%2,[id==='K'?10:11]:route>>1,16:j===2?1:0};
+  if(id==='K'){picks[3]=1;picks[15]=1}
   for(let n=0;n<(id==='V'?18:17);n++){move(picks[n]||0);assert(r.reply);move('continue')}
   assert.equal(r.locks.length,7);move(j-1);assert.equal(r.end,j);
   if(id!=='F'&&j>=3){move('private');if('HOD'.includes(id)){move('deeper');assert(Books69.read(p,id).includes(id+'42.webp'))}move('after')}
   move('preview');move('back');assert.equal(p.coins,300-cost)
  }
+}
+const nadir=Books69.catalog.K[0];
+for(const [f,ends] of [
+ [{kiss:true},[1,2,3]],
+ [{pals:true,window:true,give:true},[1,2]],
+ [{dance:true},[1,2]],
+ [{dance:true,window:true,give:true},[1,2,4]],
+ [{kiss:true,window:true,give:true},[1,2,3,4]]
+]){
+ const r={i:17,f,origin:1,locks:[],step:0};
+ assert.deepEqual(nadir.chapter(r).choices.map(c=>c.end),ends);
+}
+for(const stop of [false,true]){
+ const r={id:'K',scene:'K14',flags:{STOP:stop},locks:[],a:0,c:0};
+ const ids=edit51(r,sultanScene(r,{owned:[]})).choices.map(q=>q.id);
+ assert.deepEqual(ids,stop?['C','E']:['A','B','C','D','E']);
 }
 const d=Books69.catalog.D[0];
 assert.equal(new Set([1,2,3,4,5].map(origin=>d.chapter({i:0,origin,f:{}}).body)).size,5);
