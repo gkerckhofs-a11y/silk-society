@@ -62,6 +62,32 @@ with sync_playwright() as pw:
   assert p.evaluate("!SilkEnvironment.study && !window.SilkStudy && SilkNotices.html(SilkLanguage.current(),'firebase').includes('https://silksociety.app/suppression.html')")
   assert p.evaluate("!window.Wallet41 && SilkEnvironment.enabled && !Mobile43.backPress()")
   def pick(action):p.locator('[data-do="'+action+'"]').first.click()
+  # No real network. Exercise consent and withdrawal through the installed UI.
+  p.evaluate("""()=>{
+   window.original80=window.SilkSession;
+   window.events80=[];
+   window.SilkSession=async()=>({uid:'test',ts:()=>0,db:{collection:name=>({doc:id=>({
+    update:async v=>events80.push(v), delete:async()=>events80.push('delete')
+   })})}})
+  }""")
+  pick('beta80:menu')
+  p.locator('#b80code').fill('d'*32)
+  pick('beta80:join')
+  assert p.evaluate("!events80.length && !localStorage.getItem('silk.beta80')")
+  p.locator('#b80ok').check()
+  pick('beta80:join')
+  pick('beta80:note')
+  p.locator('#b80text').fill('<img src=x onerror=alert(1)>')
+  pick('beta80:send')
+  assert p.evaluate("""()=>{
+   const state=JSON.parse(events80.at(-1).state);
+   return state.notes.length===1 && !Beta80.report(Beta80.aggregate([state],Date.now())).includes('<img') && !state.profile
+  }""")
+  pick('beta80:menu')
+  pick('beta80:leave')
+  pick('beta80:delete')
+  assert p.evaluate("events80.at(-1)==='delete' && !localStorage.getItem('silk.beta80')")
+  p.evaluate("window.SilkSession=original80")
   pick('browse')
   assert p.locator('#modal').is_visible()
   pick('browse:F')

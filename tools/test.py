@@ -7,6 +7,7 @@ SUITES='pilot bond-street esmeralda legends cecilia dracula julian lazare leyla 
 def run(*args):
  subprocess.run(args,cwd=ROOT,check=True)
 if __name__=='__main__':
+ run('node','tests/beta80.cjs')
  run(sys.executable,'tests/build39.py')
  run(sys.executable,'tests/release39.py')
  run(sys.executable,'tests/hosting45.py')
