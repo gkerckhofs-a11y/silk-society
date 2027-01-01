@@ -256,7 +256,7 @@ service cloud.firestore {
     // Invitations privées. Le rôle ne peut être attribué que hors du client.
     function admin80() {
       return request.auth != null && request.auth.token.email_verified == true
-        && exists(/databases/$(database)/documents/betaAdmins80/$(request.auth.uid));
+        && get(/databases/$(database)/documents/betaAdmins80/$(request.auth.uid)).data.active == true;
     }
     match /beta80/{code} {
       function own() { return pilotOwner(resource.data.owner); }

@@ -172,5 +172,7 @@ async function beta80(a,b,password){
  expect(await remove(path,b.token),403,'Effacement tiers');
  expect(await remove(path,a.token),200,'Retrait');
  expect(await accept(a),403,'Réutilisation après retrait');
+ expect(await put(role+u.localId,'owner',{active:false}),200,'Suspension du rôle');
+ expect(await request(api+'/beta80',admin),403,'Accès retiré immédiatement');
  await remove(role+u.localId,'owner')
 }

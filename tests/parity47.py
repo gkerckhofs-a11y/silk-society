@@ -32,6 +32,13 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.add_init_script('window.localCourt=true')
    p.goto('https://'+host+'/index.html')
    assert 'V'+request['webVersion'] in p.inner_text('.fine')
+   entry=p.locator('[data-do="beta80:menu"]')
+   assert entry.inner_text().lower()==('bêta privée' if lang=='fr-BE' else 'private beta')
+   entry.click()
+   assert not p.locator('#b80ok').is_checked()
+   assert p.evaluate("!localStorage.getItem('silk.beta80')")
+   p.locator('[data-do="beta80:close"]').click()
+   assert not p.locator('#modal').is_visible()
    if lang=='fr-BE':
     p.evaluate("""async paths=>{
      for(const src of paths){
