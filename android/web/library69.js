@@ -46,7 +46,13 @@ const Books69=(()=>{
   else (p.library69??={})[id]=true;
   return true
  }
- function fresh(p,id){return {origin:last(p,id)||p.books69?.[id]?.origin,i:0,f:{},locks:[],step:0}}
+ function fresh(p,id){
+  const r={origin:last(p,id)||p.books69?.[id]?.origin,i:0,f:{},locks:[],step:0};
+  // Keep the third letter as it was when this reading started.
+  const reply=p.season?.mail?.D?.answers?.[2];
+  if(id==='D'&&(reply===0||reply===1))r.f[reply===0?'rainLetter':'snowLetter']=true;
+  return r
+ }
  function ask(p,id,second){
   if(!p||second&&(!extra(id)||!last(p,id)))return;
   const balance=p.coins,cost=second?sequelPrice(id):price(p,id);
@@ -100,7 +106,7 @@ const Books69=(()=>{
    img=id==='V'?[38,39,42][end-3]:r.suite?42:41;title=heading;body=r.suite?reply:start;sub='After Midnight';
    options=(!r.suite&&choice?doit('deeper',choice):'')+doit('after',loc('Lire l’épilogue','Read the epilogue'))
   }else if(end){
-   img=b.cover-6+end;[title,body]=b.finales[end];sub=loc('Épilogue · ','Epilogue · ')+end+' / 5';
+   img=b.cover-6+end;[title,body]=b.epilogue?b.epilogue(r):b.finales[end];sub=loc('Épilogue · ','Epilogue · ')+end+' / 5';
    options=b.letter(r)+(b.prive&&end>=3&&!data.quiet?doit('private',loc('En tête à tête · Scène privée','Alone together · Private scene')):'')+doit('preview',loc('Lire le début du troisième épisode','Read the opening of episode three'))+small('reset69:'+id,loc('Rejouer gratuitement','Replay for free'))
   }else if(r.reply){
    const prior=bilingual(id)?b.chapter({...r,i:r.i-1}):null;
@@ -130,7 +136,7 @@ const Books69=(()=>{
     const reactions={K:{pals:35},L:{pals:36,read:32},F:{flirt:39,veil:40,pins:41,kiss:42}};
     r.reply=e.text;r.title=a.title;r.unlock=e.lock||0;
     r.pic=reactions[id]?.[e.key]||(e.key==='kiss'?(id==='V'?42:41):a.pic);
-    if(bilingual(id)){r.lastChoice=+cmd;r.pic=({boots:40,under:38,cat:38,lion:40,tiny:38,glass:40,kiss:41})[e.key]||a.pic}
+    if(bilingual(id)){r.lastChoice=+cmd;r.pic=(id==='D'&&e.key==='rest'?34:0)||({boots:40,under:38,cat:38,lion:40,tiny:38,glass:40,kiss:41})[e.key]||a.pic}
     if(e.key)r.f[e.key]=true;if(e.lock)r.locks.push(e.lock);r.i++
    }
   }

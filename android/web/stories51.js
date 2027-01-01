@@ -433,6 +433,12 @@ const tests51={
  ]
 };
 const extra51={
+ "D06pulse":["Il tourne la tête vers la porte. Vous n’avez rien entendu. « Un pas dans la galerie ? » Il secoue la tête. « Votre cœur. Il vient de manquer un battement. »","He turns towards the door. You heard nothing. “A footstep in the gallery?” He shakes his head. “Your heart. It just missed a beat.”"],
+ "D07marble":["Il retire un éclat de marbre de sa manche. « Vous aviez dit un seul baiser. » Il regarde la pierre dans sa paume. « Je ne savais pas où mettre mes mains. »","He picks a sliver of marble from his cuff. “You said one kiss.” He looks at the stone in his palm. “I didn’t know what to do with my hands.”"],
+ "D07step":["Il s’arrête à un pas de vous. Exactement la distance que vous avez mise entre vous dans la chapelle.","He stops one step away. Exactly the distance you put between you in the chapel."],
+ "D08risk":["Risquer la morsure fatale pour une dernière danse.","Risk a fatal bite for one last dance."],
+ "D08safe":["Rentrer à Londres et danser de l’autre côté de la vitre.","Return to London and dance on the other side of the glass."],
+ "D08glass":["Vous franchissez la fenêtre et rabattez le battant. De l’autre côté du verre, Dracula lève la main. Vous y posez la vôtre. Un pas à gauche. Il suit. Au troisième temps, vous tournez sur vous-même. Quand vous revenez face à lui, il s’incline. Vous avez eu votre danse.","You step through the window and close it. On the other side of the glass Dracula raises his hand. You lay yours against it. One step to the left. He follows. On the third beat you turn. When you face him again, he bows. You had your dance."],
  "L13lamp":["Leyla baisse le volet de la lanterne d’opaline. « J’allais vous demander ce qui s’est passé pendant cette traversée. Mais je crois que je préfère savoir ce que vous avez regardé quand le bateau a quitté le quai. »","Leyla lowers the shutter of the opaline lantern. “I was going to ask what happened on that crossing. But I think I’d rather know what you were watching as the boat left the quay.”"],
  "L13shore":["« Une fenêtre. Je me demandais qui veillait si tard. »","“A window. I wondered who was up so late.”"],
  "L13ink":["« La troisième à partir de la gauche ? » Elle vous montre une tache d’encre au creux de son majeur. « J’y ai passé la nuit à chercher une phrase. »","“Third from the left?” She shows you an ink stain on her middle finger. “I spent the night there looking for a sentence.”"],
@@ -533,6 +539,22 @@ function edit51(r,s){
     q.ok={...q.ok,text:extra51.L11wind[0],a:5,c:6}
    }
    if(key==='A10')q.ok={...q.ok,text:extra51.A10draw[0]}
+  }
+ }
+ if(key==='D06'){
+  afterFirst(extra51.D06pulse[0]);
+  for(const q of s.choices){
+   if(q.id==='A'||q.id==='B')q.ok={...q.ok,flags:[...(q.ok.flags||[]),q.id==='A'?'MARBLE':'STEPBACK']};
+  }
+ }
+ if(key==='D07'&&(f.MARBLE||f.STEPBACK))afterFirst(extra51[f.MARBLE?'D07marble':'D07step'][0]);
+ if(key==='D08'&&(r.thirst??20)>=75){
+  for(const q of s.choices){
+   if(q.id==='B')q.label=extra51.D08risk[0];
+   if(q.id==='A'){
+    q.label=extra51.D08safe[0];
+    q.ok={...q.ok,text:extra51.D08glass[0]};
+   }
   }
  }
  if(key==='L09'){

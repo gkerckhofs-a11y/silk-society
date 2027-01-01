@@ -136,8 +136,23 @@ for(const stop of [false,true]){
 }
 const d=Books69.catalog.D[0];
 assert.equal(new Set([1,2,3,4,5].map(origin=>d.chapter({i:0,origin,f:{}}).body)).size,5);
+for(const thirst of [74,75,90]){
+ const r={id:'D',scene:'D08',flags:{PACT:true},a:90,c:90,thirst,locks:[]};
+ const q=edit51(r,draculaScene(r,{})).choices;
+ assert.equal(q[1].label.includes('fatale'),thirst>=75);
+ assert.equal(q[0].ok.end,1);assert.equal(q[1].ok.end,thirst>=75?2:3);
+}
+for(const reply of [undefined,0,1]){
+ const r=Books69.fresh({runs:{},tomorrow69:{D:1},season:{mail:{D:{answers:[0,1,reply]}}}},'D');
+ assert.equal(!!r.f.rainLetter,reply===0);assert.equal(!!r.f.snowLetter,reply===1);
+ assert.equal(d.chapter({...r,origin:2}).body,d.chapter({origin:2,i:0,f:{}}).body);
+}
+for(const [f,ends] of [[{rest:true,bye:true,fear:true},[1,2]],[{kiss:true},[1,2,3]],[{talk:true,space:true,bye:true,fear:true},[1,2,3,4]]]){
+ assert.deepEqual(d.chapter({i:17,f,origin:2,locks:[]}).choices.map(q=>q.end),ends);
+}
+assert.notEqual(d.epilogue({end:5,f:{sing:true}})[1],d.epilogue({end:5,f:{trumpet:true}})[1]);
 for(const cord of [0,1,2])for(const count of [6,7]){
- const r={i:11,origin:2,f:{space:true},locks:Array(count),step:0};
+ const r={i:11,origin:2,f:{space:true,bye:true,fear:true,talk:true},locks:Array(count),step:0};
  assert(Books69.move('D',r,String(cord),'0'));assert(!Books69.move('D',r,String(cord),'0'));
  assert.equal(!!r.f.sun,cord===2);
  r.i=17;delete r.reply;
