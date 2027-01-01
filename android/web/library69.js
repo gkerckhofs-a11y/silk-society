@@ -1,14 +1,17 @@
 // The first stories use their existing run IDs. Extra episodes live in the same profile.
 const Books69=(()=>{
+ const bilingual=id=>id==='H'||id==='O'||id==='D';
  const t=lang48, catalog={
  F:[book69F,'Le Brin de lilas','La treizième sonnette','Douze chambres, treize sonnettes. Qui a réservé une nuit à votre nom ?',18],
  V:[book69V,'Les Carnets de Valsay','Les fiancés de papier','La fiancée du lieutenant vous demande de lui présenter son futur mari.',19],
  L:[book69L,'Les Secrets de Leyla','L’Encre des trois ombrelles','Une lettre porte son parfum. Leyla jure ne jamais l’avoir écrite.',18],
  K:[book69K,'Les Deux Rives','L’Ombre du sultan','Nadir vous invite au théâtre. À votre arrivée, son ombre prend la parole.',18],
+ D:[book69D,t('Les Heures du comte','The Count’s Hours'),t('La Treizième Heure','The Thirteenth Hour'),t('À minuit, Londres se fige. Dracula frappe à votre fenêtre. « Je vous dois une minute. »','At midnight London stands still. Dracula taps on your window. “I owe you a minute.”'),18],
+ O:[book69O,t('Les Ombres de Venise','Shadows of Venice'),t('La Voix de la loge sept','The Voice in Box Seven'),t('À Corfou, la cantatrice s’effondre. Sa voix continue de chanter dans la loge d’Othello.','In Corfu the diva collapses. Her voice goes on singing in Othello’s box.'),18],
  H:[book69H,t('Les Hauts de Hurlevent','Wuthering Heights'),t('Le Lot n° 13','Lot No. 13'),t('Ce soir, on vend la première valse de Heathcliff. Il vous supplie de ne pas enchérir.','Heathcliff’s first waltz goes under the hammer tonight. He begs you not to bid.'),18],
  G:[book69G,'Les Nuits de Casanova','La Septième Nuit','Un livre raconte votre nuit avec Giacomo. Elle aura lieu demain.',18]
  };
- const language=id=>id==='H'?t('fr','en'):'fr';
+ const language=id=>bilingual(id)?t('fr','en'):'fr';
  const extra=id=>Object.hasOwn(catalog,id);
  const spent=(p,id)=>!!(p?.runs?.[id]||p?.library69?.[id]===true||Object.keys(p?.archive?.[id]||{}).length);
  const midnight=id=>id==='K'||id==='G';
@@ -43,14 +46,20 @@ const Books69=(()=>{
   else (p.library69??={})[id]=true;
   return true
  }
- function fresh(p,id){return {origin:last(p,id)||p.books69?.[id]?.origin,i:0,f:{},locks:[],step:0}}
+ function fresh(p,id){
+  const r={origin:last(p,id)||p.books69?.[id]?.origin,i:0,f:{},locks:[],step:0};
+  // Keep the third letter as it was when this reading started.
+  const reply=p.season?.mail?.D?.answers?.[2];
+  if(id==='D'&&(reply===0||reply===1))r.f[reply===0?'rainLetter':'snowLetter']=true;
+  return r
+ }
  function ask(p,id,second){
   if(!p||second&&(!extra(id)||!last(p,id)))return;
   const balance=p.coins,cost=second?sequelPrice(id):price(p,id);
   if(!cost||second&&p.books69?.[id])return;
   const title=second?catalog[id][2]:stories[id].title;
   pop(title,art(second?id+'15':stories[id].portrait,title,'wide storyPic28')+
-   '<div class="pass52" translate="no">'+(second?'<p lang="'+language(id)+'">'+catalog[id][3]+'</p><small>'+edition(id)+t('Épisode 2',id==='H'?'Episode 2':'Episode 2 · French text only')+'</small>':'')+
+   '<div class="pass52" translate="no">'+(second?'<p lang="'+language(id)+'">'+catalog[id][3]+'</p><small>'+edition(id)+t('Épisode 2',bilingual(id)?'Episode 2':'Episode 2 · French text only')+'</small>':'')+
    '<h3>'+price51(cost)+'</h3><p>'+t('Solde actuel','Balance')+' · '+price51(balance)+'</p>'+
    '<p>'+t('Relectures offertes. Aucun paiement en euros.','Unlock on this profile, with free replays. No real payment.')+'</p>'+
    (balance>=cost?'<p>'+t('Après achat','Remaining')+' · '+price51(balance-cost)+'</p>'+main('buy69',t('Confirmer et lire','Confirm and read')+' · '+price51(cost)):
@@ -69,7 +78,7 @@ const Books69=(()=>{
   return '<section class="serial52" data-saga="'+id+'" translate="no"><div class="heading53"><span class="tag52">'+s.short+'</span><h2>'+name+'</h2><p>'+hint+'</p></div>'+
    row(1,s.portrait,s.title,s.place+' · '+label(p,id),Hearts72.gate(p,id)?t('Voir les conditions','See requirements'):p.runs[id]?pending28(p.runs[id])?t('Reprendre','Continue'):t('Revoir la fin','Read ending'):t('Découvrir','Explore'),coverAction28(p,id))+
    (p.runs[id]?small('restart:'+id,t('Rejouer le premier épisode','Replay episode one')):'')+
-   row(2,id+'15',title,edition(id)+(r?t('Acquis','Owned'):price51(sequelPrice(id)))+' · '+count+t(' scènes',id==='H'?' scenes':' scenes · French only'),r?r.end?t('Revoir','Review'):t('Reprendre','Continue'):ready?t('Débloquer','Unlock'):t('Finir le 1','Finish part 1'),'read69:'+id,!ready)+
+   row(2,id+'15',title,edition(id)+(r?t('Acquis','Owned'):price51(sequelPrice(id)))+' · '+count+t(' scènes',bilingual(id)?' scenes':' scenes · French only'),r?r.end?t('Revoir','Review'):t('Reprendre','Continue'):ready?t('Débloquer','Unlock'):t('Finir le 1','Finish part 1'),'read69:'+id,!ready)+
    (r?small('reset69:'+id,t('Rejouer gratuitement','Free replay')):'')+
    '<div class="soon58"><span class="tag52">'+t('Épisode 3 · À venir','Episode 3 · Coming soon')+'</span>'+book.thirdTitle+
    (r?.end&&r.after?small('preview69:'+id,t('Lire l’extrait','Read preview')):'')+'</div></section>'
@@ -78,10 +87,22 @@ const Books69=(()=>{
   const priority=k=>data.sagaFocus54===k?10:p.books69?.[k]&&!p.books69[k].end?8:extra(k)&&last(p,k)?7:['F','V','L'].includes(k)?5:0;
   return [...list].sort((a,b)=>priority(b)-priority(a)).map(k=>extra(k)?section(p,k):Salon52.card(p,true,k)).join('')
  }
+ const upcoming={
+  J:t(['Les Abricots de novembre','Julian a refusé six concerts à Vienne. Dans le journal, il explique que vous le lui avez interdit.'],['Apricots in November','Julian turned down six concerts in Vienna. He tells the papers you forbade him to go.']),
+  S:t(['Le troisième salut','Esmeralda quitte la scène sous les bravos. Une seconde Esmeralda reste en piste. Elle porte votre bague.'],['The Third Bow','Esmeralda leaves the stage to thunderous applause. Another Esmeralda stays behind. She’s wearing your ring.']),
+  C:t(['Quatre mesures de silence','Cécilia lève sa baguette. À la place de la première note, quelqu’un dans le noir prononce votre prénom.'],['Four Bars of Silence','Cecilia raises her baton. Instead of the first note, someone in the dark speaks your name.']),
+  X:t(['Le spectateur invisible','Le marquis a loué la salle pour vous deux. Du fond de la loge condamnée, une voix réclame le second acte.'],['The Invisible Spectator','The marquis has booked the house for two. From the sealed box a voice demands the second act.']),
+  Y:t(['Le dernier carillon','Lazare pose sur votre établi une montre encore tiède. « Elle s’arrêtera la prochaine fois que vous me mentirez. »'],['The Last Chime','Lazare sets a warm watch on your bench. “It will stop the next time you lie to me.”']),
+  A:t(['Le portrait du lendemain','Adèle déplie le journal de demain. Votre dessin fait la une. Vous n’avez jamais vu la chambre où elle pose.'],['Tomorrow’s Portrait','Adèle unfolds tomorrow’s paper. Your drawing is on the front page. You’ve never seen the room where she’s posing.'])
+ };
+ function teaser(id){
+  const story=upcoming[id];if(!story)return '';
+  return '<aside class="teaser79" translate="no"><small>'+t('Épisode 2','Episode 2')+' · Coming soon</small><b>'+esc(story[0])+'</b><span>'+esc(story[1])+'</span></aside>'
+ }
  function onward(p,id){
-  if(!extra(id))return '';
+  if(!extra(id))return teaser(id);
   const row=catalog[id],r=p.books69?.[id];
-  return '<aside class="next52" translate="no">'+art(id+'15',row[2],'wide')+'<span class="tag52">'+edition(id)+t('Épisode 2',id==='H'?'Episode 2':'Episode 2 · French only')+'</span><h3>'+row[2]+'</h3><p>'+row[3]+'</p>'+
+  return '<aside class="next52" translate="no">'+art(id+'15',row[2],'wide')+'<span class="tag52">'+edition(id)+t('Épisode 2',bilingual(id)?'Episode 2':'Episode 2 · French only')+'</span><h3>'+row[2]+'</h3><p>'+row[3]+'</p>'+
    main('read69:'+id,r?t('Retrouver ma suite','Open my sequel'):t('Découvrir · ','Explore · ')+price51(sequelPrice(id)))+
    small('shelf:sagas:'+id,t('Tous les épisodes','All episodes'))+'</aside>'
  }
@@ -89,7 +110,7 @@ const Books69=(()=>{
  function read(p,id){
   const r=p.books69?.[id];if(!r||!extra(id))return home(p);
   const [b,,name,,count]=catalog[id],doit=(c,x)=>btn(route(id,r,c),esc(x),'choice69');
-  const end=r.end,scene=!end&&!r.reply&&b.chapter(r),loc=(fr,en)=>id==='H'?t(fr,en):fr;
+  const end=r.end,scene=!end&&!r.reply&&b.chapter(r),loc=(fr,en)=>bilingual(id)?t(fr,en):fr;
   let img,title,body,options='',sub=loc('Épisode 2 · ','Episode 2 · ')+name;
   if(r.preview){img=b.cover;title=b.thirdTitle;body=b.teaser(r);sub=loc('Épisode 3 · À venir','Episode 3 · Coming soon');options=doit('back',loc('Retour à l’épilogue','Back to the epilogue'))}
   else if(end&&r.private&&!r.after&&!data.quiet){
@@ -97,10 +118,10 @@ const Books69=(()=>{
    img=id==='V'?[38,39,42][end-3]:r.suite?42:41;title=heading;body=r.suite?reply:start;sub='After Midnight';
    options=(!r.suite&&choice?doit('deeper',choice):'')+doit('after',loc('Lire l’épilogue','Read the epilogue'))
   }else if(end){
-   img=b.cover-6+end;[title,body]=b.finales[end];sub=loc('Épilogue · ','Epilogue · ')+end+' / 5';
+   img=b.cover-6+end;[title,body]=b.epilogue?b.epilogue(r):b.finales[end];sub=loc('Épilogue · ','Epilogue · ')+end+' / 5';
    options=b.letter(r)+(b.prive&&end>=3&&!data.quiet?doit('private',loc('En tête à tête · Scène privée','Alone together · Private scene')):'')+doit('preview',loc('Lire le début du troisième épisode','Read the opening of episode three'))+small('reset69:'+id,loc('Rejouer gratuitement','Replay for free'))
   }else if(r.reply){
-   const prior=id==='H'?b.chapter({...r,i:r.i-1}):null;
+   const prior=bilingual(id)?b.chapter({...r,i:r.i-1}):null;
    img=r.pic;title=prior?.title||r.title;body=(prior?.choices[r.lastChoice]?.text||r.reply)+(r.unlock?'\n\n✧ « '+b.secrets[r.unlock-1]+' »':'');options=doit('continue',loc('Continuer','Continue'))
   }else{
    img=scene.pic;title=scene.title;body=scene.body;sub+=' · '+(r.i+1)+' / '+count;
@@ -124,12 +145,14 @@ const Books69=(()=>{
    const a=b.chapter(r),e=a.choices[+cmd];if(!e)return false;
    if(e.end){r.end=e.end;r.after=true}
    else{
-    r.reply=e.text;r.title=a.title;r.unlock=e.lock||0;r.pic=(id==='F'?{flirt:39,veil:40,pins:41,kiss:42}[e.key]:e.key==='kiss'?id==='V'?42:41:0)||a.pic;
-    if(id==='H'){r.lastChoice=+cmd;r.pic=({boots:40,under:38,kiss:41})[e.key]||a.pic}
+    const reactions={K:{pals:35},L:{pals:36,read:32},F:{flirt:39,veil:40,pins:41,kiss:42}};
+    r.reply=e.text;r.title=a.title;r.unlock=e.lock||0;
+    r.pic=reactions[id]?.[e.key]||(e.key==='kiss'?(id==='V'?42:41):a.pic);
+    if(bilingual(id)){r.lastChoice=+cmd;r.pic=(id==='D'&&e.key==='rest'?34:0)||({boots:40,under:38,cat:38,lion:40,tiny:38,glass:40,kiss:41})[e.key]||a.pic}
     if(e.key)r.f[e.key]=true;if(e.lock)r.locks.push(e.lock);r.i++
    }
   }
   r.step++;return true
  }
- return {extra,price,label,keep,ask,buy,section,shelf,catalog,sequelPrice,edition,onward,read,move,fresh,last}
+ return {teaser,extra,price,label,keep,ask,buy,section,shelf,catalog,sequelPrice,edition,onward,read,move,fresh,last}
 })();

@@ -4,7 +4,7 @@ function departure54(r){
  const f=r.flags||{};
  const first={episode:1,ending:r.end.end,exposed:!!r.won,friendship:r.end.end===2};
  if(r.id==='B')return {...first,known:!!(f.RECEIPT||f.FIBRE||f.WITNESS),quay:!!f.QUAI,
-  agreement:!!f.ACCORD,torn:!!f.TORN,gesture:!!f.GESTURE,late:!!f.LATE};
+  agreement:!!f.ACCORD,torn:!!f.TORN,gesture:!!f.GESTURE,baron:!!f.BARON,help:!!f.HELP,late:!!f.LATE};
  if(r.id==='E')return {...first,saved:!!f.SAUVE,debt:!!f.DETTE,drawing:!!f.DESSIN,gift:!!f.DON,kiss:!!f.BAISER};
  if(r.id==='M')return {...first,loan:!!f.LOAN,play:!!(f.RACE||f.PLAY||f.BET||f.ROW),letter:!!f.YOURLETTER};
  if(r.id==='R')return {...first,sold:!!f.SOLD,glass:!!f.GLASS,palm:!!f.PALM,kept:!!f.KEPT};

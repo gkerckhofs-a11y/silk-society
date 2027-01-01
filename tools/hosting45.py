@@ -11,6 +11,33 @@ from art52 import SAGA_ART, stage_illustrations
 PROJECT='silk-society'
 PILOT='31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be'
 from gallery49 import ATLASES
+PREVIOUS_77={
+    "index.html": "e9f74e2e796806e9edc720f854b19dedcd1f5ea3fe1b78e9db063479c8fc45a3",
+    "ui.js": "6cdb3ad7d980260dec8ec45bd3bde81e449c36767844e08852322c5ba977b1f5",
+    "style.css": "22deeabea2a082bbcc1d4bd1d87ecc3c2df9a0f7c6446a47cb07b7ebaac3bebf",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "8e8e7bdae5d8aa1ee08436f51d74004c5434b4efa935821a811e64c765ef780d",
+    "game.js": "151b796073da35b0653c9b76f484c267f49aad7f9523b137873c657d6c315431",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
+PREVIOUS_76={
+    "index.html": "43ddbb3729babef607375f59d6807f4d76c10e09678884438db86104ae6fab77",
+    "ui.js": "17f0c618858e40f59f39c13e23b9addbedb442941b8ca514d49f1913c5be9b85",
+    "style.css": "22deeabea2a082bbcc1d4bd1d87ecc3c2df9a0f7c6446a47cb07b7ebaac3bebf",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "8e8e7bdae5d8aa1ee08436f51d74004c5434b4efa935821a811e64c765ef780d",
+    "game.js": "151b796073da35b0653c9b76f484c267f49aad7f9523b137873c657d6c315431",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
+PREVIOUS_75={
+    "index.html": "0dbc6d690bcaa04d232243dcd7ebfceedda8ac20c49c43792d73fdb09c89ad92",
+    "ui.js": "9ce963d1732e2077cbe132995f5b3bdb6948da0585b1ac9f81c7238008f252f7",
+    "style.css": "22deeabea2a082bbcc1d4bd1d87ecc3c2df9a0f7c6446a47cb07b7ebaac3bebf",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "cloud.js": "8e8e7bdae5d8aa1ee08436f51d74004c5434b4efa935821a811e64c765ef780d",
+    "game.js": "151b796073da35b0653c9b76f484c267f49aad7f9523b137873c657d6c315431",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394"
+}
 PREVIOUS_74={
     "index.html": "3fda9780e40188754a6069c8041bca7e5cb4d9c568c98e5801b732e23f3c6989",
     "ui.js": "3bc5cd8fe496f9e4c9711711bdac00dab3f73a4156fc4f5fae3c4b61af2abb9a",
@@ -154,6 +181,7 @@ def package(out):
         shutil.copyfile(f,dest/f.name)
     m['files'].update({f.relative_to(site).as_posix():digest(f) for f in [site/NOTICE,*dest.iterdir()]})
     (out/'manifest.json').write_text(json.dumps(m,sort_keys=True,indent=2)+'\n')
+    print('Empreinte du paquet web',digest(out/'manifest.json'),flush=True)
     return {'target':'pilot','expectedPilot':PILOT,'manifestSha256':digest(out/'manifest.json'),
             'hostingMode':'preserve-live-v2','webVersion':m['version'],'catalogRevision':json.loads((site/INDEX).read_bytes())['revision']}
 
@@ -254,7 +282,7 @@ def publish(out,r,token):
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
         fingerprints={n:hashlib.sha256(current[n]).hexdigest() for n in WEB_FILES}
-        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54,PREVIOUS_55,PREVIOUS_56,PREVIOUS_58,PREVIOUS_59,PREVIOUS_69,PREVIOUS_70,PREVIOUS_72,PREVIOUS_73,PREVIOUS_74),'Interface concurrente'
+        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54,PREVIOUS_55,PREVIOUS_56,PREVIOUS_58,PREVIOUS_59,PREVIOUS_69,PREVIOUS_70,PREVIOUS_72,PREVIOUS_73,PREVIOUS_74,PREVIOUS_75,PREVIOUS_76,PREVIOUS_77),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
             for name,body in current.items():
