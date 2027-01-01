@@ -434,7 +434,7 @@ const tests51={
 };
 const extra51={
  echo_cup:["Huit heures chez Giacomo","Eight o’clock at Giacomo’s"],
- echo_sleeve:["Vous retournez votre tasse. Giacomo ouvre la bouche, la referme et remonte ses manches. « En général, à cet endroit, je dis quelque chose de magnifique. » Sa chaise touche la vôtre. « J’ai oublié quoi. »","You turn your cup over. Giacomo opens his mouth, closes it and rolls up his sleeves. “This is where I usually say something magnificent.” His chair touches yours. “I forget what.”"],
+ echo_sleeve:["« Jeudi, huit heures. » Vous retournez votre tasse. Giacomo ouvre la bouche, la referme et remonte ses manches. « En général, à cet endroit, je dis quelque chose de magnifique. » Sa chaise touche la vôtre. « J’ai oublié quoi. »","“Thursday at eight.” You turn your cup over. Giacomo opens his mouth, closes it and rolls up his sleeves. “This is where I usually say something magnificent.” His chair touches yours. “I forget what.”"],
  echo_apology:["« Pardonnez-moi. Je ne sais rien de ce qu’elle aurait voulu. »","“Forgive me. I know nothing of what she would have wanted.”"],
  echo_hill:["Le vent soulève la crinière de la jument. Il en défait un nœud, puis un autre. « J’aurais aimé qu’on me demande ce que je voulais, moi. » Vous attendez. Il finit par vous le dire. « Aujourd’hui, rentrer seul. »","The wind lifts the mare’s mane. He untangles one knot, then another. “I wish someone had asked what I wanted.” You wait. Finally he tells you. “Today, to ride home alone.”"],
  echo_rabbit:["Deux oreilles paraissent au-dessus de la lune. Le chat bondit. Othello vous tend le lapin déchiré. « Mon évêque demande à être remplacé. Vous êtes libre dimanche ? »","Two ears rise above the moon. The cat leaps. Othello hands you the torn rabbit. “My bishop needs an understudy. Are you free on Sunday?”"],
@@ -569,7 +569,7 @@ function echoes79(r,s){
   case 'H14':
    if(f.LIE||f.DOUBLE)update('A',(o,q)=>{q.label=line('apology');o.text=line('hill')});break;
   case 'O14':if(f.PALS)ending(2,o=>{o.text=line('rabbit')});break;
-  case 'F12':for(const id of 'ABCD')mark(id,'ROOM'+id);break;
+  case 'F12':if(f.PALS)for(const id of 'ABCD')mark(id,'ROOM'+id);break;
   case 'F14':{
    const room=['workshop','spoons','initials','rubber'].find((v,i)=>f['ROOM'+'ABCD'[i]]);
    if(room)ending(2,o=>{o.epilogue=line(room)});break
@@ -583,8 +583,8 @@ function echoes79(r,s){
   case 'N14':if(f.POST&&!f.SOLD&&!f.FORGE)beat('envelope');break;
   case 'Q14':mark('A','TUB');mark('C','BEND');break;
   case 'Q15':if(f.DOORS||f.TUB||f.BEND)beat(f.DOORS?'doors':f.TUB?'tub':'bend');break;
-  case 'T05':mark('C','ORANGE');break;
-  case 'T12':if(f.ORANGE&&f.PALS)beat('orange');break;
+  case 'T05':mark('C','SHARED_ORANGE');break;
+  case 'T12':if(f.SHARED_ORANGE&&f.PALS)beat('orange');break;
   case 'Z15':if(f.MANGO)beat('mango');break;
   case 'M11':update('A',(o,q)=>{q.label=line('knock');o.text=line('door')});break;
   case '715':mark('B','CAPITENNE');break;
