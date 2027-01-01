@@ -638,9 +638,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.locator('[data-heart="H"] [data-do="read69:H"]').click()
    p.locator('#modal [data-do="buy69"]').click()
    assert p.locator('.read69 h2').inner_text()==('La grise se souvient' if lang=='fr-BE' else 'The grey remembers')
-   p.locator('.read69 .choice69').first.click()
+   p.locator('.read69 .choice69').nth(1).click()
    p.reload()
-   assert p.evaluate("data.p.books69.H.origin===4&&data.p.books69.H.locks[0]===1")
+   assert p.evaluate("data.p.books69.H.f.mare&&data.p.books69.H.origin===4&&data.p.books69.H.locks[0]===1")
    assert p.evaluate('data.p.coins')==before-150
    assert not errors,errors
    p.evaluate("()=>{(data.p.tomorrow69??={}).O=4;pay(data.p,150,'Test');act('library')}")
