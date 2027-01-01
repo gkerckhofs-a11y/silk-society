@@ -181,6 +181,7 @@ def package(out):
         shutil.copyfile(f,dest/f.name)
     m['files'].update({f.relative_to(site).as_posix():digest(f) for f in [site/NOTICE,*dest.iterdir()]})
     (out/'manifest.json').write_text(json.dumps(m,sort_keys=True,indent=2)+'\n')
+    print('Empreinte du paquet web',digest(out/'manifest.json'),flush=True)
     return {'target':'pilot','expectedPilot':PILOT,'manifestSha256':digest(out/'manifest.json'),
             'hostingMode':'preserve-live-v2','webVersion':m['version'],'catalogRevision':json.loads((site/INDEX).read_bytes())['revision']}
 

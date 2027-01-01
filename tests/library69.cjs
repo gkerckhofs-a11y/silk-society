@@ -26,6 +26,11 @@ assert.equal(Books69.price(p,'F'),15);assert.equal(Books69.price(p,'L'),25);
 assert.equal(Books69.price(p,'K'),45);assert.equal(Books69.price(p,'R'),80);
 assert(Hearts72.gate(p,'R'));assert(!Books69.buy(p,'R',false,80));
 const all=Hearts72.home(p);
+for(const id of 'JSCXYA'){
+ const note=Books69.teaser(id);
+ assert(note.includes('Coming soon')&&all.includes(note)&&!note.includes('data-do='));
+ assert.equal(Books69.onward(p,id),note);
+}
 assert.equal(all.split('data-heart=').length,23);assert(!/undefined|NaN|Gratuit|Sagas/.test(all));
 assert(all.lastIndexOf('data-heart=')<all.indexOf('class="legends73"'));
 assert.equal(all.split('class="need74"').length-1,16);
@@ -80,6 +85,9 @@ for(const id of 'FVLKGHOD'){
   let r=p.books69[id];
   const move=c=>{assert(!Books69.read(p,id).includes('undefined'),id+r.i);assert(Books69.move(id,r,String(c),String(r.step)),id+r.i+' '+c);r=p.books69[id]=JSON.parse(JSON.stringify(r))};
   const picks=id==='D'?{1:route%2,2:1,4:route>>1,7:1,11:2,16:route%2}:id==='O'?{2:1,4:route%2,5:1,10:1,11:route>>1,14:1,16:route%2}:id==='H'?{4:route%2,11:route>>1,16:route%2}:id==='F'?{4:route%2,15:route>>1,16:j===2?1:0}:id==='V'?{1:1,2:route%2,6:1,12:route>>1,13:route>>1,17:j===2?1:0}:{4:route%2,[id==='K'?10:11]:route>>1,16:j===2?1:0};
+  if(id==='G')picks[12]=1;
+  if(id==='F')picks[6]=1;
+  if(id==='H')picks[0]=1;
   if(id==='L'){picks[2]=1;picks[12]=1}
   if(id==='K'){picks[3]=1;picks[15]=1}
   for(let n=0;n<(id==='V'?18:17);n++){move(picks[n]||0);assert(r.reply);move('continue')}
@@ -162,17 +170,17 @@ data.quiet=true;assert(!Books69.move('D',{step:0,end:3},'private','0'));data.qui
 const o=Books69.catalog.O[0];
 assert.equal(new Set([1,2,3,4,5].map(origin=>o.chapter({i:0,origin,f:{}}).body)).size,5);
 for(const signal of [false,true])for(const count of [6,7]){
- const r={i:17,f:{signal},locks:Array(count),step:0};
+ const r={i:17,f:{signal,sunday:true,hand:true},locks:Array(count),step:0};
  assert.equal(Books69.move('O',r,'4','0'),signal&&count===7)
 }
 const h=Books69.catalog.H[0];
 assert.equal(new Set([1,2,3,4,5].map(origin=>h.chapter({i:0,origin,f:{}}).body)).size,5);
 for(const cmd of [0,1,2]){
- const r={i:16,origin:1,f:{time:true},locks:[1,2,3,4,5,6],step:0};
+ const r={i:16,origin:1,f:{time:true,wall:true},locks:[1,2,3,4,5,6],step:0};
  assert(Books69.move('H',r,String(cmd),'0'));assert(!Books69.move('H',r,String(cmd),'0'));
  assert(Books69.move('H',r,'continue','1'));
- assert.equal(h.chapter(r).choices.length,cmd===2?4:5);
- delete r.f.time;assert.equal(h.chapter(r).choices.length,4);assert(!Books69.move('H',r,'4','2'));
+ assert.equal(h.chapter(r).choices.length,cmd===2?2:5);
+ delete r.f.time;assert.equal(h.chapter(r).choices.length,cmd===2?2:4);assert(!Books69.move('H',r,'4','2'));
 }
 data.quiet=true;const privateRun={step:0,end:5};
 assert(!Books69.move('H',privateRun,'private','0'));data.quiet=false;

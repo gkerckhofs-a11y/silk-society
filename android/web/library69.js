@@ -87,8 +87,20 @@ const Books69=(()=>{
   const priority=k=>data.sagaFocus54===k?10:p.books69?.[k]&&!p.books69[k].end?8:extra(k)&&last(p,k)?7:['F','V','L'].includes(k)?5:0;
   return [...list].sort((a,b)=>priority(b)-priority(a)).map(k=>extra(k)?section(p,k):Salon52.card(p,true,k)).join('')
  }
+ const upcoming={
+  J:t(['Les Abricots de novembre','Julian a refusé six concerts à Vienne. Dans le journal, il explique que vous le lui avez interdit.'],['Apricots in November','Julian turned down six concerts in Vienna. He tells the papers you forbade him to go.']),
+  S:t(['Le troisième salut','Esmeralda quitte la scène sous les bravos. Une seconde Esmeralda reste en piste. Elle porte votre bague.'],['The Third Bow','Esmeralda leaves the stage to thunderous applause. Another Esmeralda stays behind. She’s wearing your ring.']),
+  C:t(['Quatre mesures de silence','Cécilia lève sa baguette. À la place de la première note, quelqu’un dans le noir prononce votre prénom.'],['Four Bars of Silence','Cecilia raises her baton. Instead of the first note, someone in the dark speaks your name.']),
+  X:t(['Le spectateur invisible','Le marquis a loué la salle pour vous deux. Du fond de la loge condamnée, une voix réclame le second acte.'],['The Invisible Spectator','The marquis has booked the house for two. From the sealed box a voice demands the second act.']),
+  Y:t(['Le dernier carillon','Lazare pose sur votre établi une montre encore tiède. « Elle s’arrêtera la prochaine fois que vous me mentirez. »'],['The Last Chime','Lazare sets a warm watch on your bench. “It will stop the next time you lie to me.”']),
+  A:t(['Le portrait du lendemain','Adèle déplie le journal de demain. Votre dessin fait la une. Vous n’avez jamais vu la chambre où elle pose.'],['Tomorrow’s Portrait','Adèle unfolds tomorrow’s paper. Your drawing is on the front page. You’ve never seen the room where she’s posing.'])
+ };
+ function teaser(id){
+  const story=upcoming[id];if(!story)return '';
+  return '<aside class="teaser79" translate="no"><small>'+t('Épisode 2','Episode 2')+' · Coming soon</small><b>'+esc(story[0])+'</b><span>'+esc(story[1])+'</span></aside>'
+ }
  function onward(p,id){
-  if(!extra(id))return '';
+  if(!extra(id))return teaser(id);
   const row=catalog[id],r=p.books69?.[id];
   return '<aside class="next52" translate="no">'+art(id+'15',row[2],'wide')+'<span class="tag52">'+edition(id)+t('Épisode 2',bilingual(id)?'Episode 2':'Episode 2 · French only')+'</span><h3>'+row[2]+'</h3><p>'+row[3]+'</p>'+
    main('read69:'+id,r?t('Retrouver ma suite','Open my sequel'):t('Découvrir · ','Explore · ')+price51(sequelPrice(id)))+
@@ -142,5 +154,5 @@ const Books69=(()=>{
   }
   r.step++;return true
  }
- return {extra,price,label,keep,ask,buy,section,shelf,catalog,sequelPrice,edition,onward,read,move,fresh,last}
+ return {teaser,extra,price,label,keep,ask,buy,section,shelf,catalog,sequelPrice,edition,onward,read,move,fresh,last}
 })();

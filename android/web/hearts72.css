@@ -48,3 +48,10 @@
 .path74 .step74 strong{display:block;margin-bottom:4px;color:#ffda9d}
 .path74 .step74 p{margin:6px 0}
 .path74 button{white-space:normal;max-width:100%}
+
+.teaser79{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;margin:12px 0;padding:16px;border:1px solid #ba945880;border-radius:13px;background:linear-gradient(125deg,#412332,#211320);color:#fff1df;text-align:left;overflow-wrap:anywhere}
+.teaser79 small{font:700 .71rem/1.35 sans-serif;color:#efc484;letter-spacing:.08em;text-transform:uppercase}
+.teaser79 b,.track72 .teaser79 b{font:normal 1.15rem/1.16 Georgia,serif;margin:0}
+.teaser79 span{font:italic 1rem/1.32 Georgia,serif;color:#f5e1d6}
+.track72>.teaser79{scroll-snap-align:start;flex:0 0 min(82%,360px);margin:0;box-sizing:border-box}
+@media(min-width:800px){.track72>.teaser79{flex:1 1 36%}}

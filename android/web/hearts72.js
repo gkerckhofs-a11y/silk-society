@@ -116,6 +116,7 @@ const Hearts72=(()=>{
  function row(p,id){
   const s=stories[id],r=p.runs[id],extra=Books69.extra(id),second=Salon52.sequels.find(k=>Salon52.heart(k)===id);
   const gateText=gate(p,id),won=p.earned[id+'heart'],many=extra||second;
+  const preview=Books69.teaser(id);
   const details='shelf:sagas:'+id;
   function ep(n,image,caption,action,cta,muted=false){
    return btn(action,art(image)+'<span><small>'+t('Épisode ','Episode ')+n+'</small><b>'+esc(caption)+'</b><em>'+cta+'</em></span>','ep72'+(muted?' dim72':''))
@@ -133,8 +134,9 @@ const Hearts72=(()=>{
     (ready?'':ico('lock')+(extra?t('Finir l’épisode 1','Finish episode 1'):t('Voir les conditions','See requirements'))+' · ')+(extra?Books69.edition(id)+((id==='H'||id==='O'||id==='D')?'':t('','FR · ')):'')+state,!ready);
    cards+=btn(details,'<span>'+t('Épisode 3','Episode 3')+'</span><b>'+t('À venir','Coming soon')+'</b>','soon72')
   }
+  cards+=preview;
   return '<article class="heart72" data-heart="'+id+'"><div class="name72">'+btn(gateText?action:many?details:action,art(s.portrait)+'<span><strong>'+esc(local(character28[id]))+'</strong><small>'+(won?ico('heart')+t('Conquis','Won'):esc(local(s.place)))+'</small></span>','identity72')+
-   (many?'<div class="turn72">'+['prev','next'].map(dir=>btn('turn72:'+id+':'+dir,ico(dir),'',false,'aria-label="'+(dir==='next'?t('Épisode suivant','Next episode'):t('Épisode précédent','Previous episode'))+'"')).join('')+'</div>':'')+
+   ((many||preview)?'<div class="turn72">'+['prev','next'].map(dir=>btn('turn72:'+id+':'+dir,ico(dir),'',false,'aria-label="'+(dir==='next'?t('Épisode suivant','Next episode'):t('Épisode précédent','Previous episode'))+'"')).join('')+'</div>':'')+
    '</div>'+(gateText?btn(action,ico('lock')+esc(summary(p,id)),'need74'):'')+'<div class="track72">'+cards+'</div></article>'
  }
  function home(p){

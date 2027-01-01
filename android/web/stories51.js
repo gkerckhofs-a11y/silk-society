@@ -433,6 +433,48 @@ const tests51={
  ]
 };
 const extra51={
+ echo_cup:["Huit heures chez Giacomo","Eight o’clock at Giacomo’s"],
+ echo_sleeve:["Vous retournez votre tasse. Giacomo ouvre la bouche, la referme et remonte ses manches. « En général, à cet endroit, je dis quelque chose de magnifique. » Sa chaise touche la vôtre. « J’ai oublié quoi. »","You turn your cup over. Giacomo opens his mouth, closes it and rolls up his sleeves. “This is where I usually say something magnificent.” His chair touches yours. “I forget what.”"],
+ echo_apology:["« Pardonnez-moi. Je ne sais rien de ce qu’elle aurait voulu. »","“Forgive me. I know nothing of what she would have wanted.”"],
+ echo_hill:["Le vent soulève la crinière de la jument. Il en défait un nœud, puis un autre. « J’aurais aimé qu’on me demande ce que je voulais, moi. » Vous attendez. Il finit par vous le dire. « Aujourd’hui, rentrer seul. »","The wind lifts the mare’s mane. He untangles one knot, then another. “I wish someone had asked what I wanted.” You wait. Finally he tells you. “Today, to ride home alone.”"],
+ echo_rabbit:["Deux oreilles paraissent au-dessus de la lune. Le chat bondit. Othello vous tend le lapin déchiré. « Mon évêque demande à être remplacé. Vous êtes libre dimanche ? »","Two ears rise above the moon. The cat leaps. Othello hands you the torn rabbit. “My bishop needs an understudy. Are you free on Sunday?”"],
+ echo_workshop:["Mardi, Louise vous attend avec une sonnette démontée. « Notre premier client. Il a besoin d’un atelier. »","On Tuesday Louise is waiting with a dismantled bell. “Our first customer. He needs a workshop.”"],
+ echo_spoons:["Mardi, il y a deux cuillères sur le plan. « Nous allons vérifier combien de temps peut durer un petit déjeuner. »","On Tuesday two spoons lie on the plan. “We’re going to find out how long breakfast can last.”"],
+ echo_initials:["Mardi, Louise sort deux L brodés de sa poche. « Les initiales de ma grand-mère. Où les met-on ? » Vous lui faites une place sur le plan.","On Tuesday Louise takes two embroidered Ls from her pocket. “My grandmother’s initials. Where shall we put them?” You make room on the plan."],
+ echo_rubber:["Mardi, Louise vous offre une gomme. « Si vous effacez encore ce mur, vous aurez une bonne raison de revenir. »","On Tuesday Louise gives you an eraser. “Rub out that wall again and you’ll have a good reason to come back.”"],
+ echo_flour:["Il pose pour vous un dimanche, les manches roulées, les mains dans la farine. Sa mère glisse le portrait dans l’album, à la suite des officiers en grande tenue. Au crayon, elle ajoute deux mots. « Le voilà. »","One Sunday he poses for you, sleeves rolled up, hands in flour. His mother slips the portrait into the album after all the officers in full dress. In pencil she adds, “There he is.”"],
+ echo_mark:["Cette fois, c’est elle qui vous a demandé d’ouvrir l’objectif. Dans la glace, elle a déplacé votre menton de deux doigts. « C’est vous qui me cachiez la lumière. » Sur l’unique épreuve, elle en rit encore.","This time she asked you to open the lens. Watching the mirror, she nudged your chin aside. “You were blocking my light.” In the only print she’s still laughing."],
+ echo_street:["Elle tourne l’anse vers vous. « Pour Jeanne, j’accepte votre aide. Pour ce que vous m’avez caché, il me faudra un peu plus qu’une rue. » Elle vous laisse le temps de reprendre votre tasse. « Restez le temps du thé. »","She turns the handle towards you. “For Jeanne, I’ll take your help. For what you kept from me I’ll need more than a street.” She waits for you to take your cup. “Stay for tea.”"],
+ echo_ticket:["Gabriel retourne le billet et vous tend un crayon. « Les comédiens ont signé devant. Mais c’est pour votre ciel du deuxième acte que je suis revenu. »","Gabriel turns over his ticket and offers a pencil. “The actors signed the front. But it was your sky in the second act I came back for.”"],
+ echo_wave:["Son premier horizon a la courbe exacte de la moustache que vous lui avez peinte. « Vous pourriez m’aider au lieu de rire. » D’un coup de pinceau, vous en faites une vague.","His first horizon curves exactly like the moustache you painted on him. “You could help instead of laughing.” With one brushstroke you turn it into a wave."],
+ echo_envelope:["« Quand ouvrirez-vous le prochain ? » Noor retourne l’enveloppe. Elle dessine un hublot et un bout de mer. « Quand je ne verrai plus la côte. Sinon je vais descendre. »","“When will you open the next one?” Noor turns the envelope over and sketches a porthole and a strip of sea. “When I lose sight of land. Otherwise I’ll get off.”"],
+ echo_doors:["Au dos, six portes de votre main. Noor a dessiné la dernière entrouverte.","On the back are six doors in your hand. Noor has drawn the last one ajar."],
+ echo_tub:["Au dos du billet, Rosa a dessiné son petit baquet. Pour la première fois, vous reconnaîtriez son trait entre mille.","On the back of the note Rosa has drawn her little tub. For the first time you’d know her hand anywhere."],
+ echo_bend:["Tout en bas du billet, la rue tourne brusquement pour faire place aux signatures de Rosa et de Noor.","At the bottom of the note the street bends sharply to make room for Rosa’s and Noor’s signatures."],
+ echo_orange:["Le mécanicien glisse le double trois dans votre main. « Pour l’orange. Nous sommes quittes. » Nemo demande ce que vous complotez tous les deux.","The mechanic slips the double three into your hand. “For the orange. We’re even.” Nemo asks what the two of you are plotting."],
+ echo_mango:["« Et avec la mangue dans le turban, combien de temps avez-vous tenu sans rire ? » Il réfléchit. « Beaucoup moins que le peintre. » Au sixième essai, la bouche de Leela sourit.","“How long did you manage not to laugh with that mango in your turban?” He thinks. “Not nearly as long as the painter.” On the sixth attempt Leela’s mouth smiles."],
+ echo_knock:["« Voulez-vous me dicter le dimanche où vous rentrez ? »","“Would you like to dictate the Sunday you come home?”"],
+ echo_door:["Vous commencez par « Edmond entra ». Il vous prend la plume, barre les deux mots et écrit « J’ai frappé ». Vous attendez qu’il continue. Au bout d’un moment, il frappe doucement la table. De l’autre côté, vous répondez.","You start with “Edmond came in.” He takes your pen, crosses out the words and writes “I knocked.” You wait. After a while he taps the table softly. From the other side you knock back."],
+ echo_captain:["« Capitenne », répète Edmond en vous rendant la plume. « Vous aviez le premier mot. Mon père aurait aimé que vous gardiez la faute. » Au bas de la lettre, il a souligné les deux n.","“Capitenne,” Edmond repeats, handing back the pen. “You had the first word. Father would have liked you to keep the mistake.” He’s underlined the double n."],
+ echo_read:["« Je n’écrirais pas. Mais je peux relire. »","“I wouldn’t write. But I can read it over.”"],
+ echo_line:["Elle sort un billet de sa manche, raye trois mots et replie la feuille pour n’en laisser dépasser que la première ligne. « Pour aujourd’hui, tâchez de survivre à celle-ci. »","She draws a note from her sleeve, strikes out three words and folds the sheet until only the first line shows. “For today, see if you can survive that one.”"],
+ echo_fan:["« À vous de me donner ma réplique. » La marquise vous tend l’éventail. Vous l’ouvrez à demi. Elle hésite à son tour. « Ah. C’est donc cela que je vous ai fait. »","“Your turn to give me my line.” The marquise offers you the fan. You open it halfway. Now she hesitates. “Ah. So that’s what I did to you.”"],
+ echo_star:["« Vous avez signé trop loin. Je n’avais pas prévu de traverser tout le ciel. » Eleanor rapproche sa signature de la vôtre. Il reste entre les deux juste assez de place pour une étoile.","“You signed too far away. I hadn’t planned to cross the entire sky.” Eleanor moves her signature closer to yours. There’s just enough space between them for a star."],
+ echo_giulia:["« Vous avez demandé à Giulia comment elle signait. » Eleanor retire la plume de derrière son oreille. « Posez-moi la même question. »","“You asked Giulia how she signed her name.” Eleanor takes the pen from behind her ear. “Ask me the same question.”"],
+ echo_baron:["« Le baronnet vous manque ? » Dans la paume que vous lui offrez, il dessine deux oreilles immenses. Puis il y laisse reposer sa main.","“Do you miss the baronet?” In your open palm he traces two enormous ears. Then he rests his hand there."],
+ echo_simple:["« J’accepte. Mais je vous préviens, le spectacle est très long. » Un doigt après l’autre, il déplie sa main droite dans la vôtre.","“Yes. But I warn you, it’s a very long performance.” One finger at a time he opens his right hand in yours."],
+ echo_fog:["Julian dessine un point d’interrogation dans la buée du fiacre. Vous l’effacez comme il a effacé le vôtre. Pour une fois, il laisse le silence durer toute une mesure.","Julian draws a question mark in the mist on the carriage window. You wipe it away as he did yours. For once he lets the silence last a whole bar."],
+ echo_plume:["Le vendredi, vous recevez deux plumes attachées par un fil. Le marquis tire sur la sienne chaque fois que vous écrivez une réplique meilleure que la sienne.","On Friday two quills arrive tied together by a thread. The marquis tugs his whenever you write a better line."],
+ echo_critic:["Le vendredi, on vous livre le premier acte. Enterrement du critique. Une voix s’élève au premier rang. « J’espère au moins que vous avez coupé le second acte. »","On Friday the first act arrives. The critic’s funeral. A voice rises from the front row. “I hope you’ve at least cut the second act.”"],
+ echo_paper:["Le vendredi, une lettre arrive pliée en cocotte. Une aile porte votre rôle. Sur l’autre, le marquis a déjà rédigé trois versions de vos objections.","On Friday a letter arrives folded into a paper bird. Your part is on one wing. On the other the marquis has drafted three versions of your objections."],
+ echo_sorry:["« Vous vouliez en finir avec ce numéro. Je l’ai rejoué. Pardon. »","“You wanted to be done with that act. I repeated it. I’m sorry.”"],
+ echo_trunk:["Esmeralda referme la malle. Sa main reste un moment sur le fermoir. « Cette fois, vous m’avez entendue. » Le bateau siffle. Vous prenez votre billet et gagnez la passerelle.","Esmeralda closes the trunk. Her hand rests on the clasp. “This time you heard me.” The boat whistles. You take your ticket and walk up the gangway."],
+ echo_ear:["L’oreille impitoyable","The merciless ear"],
+ echo_bars:["« Coupez l’acte, mais laissez-moi les quatre dernières mesures. » Le mardi suivant, vous les reconnaissez dès le premier coup d’archet. Elle les a cachées dans l’ouverture. Du bout de sa baguette, Cécilia vous salue.","“Cut the act, but leave me the last four bars.” The next Tuesday you recognise them at the first sweep of the bow. She’s hidden them in the overture. Cécilia salutes you with her baton."],
+ echo_bench:["Le premier soir, Lazare apporte ses outils. À la troisième semaine, sous le banc que Rose a fait installer, il a glissé un petit établi. Vous choisissez ensemble la première fiole à ouvrir. Deux prénoms sur le verre. Rose et Baptiste.","On the first evening Lazare brings his tools. By the third week a tiny workbench sits beneath the bench Rose installed. You choose the first vial to open together. Two names on the glass. Rose and Baptiste."],
+ echo_tenor:["D’un coup de crayon, Adèle retire ses pincettes au ténor. « Qu’il se serve. Ce matin, je vous veux à ma table. » Elle fixe le gardénia d’émail à votre col.","With one stroke of the pencil Adèle takes the tongs away from the tenor. “Let him help himself. This morning I want you at my table.” She pins the enamel gardenia to your collar."],
+ echo_blank:["Adèle ouvre votre carnet à une page blanche. « Vous me dessinez de mémoire ? Je voudrais savoir ce que vous voyez quand je ne suis plus là. » Elle fixe le gardénia d’émail à votre col.","Adèle opens your sketchbook to a blank page. “Draw me from memory? I’d like to know what you see when I’m gone.” She pins the enamel gardenia to your collar."],
+ echo_ears:["Sur le portrait, Arthur a exagéré ses propres oreilles. Le baronnet tient enfin sa revanche.","In the portrait Arthur has exaggerated his own ears. The baronet has his revenge at last."],
  "D06pulse":["Il tourne la tête vers la porte. Vous n’avez rien entendu. « Un pas dans la galerie ? » Il secoue la tête. « Votre cœur. Il vient de manquer un battement. »","He turns towards the door. You heard nothing. “A footstep in the gallery?” He shakes his head. “Your heart. It just missed a beat.”"],
  "D07marble":["Il retire un éclat de marbre de sa manche. « Vous aviez dit un seul baiser. » Il regarde la pierre dans sa paume. « Je ne savais pas où mettre mes mains. »","He picks a sliver of marble from his cuff. “You said one kiss.” He looks at the stone in his palm. “I didn’t know what to do with my hands.”"],
  "D07step":["Il s’arrête à un pas de vous. Exactement la distance que vous avez mise entre vous dans la chapelle.","He stops one step away. Exactly the distance you put between you in the chapel."],
@@ -509,6 +551,61 @@ if(typeof window!=='undefined'&&window.SilkEnglish){
  for(const rows of [beats51,tests51,extra51])for(const line of Object.values(rows)){
   window.SilkEnglish[line.at(-2)]=line.at(-1)
  }
+}
+// Remember the exact action when several choices share a confidence.
+// Clone outcomes before editing: a single ending can back several buttons.
+function echoes79(r,s){
+ const f=r.flags||{},line=k=>extra51['echo_'+k][0];
+ const update=(id,change)=>{
+  const q=s.choices.find(c=>c.id===id);
+  if(q?.ok){q.ok={...q.ok};change(q.ok,q)}
+ };
+ const mark=(id,key)=>update(id,o=>{o.flags=[...(o.flags||[]),key]});
+ const beat=k=>{s.body+='\n\n'+line(k)};
+ const ending=(n,change)=>{for(const q of s.choices)if(q.ok?.end===n){q.ok={...q.ok};change(q.ok,q)}};
+ switch(r.scene){
+  case 'G14':
+   ending(4,o=>{o.endTitle=line('cup');if(f.CUP)o.text=line('sleeve')});break;
+  case 'H14':
+   if(f.LIE||f.DOUBLE)update('A',(o,q)=>{q.label=line('apology');o.text=line('hill')});break;
+  case 'O14':if(f.PALS)ending(2,o=>{o.text=line('rabbit')});break;
+  case 'F12':for(const id of 'ABCD')mark(id,'ROOM'+id);break;
+  case 'F14':{
+   const room=['workshop','spoons','initials','rubber'].find((v,i)=>f['ROOM'+'ABCD'[i]]);
+   if(room)ending(2,o=>{o.epilogue=line(room)});break
+  }
+  case 'V14':if(f.ALBUM&&f.BREAD)ending(2,o=>{o.epilogue=line('flour')});break;
+  case 'W15':mark('B','PILLOW');break;
+  case 'W16':if(!f.PILLOW)s.body=s.body.replace(/Cette fois, c’est elle qui vous a demandé d’ouvrir l’objectif[^\n]+/,line('mark'));break;
+  case 'U16':if(f.CONFESS)s.body=s.body.replace(/« La rue était un peu courte[^\n]+/,line('street'));break;
+  case 'P14':if(f.STOP)beat('ticket');break;
+  case 'I16':if(f.BLUE)beat('wave');break;
+  case 'N14':if(f.POST&&!f.SOLD&&!f.FORGE)beat('envelope');break;
+  case 'Q14':mark('A','TUB');mark('C','BEND');break;
+  case 'Q15':if(f.DOORS||f.TUB||f.BEND)beat(f.DOORS?'doors':f.TUB?'tub':'bend');break;
+  case 'T05':mark('C','ORANGE');break;
+  case 'T12':if(f.ORANGE&&f.PALS)beat('orange');break;
+  case 'Z15':if(f.MANGO)beat('mango');break;
+  case 'M11':update('A',(o,q)=>{q.label=line('knock');o.text=line('door')});break;
+  case '715':mark('B','CAPITENNE');break;
+  case '716':if(f.CAPITENNE)beat('captain');break;
+  case 'R13':update('C',(o,q)=>{q.label=line('read');o.text=line('line')});break;
+  case '817':if(f.REWRITE)beat('fan');break;
+  case 'E04':update('B',o=>{o.text=line('star')});break;
+  case '915':if(f.VOICE)beat('giulia');break;
+  case 'B09':mark('B','BARON');mark('C','HELP');break;
+  case 'B11':if(f.BARON)ending(5,o=>{o.text=o.text.replace('Pour tout geste de coquetterie, il ouvre la main droite et la laisse reposer bien en vue sur son genou.',line('ears'))});break;
+  case '604':update('C',o=>{if(!r.prior60?.help)o.text=line(r.prior60?.baron?'baron':'simple')});break;
+  case 'J12':mark('D','FOG');break;
+  case 'J14':if(f.FOG)beat('fog');break;
+  case 'X14':if(f.DISTANCE)ending(2,(o,q)=>{const k={A:'plume',B:'critic',D:'paper'}[q.id];if(k)o.epilogue=line(k)});break;
+  case 'S14':if(f.STOLE)update('E',(o,q)=>{q.label=line('sorry');o.text=line('trunk')});break;
+  case 'C12':ending(2,o=>{o.endTitle=line('ear');o.epilogue=line('bars')});break;
+  case 'Y14':if(!r.won)ending(4,o=>{o.epilogue=line('bench')});break;
+  case 'A10':mark('B','TENOR');mark('D','TABLE');break;
+  case 'A14':if(!f.TABLE)ending(5,o=>{o.text=line(f.TENOR?'tenor':'blank')});break
+ }
+ return s
 }
 function edit51(r,s){
  if(!s||!s.choices)return s;
@@ -587,7 +684,7 @@ function edit51(r,s){
  if(key==='E07')s.body=s.body.replace('Seules vos actions font avancer la pendule. Vous pouvez prendre le temps de réfléchir.',extra51.E07p[0]);
  if(['Y07','T11','P07'].includes(key))afterFirst(extra51[key+'p'][0]);
  if(['R01','R11'].includes(key))before(extra51[key+'p'][0]);
- return s
+ return echoes79(r,s)
 }
 // Stable presentation throughout reloads and retries. The engine always receives q.id.
 function readingOrder51(r,choices){
