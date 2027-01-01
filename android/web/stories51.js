@@ -433,6 +433,10 @@ const tests51={
  ]
 };
 const extra51={
+ "K14match":["La revanche du jeudi","Thursday’s rematch"],
+ "K14honest":["« Jeudi, au marché. Et je ne vous laisserai pas gagner. »","“Thursday at the market. And I won’t let you win.”"],
+ "K14stone":["Il vous tend le plus plat de ses galets. « Mon frère aurait dû vous rencontrer. » Il en garde un, presque rond, pour lui. « Celui-ci, c’est pour que vous ayez une chance. »","He offers you his flattest stone. “My brother should have met you.” He keeps a nearly round one for himself. “Just to give you a chance.”"],
+ "K13wait":["Il vous tend la main, paume ouverte. Le galet est encore tiède. « Celui-là, je vous le prête jusqu’à jeudi. » Vous refermez les doigts dessus. Il attend que vous leviez les yeux.","He holds out his hand, palm up. The stone is still warm. “You can borrow this one until Thursday.” You close your fingers around it. He waits for you to look up."],
  "X11quiet": [
   "Il lâche la feuille. Vous retenez votre souffle. Dans le silence, il retrouve la phrase de mémoire. « Une seconde de plus et la plume était à vous. »",
   "He drops the page. You hold your breath. In the silence he recalls his line. “One more second and the pen would have been yours.”"
@@ -524,6 +528,18 @@ function edit51(r,s){
     q.ok={...q.ok,text:extra51.L11wind[0],a:5,c:6}
    }
    if(key==='A10')q.ok={...q.ok,text:extra51.A10draw[0]}
+  }
+ }
+ if(key==='K13'&&f.STONE)s.body=s.body.replace('— Puis-je vous embrasser ?',extra51.K13wait[0]+'\n\n— Puis-je vous embrasser ?');
+ if(key==='K14'){
+  // Keep the original action IDs for saved games and the tarot replay.
+  if(f.STOP)s.choices=s.choices.filter(q=>q.id==='C'||q.id==='E');
+  for(const q of s.choices){
+   if(q.ok?.end===2)q.ok={...q.ok,endTitle:extra51.K14match[0]};
+   if(q.id==='E'){
+    q.label=extra51.K14honest[0];
+    q.ok={...q.ok,text:extra51.K14stone[0]};
+   }
   }
  }
  if(key==='L11')afterFirst(extra51.L11rule[0]);
