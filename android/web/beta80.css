@@ -1,0 +1,12 @@
+.b80{color:inherit;line-height:1.45;overflow-wrap:anywhere;max-width:100%;margin:.5rem auto}
+.b80 button,.b80 label,.b80 summary{min-height:44px;cursor:pointer}
+.b80 label,.b80 article,.b80 details{display:block;padding:.8rem;margin:.55rem 0;border:1px solid #bc925c75;border-radius:.7rem}
+.b80 input:not([type=checkbox]),.b80 select,.b80 textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.6rem;border:1px solid #a87f57;background:#fff8ee;color:#36172a;border-radius:.4rem}
+.b80 input[type=checkbox]{width:1.2rem;height:1.2rem;vertical-align:middle}
+.b80 .scroll80{overflow:auto}
+.b80 table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.b80 th,.b80 td{padding:.52rem .32rem;border-bottom:1px solid #bc925c55;text-align:right}
+.b80 th:first-child,.b80 td:first-child{text-align:left}
+.b80 .lead80{background:#52213b;color:#ffe4ae;border-radius:.6rem;padding:.8rem}
+.b80.strip80{display:flex;justify-content:center;flex-wrap:wrap;gap:.3rem;position:relative;z-index:2;margin:0 auto}
+.b80.strip80 button,.start28 .b80 button{width:auto;margin:0;font-size:.84rem;padding:.35rem .7rem}
