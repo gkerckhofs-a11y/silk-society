@@ -433,6 +433,11 @@ const tests51={
  ]
 };
 const extra51={
+ "L13lamp":["Leyla baisse le volet de la lanterne d’opaline. « J’allais vous demander ce qui s’est passé pendant cette traversée. Mais je crois que je préfère savoir ce que vous avez regardé quand le bateau a quitté le quai. »","Leyla lowers the shutter of the opaline lantern. “I was going to ask what happened on that crossing. But I think I’d rather know what you were watching as the boat left the quay.”"],
+ "L13shore":["« Une fenêtre. Je me demandais qui veillait si tard. »","“A window. I wondered who was up so late.”"],
+ "L13ink":["« La troisième à partir de la gauche ? » Elle vous montre une tache d’encre au creux de son majeur. « J’y ai passé la nuit à chercher une phrase. »","“Third from the left?” She shows you an ink stain on her middle finger. “I spent the night there looking for a sentence.”"],
+ "L14window":["Avec la pointe de sa cuillère, Leyla dessine une fenêtre dans les graines de sésame. « J’ai trouvé ma phrase. » Elle vous la souffle. « Le bateau est parti et, pour la première fois, j’ai regretté de ne pas savoir nager. »","With the tip of her spoon, Leyla draws a window in the sesame seeds. “I found my sentence.” She whispers it to you. “The boat left and, for the first time, I wished I knew how to swim.”"],
+ "L14quiet":["Leyla éteint la lanterne. « Votre traversée restera votre secret. » Elle partage le pain et vous tend le morceau le plus doré. « Pour ma part, je veux bien vous raconter pourquoi je garde toujours une lampe allumée. J’écris la nuit. »","Leyla puts out the lantern. “That crossing can be your secret.” She breaks the bread and offers you the golden half. “As for me, I’ll tell you why I always leave a light on. I write at night.”"],
  "K14match":["La revanche du jeudi","Thursday’s rematch"],
  "K14honest":["« Jeudi, au marché. Et je ne vous laisserai pas gagner. »","“Thursday at the market. And I won’t let you win.”"],
  "K14stone":["Il vous tend le plus plat de ses galets. « Mon frère aurait dû vous rencontrer. » Il en garde un, presque rond, pour lui. « Celui-ci, c’est pour que vous ayez une chance. »","He offers you his flattest stone. “My brother should have met you.” He keeps a nearly round one for himself. “Just to give you a chance.”"],
@@ -529,6 +534,19 @@ function edit51(r,s){
    }
    if(key==='A10')q.ok={...q.ok,text:extra51.A10draw[0]}
   }
+ }
+ if(key==='L09'){
+  const lamp=s.choices.find(q=>q.id==='E');
+  if(lamp)lamp.ok={...lamp.ok,flags:[...lamp.ok.flags,'LEYLA_LAMP']};
+ }
+ if(key==='L13'&&f.LEYLA_LAMP){
+  before(extra51.L13lamp[0]);
+  const talk=s.choices.find(q=>q.id==='A');
+  s.choices.push({id:'E',label:extra51.L13shore[0],ok:{...talk.ok,text:extra51.L13ink[0],flags:[...talk.ok.flags,'LEYLA_WINDOW']}});
+ }
+ if(key==='L14'){
+  if(f.LEYLA_LAMP)afterFirst(extra51[f.LEYLA_WINDOW?'L14window':'L14quiet'][0]);
+  if(f.FRIEND)s.choices=s.choices.filter(q=>q.id==='C'||q.id==='E');
  }
  if(key==='K13'&&f.STONE)s.body=s.body.replace('— Puis-je vous embrasser ?',extra51.K13wait[0]+'\n\n— Puis-je vous embrasser ?');
  if(key==='K14'){

@@ -80,12 +80,43 @@ for(const id of 'FVLKGHOD'){
   let r=p.books69[id];
   const move=c=>{assert(!Books69.read(p,id).includes('undefined'),id+r.i);assert(Books69.move(id,r,String(c),String(r.step)),id+r.i+' '+c);r=p.books69[id]=JSON.parse(JSON.stringify(r))};
   const picks=id==='D'?{1:route%2,2:1,4:route>>1,7:1,11:2,16:route%2}:id==='O'?{2:1,4:route%2,5:1,10:1,11:route>>1,14:1,16:route%2}:id==='H'?{4:route%2,11:route>>1,16:route%2}:id==='F'?{4:route%2,15:route>>1,16:j===2?1:0}:id==='V'?{1:1,2:route%2,6:1,12:route>>1,13:route>>1,17:j===2?1:0}:{4:route%2,[id==='K'?10:11]:route>>1,16:j===2?1:0};
+  if(id==='L'){picks[2]=1;picks[12]=1}
   if(id==='K'){picks[3]=1;picks[15]=1}
   for(let n=0;n<(id==='V'?18:17);n++){move(picks[n]||0);assert(r.reply);move('continue')}
   assert.equal(r.locks.length,7);move(j-1);assert.equal(r.end,j);
   if(id!=='F'&&j>=3){move('private');if('HOD'.includes(id)){move('deeper');assert(Books69.read(p,id).includes(id+'42.webp'))}move('after')}
   move('preview');move('back');assert.equal(p.coins,300-cost)
  }
+}
+const leyla=Books69.catalog.L[0];
+for(const [cmd,pic] of [[0,41],[1,36],[2,32]]){
+ const r={i:16,origin:1,f:{},locks:[],step:0};
+ assert(Books69.move('L',r,String(cmd),'0'));
+ assert.equal(r.pic,pic);
+}
+for(const [f,ends] of [
+ [{kiss:true},[1,2,3]],
+ [{pals:true,consent:true,silence:true},[1,2]],
+ [{read:true,consent:true,silence:true},[1,2,4]],
+ [{kiss:true,consent:true},[1,2,3]],
+ [{kiss:true,silence:true},[1,2,3]],
+ [{kiss:true,consent:true,silence:true},[1,2,3,4]]
+]){
+ const r={i:17,f,origin:1,locks:[],step:0};
+ assert.deepEqual(leyla.chapter(r).choices.map(c=>c.end),ends);
+}
+for(const friend of [true,false]){
+ const r={id:'L',scene:'L09',flags:{FRIEND:friend},locks:[],a:0,c:0};
+ const scene=()=>edit51(r,leylaScene(r,{owned:['opallamp']}));
+ const byId=id=>scene().choices.find(q=>q.id===id);
+ assert(!byId('D').ok.flags.includes('LEYLA_LAMP'));
+ for(const key of byId('E').ok.flags)r.flags[key]=true;
+ assert(r.flags.WIND&&r.flags.LEYLA_LAMP);
+ r.scene='L13';
+ for(const key of byId('E').ok.flags)r.flags[key]=true;
+ r.scene='L14';
+ assert(scene().body.includes('J’ai trouvé ma phrase'));
+ if(friend)assert.deepEqual(scene().choices.map(q=>q.id),['C','E']);
 }
 const nadir=Books69.catalog.K[0];
 for(const [f,ends] of [

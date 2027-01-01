@@ -127,7 +127,9 @@ const Books69=(()=>{
    const a=b.chapter(r),e=a.choices[+cmd];if(!e)return false;
    if(e.end){r.end=e.end;r.after=true}
    else{
-    r.reply=e.text;r.title=a.title;r.unlock=e.lock||0;r.pic=(id==='K'&&e.key==='pals'?35:id==='F'?{flirt:39,veil:40,pins:41,kiss:42}[e.key]:e.key==='kiss'?id==='V'?42:41:0)||a.pic;
+    const reactions={K:{pals:35},L:{pals:36,read:32},F:{flirt:39,veil:40,pins:41,kiss:42}};
+    r.reply=e.text;r.title=a.title;r.unlock=e.lock||0;
+    r.pic=reactions[id]?.[e.key]||(e.key==='kiss'?(id==='V'?42:41):a.pic);
     if(bilingual(id)){r.lastChoice=+cmd;r.pic=({boots:40,under:38,cat:38,lion:40,tiny:38,glass:40,kiss:41})[e.key]||a.pic}
     if(e.key)r.f[e.key]=true;if(e.lock)r.locks.push(e.lock);r.i++
    }
