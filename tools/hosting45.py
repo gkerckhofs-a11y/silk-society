@@ -177,6 +177,7 @@ def package(out):
     assert digest(out/'manifest.json')==PILOT,'Version web différente du pilote vérifié'
     site=out/'site'
     m['version']=web(site)
+    print('Interface validée',json.dumps({n:digest(site/n) for n in sorted(WEB_FILES)}),flush=True)
     stage_illustrations(site)
     m['files'].update({name:digest(site/name) for name in WEB_FILES|ATLASES|SAGA_ART})
     subprocess.run(['node',str(ROOT/'tools/catalog44.cjs')],check=True)
