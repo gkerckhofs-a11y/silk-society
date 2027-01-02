@@ -68,7 +68,7 @@ const Court81=(()=>{
  }
  function home(){
   const m=current();if(!m)return;
-  if(!m.visible)return popup(head(T('Votre salon privé','Your private salon'))+line('Prestige · '+m.total+' · '+titles({...m,style:'x'}))+progress(m)+big('edit',T('Participer aux échanges','Join social play'))+gallery(m)+cmd('reset',T('Tout afficher','Show all')));
+  if(!m.visible)return popup(head(T('Votre salon privé','Your private salon'))+line('Prestige · '+m.total+' · '+titles({...m,style:'x'}))+progress(m)+(state.privateOnly?line(T('Les six invitations restent jouables sur cet appareil. Les échanges entre membres sont indisponibles pour le moment.','Play the six invitations on this device. Member exchanges are currently unavailable.'))+cmd('open',T('Actualiser','Refresh')):big('edit',T('Participer aux échanges','Join social play')))+gallery(m)+cmd('reset',T('Tout afficher','Show all')));
   const a=state.people,inbox=a.filter(z=>z.incoming.offer||z.incoming.status==='ask');
   const rooms=a.filter(z=>(!filters.house||z.house===filters.house)&&(!filters.style||z.style===filters.style)&&(!filters.free||z.available)&&
     (filters.tier==null||z.tier===filters.tier)&&(!choosing||(!z.branch&&z.available)));
@@ -136,7 +136,44 @@ const Court81=(()=>{
   }catch(err){error=err.reason||'unavailable'}
   e.ranks(list);localStorage.setItem('court81-demo',JSON.stringify(list));return {...e.view(m,list,now),error}
  }
+ function solo(p,x){
+  const m=engine81.fresh(p.member,p.house,p.member,'');
+  engine81.refresh(m,x.books);engine81.ranks([m]);
+  const trail=data.trail81?.member===p.member?data.trail81.moves:[];
+  for(const a of trail){
+   engine81.change(m,null,a,Date.now());engine81.ranks([m])
+  }
+  if(x.action==='story'){
+   engine81.change(m,null,x,Date.now());engine81.ranks([m]);
+   if(m.tales[x.npc]>x.step){
+    const {npc,step,pick}=x;
+    data.trail81={member:p.member,moves:[...trail,{action:'story',npc,step,pick}]};persist()
+   }
+  }
+  return {...engine81.view(m,[m],Date.now()),privateOnly:true}
+ }
  async function request(p,x){
+  if(x.action==='story'&&state?.privateOnly)return solo(p,x);
+  if(x.action!=='view')return online(p,x);
+  const d=data;
+  let result;
+  try{result=await online(p,x)}catch(err){
+   if(data!==d||data.p!==p||d.connected81===p.member||window.localCourt)throw err;
+   return solo(p,x)
+  }
+  if(data!==d||data.p!==p)throw Error('session');
+  if(d.trail81?.member===p.member){
+   for(const a of d.trail81.moves){
+    if(result.me.tales[a.npc]>a.step)continue;
+    result=await online(p,{...a,books:x.books});
+    if(data!==d||data.p!==p||result.me.tales[a.npc]<=a.step)throw Error('sync')
+   }
+   delete d.trail81
+  }
+  if(d.connected81!==p.member){d.connected81=p.member;persist()}
+  return result
+ }
+ async function online(p,x){
   if(window.localCourt)return offline(p,x);
   const s=await window.SilkSession();if(s.uid!==p.member)throw Error('session');
   const user=firebase.auth().currentUser;if(user?.uid!==p.member)throw Error('session');
@@ -207,5 +244,5 @@ const Court81=(()=>{
    if(data===d&&modal.open)popup(line(pending?T('Envoi à vérifier. Les éventuelles perles restent réservées jusqu’à la vérification.','Pending delivery. Any pearls are reserved until verification.'):T('Cour indisponible. Vérifiez la connexion et réessayez.','Court unavailable. Check your connection and retry.'))+cmd('open',T('Réessayer','Retry')))
   }finally{working=false}
  }
- return {handle,banner,books}
+ return {handle,banner,books,solo}
 })();
