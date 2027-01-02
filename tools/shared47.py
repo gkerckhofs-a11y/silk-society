@@ -137,7 +137,16 @@ function play80(action){""")
     ui("app.innerHTML=(unavailable?", "Beta80.tick();app.innerHTML=(page==='intro'?'':Beta80.bar())+(unavailable?")
     ui("libraryTab=data.shelf||'books';if(data.p&&window.Season)", "Beta80.init();libraryTab=data.shelf||'books';if(data.p&&window.Season)")
     with (dest/'style.css').open('a') as f:
-        f.write('\\n'+(source/'beta80.css').read_text())
+        f.write('\n'+(source/'beta80.css').read_text())
+
+    # Reuse the same transition rules in the isolated browser test harness.
+    engine=(ROOT/'server/court81/engine.cjs').read_text().replace('module.exports=', 'return ')
+    ui('const Beta80=(()=>{',"const engine81=(()=>{\n"+engine+"\n})();\n"+(source/'nobles81.js').read_text()+'\n'+(source/'court81.js').read_text()+'\nconst Beta80=(()=>{')
+    ui("if(action.startsWith('beta80:'))","if(action.startsWith('salon81:'))return Court81.handle(...action.split(':').slice(1));\n if(action.startsWith('beta80:'))")
+    court("let h=head+'<div class=\"identity\">'","let h=head+Court81.banner(p)+'<div class=\"identity\">'")
+    ui("chips('tab',tabs,storeTab)","Court81.banner(p,true)+chips('tab',tabs,storeTab)")
+    with (dest/'style.css').open('a') as f:
+        f.write('\n'+(source/'court81.css').read_text().replace('SPRITE81',(source/'court81.b64').read_text().strip()))
 
 def web(site):
     apply_shared(site)

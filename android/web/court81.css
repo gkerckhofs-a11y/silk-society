@@ -1,0 +1,22 @@
+.silk81{padding:.75rem 0;text-align:center;line-height:1.45}
+.silk81 button,.silk81 select{width:100%;margin:.28rem 0;white-space:normal;height:auto;min-height:44px}
+.silk81 select{padding:.6rem;background:#301c2c;color:#ffe9be;border:1px solid #977655;border-radius:.65rem}
+.silk81 label{display:block;text-align:left;margin:.4rem 0}
+.silk81 progress{width:95%;accent-color:#c9955c}
+.silk81 .person81{display:flex;align-items:center;text-align:left;gap:.8rem;margin:.5rem auto;justify-content:center}
+.silk81 .person81 img,.silk81 .portrait81{width:4.5rem;height:5.5rem;object-fit:cover;object-position:top;border-radius:48% 48% 10px 10px;border:1px solid #d5ad76}
+.silk81 .tiers81{display:flex;flex-direction:column;align-items:center;margin-bottom:1rem}
+.silk81 .tiers81 button{width:var(--w,100%);margin:.1rem auto;font-size:.86rem}
+.silk81 .tiers81 button:nth-child(1){--w:72%}
+.silk81 .tiers81 button:nth-child(2){--w:76%}
+.silk81 .tiers81 button:nth-child(3){--w:80%}
+.silk81 .tiers81 button:nth-child(4){--w:84%}
+.silk81 .tiers81 button:nth-child(5){--w:89%}
+.silk81 .tiers81 button:nth-child(6){--w:94%}
+.silk81 .portraitN81{display:inline-block;width:8rem;max-width:100%;aspect-ratio:2/3;background-image:url(data:image/webp;base64,SPRITE81);background-size:300% 200%;background-position:0 0;border-radius:4rem 4rem .8rem .8rem;border:1px solid #c8a467}
+.silk81 .person81 .portraitN81{flex:0 0 4.5rem}
+.silk81 .pos1{background-position:50% 0}
+.silk81 .pos2{background-position:100% 0}
+.silk81 .pos3{background-position:0 100%}
+.silk81 .pos4{background-position:50% 100%}
+.silk81 .pos5{background-position:100% 100%}
