@@ -32,3 +32,18 @@ e.refresh(n,[...'WFVLKGHODPNTMREBJSXCYA'].map(v=>v+'15'));e.ranks([n]);assert(n.
 const rivals=[n,...Array.from({length:5},(_,i)=>({...n,id:'r'+i}))];e.ranks(rivals);
 assert.equal(rivals.filter(r=>r.tier===5).length,3);assert.equal(rivals.filter(r=>r.tier===6).length,1);
 console.log('Court 81 · prestige, gifts, cooldown, consent, branches, limits, rivals, six fictional hearts OK');
+const vm=require('node:vm'),fs=require('node:fs');
+const sandbox={data:{},persist(){},engine81:e};
+const runtime=vm.runInNewContext(fs.readFileSync('android/web/court81.js','utf8')+';Court81',sandbox);
+const person={member:'samplemember',house:'Clairval'};
+function solo(action='view',step=0,pick=0){return runtime.solo(person,{action,npc:0,step,pick,books:[]})}
+assert(solo().privateOnly);
+assert.equal(solo('story',0,1).me.tales[0],0);
+for(const [i,pick] of [0,1,0].entries())solo('story',i,pick);
+assert.equal(solo().me.laurels,80);
+assert.equal(sandbox.data.trail81.moves.length,3);
+const syncTarget=e.fresh(person.member,person.house,person.member,'');
+for(const op of sandbox.data.trail81.moves)e.change(syncTarget,null,op,Date.now());
+assert.equal(syncTarget.laurels,80);
+assert.equal(runtime.solo({...person,member:'othermember'},{action:'view',books:[]}).me.laurels,0);
+console.log('Salon privé · reprise et séparation des profils OK');
