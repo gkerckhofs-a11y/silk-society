@@ -35,3 +35,41 @@
 .table84 strong{color:#ffdc92;font:2rem Georgia,serif}
 .silk81 summary{cursor:pointer;padding:.65rem;color:#ffe1a5}
 .silk81 select{min-width:0;max-width:100%;box-sizing:border-box}
+.silk81 .launchCourt,.silk81 .tabsCourt,.silk81 .foldersCourt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0 0 .85rem}
+.silk81 .launchCourt button,.silk81 .tabsCourt button,.silk81 .foldersCourt button,.silk81 .guestCourt{min-width:0;margin:0;box-sizing:border-box;line-height:1.28;letter-spacing:normal;text-transform:none;color:#f8e6d3;background:#302033;border:1px solid #865f50;border-radius:.9rem;font:inherit;overflow-wrap:anywhere}
+.silk81 .launchCourt .tileCourt{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.32rem;padding:.85rem;text-align:left;background:linear-gradient(145deg,#512a3c,#2c1b2f);box-shadow:inset 0 0 16px #2c152c}
+.silk81 .launchCourt .tileCourt:first-child,.silk81 .nextCourt{background:linear-gradient(130deg,#673148,#341e34);border-color:#e4b580}
+.silk81 .tileCourt svg,.silk81 .splitCourt svg{color:#efc58d;flex:none}
+.silk81 .tileCourt b,.silk81 .guestCourt b,.silk81 .splitCourt>b{font:600 1.16rem/1.18 Georgia,serif}
+.silk81 .tileCourt small,.silk81 .guestCourt small,.silk81 .pendingCourt small{display:block;font:normal .86rem/1.36 system-ui;color:#e5cbaa}
+.silk81 .tabsCourt,.silk81 .foldersCourt{gap:.24rem}
+.silk81 .tabsCourt button,.silk81 .foldersCourt button{padding:.35rem .15rem;font:600 .85rem/1.25 system-ui;border-radius:.6rem}
+.silk81 .foldersCourt{grid-template-columns:repeat(3,minmax(0,1fr));margin:.6rem 0}
+.silk81 [aria-current=page]{background:#f4d6ab!important;border-color:#f4d6ab!important;color:#361d2a!important}
+.silk81 button:focus-visible{outline:2px solid #ffd798;outline-offset:2px}
+.silk81 .guestCourt{display:flex;align-items:center;text-align:left;gap:.85rem;padding:.6rem;margin:.5rem 0}
+.silk81 .guestCourt .portraitN81{width:4.25rem;flex:none;box-sizing:border-box}
+.silk81 .guestCourt>span+span{display:grid;gap:.15rem;min-width:0}
+.silk81 .guestCourt em{font-size:.92rem}
+.silk81 .guestCourt strong{color:#f6cb90;font-size:.88rem}
+.silk81 .lockedCourt strong{color:#d8c8c0}
+.silk81 .guestCourt svg{height:1em;width:1em}
+.silk81 .splitCourt{display:flex;align-items:center;justify-content:space-between;gap:.5rem;text-align:left}
+.silk81 .splitCourt button{width:auto;padding:.45rem;display:flex;align-items:center;gap:.2rem;font-size:.88rem}
+.silk81 .splitCourt svg{width:1rem}
+.silk81 .filterCourt,.silk81 .pendingCourt,.silk81 .flashCourt{padding:.5rem .75rem;margin:.65rem 0;border-radius:.85rem;border:1px solid #ad8766;background:#402237;color:#fce5cc}
+.silk81 .filterCourt summary{display:flex;gap:.5rem;justify-content:center;align-items:center}
+.silk81 .filterCourt summary::after{content:'＋';margin-left:auto}
+.silk81 .filterCourt[open] summary::after{content:'−'}
+.silk81 .pendingCourt button{display:block}
+.silk81 .tiers81 button{font-size:.88rem;padding:.45rem .2rem}
+.silk81 .person81 span,.silk81 .splitCourt b,.silk81 p{min-width:0;overflow-wrap:anywhere}
+.silk81 .person81 img{flex:none}
+.silk81 button[data-do="salon81:home"]{display:block;width:auto;border:0;background:transparent;color:#ffdbad;padding:.4rem;text-align:left}
+.silk81 button[data-do="salon81:home"]+.portraitN81{margin:0 auto}
+.silk81 .card83{margin-left:0;margin-right:0}
+.silk81 .card83 button{overflow-wrap:anywhere}
+.courtLegacy{border-top:1px solid #bc9364;margin-top:1rem;padding-top:1rem}
+.courtLegacy>summary{cursor:pointer;min-height:44px;font:1.18rem Georgia,serif}
+@media(min-width:500px){.silk81 .tabsCourt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:370px){dialog:has(.silk81){padding-inline:.78rem}.silk81 .guestCourt{gap:.55rem}.silk81 .guestCourt .portraitN81{width:3.7rem}.silk81 .splitCourt{flex-wrap:wrap}}

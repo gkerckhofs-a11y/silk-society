@@ -11,12 +11,12 @@ const Court81=(()=>{
  const line=h=>'<p>'+h+'</p>',head=h=>'<h3>'+h+'</h3>';
  const name=m=>'Nº '+esc(m.id.slice(-5))+' · '+esc(m.house);
  const badge=m=>'<div class="person81">'+art('face'+m.face)+'<span><b>'+name(m)+'</b><br>'+titles(m)+' · '+m.total+' '+T('pts','pts')+(m.sovereign?' ♛':'')+'</span></div>';
- let state,owner,working=false,filters={},choosing=false;
+ let state,owner,activeId,working=false,filters={},choosing=false;
  const matches82=z=>!wanted82()||z.style===wanted82();
  const members82=()=>state.people.filter(matches82);
- const current=()=>owner===data.p&&state?.me;
+ const current=()=>owner===data.p&&activeId===data.p?.member&&state?.me;
  const popup=h=>pop(T('La Cour','The Court'),box(h));
- const back81=()=>cmd('home',T('Retour à la pyramide','Back to the pyramid'));
+ const back81=()=>cmd('home','‹ '+sections()[area]);
  function books(p){
   const result=[];
   for(const [id,ends] of Object.entries(p.archive||{})){
@@ -26,11 +26,22 @@ const Court81=(()=>{
   for(const [id,r] of Object.entries(p.books69||{}))if(r.end)result.push(id+'2'+r.end);
   return result
  }
+ let area='invites',folder='in',returnY=0,notice='';
+ const sections=()=>({invites:T('Invitations','Invitations'),members:T('Membres','Members'),mail:T('Courrier','Mail'),rank:T('Mon rang','My rank')});
+ const icons={invites:'quill',members:'heart',mail:'mail',rank:'crown'};
+ function nav84(){
+  const m=current(),n=m?.visible?members82().filter(waiting84).length:0;
+  return '<div role="navigation" class="tabsCourt" aria-label="'+T('Rubriques de la Cour','Court sections')+'">'+
+   Object.entries(sections()).map(([k,v])=>btn('salon81:jump:'+k,v+(k==='mail'&&n?' ('+n+')':''),'',false,area===k?'aria-current="page"':'')).join('')+'</div>'
+ }
  function banner(p,shop=false){
   if(!p?.member)return '';
-  const count=current()?.visible?members82().filter(waiting84).length:0;
-  return box(big(shop?'shop':'open',shop?T('Offrir un présent à la Cour','Send a Court gift'):T('La pyramide · Prestige et missives','Pyramid · Prestige and letters')+(count?' ('+count+')':''))+
-   (shop?'':line(T('Le Prestige mesure vos conquêtes. Votre influence de parrainage reste distincte.','Prestige rewards courtship. Referral influence stays separate.'))))
+  if(shop)return box(big('shop',T('Offrir un présent à la Cour','Send a Court gift')));
+  const m=current(),n=m?.visible?members82().filter(waiting84).length:0;
+  const labels={invites:T('Trois billets par rencontre','Six stories, three notes each'),members:T('Profils, duels et cadeaux','Profiles, duels and gifts'),mail:n?n+T(' à traiter',' awaiting you'):T('Missives et réponses','Letters and replies'),rank:m?m.total+' Prestige':T('Prestige et pyramide','Prestige and ranks')};
+  return box('<div class="launchCourt">'+Object.entries(sections()).map(([k,v])=>
+   btn('salon81:'+(k==='invites'?'open':'door:'+k),ico(icons[k])+'<b>'+v+'</b><small>'+labels[k]+'</small>','tileCourt'+(k==='mail'&&n?' pendingCourt':''))).join('')+'</div>'+
+   (n?big('door:mail',T('Répondre maintenant','Reply now')+' · '+n):''))
  }
  function select(id,title,list,key){
   return '<label>'+title+'<select id="court81'+id+'">'+Object.entries(list).map(([v,s])=>'<option value="'+esc(v)+'" '+(String(key)===v?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>'
@@ -38,11 +49,11 @@ const Court81=(()=>{
  const value=id=>document.getElementById('court81'+id).value;
  const styles=()=>({f:T('Féminin','Feminine'),m:T('Masculin','Masculine'),x:T('Neutre','Neutral')});
  function profile(m){
-  popup(head(T('Votre portrait mondain','Your public portrait'))+art('face'+data.p.face,'','portrait81')+
+  popup(back81()+head(T('Mon portrait à la Cour','My Court profile'))+art('face'+data.p.face,'','portrait81')+
    line(T('Facultatif · 18 ans et plus. Les membres inscrits verront votre numéro, votre portrait, votre Maison, votre titre, vos points, le nombre de cœurs et votre goût préféré. Votre nom de jeu reste privé.','Optional · Adults only. Members see your number, portrait, House, title, points, heart count and favourite gift. Your character name stays private.'))+
    select('style',T('Présentation','Style'),styles(),m.style||'x')+select('taste',T('Présent préféré','Favourite gift'),gifts(),m.taste||0)+
    select('available',T('Correspondance','Courtship'),{off:T('En pause','Paused'),on:T('Ouverte','Open')},m.available?'on':'off')+
-   select('personal',T('Mots personnels · six derniers envois conservés par sens et par membre','Personal notes · last six completed gestures kept each way per member'),{off:T('Missives proposées uniquement','Preset letters only'),on:T('Autoriser aussi le texte libre','Allow custom notes too')},m.personal?'on':'off')+
+   select('personal',T('Mots personnels · les six derniers envois de chacun sont conservés','Personal notes · last six completed gestures kept each way per member'),{off:T('Missives proposées uniquement','Preset letters only'),on:T('Autoriser aussi le texte libre','Allow custom notes too')},m.personal?'on':'off')+
    big('publish',m.visible?T('Mettre à jour','Update'):T('Publier mon profil à la Cour','Publish my profile at Court'))+
    (m.visible?cmd('hide',T('Masquer mon profil et suspendre les échanges','Hide profile and pause exchanges'))+back81():''))
  }
@@ -57,51 +68,91 @@ const Court81=(()=>{
  const portrait=i=>'<span class="portraitN81 ' + (alt82(i)?'other82 ':'')+'pos'+i+'" aria-hidden="true"></span>';
  const nobleTitle=i=>(style82(i)==='m'?male():ranks())[i+1];
  function gallery(m){
-  return head(T('Les six invitations','Six invitations'))+line(T('Correspondances scénarisées · trois billets par rencontre. Votre propre profil peut rester masqué.','Story encounters · three notes each. You can keep your profile hidden.'))+
-   nobles81().map(([n,title],i)=>filters.tier!=null&&filters.tier!==i+1||!wanted82()&&filters.style&&filters.style!==style82(i)||filters.house&&filters.house!==houses82[i]?'':cmd('noble:'+i,'<div class="person81">'+portrait(i)+'<span>'+nobleTitle(i)+' · '+n+'<br>'+T('Maison ','House ')+houses82[i]+'<br>'+title+' · '+(m.tales[i]===3?'♥':m.tales[i]+'/3')+'</span></div>')).join('')
+  const next=m.tales.findIndex(n=>n<3);
+  const items=nobles81().map(([n,title],i)=>{
+   const step=m.tales[i],locked=i>0&&m.tier<i&&m.tales[i-1]!==3;
+   const call=locked?ico('lock')+T(' Après ',' After ')+nobles81()[i-1][0].split(' ')[0]:
+    step===3?T('♥ Cœur conquis','♥ Heart won'):step?T('Reprendre','Continue')+' · '+step+'/3':T('Découvrir','Discover');
+   return btn('salon81:noble:'+i,portrait(i)+'<span><small>'+nobleTitle(i)+' · '+houses82[i]+'</small><b>'+esc(n)+'</b><em>'+esc(title)+'</em><strong>'+call+'</strong></span>',
+    'guestCourt'+(i===next?' nextCourt':'')+(locked?' lockedCourt':''))
+  });
+  if(next>0)items.unshift(...items.splice(next,1));
+  return '<div class="splitCourt"><b>'+T('Les six invitations','Six invitations')+'</b><small>♥ '+m.tales.filter(n=>n===3).length+'/6</small></div>'+
+   line(T('Trois billets par récit. Votre profil peut rester masqué.','Three notes per story. Your profile can stay hidden.'))+items.join('')
  }
  function noble(i,miss=false){
   const m=current(),v=nobles81()[i],step=m.tales[i];
   const locked=i>0&&m.tier<i&&m.tales[i-1]!==3;
-  popup(portrait(i)+head(nobleTitle(i)+' · '+v[0])+art(houses82[i],'','detail')+line(T('Maison ','House ')+houses82[i]+' · '+v[1])+
+  popup(back81()+portrait(i)+head(nobleTitle(i)+' · '+v[0])+art(houses82[i],'','detail')+line(T('Maison ','House ')+houses82[i]+' · '+v[1])+
     line(v[2])+'<progress max="3" value="'+step+'"></progress>'+
     (locked?line(T('Conquérez d’abord le cœur de ','First win the heart of ')+nobles81()[i-1][0])+cmd('noble:'+(i-1),nobles81()[i-1][0]):
      step===3?line(v[6])+head('♥ · '+[80,120,160,200,260,320][i]+' pts')+(i<5?cmd('noble:'+(i+1),nobles81()[i+1][0]):''):
      (miss?line('« '+v[3+step][3]+' »'):'')+line(v[3+step][0])+[0,1].map(n=>cmd('story:'+i+':'+step+':'+n,v[3+step][1+n])).join(''))+back81())
  }
+ function root84(body){
+  const message=notice;notice='';
+  popup(nav84()+(message?'<p role="status" class="flashCourt">'+esc(message)+'</p>':'')+body);
+ }
+ function toolbar84(title){
+  return '<div class="splitCourt"><b>'+title+'</b>'+cmd('refresh',ico('repeat')+T('Actualiser','Refresh'))+'</div>'
+ }
+ function pyramid84(m,a){
+  return '<div class="tiers81">'+ranks().map((v,i)=>btn('salon81:level:'+i,
+   (i+1)+' · '+v+' / '+male()[i]+(i===m.tier?T(' · Vous',' · You'):'')+' ('+a.filter(z=>z.tier===i).length+')',i===m.tier?'primary':'secondary')).reverse().join('')+'</div>'
+ }
+ function next84(m){
+  const next=m.tier+1;
+  if(next>=7)return progress(m);
+  const left=Math.max(0,levels[next]-m.total),hearts=Math.max(0,[0,1,5,7,10,12,15][next]-m.hearts);
+  return '<article class="card83">'+progress(m)+'<progress aria-label="Prestige" max="'+levels[next]+'" value="'+Math.min(m.total,levels[next])+'"></progress>'+
+   (left||hearts?line(T('Il manque encore ','Still needed ')+[left?left+(left===1?T(' point de Prestige',' Prestige point'):T(' points de Prestige',' Prestige points')):'',hearts?hearts+(hearts===1?T(' cœur',' heart'):T(' cœurs',' hearts')):''].filter(Boolean).join(' · ')):'')+
+   cmd('jump:invites',T('Gagner du Prestige','Earn Prestige'))+'</article>'
+ }
  function home(){
   const m=current();if(!m)return;
-  if(!m.visible)return popup(head(T('Votre salon privé','Your private salon'))+line('Prestige · '+m.total+' · '+titles({...m,style:'x'}))+progress(m)+(state.privateOnly?line(T('Les six invitations restent jouables sur cet appareil. Les échanges entre membres sont indisponibles pour le moment.','Play the six invitations on this device. Member exchanges are currently unavailable.'))+cmd('open',T('Actualiser','Refresh')):big('edit',T('Participer aux échanges','Join social play')))+gallery(m)+cmd('reset',T('Tout afficher','Show all')));
-  const a=members82(),inbox=a.filter(waiting84);
-  const rooms=a.filter(z=>(!filters.house||z.house===filters.house)&&(wanted82()||!filters.style||z.style===filters.style)&&(!filters.free||z.available)&&
-    (filters.tier==null||z.tier===filters.tier)&&(!choosing||(!z.branch&&z.available)));
-  const houses=Object.fromEntries([...new Set([...houses82,...a.map(z=>z.house)])].map(h=>[h,h]));
-  const all=T('Tous','All');
-  popup(badge(m)+line('Prestige · '+m.total+' ('+T('Romans ','Stories ')+m.fiction+' · '+T('Billets ','Notes ')+m.laurels+' · '+T('Cour ','Court ')+m.points+' · '+T('Branche ','Branch ')+m.bonus+')')+
-   (!m.available?line(T('Correspondance en pause. Ouvrez-la dans votre profil.','Courtship paused. Open it in your profile.')):'')+
-   cmd('edit',T('Mon profil','My profile'))+cmd('open',T('Actualiser','Refresh'))+
-   '<details><summary>'+T('Comment progresser ?','How to progress?')+'</summary>'+progress(m)+
-   line(T('Chaque épisode terminé vaut 5 points. Un cœur de roman vaut 20 points, 40 pour un amour exceptionnel. Un cœur offert vaut 15, 30, 80 ou 150 selon l’écart de rang. Une recrue directe active dans cette pyramide rapporte 30 points après une aventure, puis 20 au rang de baron.','Each completed episode earns 5 points. Story hearts earn 20 or 40 for exceptional love. A freely given heart earns 15, 30, 80 or 150 according to rank. Direct recruits in this pyramid earn you 30 after a story and 20 more at baron rank.'))+
-   line(T('Invitez depuis Mon arbre. Les membres issus de la même branche ne peuvent pas se courtiser. La couronne générale revient au souverain ayant gagné le plus de Prestige ce mois-ci.','Invite via My tree. Members of the same branch cannot court each other. The House ruler with the most Prestige earned this month holds the overall crown.'))+'</details>'+
-   renown84(m)+cmd('wish84',T('Ma liste de souhaits','My wish list'))+
-   big('box:in',T('Mes missives et cadeaux','My letters and gifts'))+
-   head(T('Votre courrier','Your mail')+' · '+inbox.length)+inbox.map(z=>cmd('person:'+z.id,(z.incoming.offer?T('Ouvrir · ','Open · '):T('Votre décision · ','Your decision · '))+name(z))).join('')+
+  
+  const a=m.visible?members82():[];
+  const offline=state.privateOnly?line(T('Les échanges sont indisponibles. Vos invitations restent jouables sur cet appareil.','Member exchanges are unavailable. You can play invitation stories on this device.'))+cmd('refresh',T('Réessayer','Retry')):'';
+  const join=offline||line(T('Votre profil est masqué. Publiez-le pour découvrir les membres. Pour échanger, choisissez « Ouverte » dans Correspondance.','Your profile is hidden. Publish it to meet members. Set Courtship to Open to exchange letters.'))+big('edit',T('Préparer mon profil','Set up my profile'));
+  if(area==='invites')return root84(gallery(m)+(m.visible?'':join));
+  if(area==='rank')return root84(toolbar84(sections().rank)+
+   (m.visible?badge(m):line(T('Rang ','Rank ')+(m.tier+1)+' · '+m.total+' Prestige'))+
+   next84(m)+
+   '<details><summary>'+T('Comment gagner du Prestige ?','How to earn Prestige')+'</summary>'+
+   line(T('Un épisode terminé vaut 5 points. Un cœur de roman vaut 20 points, 40 pour un amour exceptionnel. Un cœur offert vaut 15, 30, 80 ou 150 selon l’écart de rang. Une recrue directe active rapporte 30 points après une aventure, puis 20 au rang de baron.','A completed episode earns 5 points. A story heart earns 20 or 40 for exceptional love. A freely given heart earns 15, 30, 80 or 150 according to rank. A direct recruit earns you 30 after a story and 20 more at baron rank.'))+
+   line(T('Romans ','Stories ')+m.fiction+' · '+T('Billets ','Notes ')+m.laurels+' · '+T('Cour ','Court ')+m.points+' · '+T('Branche ','Branch ')+m.bonus)+'</details>'+
+   (m.visible?cmd('edit',T('Modifier mon profil','Edit profile'))+cmd('wish84',T('Mes souhaits','My wishes')):join)+
+   renown84(m)+head(T('La pyramide','The pyramid'))+
+   (m.visible?line(T('Choisissez un rang pour voir les membres correspondants.','Choose a rank to see its members.'))+pyramid84(m,a):ranks().map((v,i)=>line((i+1)+' · '+v+' / '+male()[i]+' · '+levels[i]+' pts')).reverse().join(''))+
    '<details><summary>'+T('Mes souvenirs et mes cœurs','Keepsakes and hearts')+'</summary>'+line(m.gifts.map(i=>gifts()[i]).join(' · ')||'—')+
    a.filter(z=>z.out.won).map(z=>cmd('person:'+z.id,'♥ '+name(z))).join('')+'</details>'+
-   head(choosing?T('À qui offrir un présent ?','Who should receive a gift?'):T('La pyramide','The pyramid'))+
-   '<div class="tiers81">'+ranks().map((v,i)=>btn('salon81:tier:'+i,(i+1)+' · '+v+' / '+male()[i]+' · '+a.filter(z=>z.tier===i).length,i===filters.tier?'primary':'secondary')).reverse().join('')+'</div>'+
-   select('house',T('Maison','House'),{'':all,...houses},filters.house)+(wanted82()?line(T('Sexe opposé uniquement','Opposite sex only')):select('gender',T('Présentation','Style'),{'':all,...styles()},filters.style))+
-   select('free',T('Correspondance','Courtship'),{'':all,on:T('Ouverte','Open')},filters.free)+cmd('filter',T('Filtrer','Filter'))+cmd('reset',T('Tout afficher','Show all'))+
-   (choosing?'':gallery(m))+head(T('Membres de la Cour','Court members'))+(rooms.length?rooms.sort((a,b)=>b.total-a.total).map(z=>cmd('person:'+z.id,badge(z)+(z.direct?T('Votre protégé','Your recruit'):z.branch?T('Même branche','Same branch'):z.available?'♡ '+z.out.value+' %':T('En pause','Paused')))).join(''):line(T('Aucun autre profil ne correspond.','No other matching profiles.')))+
-   m.blocked.map(id=>cmd('unblock:'+id,T('Débloquer nº ','Unblock #')+esc(id.slice(-5)))).join(''))
+   (m.blocked.length?'<details><summary>'+T('Membres bloqués','Blocked members')+'</summary>'+m.blocked.map(id=>cmd('unblock:'+id,T('Débloquer nº ','Unblock #')+esc(id.slice(-5)))).join('')+'</details>':''));
+  if(!m.visible)return root84(head(sections()[area])+join+cmd('jump:invites',T('Jouer une invitation','Play an invitation')));
+  if(area==='mail')return box83(folder);
+  const rooms=a.filter(z=>(!filters.house||z.house===filters.house)&&(wanted82()||!filters.style||z.style===filters.style)&&(!filters.free||z.available&&!z.branch&&z.incoming.status!=='closed'&&z.out.status==='open'&&!z.out.offer&&!z.out.table)&&
+    (filters.tier==null||z.tier===filters.tier)&&(!choosing||(!z.branch&&z.available&&z.out.status==='open'&&!z.out.offer&&!z.out.table&&z.incoming.status!=='closed')));
+  const all=T('Tous','All'),houses=Object.fromEntries(houses82.map(h=>[h,h]));
+  const active=!!(filters.house||filters.free||(!wanted82()&&filters.style)||filters.tier!=null);
+  const filtersUI='<details class="filterCourt"><summary>'+ico('setting')+T(' Filtrer les membres',' Filter members')+(active?' · '+rooms.length:'')+'</summary>'+
+   select('level',T('Rang','Rank'),{'':all,...Object.fromEntries(ranks().map((v,i)=>[i,v+' / '+male()[i]]))},filters.tier??'')+
+   select('house',T('Maison','House'),{'':all,...houses},filters.house)+(wanted82()?'':select('gender',T('Présentation','Style'),{'':all,...styles()},filters.style))+
+   select('free',T('Correspondance','Courtship'),{'':all,on:T('Disponibles','Available')},filters.free)+big('filter',T('Appliquer','Apply'))+'</details>';
+  const list=rooms.sort((a,b)=>Number(!!waiting84(b))-Number(!!waiting84(a))||Number(b.available&&!b.branch)-Number(a.available&&!a.branch)||a.tier-b.tier);
+  return root84(toolbar84(choosing?T('Choisir le destinataire','Choose recipient'):sections().members+' · '+rooms.length)+
+   (!m.available?line(T('Votre correspondance est en pause.','Your courtship is paused.'))+big('edit',T('Ouvrir la correspondance','Open courtship')):cmd('edit',T('Mon profil','My profile')))+
+   (choosing?cmd('jump:members',T('Quitter le choix du cadeau','Exit gift selection')):'')+
+   (wanted82()?line(T('Sexe opposé uniquement','Opposite sex only')):'')+
+   filtersUI+(active?cmd('reset',T('Effacer les filtres','Clear filters')+(filters.tier!=null?' · '+(filters.tier+1):'')):'')+
+   (list.length?list.map(z=>cmd((choosing&&m.available?'gifts:':'person:')+z.id,badge(z)+(waiting84(z)?T('À vous de répondre','Your turn'):z.branch?T('Même branche · profil seul','Same branch · profile only'):!z.available?T('En pause','Paused'):z.out.status==='closed'||z.incoming.status==='closed'?T('Cour terminée','Courtship closed'):z.out.offer?T('Réponse attendue','Awaiting reply'):'♡ '+z.out.value+' %'))).join(''):
+    line(active?T('Aucun membre ne correspond à ces filtres.','No members match these filters.'):choosing?T('Aucun destinataire disponible.','No recipient available.'):T('Aucun autre profil visible pour le moment.','No other visible profiles yet.'))+cmd('jump:invites',T('Découvrir les invitations','Explore invitations'))))
  }
  const stats84=['cha','int','aud','rus','emp','mys'];
  const names84=()=>T(['Charme','Intelligence','Audace','Ruse','Empathie','Mystère'],['Charm','Intelligence','Daring','Cunning','Empathy','Mystery']);
  const approaches84=()=>T(['Flatter','Impressionner','Provoquer','Surprendre','Attendrir','Intriguer'],['Flatter','Impress','Challenge','Surprise','Move','Intrigue']);
  const tactics84=()=>T(['Détourner la conversation','Déceler la flatterie','Déjouer la manœuvre','Retourner l’argument','Percer les intentions','Rester impénétrable'],['Change the subject','See through flattery','Call their bluff','Turn the argument','Read their intentions','Remain inscrutable']);
  const title84=f=>f?T('La Nuit des Aveux','Night of Confessions'):T('Duel des Cœurs','Duel of Hearts');
- const due84=at=>T('Jusqu’au ','Until ')+new Date(at).toLocaleString();
- const waiting84=z=>z.incoming.offer||z.incoming.status==='ask'||z.incoming.table&&!z.incoming.table.b||z.out.table&&!z.out.table.a;
+ const due84=at=>T('Jusqu’au ','Until ')+new Date(at).toLocaleString(T('fr-BE','en-GB'),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ const waiting84=z=>z.incoming.offer||z.incoming.status==='ask'&&!z.incoming.table||z.incoming.table&&!z.incoming.table.b||z.out.table&&!z.out.table.a;
  function renown84(z){
   const v=z.rep84;if(!v)return '';
   const badges=[v.finals&&T('Étoile des Aveux','Star of Confessions'),v.parries>=3&&T('Cœur de glace','Heart of ice'),v.hearts>=3&&T('Collection de cœurs','Heart collector'),v.wins>=5&&T('As du tarot','Tarot ace')].filter(Boolean);
@@ -122,11 +173,11 @@ const Court81=(()=>{
   })[m.house];
   const opts=Object.fromEntries(names84().map((n,k)=>[k,(defend?tactics84():approaches84())[k]+' · '+n+' '+Math.min(10,hand84(k).base+hand84(k).gear)]));
   const suggested=defend?[1,3,5,2,0,4][o.hint>=0?o.hint:o.shown]:0;
-  popup(head(title84(final))+badge(z)+line(m.house+' · '+house)+
+  popup(cmd('person:'+z.id,T('‹ Retour au profil','‹ Back to profile'))+head(title84(final))+badge(z)+line(m.house+' · '+house)+
    (defend?line(content83(o)+(o.hint>=0?' · Bellamy ♥ '+names84()[o.hint]:'')):line(T('Réponse sous 48 h. Sans réponse, aucun point perdu.','48 hours to respond. No penalty for silence.')))+
    line(T('Talent et équipement plafonnés à 10, puis Maison et tarot de −3 à +4. La parade adaptée vaut +1.','Skill plus equipment capped at 10, then House and tarot from −3 to +4. Matching defence earns +1.'))+
    '<details><summary>'+T('Quelle parade choisir ?','Which defence?')+'</summary>'+approaches84().map((a,i)=>line(a+' → '+tactics84()[[1,3,5,2,0,4][i]])).join('')+'</details>'+
-   line(final?T('Trois talents différents. La majorité des manches vaut 30 points de Prestige. Le cœur reste libre.','Three different skills. Win more rounds for 30 Prestige. Giving a heart stays optional.'):T('Écart de l’attaquant ≥ 5 / positif / nul / négatif / ≤ −5 → +25 / +15 / +5 chacun / 0 / −5.','Attacker margin ≥ 5 / positive / tied / negative / ≤ −5 → +25 / +15 / +5 each / 0 / −5.'))+
+   line(final?T('Trois talents différents. La majorité des manches vaut 30 points de Prestige. Le cœur reste libre.','Three different skills. Win more rounds for 30 Prestige. Giving a heart stays optional.'):T('Si vous lancez le défi, une victoire vaut 15 points, ou 25 avec cinq points d’avance. À égalité, chacun gagne 5 points. Une défaite de cinq points ou plus coûte 5 points au prétendant.','The challenger gains 15 for a win, or 25 for winning by five or more. A tie earns 5 each. Losing by five or more costs the challenger 5.'))+
    Array.from({length:final?3:1},(_,i)=>select('round'+i,T('Manche ','Round ')+(i+1),opts,(suggested+i)%6)).join('')+
    (!defend&&m.house==='Vesper'?select('bluff',T('Approche annoncée','Announced approach'),{'':T('Sans bluff','No bluff'),...approaches84()},''):'')+
    (repeat?select('reroll',T('Une relance chacun si les deux acceptent · 3 perles, gratuite pour Clairval','One redraw each if both agree · 3 pearls, free for Clairval'),{no:T('Sans relance','No redraw'),yes:T('Autoriser','Allow')},'no'):'')+
@@ -155,7 +206,7 @@ const Court81=(()=>{
  function market84(z){
   const p=data.p;
   const pick=k=>cmd('item84:'+z.id+':'+k,(z.wishes.includes(k)?'♥ ':'')+label84(k)+' · '+coin(goods[k][1])+(p.owned.includes(k)?T(' · Dans mon écrin',' · In my collection'):''));
-  popup(head(T('Offrir un objet','Give an item'))+badge(z)+line(coin(p.coins))+
+  popup(cmd('gifts:'+z.id,T('‹ Tous les cadeaux','‹ All gifts'))+head(T('Offrir un objet','Give an item'))+badge(z)+line(coin(p.coins))+
    z.wishes.map(pick).join('')+
    T(['Tenues','Accessoires','Bijoux','Parfums','Objets'],['Outfits','Accessories','Jewels','Fragrances','Items']).map((name,i)=>'<details><summary>'+name+'</summary>'+shop84().filter(k=>goods[k][2]===['wear','access','jewel','scent','bag'][i]).map(pick).join('')+'</details>').join('')+back81())
  }
@@ -182,10 +233,16 @@ const Court81=(()=>{
   return [z.out,z.incoming].flatMap((r,i)=>[...(r.history||[]),...(r.offer?[r.offer]:[])].map(o=>({...o,received:!!i}))).sort((a,b)=>b.at-a.at)
  }
  function box83(tab){
-  const tabs={in:T('Reçus','Received'),sent:T('Envoyés','Sent'),gifts:T('Cadeaux reçus','Gifts received')};
-  const cards=members82().flatMap(z=>thread83(z).filter(o=>tab==='sent'?!o.received:o.received&&(tab!=='gifts'||o.gift)).map(o=>({o,z}))).sort((a,b)=>b.o.at-a.o.at);
-  popup(head(T('Mes missives','My letters'))+Object.keys(tabs).map(k=>cmd('box:'+k,(tab===k?'♥ ':'')+tabs[k])).join('')+
-   (cards.length?cards.map(({o,z})=>'<article class="card83"><small>'+name(z)+' · '+new Date(o.at).toLocaleString()+'</small><p>'+content83(o)+'</p><b>'+status83(o.reply)+'</b>'+cmd('person:'+z.id,T('Ouvrir la conversation','Open conversation'))+'</article>').join(''):line(T('Aucun envoi dans cette rubrique.','No mail in this folder.')))+back81())
+  folder=tab;
+  const tabs={in:T('Reçus','Received'),sent:T('Envoyés','Sent'),gifts:T('Cadeaux','Gifts')};
+  const inbox=members82().filter(waiting84);
+  const cards=members82().flatMap(z=>thread83(z).filter(o=>tab==='sent'?!o.received:o.received&&(tab!=='gifts'||o.gift)&&(tab!=='in'||o.reply)).map(o=>({o,z}))).sort((a,b)=>b.o.at-a.o.at);
+  const task=z=>z.incoming.offer?z.incoming.offer.duel?T('Relever le défi','Answer a challenge'):z.incoming.offer.gift?T('Ouvrir le cadeau','Open gift'):T('Lire la missive','Read letter'):z.incoming.table||z.out.table?T('Décider de la relance','Choose a redraw'):T('Répondre à la déclaration','Answer the declaration');
+  root84(toolbar84(sections().mail)+
+   (tab==='in'&&inbox.length?'<div class="pendingCourt">'+head(T('À vous de répondre','Your turn'))+inbox.map(z=>cmd('person:'+z.id,task(z)+'<small>'+name(z)+'</small>')).join('')+'</div>':'')+
+   '<div class="foldersCourt">'+Object.keys(tabs).map(k=>btn('salon81:box:'+k,tabs[k],'',false,tab===k?'aria-current="page"':'')).join('')+'</div>'+
+   (cards.length?cards.map(({o,z})=>'<article class="card83"><small>'+name(z)+' · '+new Date(o.at).toLocaleString()+'</small><p>'+content83(o)+'</p><b>'+status83(o.reply)+'</b>'+cmd('person:'+z.id,T('Ouvrir la conversation','Open conversation'))+'</article>').join(''):
+    tab==='in'&&inbox.length?'':line(T('Aucune lettre dans ce tiroir pour le moment.','No letters in this drawer yet.'))+cmd('jump:members',T('Découvrir les membres','Meet members'))))
  }
  let draft83;
  function writing83(z,gift,i){
@@ -201,16 +258,18 @@ const Court81=(()=>{
   if(z.branch)h+=line(T('Votre branche · correspondance amoureuse indisponible.','Same branch · courtship unavailable.'));
   else {
    const open=z.available&&current().available&&i.status!=='closed';
-   h+=reveal84(z,r,true)+reveal84(z,i,false);
+   if(r.table||i.table)h+=reveal84(z,r,true)+reveal84(z,i,false);
+   else if(r.result||i.result)h+='<details '+(!offer?'open':'')+'><summary>'+T('Derniers duels','Latest duels')+'</summary>'+reveal84(z,r,true)+reveal84(z,i,false)+'</details>';
+   if(!current().available)h+=line(T('Votre correspondance est en pause. Pour répondre, ouvrez-la depuis votre profil.','Courtship is paused. Open it in your profile to respond.'))+cmd('edit',T('Mon profil','My profile'));
    if(r.offer)h+=line(content83(r.offer)+' · '+due84(r.offer.at+2*engine81.DAY));
    if(open&&!r.offer&&!r.table&&!i.offer&&!i.table&&(r.status==='open'||r.status==='ask'&&!r.finalPlayed))
     h+=big('plan84:'+id+':attack',title84(r.status==='ask')+(r.bonus?' · +'+r.bonus:'')); 
    if(offer)h+=head(T('Reçu','Received'))+line(content83(offer))+line(due84(offer.at+2*engine81.DAY))+
-    (open?(offer.duel?big('plan84:'+id+':defend',T('Jouer avec le feu','Play with fire'))+(offer.final?'':reply('like',T('Se laisser séduire · +10','Accept freely · +10'))):offer.stock&&data.p.owned.includes(offer.stock)?line(T('Déjà dans votre écrin. Déclinez pour le retourner.','Already owned. Decline to return it.')):offer.gift?reply('like',T('Accepter le présent','Accept gift')):reply('like',T('Apprécier','Like'))+reply('charm',T('Sous le charme','Charmed'))+reply('love',T('Bouleversée','Deeply moved'))):'')+
-    reply('no',T('Décliner','Decline'))+reply('stop',T('Mettre fin à cette cour','Stop this courtship'));
+    (open?(offer.duel?big('plan84:'+id+':defend',T('Choisir ma parade','Choose my defence'))+(offer.final?'':reply('like',T('Accepter sans duel · +10','Accept freely · +10'))):offer.stock&&data.p.owned.includes(offer.stock)?line(T('Déjà dans votre écrin. Déclinez pour le retourner.','Already owned. Decline to return it.')):offer.gift?reply('like',T('Accepter le présent','Accept gift')):reply('like',T('Apprécier','Like'))+reply('charm',T('Sous le charme','Charmed'))+reply('love',T('Bouleversée','Deeply moved'))):'')+
+    reply('no',T('Décliner cette fois','Decline this time'))+reply('stop',T('Mettre fin à cette cour','Stop this courtship'));
    if(i.status==='ask'&&!i.offer&&!i.table)h+=head(T('Souhaitez-vous offrir votre cœur ?','Would you like to give your heart?'))+
     (open?reply('yes',T('Offrir mon cœur','Give my heart')):'')+reply('wait',T('Entretenir le mystère','Keep the mystery'))+reply('friend',T('Proposer mon amitié','Offer friendship'))+reply('stop',T('Mettre fin à cette cour','Stop courtship'));
-   h+=head(T('Votre cour','Your courtship')+' · '+r.value+' %')+'<progress max="100" value="'+r.value+'"></progress>'+
+   h+=head(T('Son intérêt pour vous','Their interest in you')+' · '+r.value+' %')+'<progress max="100" value="'+r.value+'"></progress>'+
     line(r.won?(r.cool?T('Souvenir d’un amour passé','Memory of a past love'):T('Cœur offert ♥','Heart given ♥')):r.status==='friend'?T('Amitié','Friendship'):r.status==='closed'?T('Cour terminée','Courtship closed'):r.status==='ask'?T('Décision en attente','Awaiting a decision'):r.offer?T('Envoi en attente','Waiting for a reply'):!open?T('Correspondance en pause','Courtship paused'):T('Chaque attention acceptée vous rapproche.','Each accepted gesture brings you closer.'));
    if(!r.won&&r.status==='open')h+=line(T('Objectif fixé au premier envoi · ','Goal set at first contact · ')+(r.needed||need[z.tier])+' pts');
    if(open&&!r.offer&&!r.table&&r.status==='open'&&!r.won)h+=cmd('letters:'+id,T('Écrire une missive','Write a letter'))+cmd('gifts:'+id,T('Offrir un présent','Give a gift'))+
@@ -218,10 +277,10 @@ const Court81=(()=>{
   }
   const past=thread83(z).filter(o=>o.reply);
   if(past.length)h+='<details><summary>'+T('Notre correspondance','Our correspondence')+'</summary>'+past.map(o=>'<article class="card83"><small>'+(o.received?T('Reçu','Received'):T('Envoyé','Sent'))+' · '+new Date(o.at).toLocaleString()+'</small><p>'+content83(o)+'</p>'+status83(o.reply)+'</article>').join('')+'</details>';
-  popup(h+cmd('safety:'+id,T('Bloquer ou signaler','Block or report'))+back81())
+  popup(back81()+h+cmd('safety:'+id,T('Bloquer ou signaler','Block or report'))+back81())
  }
  function compose(z,gift){
-  popup(badge(z)+head(gift?T('Présents de Bond Street','Bond Street gifts'):T('Choisissez votre missive','Choose your letter'))+
+  popup((choosing?back81():cmd('person:'+z.id,T('‹ Retour au profil','‹ Back to profile')))+badge(z)+head(gift?T('Présents de Bond Street','Bond Street gifts'):T('Choisissez votre missive','Choose your letter'))+
    (gift?big('store84:'+z.id,T('Boutique et écrin','Shop and collection')):'')+
    (gift?line(T('Solde · ','Balance · ')+coin(data.p.coins)):'')+
    (!gift&&z.personal?big('write:'+z.id+':letter:0',T('Écrire mes propres mots','Write my own letter')):'')+
@@ -230,7 +289,7 @@ const Court81=(()=>{
  function confirm(z,gift,i,text=''){
   draft83={id:z.id,gift,i,text};
   const price=gift?costs[i]:0;
-  popup(badge(z)+line(content83({gift,item:i,text}))+(gift&&z.personal?cmd('write:'+z.id+':gift:'+i,T('Joindre un mot','Add a note')):'')+(gift?line(coin(price)+T(' perles fictives. Dépense définitive à l’envoi, même en cas de refus. Présent non revendable, sans obligation de réponse.',' test pearls. Spent on sending even if declined. No resale or obligation to respond.')):'')+
+  popup(cmd((gift?'gifts:':'letters:')+z.id,T('‹ Modifier mon choix','‹ Change selection'))+badge(z)+line(content83({gift,item:i,text}))+(gift&&z.personal?cmd('write:'+z.id+':gift:'+i,T('Joindre un mot','Add a note')):'')+(gift?line(coin(price)+T(' perles fictives. Dépense définitive à l’envoi, même en cas de refus. Présent non revendable, sans obligation de réponse.',' test pearls. Spent on sending even if declined. No resale or obligation to respond.')):'')+
    (data.p.coins>=price?big('send:'+z.id+':'+(gift?'gift':'letter')+':'+i,T('Confirmer l’envoi','Confirm and send')):line(T('Solde insuffisant','Not enough pearls')))+back81())
  }
  function offline(p,x){
@@ -302,18 +361,25 @@ const Court81=(()=>{
  async function handle(action,id,v,j){
   if(working)return;
   const p=data.p;if(!p?.member)return;
-  if(owner!==p){owner=p;state=null;filters={}}
+  if(owner!==p||activeId!==p.member){owner=p;activeId=p.member;state=null;filters={};folder='in';draft83=null;notice='';area='invites';choosing=false;returnY=0}
+  if(action==='door'){area=id;action='open';id='shortcut'}
+  if(action==='open'&&id!=='shortcut')area='invites';
+  if(action==='open'||action==='shop'){returnY=0;folder='in';if(action==='shop')area='members'}
+  if(action==='jump'){area=id;folder='in';choosing=false;returnY=0;return home()}
+  if(action==='level'){filters={tier:+id};area='members';choosing=false;returnY=0;return home()}
+  if(action==='home'){home();modal.scrollTop=returnY;return}
+  if(action==='noble'||action==='person'||action==='edit'||action==='wish84'||action==='gifts'&&choosing)returnY=modal.scrollTop;
   const z=state?.people.find(a=>a.id===id);
   if(z&&!matches82(z)&&['person','letters','gifts','confirm','send','reply'].includes(action))return home();
   if((action==='open'||action==='shop')&&!data.social81){
-   return popup(head(T('Le registre des invitations','Invitation register'))+
-    line(T('Le registre associe à votre identifiant de Cour votre branche, votre Prestige, vos échanges et votre progression. Les résultats des romans servent au calcul des points. Votre profil reste masqué tant que vous ne le publiez pas.','The register links your Court ID to your branch, Prestige, correspondence and progress. Story results determine points. Your profile stays hidden unless you publish it.'))+
-    big('enter:'+action,T('Ouvrir mon registre','Open my register')))
+   return popup(head(T('Bienvenue à la Cour','Welcome to Court'))+line(T('Un premier billet vous attend. Les échanges avec les membres restent facultatifs.','Your first note awaits. Correspondence with members is optional.'))+
+    line(T('Le registre conserve vos liens de parrainage, vos échanges et votre progression sous votre numéro de Cour. Vos aventures rapportent du Prestige. Votre profil de rencontre reste masqué jusqu’à sa publication.','The register links your Court ID to your branch, Prestige, correspondence and progress. Story results determine points. Your profile stays hidden unless you publish it.'))+
+    big('enter:'+action,T('Entrer dans le salon','Enter the drawing room')))
   }
   if(action==='enter'){data.social81=true;persist();action=id}
   if(action==='noble')return noble(+id);
-  if(action==='home')return home();
-  if(action==='box'&&current()?.visible)return box83(id);
+
+  if(action==='box'&&current()?.visible){area='mail';return box83(id)}
   if(action==='write'&&z?.personal&&matches82(z))return writing83(z,v==='gift',+j);
   if(action==='preview'&&z?.personal&&matches82(z)){
    const text=value('note').replace(/[\r\n\t]+/g,' ').trim();
@@ -321,9 +387,9 @@ const Court81=(()=>{
    return confirm(z,v==='gift',+j,text)
   }
   if(action==='edit')return profile(current());
-  if(action==='reset'){filters={};choosing=false;return home()}
-  if(action==='filter'){Object.assign(filters,{house:value('house'),style:wanted82()?'':value('gender'),free:value('free')});return home()}
-  if(action==='tier'){filters.tier=filters.tier===+id?null:+id;return home()}
+  if(action==='reset'){filters={};return home()}
+  if(action==='filter'){Object.assign(filters,{tier:value('level')===''?null:+value('level'),house:value('house'),style:wanted82()?'':value('gender'),free:value('free')});return home()}
+
   if(action==='person'&&z)return person(z);
   if(action==='safety'&&z)return popup(badge(z)+line(T('Un signalement transmet la dernière attention reçue à la modération et bloque les deux sens de la relation.','Reporting shares the last received gesture with moderators and blocks contact both ways.'))+cmd('block:'+id,T('Bloquer','Block'))+
     cmd('report:'+id+':pressure',T('Signaler une pression','Report pressure'))+cmd('report:'+id+':spam',T('Signaler un abus','Report spam'))+back81());
@@ -367,7 +433,8 @@ const Court81=(()=>{
   if(action==='publish')x={action:'profile',face:p.face,style:value('style'),taste:+value('taste'),available:value('available')==='on',personal:value('personal')==='on'};
   if(action==='hide'){filters={};x={action}}
   if(['report','block','unblock'].includes(action))x={action,target:id,kind:v};
-  if(action==='reply'&&z)x={action:z.incoming.offer?'respond':'heart',target:id,seq:+v,reply:j,canReceive:!p.owned.includes(z.incoming.offer?.stock)};
+  if(action==='reply'&&z&&j==='stop')return popup(line(T('Cette cour prendra fin. Pour refuser uniquement cette attention, revenez au profil et choisissez « Décliner cette fois ».','This ends the courtship. To decline just this gesture, return to the profile and choose Decline this time.'))+cmd('endCourt:'+id+':'+v+':stop',T('Confirmer la fin de cette cour','Confirm end of courtship'))+cmd('person:'+id,T('Retour au profil','Back to profile')));
+  if((action==='reply'||action==='endCourt')&&z)x={action:z.incoming.offer?'respond':'heart',target:id,seq:+v,reply:j,canReceive:!p.owned.includes(z.incoming.offer?.stock)};
   if(action==='send'&&z){
    const gift=v==='gift',cost=gift?costs[+j]:0;
    if(!draft83||draft83.id!==id||draft83.gift!==gift||draft83.i!==+j)return;
@@ -385,7 +452,7 @@ const Court81=(()=>{
   popup(line(T('Ouverture du registre…','Opening the register…')));
   try{
    const result=await request(p,{...x,books:books(p),ack:p.ack84||0});
-   if(d!==data||p!==data.p)return;
+   if(d!==data||p!==data.p||activeId!==p.member)return;
    if(pending&&x===pending.x){
     if(result.error&&pending.cost)pay(p,pending.cost,T('Envoi impossible · restitution','Unsent gift · refund'));
     if(result.error&&x.donate)parcel84(p,x.stock);
@@ -397,6 +464,14 @@ const Court81=(()=>{
     p.ack84=parcel.n;persist()
    }
    state=result;
+   if(!result.error){
+    if(x.action==='profile'){area='members';notice=current().available?T('Votre correspondance est ouverte.','Courtship is open.'):T('Profil visible. Votre correspondance est en pause.','Profile visible. Courtship is paused.')}
+    if(x.action==='respond'||x.action==='heart')notice=T('Votre réponse a été remise.','Your reply has been delivered.');
+    if(x.action==='wishlist')notice=T('Vos souhaits sont à jour.','Wish list updated.');
+    if(x.action==='report')notice=T('Signalement transmis. Ce membre est bloqué.','Report sent. This member is blocked.');
+    if(x.action==='block')notice=T('Membre bloqué dans les deux sens.','Contact blocked both ways.');
+    if(x.action==='send')notice=x.duel?T('Défi envoyé. Le défi expire dans 48 h.','Challenge sent. Your rival has 48 hours.'):T('Envoi confirmé. Retrouvez-le dans Courrier → Envoyés.','Sent. Find it under Mail → Sent.');
+   }
    if(data.page==='court')render(true);
    if(!modal.open)return;
    if(x.action==='story')return noble(x.npc,state.me.tales[x.npc]===x.step);
@@ -407,7 +482,7 @@ const Court81=(()=>{
    if(result.error)toast(result.error==='limit'?T('Limite quotidienne atteinte','Daily limit reached'):T('Action refusée. Consultez le profil actualisé.','Action declined. Check the refreshed profile.'));
    else if(x.action==='send')toast(T('Votre attention est en chemin','Your gesture is on its way'))
   }catch{
-   if(data===d&&modal.open)popup(line(pending?T('Envoi à vérifier. Les éventuelles perles restent réservées jusqu’à la vérification.','Pending delivery. Any pearls are reserved until verification.'):T('Cour indisponible. Vérifiez la connexion et réessayez.','Court unavailable. Check your connection and retry.'))+cmd('open',T('Réessayer','Retry')))
+   if(data===d&&modal.open)popup(line(pending?T('Envoi à vérifier. Les éventuelles perles restent réservées jusqu’à la vérification.','Pending delivery. Any pearls are reserved until verification.'):T('Cour indisponible. Vérifiez la connexion et réessayez.','Court unavailable. Check your connection and retry.'))+cmd('refresh',T('Réessayer','Retry')))
   }finally{working=false}
  }
  return {handle,banner,books,solo,content83}
