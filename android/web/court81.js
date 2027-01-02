@@ -68,7 +68,7 @@ const Court81=(()=>{
  }
  function home(){
   const m=current();if(!m)return;
-  if(!m.visible)return popup(head(T('Votre salon privé','Your private salon'))+line('Prestige · '+m.total)+big('edit',T('Participer aux échanges','Join social play'))+gallery(m)+cmd('reset',T('Tout afficher','Show all')));
+  if(!m.visible)return popup(head(T('Votre salon privé','Your private salon'))+line('Prestige · '+m.total+' · '+titles({...m,style:'x'}))+progress(m)+big('edit',T('Participer aux échanges','Join social play'))+gallery(m)+cmd('reset',T('Tout afficher','Show all')));
   const a=state.people,inbox=a.filter(z=>z.incoming.offer||z.incoming.status==='ask');
   const rooms=a.filter(z=>(!filters.house||z.house===filters.house)&&(!filters.style||z.style===filters.style)&&(!filters.free||z.available)&&
     (filters.tier==null||z.tier===filters.tier)&&(!choosing||(!z.branch&&z.available)));
@@ -79,7 +79,7 @@ const Court81=(()=>{
    cmd('edit',T('Mon profil','My profile'))+cmd('open',T('Actualiser','Refresh'))+
    '<details><summary>'+T('Comment progresser ?','How to progress?')+'</summary>'+progress(m)+
    line(T('Chaque épisode terminé vaut 5 points. Un cœur fictif vaut 20 points, 40 pour un amour exceptionnel. Un cœur offert vaut 15, 30, 80 ou 150 selon l’écart de rang. Une recrue directe active dans cette pyramide rapporte 30 points après une aventure, puis 20 au rang de baron.','Each completed episode earns 5 points. Fictional hearts earn 20 or 40 for exceptional love. A freely given heart earns 15, 30, 80 or 150 according to rank. Direct recruits in this pyramid earn you 30 after a story and 20 more at baron rank.'))+
-   line(T('Invitez depuis Mon arbre. Les membres issus de la même branche ne peuvent pas se courtiser. La couronne générale revient au premier des souverains au classement.','Invite via My tree. Members of the same branch cannot court each other. The top House ruler holds the overall crown.'))+'</details>'+
+   line(T('Invitez depuis Mon arbre. Les membres issus de la même branche ne peuvent pas se courtiser. La couronne générale revient au souverain ayant gagné le plus de Prestige ce mois-ci.','Invite via My tree. Members of the same branch cannot court each other. The House ruler with the most Prestige earned this month holds the overall crown.'))+'</details>'+
    head(T('Votre courrier','Your mail')+' · '+inbox.length)+inbox.map(z=>cmd('person:'+z.id,(z.incoming.offer?T('Ouvrir · ','Open · '):T('Votre décision · ','Your decision · '))+name(z))).join('')+
    '<details><summary>'+T('Mes souvenirs et mes cœurs','Keepsakes and hearts')+'</summary>'+line(m.gifts.map(i=>gifts()[i]).join(' · ')||'—')+
    a.filter(z=>z.out.won).map(z=>cmd('person:'+z.id,'♥ '+name(z))).join('')+'</details>'+
@@ -103,6 +103,7 @@ const Court81=(()=>{
     (open?reply('yes',T('Offrir mon cœur','Give my heart')):'')+reply('wait',T('Entretenir le mystère','Keep the mystery'))+reply('friend',T('Proposer mon amitié','Offer friendship'))+reply('stop',T('Mettre fin à cette cour','Stop courtship'));
    h+=head(T('Votre cour','Your courtship')+' · '+r.value+' %')+'<progress max="100" value="'+r.value+'"></progress>'+
     line(r.won?(r.cool?T('Souvenir d’un amour passé','Memory of a past love'):T('Cœur offert ♥','Heart given ♥')):r.status==='friend'?T('Amitié','Friendship'):r.status==='closed'?T('Cour terminée','Courtship closed'):r.status==='ask'?T('Décision en attente','Awaiting a decision'):r.offer?T('Envoi en attente','Waiting for a reply'):!open?T('Correspondance en pause','Courtship paused'):T('Chaque attention acceptée vous rapproche.','Each accepted gesture brings you closer.'));
+   if(!r.won&&r.status==='open')h+=line(T('Objectif fixé au premier envoi · ','Goal set at first contact · ')+(r.needed||need[z.tier])+' pts');
    if(open&&!r.offer&&r.status==='open'&&!r.won)h+=cmd('letters:'+id,T('Écrire une missive','Write a letter'))+cmd('gifts:'+id,T('Offrir un présent','Give a gift'))+
     line(T('3 envois par jour et par cœur, 12 au total (UTC). Après sept jours sans réponse favorable, la jauge baisse. Le dernier mot appartient toujours au destinataire.','3 gestures per heart daily, 12 total (UTC). After seven days without a positive response, interest cools. The recipient always has the final say.'))
   }
@@ -151,6 +152,12 @@ const Court81=(()=>{
   const p=data.p;if(!p?.member)return;
   if(owner!==p){owner=p;state=null;filters={}}
   const z=state?.people.find(a=>a.id===id);
+  if((action==='open'||action==='shop')&&!data.social81){
+   return popup(head(T('Le registre des invitations','Invitation register'))+
+    line(T('Le registre associe à votre identifiant de Cour votre branche, votre Prestige, vos échanges et votre progression. Les résultats des romans servent au calcul des points. Votre profil reste masqué tant que vous ne le publiez pas.','The register links your Court ID to your branch, Prestige, correspondence and progress. Story results determine points. Your profile stays hidden unless you publish it.'))+
+    big('enter:'+action,T('Ouvrir mon registre','Open my register')))
+  }
+  if(action==='enter'){data.social81=true;persist();action=id}
   if(action==='noble')return noble(+id);
   if(action==='home')return home();
   if(action==='edit')return profile(current());
@@ -166,7 +173,7 @@ const Court81=(()=>{
   if(action==='story')x={action,npc:+id,step:+v,pick:+j};
   if(action==='open'||action==='shop'){choosing=action==='shop';filters={}}
   if(action==='publish')x={action:'profile',face:p.face,style:value('style'),taste:+value('taste'),available:value('available')==='on'};
-  if(action==='hide')x={action};
+  if(action==='hide'){filters={};x={action}}
   if(['report','block','unblock'].includes(action))x={action,target:id,kind:v};
   if(action==='reply'&&z)x={action:['yes','friend','wait'].includes(j)||z.incoming.status==='ask'?'heart':'respond',target:id,seq:+v,reply:j};
   if(action==='send'&&z){

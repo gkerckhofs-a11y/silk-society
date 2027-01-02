@@ -8,6 +8,7 @@ const fresh=(id,house,root,parent)=>({id,house,root,parent,points:0,fiction:0,he
 function score(m,list){
  const kids=list.filter(k=>k.parent===m.id&&k.fiction>=5);
  m.bonus=Math.max(m.bonus,kids.reduce((s,k)=>s+30+(k.barony?20:0),0));
+ m.hearts=(m.readers||0)+m.tales.filter(x=>x===3).length;
  m.total=m.points+m.fiction+m.bonus+m.laurels;
  let tier=0;
  for(let i=1;i<=6;i++){
@@ -17,22 +18,26 @@ function score(m,list){
  }
  m.tier=tier;if(tier)m.barony=true;
 }
-function ranks(list){
+function ranks(list,now=Date.now()){
+ const month=new Date(now).toISOString().slice(0,7);
+ for(const m of list)if(m.month!==month){m.month=month;m.baseline=m.total||0}
  for(let pass=0;pass<list.length+1;pass++){
   const n=list.filter(m=>m.barony).length;
   list.forEach(m=>score(m,list));if(list.filter(m=>m.barony).length===n)break;
  }
- let crowned=new Set(),princes={},first=true;
+ let crowned=new Set(),princes={},winner;
  const sorted=[...list].sort((a,b)=>b.total-a.total||a.id.localeCompare(b.id));
  for(const m of sorted){
   m.sovereign=false;
   if(!m.visible){m.tier=Math.min(4,m.tier);continue}
   if(m.tier===6&&!crowned.has(m.house)){
-   crowned.add(m.house);m.sovereign=first;first=false
+   crowned.add(m.house);
+   if(!winner||m.total-m.baseline>winner.total-winner.baseline)winner=m
   }else if(m.tier>=5){
    princes[m.house]=(princes[m.house]||0)+1;m.tier=princes[m.house]<=3?5:4
   }
  }
+ if(winner)winner.sovereign=true;
 }
 function refresh(m,v){
  const valid='WFVLKGHODPNTMREBJSXCYA';
@@ -42,14 +47,14 @@ function refresh(m,v){
   check(typeof a==='string'&&/^[A-Z][12][1-5]$/.test(a)&&valid.includes(a[0])&&(a[1]==='1'||'WFVLKGHODPNTMREB'.includes(a[0])));
   books.add(a.slice(0,2));if(+a[2]>=3)won.add(a[0]);if(a[2]==='5')rare.add(a[0])
  }
- m.hearts=Math.max(m.hearts,won.size);
+ m.readers=Math.max(m.readers||0,won.size);
  m.fiction=Math.max(m.fiction,books.size*5+won.size*20+rare.size*20)
 }
 function state(r,now){
  if(!r)return {value:0,status:'open'};
  const lost=Math.max(0,Math.floor((now-r.touch)/DAY)-7)*2;
  return {value:r.won||r.status==="ask"?100:Math.min(100,Math.floor(Math.max(0,r.score-lost)*100/r.need)),
- status:r.status,won:!!r.won,cool:r.won&&lost>0,offer:r.offer||null,seq:r.seq}
+ needed:r.need,status:r.status,won:!!r.won,cool:r.won&&lost>0,offer:r.offer||null,seq:r.seq}
 }
 function change(m,b,x,now){
  const k=x.action;
@@ -83,14 +88,14 @@ function change(m,b,x,now){
  check(m.visible&&b.visible&&m.root!==b.root&&!m.blocked.includes(b.id)&&!b.blocked.includes(m.id),'private');
  if(k==='send'){
   check(b.available&&m.available,'private');
-  const r=m.links[b.id]??={score:0,seq:0,status:'open',touch:now,need:need[b.tier]};
+  const r=m.links[b.id]||{score:0,seq:0,status:'open',touch:now,need:need[b.tier]};
   check(!r.offer&&r.status==='open'&&!r.won,'closed');
   check(Number.isInteger(x.item)&&x.item>=0&&x.item<(x.gift?7:4)&&typeof x.gift==='boolean');
   const today=Math.floor(now/DAY);
   if(m.day!==today){m.day=today;m.count=0}
   if(r.day!==today){r.day=today;r.count=0}
   check(r.count<3&&m.count<12,'limit');r.count++;m.count++;
-  r.offer={gift:x.gift,item:x.item,at:now,seq:++r.seq};return
+  m.links[b.id]=r;r.offer={gift:x.gift,item:x.item,at:now,seq:++r.seq};return
  }
  const r=b.links[m.id];check(r&&r.seq===x.seq,'stale');
  if(k==='respond'){

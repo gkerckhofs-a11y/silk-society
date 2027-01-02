@@ -9,6 +9,9 @@ async function execute(db,uid,x){
  const target=x.target;
  if(target!==undefined)check(uidOK(target)&&target!==uid);
  const send=x.action==='send';
+ if(send){
+  check(uidOK(target)&&typeof x.gift==='boolean'&&Number.isInteger(x.item)&&x.item>=0&&x.item<(x.gift?7:4));
+ }
  if(send)check(typeof x.order==='string'&&/^[a-f0-9]{32}$/.test(x.order));
  return db.runTransaction(async tx=>{
   const now=Date.now(),doc=path=>db.doc(path);
@@ -17,6 +20,7 @@ async function execute(db,uid,x){
   check(!await read('suspended40/'+uid),'suspended');
   const orders='court81/'+uid+'/orders/'+x.order;
   const receipt=send&&await read(orders);
+  if(receipt)check(receipt.target===target&&receipt.gift===x.gift&&receipt.item===x.item,'stale');
   const all=await tx.get(db.collection('court81').limit(101));check(all.size<=100,'full');
   const list=all.docs.map(d=>d.data());
   let m=list.find(z=>z.id===uid);
@@ -33,7 +37,7 @@ async function execute(db,uid,x){
   const paths=peers.flatMap(z=>[doc('blocks22/'+uid+'/people/'+z.id),doc('blocks22/'+z.id+'/people/'+uid),doc('suspended40/'+z.id)]);
   const denied=new Set();
   if(paths.length)(await tx.getAll(...paths)).forEach((snap,i)=>{if(snap.exists)denied.add(peers[Math.floor(i/3)].id)});
-  refresh(m,x.books);ranks(list);
+  refresh(m,x.books);ranks(list,now);
   let error=receipt?.error||'';
   if(!receipt){
    try{
@@ -48,7 +52,7 @@ async function execute(db,uid,x){
    if(['block','report'].includes(x.action))tx.set(doc('blocks22/'+uid+'/people/'+target),{blocked:true});
    if(x.action==='unblock')tx.delete(doc('blocks22/'+uid+'/people/'+target));
   }
-  ranks(list);
+  ranks(list,now);
   for(const z of list){
    const old=all.docs.find(d=>d.id===z.id);
    if(!old||!require('node:util').isDeepStrictEqual(old.data(),z))
