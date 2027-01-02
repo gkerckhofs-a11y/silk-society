@@ -7,8 +7,8 @@ region=europe-west1
 source_id=0.83.0
 sha256sum --check <<'HASHES'
 4d2466f8f49cf95087358418d4eb6ad5c1a4c95e305fc303417f6c25ecac4562  engine.cjs
-50439d9da1d381b789afc6ba3e1ce77bd7bae20b2bb9b857b18283e3295a0f28  index.js
-1e0fb2aea9a2ed915c314d71682ee2bab1daacd57f0c1487f002ea25bdeaee55  package.json
+b2e41265ee57e2cab4b807055143a86977889ea07b71c5bc60809074355e9b35  index.js
+7f2cff0848c191d350203b9a357804f62a5904026a74f5cb26872865fea0a5c8  package.json
 HASHES
 test "$(gcloud projects describe "$project" --format='value(projectNumber)')" = 563266151591
 dir=$(mktemp -d)

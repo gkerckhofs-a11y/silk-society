@@ -38,6 +38,7 @@ async function execute(db,uid,x){
   const paths=peers.flatMap(z=>[doc('blocks22/'+uid+'/people/'+z.id),doc('blocks22/'+z.id+'/people/'+uid),doc('suspended40/'+z.id),doc('courtHolds83/'+z.id)]);
   const denied=new Set();
   if(paths.length)(await tx.getAll(...paths)).forEach((snap,i)=>{if(snap.exists)denied.add(peers[Math.floor(i/4)].id)});
+  if(x.action==='report')check(b?.visible&&m.visible&&!denied.has(target)&&!m.blocked.includes(target),'private');
   const evidence=x.action==='report'&&b?(b.links[uid]?.offer||b.links[uid]?.history?.[0]||null):null;
   refresh(m,x.books);ranks(list,now);
   let error=receipt?.error||'';
@@ -49,7 +50,6 @@ async function execute(db,uid,x){
    if(send)tx.create(doc(orders),{error,at:now,item:x.item??null,gift:!!x.gift,target:target||''});
    if(x.action==='report'){
     check(['pressure','spam','other'].includes(x.kind));
-    check(!denied.has(target)&&!m.blocked.includes(target)&&b.visible,'private');
     tx.create(db.collection('complaints81').doc(),{by:uid,target,kind:x.kind,at:now,evidence,status:'open'})
    }
    if(['block','report'].includes(x.action))tx.set(doc('blocks22/'+uid+'/people/'+target),{blocked:true});
