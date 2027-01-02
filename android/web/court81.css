@@ -20,3 +20,6 @@
 .silk81 .pos3{background-position:0 100%}
 .silk81 .pos4{background-position:50% 100%}
 .silk81 .pos5{background-position:100% 100%}
+.silk81 .portraitN81.other82{background-image:url(data:image/webp;base64,SPRITE82)}
+.choice82{display:grid;gap:.45rem;margin:.75rem 0;text-align:center}
+.choice82 button[aria-pressed=true]{border:1px solid #c8a467;background:#49263c;color:#fff4d6}

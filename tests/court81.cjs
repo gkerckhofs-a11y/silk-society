@@ -47,3 +47,25 @@ for(const op of sandbox.data.trail81.moves)e.change(syncTarget,null,op,Date.now(
 assert.equal(syncTarget.laurels,80);
 assert.equal(runtime.solo({...person,member:'othermember'},{action:'view',books:[]}).me.laurels,0);
 console.log('Salon privé · reprise et séparation des profils OK');
+const pref={data:{p:{}},firstGender38:p=>p.gender==='women'?'men':p.gender==='men'?'women':'all'};
+const deck=vm.runInNewContext(fs.readFileSync('android/web/nobles81.js','utf8')+';({nobles81,style82,houses82,target82})',pref);
+assert.equal(new Set(deck.houses82).size,6);
+for(const english of [false,true]){
+ pref.lang48=(fr,en)=>english?en:fr;
+ for(const gender of ['women','men',undefined]){
+  pref.data.p.gender=gender;
+  pref.data.opposite82=true;
+  const rows=deck.nobles81();
+  assert.equal(rows.length,6);
+  rows.forEach((v,i)=>{
+   assert.equal(deck.style82(i),gender==='men'?'f':gender==='women'?'m':i%2?'f':'m');
+   assert.equal(v.length,7);
+   assert(v.slice(3,6).every(a=>a.length===4));
+  });
+  assert.equal(rows[0][0],gender==='men'?'Garance de Bréval':'Tristan de Bréval');
+  assert.equal(rows[5][0],gender==='women'?'Amaury de Varenne':'Héloïse de Varenne');
+  pref.data.opposite82=false;
+  assert.equal(deck.target82(),'all');
+ }
+}
+console.log('Choix privé, six Maisons et variantes FR/EN OK');

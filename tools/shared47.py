@@ -146,7 +146,29 @@ function play80(action){""")
     court("let h=head+'<div class=\"identity\">'","let h=head+Court81.banner(p)+'<div class=\"identity\">'")
     ui("chips('tab',tabs,storeTab)","Court81.banner(p,true)+chips('tab',tabs,storeTab)")
     with (dest/'style.css').open('a') as f:
-        f.write('\n'+(source/'court81.css').read_text().replace('SPRITE81',(source/'court81.b64').read_text().strip()))
+        f.write('\n'+(source/'court81.css').read_text().replace('SPRITE82',(source/'court82.b64').read_text().strip()).replace('SPRITE81',(source/'court81.b64').read_text().strip()))
+
+    # The private choice overrides temporary filters, including after resetting the catalogue.
+    ui("gender:valid(genres29,saved.gender)", "gender:target82()==='all'?valid(genres29,saved.gender):target82()")
+    ui("function genderBar29(p,selection){","function genderBar29(p,selection){if(target82()!=='all')return small('settings',lang48('Sexe opposé uniquement · Modifier','Opposite sex only · Edit'));")
+    ui("characterGender38(d)+Referral47.field()", "characterGender38(d)+preference82(d)+Referral47.field()")
+    ui("pop('Préférences',", "pop('Préférences',preference82(data.p,true)+")
+    ui("case 'characterGender':", """case 'choice82':{
+   if(!p&&!d)return;
+   if(p&&(k==='woman'||k==='man')){p.gender=k==='woman'?'women':'men';data.opposite82=true}
+   else if(firstGender38(p||d)!=='all')data.opposite82=!data.opposite82;
+   data.discovery={...preferences29(),gender:'all'};
+   persist();render(true);if(k!=='creation')settings();return
+  }
+  case 'characterGender':
+   if(k==='none')data.opposite82=false;""")
+    ui("if(pending28(p.runs[data.story]))","if((target82()==='all'||stories[data.story]?.gender===target82())&&pending28(p.runs[data.story]))")
+    ui("find(id=>pending28(p.runs[id]))","find(id=>(target82()==='all'||stories[id]?.gender===target82())&&pending28(p.runs[id]))")
+    ui("if(storyIds.includes(first))invitation(first)", "if(storyIds.includes(first)&&(target82()==='all'||stories[first].gender===target82()))invitation(first)")
+    ui("function invitation(id){","function invitation(id){if(data.p&&target82()!=='all'&&stories[id]?.gender!==target82())return settings();")
+    ui("function act(action){","""function act(action){
+ const [op82,id82]=action.split(':');
+ if(data.p&&target82()!=='all'&&['invite','start','resume','restart','read69'].includes(op82)&&stories[id82]&&stories[id82].gender!==target82())return settings();""")
 
 def web(site):
     apply_shared(site)
