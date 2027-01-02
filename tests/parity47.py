@@ -733,6 +733,27 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert '<b>demain</b>' in p.inner_text('#modal')
    assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
    assert not errors,errors
+   assert p.evaluate("Object.entries(goods).filter(([k,v])=>v[1]>0).every(([k,v])=>engine81.catalogue84[k]===v[1])")
+   def switch84(i):
+    p.evaluate("i=>{modal.close();data.p.member='tester0000000'+i;render()}",i)
+    salon81('open')
+   switch84(1)
+   salon81('person:tester00000002');salon81('reply:tester00000002:1:like')
+   salon81('person:tester00000002');salon81('plan84:tester00000002:attack')
+   salon81('attack84:tester00000002')
+   switch84(2)
+   salon81('person:tester00000001');salon81('plan84:tester00000001:defend')
+   salon81('defend84:tester00000001')
+   assert p.locator('.table84').count()==1
+   assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
+   salon81('home');salon81('wish84')
+   p.locator('#court81wish0').select_option('sage');salon81('save84')
+   switch84(1);salon81('person:tester00000002');salon81('gifts:tester00000002');salon81('store84:tester00000002')
+   salon81('item84:tester00000002:sage');salon81('give84:tester00000002:sage:buy')
+   switch84(2);salon81('person:tester00000001')
+   p.locator('#modal [data-do^="salon81:reply:"][data-do$=":like"]').click()
+   assert p.evaluate("data.p.owned.includes('sage')")
+   assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang

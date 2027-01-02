@@ -28,3 +28,10 @@
 .card83 small{color:#e6c496}
 .silk81 textarea{display:block;width:100%;box-sizing:border-box;font:inherit;background:#f9ecd4;color:#341623;padding:.75rem;border-radius:.7rem;resize:vertical}
 .silk81 p,.b80 blockquote{overflow-wrap:anywhere}
+
+.silk81 .table84{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.75rem 0;text-align:center}
+.table84>div{display:grid;place-items:center;gap:.45rem;background:linear-gradient(150deg,#492035,#211221);border:3px double #cda973;border-radius:1rem;padding:.7rem .18rem}
+.table84>div+div{background:linear-gradient(150deg,#1d4149,#171831)}
+.table84 strong{color:#ffdc92;font:2rem Georgia,serif}
+.silk81 summary{cursor:pointer;padding:.65rem;color:#ffe1a5}
+.silk81 select{min-width:0;max-width:100%;box-sizing:border-box}

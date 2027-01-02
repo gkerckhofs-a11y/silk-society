@@ -3,6 +3,6 @@
   "expectedPilot": "31270224cef715a57156880b05c6f4b1350b0a52833d82c626afa6ed213110be",
   "manifestSha256": "31fd271153032cb84ae2fc27bd1a179e1428b2d98f65093fde7924c8edc6e956",
   "hostingMode": "preserve-live-v2",
-  "webVersion": "0.83",
+  "webVersion": "0.84",
   "catalogRevision": 2
 }

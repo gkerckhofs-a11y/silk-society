@@ -2,14 +2,14 @@
 const {initializeApp,getApps}=require('firebase-admin/app');
 const {getAuth}=require('firebase-admin/auth');
 const {getFirestore}=require('firebase-admin/firestore');
-const {check,refresh,change,view,fresh,ranks}=require('./engine.cjs');
+const {update84,check,refresh,change,view,fresh,ranks}=require('./engine.cjs');
 const uidOK=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{10,128}$/.test(id);
 async function execute(db,uid,x){
- check(uidOK(uid)&&x&&['view','story','profile','hide','send','respond','heart','block','unblock','report'].includes(x.action));
+ check(uidOK(uid)&&x&&['view','story','profile','hide','wishlist','redraw','parry','scene','send','respond','heart','block','unblock','report'].includes(x.action));
  const target=x.target;
  if(target!==undefined)check(uidOK(target)&&target!==uid);
- const send=x.action==='send';
- if(send){
+ const send=x.action==='send'||x.action==='redraw';
+ if(x.action==='send'){
   check(uidOK(target)&&typeof x.gift==='boolean'&&Number.isInteger(x.item)&&x.item>=0&&x.item<(x.gift?7:4));
  }
  if(send)check(x.text===undefined||typeof x.text==='string'&&x.text.length<=240);
@@ -21,7 +21,7 @@ async function execute(db,uid,x){
   check(!await read('suspended40/'+uid)&&!await read('courtHolds83/'+uid),'suspended');
   const orders='court81/'+uid+'/orders/'+x.order;
   const receipt=send&&await read(orders);
-  if(receipt)check(receipt.target===target&&receipt.gift===x.gift&&receipt.item===x.item,'stale');
+  if(receipt)check(receipt.target===target&&receipt.gift===!!x.gift&&receipt.item===(x.item??null)&&(receipt.op||'send')===x.action,'stale');
   const all=await tx.get(db.collection('court81').limit(101));check(all.size<=100,'full');
   const list=all.docs.map(d=>d.data());
   let m=list.find(z=>z.id===uid);
@@ -33,6 +33,8 @@ async function execute(db,uid,x){
    }
    m=fresh(uid,court.house,root,court.parent);list.push(m)
   }
+  update84(list,now);
+  if(Number.isSafeInteger(x.ack)&&x.ack>0&&x.ack<=m.serial84)m.parcels84=(m.parcels84||[]).filter(v=>v.n>x.ack);
   const b=list.find(z=>z.id===target);
   const peers=list.filter(z=>z.id!==uid);
   const paths=peers.flatMap(z=>[doc('blocks22/'+uid+'/people/'+z.id),doc('blocks22/'+z.id+'/people/'+uid),doc('suspended40/'+z.id),doc('courtHolds83/'+z.id)]);
@@ -47,7 +49,7 @@ async function execute(db,uid,x){
     if(target&&denied.has(target)&&!['report','unblock','block'].includes(x.action))check(false,'private');
     change(m,b,x,now)
    }catch(e){if(!send||!e.reason)throw e;error=e.reason}
-   if(send)tx.create(doc(orders),{error,at:now,item:x.item??null,gift:!!x.gift,target:target||''});
+   if(send)tx.create(doc(orders),{op:x.action,error,at:now,item:x.item??null,gift:!!x.gift,target:target||''});
    if(x.action==='report'){
     check(['pressure','spam','other'].includes(x.kind));
     tx.create(db.collection('complaints81').doc(),{by:uid,target,kind:x.kind,at:now,evidence,status:'open'})

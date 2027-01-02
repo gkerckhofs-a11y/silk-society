@@ -72,6 +72,28 @@ async function run(){
  assert(!(await call(a,{})).people.some(z=>z.id===b.uid));
  await call(c,{action:'story',npc:0,pick:0,step:0});
  await call(c,{action:'story',npc:0,pick:0,step:0},403);
+ const l=await account(),d=await account();
+ await call(l,profile);await call(d,profile);
+ await call(d,{action:'wishlist',wishes:['sage']});
+ const gift={...send,order:order(),target:d.uid,stock:'sage',owned:true,donate:true};
+ await call(l,gift);await call(l,gift);
+ const take={...reply,target:l.uid,seq:1,canReceive:true};
+ const got=await call(d,take);
+ assert.equal(got.me.parcels.length,1);assert.equal(got.me.parcels[0].key,'sage');
+ await call(d,take,403);assert.deepEqual((await call(d,{ack:1})).me.parcels,[]);
+ const challenge={...send,order:order(),target:d.uid,duel:true,gift:false,hand:[{k:0,base:8,gear:2}],replay:true};
+ await call(l,challenge);
+ const duel=(await call(d,{})).people.find(z=>z.id===l.uid).incoming.offer;
+ assert.equal(duel.extra,2);assert(!duel.hand);
+ const counter={action:'parry',target:l.uid,hand:[{k:1,base:6,gear:1}],replay:true,seq:duel.seq};
+ const game=(await call(d,counter)).people.find(z=>z.id===l.uid).incoming;
+ assert(game.table);await call(d,counter,403);
+ const reroll={action:'redraw',target:d.uid,seq:game.seq,outgoing:true,index:0,order:order()};
+ await call(l,reroll);await call(l,reroll);
+ assert.equal((await call(l,{...reroll,order:order()})).error,'stale');
+ const done=await call(d,{...reroll,target:l.uid,outgoing:false,index:-1,order:order()});
+ assert(done.people.find(z=>z.id===l.uid).incoming.result);
+ console.log('Tarot 84 · two identities, single parcel, private hand and one redraw OK');
  await call({token:''},{},403);
  console.log('Court81 · Firebase emulator, identities, private branches, concurrent sends, acceptance, reports OK')
 }
