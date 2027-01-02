@@ -331,6 +331,17 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.locator('.legend73 li').count()==5
    assert p.evaluate("data.p.coins===55&&modal.scrollWidth<=modal.clientWidth+1")
    p.evaluate('modal.close()')
+   p.evaluate("window.originalGender82=data.p.gender;data.p.gender='women';act('settings')")
+   p.locator('#modal [data-do="choice82:settings"]').click()
+   p.evaluate("modal.close()")
+   assert p.locator('.heart72').count()==13
+   p.evaluate("data.p.gender='men';render(true)")
+   assert p.locator('.heart72').count()==9
+   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+   p.evaluate("act('settings')")
+   p.locator('#modal [data-do="choice82:settings"]').click()
+   p.evaluate("modal.close();data.p.gender=window.originalGender82;render(true)")
+   assert p.locator('.heart72').count()==22
    click('gender:men')
    assert p.locator('.cameo73').count()==1
    assert p.locator('.heart72').count()==13
@@ -677,33 +688,86 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    def salon81(a):
     surface=p.locator('#modal') if p.locator('#modal').is_visible() else p.locator('#app')
     surface.locator('[data-do="salon81:'+a+'"]').first.click(timeout=6000)
+   assert p.locator('.launchCourt .tileCourt').count()==4
    salon81('open');salon81('enter:open')
+   for width in (320,390):
+    p.set_viewport_size({'width':width,'height':785})
+    assert p.locator('.tabsCourt button').count()==4
+    assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1")
+    assert p.evaluate("Array.from(modal.querySelectorAll('.tabsCourt button')).every(b=>b.getBoundingClientRect().height>=44)")
+   p.set_viewport_size({'width':360,'height':785})
    assert p.locator('.portraitN81').count()==6
    assert p.evaluate("getComputedStyle(document.querySelector('.portraitN81')).backgroundImage.includes('webp')")
+   assert all(h in p.inner_text('#modal') for h in ('Bellamy','Clairval','Vesper','Montclair','Ravenshade','Valrose'))
+   p.evaluate("data.p.gender='men';data.opposite82=true;act('salon81:home')")
+   assert p.locator('.portraitN81.other82').count()==3
+   assert 'Garance' in p.inner_text('#modal') and 'Tristan' not in p.inner_text('#modal')
+   p.evaluate("data.p.gender='women';act('salon81:home')")
+   assert 'Amaury' in p.inner_text('#modal') and 'Héloïse' not in p.inner_text('#modal')
+   p.evaluate("delete data.p.gender;data.opposite82=false;act('salon81:home')")
    salon81('noble:0')
    salon81('story:0:0:1')
    for i,x in enumerate('010'):salon81('story:0:'+str(i)+':'+x)
    assert '80 pts' in p.inner_text('#modal')
-   salon81('home');salon81('edit')
+   salon81('home');salon81('jump:members');salon81('edit')
    p.locator('#court81available').select_option('on')
+   p.locator('#court81personal').select_option('on')
    salon81('publish')
+   salon81('jump:rank')
    assert p.locator('.tiers81 button').count()==7
+   salon81('level:2')
+   assert p.locator('[data-do="salon81:reset"]').is_visible()
+   salon81('reset')
    p.evaluate('''()=>{
     const list=JSON.parse(localStorage.getItem('court81-demo'));
     const id='tester00000002';
-    list.push({...engine81.fresh(id,'Valrose',id,''),visible:true,available:true,taste:0,face:2,style:'f'});
+    list.push({...engine81.fresh(id,'Valrose',id,''),visible:true,available:true,personal:true,taste:0,face:2,style:'f'});
     localStorage.setItem('court81-demo',JSON.stringify(list))
    }''')
-   salon81('open')
+   salon81('jump:members');salon81('refresh')
    before81=p.evaluate('data.p.coins')
    for step81 in ['person:tester00000002','gifts:tester00000002','confirm:tester00000002:gift:0','send:tester00000002:gift:0']:
     salon81(step81)
    assert p.evaluate('data.p.coins')==before81-3
    assert p.evaluate("JSON.parse(localStorage.getItem('court81-demo'))[0].links.tester00000002.score===0")
    p.evaluate("()=>{modal.close();data.p.member='tester00000002';render()}")
-   salon81('open');salon81('person:tester00000001');salon81('reply:tester00000001:1:like')
+   salon81('door:mail')
+   assert p.locator('.pendingCourt').count()>=1
+   salon81('person:tester00000001');salon81('home')
+   assert p.locator('.foldersCourt').is_visible()
+   salon81('person:tester00000001');salon81('reply:tester00000001:1:like')
    assert p.evaluate("JSON.parse(localStorage.getItem('court81-demo'))[0].links.tester00000002.score===12")
+   salon81('box:in');salon81('box:gifts')
+   assert 'Nº 00001' in p.inner_text('#modal')
+   salon81('person:tester00000001');salon81('letters:tester00000001');salon81('write:tester00000001:letter:0')
+   p.locator('#court81note').fill('Au bal <b>demain</b> ?')
+   salon81('preview:tester00000001:letter:0')
+   assert '<b>demain</b>' in p.inner_text('#modal')
+   salon81('send:tester00000001:letter:0')
+   salon81('box:in');salon81('box:sent')
+   assert '<b>demain</b>' in p.inner_text('#modal')
    assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
+   assert not errors,errors
+   assert p.evaluate("Object.entries(goods).filter(([k,v])=>v[1]>0).every(([k,v])=>engine81.catalogue84[k]===v[1])")
+   def switch84(i):
+    p.evaluate("i=>{modal.close();data.p.member='tester0000000'+i;render()}",i)
+    salon81('door:members')
+   switch84(1)
+   salon81('person:tester00000002');salon81('reply:tester00000002:1:like')
+   salon81('person:tester00000002');salon81('plan84:tester00000002:attack')
+   salon81('attack84:tester00000002')
+   switch84(2)
+   salon81('person:tester00000001');salon81('plan84:tester00000001:defend')
+   salon81('defend84:tester00000001')
+   assert p.locator('.table84').count()==1
+   assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
+   salon81('home');salon81('jump:rank');salon81('wish84')
+   p.locator('#court81wish0').select_option('sage');salon81('save84')
+   switch84(1);salon81('person:tester00000002');salon81('gifts:tester00000002');salon81('store84:tester00000002')
+   salon81('item84:tester00000002:sage');salon81('give84:tester00000002:sage:buy')
+   switch84(2);salon81('person:tester00000001')
+   p.locator('#modal [data-do^="salon81:reply:"][data-do$=":like"]').click()
+   assert p.evaluate("data.p.owned.includes('sage')")
    assert not errors,errors
    samples.append(result)
    p.close()

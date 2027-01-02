@@ -80,7 +80,7 @@ const Hearts72=(()=>{
   const list=(ready?'<h3>'+t('À jouer maintenant','Play now')+'</h3>'+ready:'')+(later?'<h3>'+t('Il vous manque des perles','More pearls needed')+'</h3>'+later:'');
   return pop(t('Rencontres accessibles','Available encounters'),'<div translate="no" class="path74"><p>'+t('Votre solde · ','Your balance · ')+price51(p.coins)+'</p>'+
    (list||'<p>'+t('Aucun nouveau cœur avec ce filtre.','No new hearts with this filter.')+'</p>')+
-   (gender==='all'?'':small('gender:all',t('Voir tous les genres','Show all genders')))+small('earn',t('Gagner des perles','Earn pearls'))+back('close',t('Retour','Back'))+'</div>')
+   (gender==='all'||target82()!=='all'?'':small('gender:all',t('Voir tous les genres','Show all genders')))+small('earn',t('Gagner des perles','Earn pearls'))+back('close',t('Retour','Back'))+'</div>')
  }
  function locked(p,id){
   return pop(local(character28[id]),'<div class="path74" translate="no"><h3>'+ico('lock')+t('Comment obtenir cette invitation ?','How can I get this invitation?')+'</h3>'+
@@ -141,12 +141,12 @@ const Hearts72=(()=>{
  }
  function home(p){
   const g=preferences29().gender,ids=sorted(visible29(p,{gender:g,group:'all',progress:'all',difficulty:'all'}).filter(id=>storyIds.includes(id)));
-  const active=p.current69,cont=Books69.extra(active)&&p.books69?.[active]&&!p.books69[active].end,lead=nextRead28(p);
+  const active=p.current69,cont=Books69.extra(active)&&(target82()==='all'||stories[active]?.gender===g)&&p.books69?.[active]&&!p.books69[active].end,lead=nextRead28(p);
   const resume=cont?main('read69:'+active,t('Reprendre · ','Continue · ')+Books69.catalog[active][2]):lead?main('resume:'+lead,t('Reprendre · ','Continue · ')+character28[lead]):'';
   const names=t(['','Premiers regards','Jeux de charme','Liaisons secrètes','Désirs interdits','Cœurs insaisissables'],['','First glances','Flirtations','Secret liaisons','Forbidden desires','Elusive hearts']);
   return '<div class="front28"><section class="hearts72" translate="no"><div class="mast72"><div><small>'+status(p)+'</small><h1>'+t('Cœurs à prendre','Hearts to win')+'</h1></div>'+
    btn('shelf:hearts',ico('heart')+t('Mes cœurs','My hearts'),'album72')+'</div>'+
-   '<div class="filter72">'+Object.keys(genres29).map(k=>btn('gender:'+k,({all:t('Tous','All'),men:t('Hommes','Men'),women:t('Femmes','Women')})[k],'',false,'aria-pressed="'+(k===g)+'"')).join('')+'</div>'+
+   (target82()!=='all'?small('settings',t('Sexe opposé uniquement · Modifier','Opposite sex only · Edit')):'<div class="filter72">'+Object.keys(genres29).map(k=>btn('gender:'+k,({all:t('Tous','All'),men:t('Hommes','Men'),women:t('Femmes','Women')})[k],'',false,'aria-pressed="'+(k===g)+'"')).join('')+'</div>')+
    btn('available74',t('Qui puis-je séduire maintenant ?','Who can I woo now?'),'now74')+
    (resume?'<div class="continue72">'+resume+'</div>':'')+
    names.map((name,i)=>{const group=ids.filter(k=>grade(k)===i);return group.length?'<section class="tier72"><h2><i>'+i+' / 5</i>'+name+'</h2>'+group.map(k=>row(p,k)).join('')+'</section>':''}).join('')+

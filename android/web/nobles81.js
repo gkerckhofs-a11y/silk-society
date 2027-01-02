@@ -1,9 +1,28 @@
-// Scripted correspondence. Every guest remains clearly marked as fictional.
-const nobles81=()=>lang48([
+// A single private choice per local save. No change to public profiles.
+function target82(p=data.p||data.draft){
+ return data.opposite82 && p && ['men','women'].includes(p.gender)?firstGender38(p):'all'
+}
+function preference82(p,settings=false){
+ if(!p)return '';
+ const t=lang48, active=target82(p)!=='all', gender=firstGender38(p);
+ const label=t('Sexe opposé uniquement','Opposite sex only');
+ const origin=settings?'settings':'creation';
+ const who=gender==='men'?t('Hommes','Men'):t('Femmes','Women');
+ return '<div class="choice82" translate="no">'+(gender==='all'?
+  '<p>'+label+' · '+t('Choisissez le genre de votre personnage.','Choose your character’s gender.')+'</p>'+
+   (settings?small('choice82:woman',t('Je joue une femme','I play a woman'))+small('choice82:man',t('Je joue un homme','I play a man')):''):
+   btn('choice82:'+origin,(active?'✓ ':'')+label+' · '+(active?who:t('Non','Off')),'secondary',false,'aria-pressed="'+active+'"')+
+   '<small>'+t('Choix privé pour les romans et la Cour. Les invitations gardent leur progression.','Private choice for stories and the Court. Invitation progress is kept.')+'</small>')+'</div>'
+}
+const houses82=['Vesper','Clairval','Bellamy','Valrose','Montclair','Ravenshade'];
+const wanted82=()=>({men:'m',women:'f'})[target82()];
+const style82=i=>wanted82()||(i%2?'f':'m');
+const alt82=i=>style82(i)!==(i%2?'f':'m');
+const originals82=()=>lang48([
  ['Tristan de Bréval','Le tricheur aux mains franches','Il aime perdre, pourvu qu’on le surprenne.',
  ['Une carte dépasse de ma manche. Si vous me dénoncez, on me chasse du bal. Que demandez-vous pour votre silence ?','La manche. Gardez votre chemise, si vous pouvez.','La moitié de vos gains.','De l’argent ? On me le demande à chaque partie. Essayez encore.'],
  ['Je vous envoie mon habit tout entier. Dans la poche, une bague. Avez-vous deviné à qui elle appartient ?','À la femme que vous allez épouser.','À celle qui vous a appris à tricher.','Me marier ? Vous avez oublié de regarder les initiales de ma mère.'],
- ['Ma mère vous invite dimanche. Je préférerais vous voir samedi.','Venez vendredi. Sans cartes.','J’attendrai son invitation officielle.','Je vous croyais plus pressé que ma mère.'],
+ ['Ma mère vous invite dimanche. Je préférerais vous voir samedi.','Venez vendredi. Sans cartes.','J’attendrai son invitation officielle.','Ma mère aurait-elle plus de hâte que vous ?'],
  'Vendredi, Tristan arrive les manches retroussées. Entre ses deux mains ouvertes, un as de cœur. « Le seul que je n’ai jamais su cacher. »'],
  ['Alma de Solange','La valse inachevée','Elle reconnaît les gens à leur manière de se taire.',
  ['Sur ma partition, quatre mesures de silence. Tout le monde les trouve trop longues. Et vous ?','Je les meublerais d’un joli trait de violon.','Je voudrais entendre ce qui se passe dans la salle.','Des violons, j’en ai douze. Tendez plutôt l’oreille.'],
@@ -62,3 +81,40 @@ const nobles81=()=>lang48([
  ['The basket is full. They will fetch me in ten minutes. What is your reward?','A seat beside you at dinner.','Ask me to return tomorrow. No orders.','That seat belongs to a bored ambassador.'],
  'She lays the crown in the grass. “My name is Héloïse.” Her lips leave a trace of blackberry on your wrist. “Will you come back?”']
 ]);
+
+// Both casts use the same six invitation slots, clues and rewards.
+function nobles81(){
+ const rows=originals82();
+ const variants=lang48([
+ ['Garance de Bréval','La tricheuse aux mains franches','Elle aime perdre, pourvu qu’on la surprenne.', 'Vendredi, Garance retire son gant avec les dents. Un as de cœur tombe dans votre paume. « Le seul que je n’ai jamais su cacher. »'],
+ ['Émile de Solange','La valse inachevée','Il reconnaît les gens à leur manière de se taire.', 'Émile déplie vos doigts un à un. Une deuxième perle roule contre la première. « Voilà qui nous oblige à nous revoir. »'],
+ ['Zélie de Lorne','Les étoiles menteuses','Elle préfère le doute à la flatterie.', 'Zélie vous rejoint sous la couverture. Son carnet reste ouvert à la dernière observation. « Quatre heures douze. Le ciel peut attendre. »'],
+ ['Octave de Sombreuil','Le camélia de minuit','Il déteste les promesses faites devant témoins.', 'Octave retire son gant. Son pouce effleure votre joue, puis s’arrête au coin de vos lèvres. « Je crois que vous avez menti. Il n’y avait rien. »'],
+ ['Soraya d’Orsane','La princesse sans escorte','Elle rêve de passer une soirée incognito.', 'Soraya rit contre votre tempe. « Ils me cherchent aux frontières. » Elle vous serre la main. « Cachez-moi encore une danse. »'],
+ ['Amaury de Varenne','Le roi aux deux sceaux','Il attend une réponse que personne n’ose lui donner.', 'Il pose sa couronne dans l’herbe. « Amaury. Ici, appelez-moi Amaury. » Ses lèvres laissent une trace de mûre sur votre poignet. « Vous reviendrez ? »']
+ ],[
+ ['Garance de Bréval','An honest cheat','She likes losing when it surprises her.', 'On Friday Garance slips off a glove with her teeth. An ace of hearts falls into your palm. “The only one I never could hide.”'],
+ ['Émile de Solange','The unfinished waltz','He knows people by their silences.', 'Émile unfolds your fingers one by one. Another pearl rolls against the first. “Now we have to meet again.”'],
+ ['Zélie de Lorne','Unreliable stars','She prefers doubt to flattery.', 'Zélie slips under the blanket. Her notebook lies open. “Four twelve. The sky can wait.”'],
+ ['Octave de Sombreuil','The midnight camellia','He loathes promises made in public.', 'Octave removes his glove. His thumb brushes your cheek and stops at the corner of your lips. “I think you lied. There was nothing there.”'],
+ ['Soraya d’Orsane','Without an escort','She dreams of a night incognito.', 'Soraya laughs against your temple. “They are searching the borders.” She squeezes your hand. “Hide me for one more dance.”'],
+ ['Amaury de Varenne','Two royal seals','He wants an answer nobody dares give.', 'He sets his crown on the grass. “Amaury. Here, call me Amaury.” His lips leave a blackberry stain on your wrist. “Will you come back?”']
+ ]);
+ const t=lang48;
+ for(const [i,v] of rows.entries()){
+  if(!alt82(i))continue;
+  const [name,title,tease,end]=variants[i];
+  v.splice(0,3,name,title,tease);v[6]=end;
+  if(i===0)v[4][1]=t('À votre futur époux.','Your future husband’s.');
+  if(i===1)v[4][0]=t('Vous avez entendu un fermoir céder. C’était mon épingle de cravate.','The click you heard was my tie pin coming loose.');
+  if(i===2){
+   v[3][2]=t('Êtes-vous certaine que ce n’était pas une planète ?','Are you certain it wasn’t a planet?');
+   v[4][0]=t('Vous m’avez démasquée. Quel instrument apporterez-vous à l’observatoire ?','You caught me. What will you bring to the observatory?');
+   v[4][3]=t('J’ai assez de lunettes. Il me manque de quoi rester éveillée.','I have enough lenses. I need to stay awake.')
+  }
+  if(i===3){v[5][1]=t('Votre valet est-il encore là ?','Is your valet still here?');v[5][3]=t('J’espérais enfin être seul avec vous.','I hoped we were finally alone.')}
+  if(i===4){v[4][1]=t('Vous accordez les violons. Vous aimez tendre les cordes.','You tune violins. Always tightening strings.');v[4][2]=t('Une riche voyageuse.','A rich traveller.')}
+  if(i===5){v[4][1]=t('Un roi est au-dessus des lois.','A king is above the law.');v[4][3]=t('Même un roi a besoin qu’on le contredise.','Even a king needs to hear no.')}
+ }
+ return rows
+}

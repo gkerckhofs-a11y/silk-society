@@ -47,3 +47,91 @@ for(const op of sandbox.data.trail81.moves)e.change(syncTarget,null,op,Date.now(
 assert.equal(syncTarget.laurels,80);
 assert.equal(runtime.solo({...person,member:'othermember'},{action:'view',books:[]}).me.laurels,0);
 console.log('Salon privé · reprise et séparation des profils OK');
+const pref={data:{p:{}},firstGender38:p=>p.gender==='women'?'men':p.gender==='men'?'women':'all'};
+const deck=vm.runInNewContext(fs.readFileSync('android/web/nobles81.js','utf8')+';({nobles81,style82,houses82,target82})',pref);
+assert.equal(new Set(deck.houses82).size,6);
+for(const english of [false,true]){
+ pref.lang48=(fr,en)=>english?en:fr;
+ for(const gender of ['women','men',undefined]){
+  pref.data.p.gender=gender;
+  pref.data.opposite82=true;
+  const rows=deck.nobles81();
+  assert.equal(rows.length,6);
+  rows.forEach((v,i)=>{
+   assert.equal(deck.style82(i),gender==='men'?'f':gender==='women'?'m':i%2?'f':'m');
+   assert.equal(v.length,7);
+   assert(v.slice(3,6).every(a=>a.length===4));
+  });
+  assert.equal(rows[0][0],gender==='men'?'Garance de Bréval':'Tristan de Bréval');
+  assert.equal(rows[5][0],gender==='women'?'Amaury de Varenne':'Héloïse de Varenne');
+  pref.data.opposite82=false;
+  assert.equal(deck.target82(),'all');
+ }
+}
+console.log('Choix privé, six Maisons et variantes FR/EN OK');
+const left=member('left'),right=member('right');
+left.personal=right.personal=true;
+const msg={...send,text:'Bonjour'};
+assert.throws(()=>e.change(left,right,{...msg,text:'x'.repeat(241)},0));
+for(let day=0;day<8;day++){
+ e.change(left,right,msg,day*e.DAY);
+ e.change(right,left,{action:'respond',seq:left.links.right.seq,reply:'no'},day*e.DAY)
+}
+assert.equal(left.links.right.history.length,6);
+assert.equal(left.links.right.score,0);
+e.change(left,right,{...msg,gift:true},9*e.DAY);
+assert.equal(left.links.right.offer.text,'Bonjour');
+e.change(right,left,{action:'respond',seq:left.links.right.seq,reply:'stop'},9*e.DAY);
+assert.throws(()=>e.change(right,left,msg,10*e.DAY));
+console.log('Missives, dédicaces, historique, refus et arrêt réciproque OK');
+{
+ const u=member('duelist'),v=member('guest'),pair=[u,v];
+ u.house='Vesper';v.house='Bellamy';e.ranks(pair);
+ const hand=(...ids)=>ids.map(k=>({k,base:6,gear:2}));
+ const invite={...send,hand:hand(2),bluff:3,duel:true,replay:true};
+ const defend={action:'parry',hand:hand(5),seq:1,replay:true};
+ const own=()=>u.links.guest;
+ e.change(u,v,invite,0);
+ const seen=e.view(v,pair,1).people[0].incoming.offer;
+ assert.equal(seen.shown,3);assert.equal(seen.hint,2);assert(!seen.hand);
+ assert.throws(()=>e.change(v,u,{...defend,hand:hand(6)},1));
+ e.change(v,u,defend,1,()=>0);
+ assert.equal(own().table84.rounds[0].b.extra,1);
+ const roll={action:'redraw',index:0,seq:2,outgoing:true};
+ e.change(u,v,roll,2,()=>4);
+ assert.throws(()=>e.change(u,v,roll,2));
+ e.change(v,u,{...roll,outgoing:false,index:-1},3);
+ assert.equal(own().score,15);assert.equal(own().result84.balance,3);
+ e.change(u,v,invite,4);e.update84(pair,4+2*e.DAY);
+ assert(!own().offer);assert.equal(own().score,15);
+ e.change(v,null,{action:'wishlist',wishes:['sage']},5+2*e.DAY);
+ const parcel={...send,gift:true,stock:'sage',owned:true,donate:true};
+ const day=3*e.DAY;
+ assert.throws(()=>e.change(u,v,{...parcel,stock:'ribbon'},day));
+ e.change(u,v,parcel,day);
+ const accept={action:'respond',reply:'like',seq:own().seq,canReceive:true};
+ e.change(v,u,accept,day);
+ assert.throws(()=>e.change(v,u,accept,day));
+ assert.equal(v.parcels84.length,1);assert.equal(own().gift84,2);assert.equal(own().score,30);
+ e.change(u,v,invite,day);
+ const cards=[4,-3];
+ e.change(v,u,{...defend,replay:false,seq:own().seq},day,()=>cards.shift());
+ assert.equal(own().score,55);assert.equal(own().status,'ask');
+ assert.throws(()=>e.change(u,v,{...invite,hand:hand(1,1,1)},day));
+ e.change(u,v,{...invite,hand:hand(1,3,5)},day);
+ const final=[4,-2,3,-2,-1,2];
+ e.change(v,u,{...defend,replay:false,seq:own().seq,hand:hand(0,1,2)},day,()=>final.shift());
+ assert.equal(u.points,30);assert(!own().won);assert(own().final84);
+ assert.throws(()=>e.change(u,v,{...invite,hand:hand(0,2,4)},day+e.DAY));
+ e.change(v,u,{action:'heart',seq:own().seq,reply:'yes'},day);
+ const consent={action:'scene',outgoing:true,seq:own().seq};
+ e.change(u,v,consent,day);assert(!own().result84.scene);
+ e.change(v,u,{...consent,outgoing:false},day);assert(own().result84.scene);
+ e.change(v,u,parcel,day);e.update84(pair,day+2*e.DAY);
+ assert.equal(v.parcels84[1].key,'sage');
+ e.change(v,u,{...parcel,donate:false},day+3*e.DAY);
+ e.change(u,v,{action:'block'},day+3*e.DAY);
+ assert.equal(v.parcels84[2].refund,25);
+ assert.equal(Object.keys(e.catalogue84).length,85);
+ console.log('Duel, bluff, parade, délai, relance, cadeau, finale et double accord OK')
+}

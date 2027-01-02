@@ -121,11 +121,12 @@ const Beta80=(()=>{
    }
    h+=button('leave',T('Quitter la bêta et effacer mes réponses','Leave and delete my responses'))
   }else{
-   h+='<p>'+T('Sur invitation individuelle, dès 18 ans. Vous pouvez jouer sans participer.','By personal invitation, ages 18+. You can play without joining.')+'</p>'+
-    field('code',T('Code personnel','Personal code'))+
+   h+='<p>'+T('Dès 18 ans. Après validation, revenez sur cet appareil pour activer le test. La candidature transmet votre identifiant de jeu et sa date. Vous pouvez jouer sans participer.','18+. Apply with your game ID and date. Return on this device after approval to activate. You can play without joining.')+'</p>'+
+    button('status83',T('Voir ma demande','Check status'))+'<p id="b80status" role="status"></p>'+
     '<p>'+T('Pour améliorer le jeu, l’équipe Silk Society reçoit sur Firebase un identifiant pseudonyme, les jours de visite, le support, la création du personnage, les cœurs, scènes et fins atteints, les dépenses de perles, simulations et avis. Ces lectures peuvent révéler vos goûts intimes. Aucun nom de personnage, texte de choix ou paiement réel.','To improve the game, the Silk Society team receives a pseudonymous ID, visit days, device type, character creation, hearts, scenes and endings reached, pearl spending, simulations and feedback on Firebase. Reading patterns may reveal intimate preferences. No name, choice text or real payment.')+'</p>'+
     '<p>'+T('Participation de 30 jours sur ce profil et cet appareil. Copie locale pour les envois hors ligne. Retrait dans Bêta privée, sans perdre la partie. Les données expirées sont retirées des statistiques et purgées manuellement par l’équipe.','30 days on this profile and device. Local copy for offline syncing. Withdraw under Private beta without losing your game. Expired data is excluded from reports and cleared manually by the team.')+'</p>'+
     field('ok',T('J’ai 18 ans ou plus et j’accepte explicitement cette collecte facultative.','I am 18+ and explicitly agree to this optional collection.'),'checkbox')+
+    button('apply83',T('Devenir bêta-testeuse ou bêta-testeur','Apply to test'))+field('code',T('Code personnel si vous en avez un','Personal code if available'))+
     button('join',T('Rejoindre le test','Join beta'))+button('close',T('Continuer sans participer','Continue without joining'))
   }
   show(h+'<hr>'+button('admin',T('Tableau de bord · équipe','Team dashboard')))
@@ -219,11 +220,58 @@ const Beta80=(()=>{
    try{rows.push(JSON.parse(r.state))}catch{invalid++}
   });
   const a=aggregate(rows,Date.now());rows=[];
-  show(button('admin',T('Actualiser','Refresh'))+button('issue',T('Créer une invitation','Create invitation'))+
+  show(button('queue83',T('Candidatures et modération','Applications and moderation'))+button('admin',T('Actualiser','Refresh'))+button('issue',T('Créer une invitation','Create invitation'))+
    '<details '+(newCode?'open':'')+'><summary>'+T('Codes disponibles · ','Available codes · ')+invites.length+'</summary><p>'+T('Un code par personne, valable 14 jours. Accueil → Bêta privée.','One code per person, valid for 14 days. Home → Private beta.')+'</p>'+
    invites.sort((a,b)=>Number(b===newCode)-Number(a===newCode)).map(c=>'<p><code>'+esc(c)+'</code> '+button('cancel:'+c,T('Révoquer','Revoke'))+'</p>').join('')+'</details>'+
    (expired?button('purge',T('Nettoyer les expirations · ','Clear expired · ')+expired):'')+
    (invalid?'<p>'+invalid+T(' entrées illisibles',' unreadable entries')+'</p>':'')+report(a),T('Observatoire de la bêta','Beta dashboard'))
+ }
+ async function request83(action,id,staff=false){
+  if(!staff)await session();
+  const user=staff?admin().user:firebase.auth().currentUser;
+  const token=await user.getIdToken();
+  const response=await fetch('https://europe-west1-silk-society.cloudfunctions.net/court81',{
+   method:'POST',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(18000),
+   headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+   body:JSON.stringify({action,id,consent:action==='apply83'&&!!q('ok')?.checked})
+  });
+  if(!response.ok||staff&&admin().user!==user)throw Error('offline');
+  return response.json()
+ }
+ async function applications83(k){
+  if(local||study||unavailable)return;
+  if(k==='apply83'&&!q('ok')?.checked)return toast(T('Confirmez votre âge et votre accord ci-dessous.','Confirm your age and consent below.'));
+  const current=slot,field=q('code'),r=await request83(k);
+  if(current!==slot||!field||field!==q('code')||!modal.open)return;
+  if(r.status==='approved'&&codeOK(r.code)){
+   field.value=r.code;
+   q('status').textContent=T('Candidature acceptée. Vérifiez votre accord, puis appuyez sur Rejoindre le test.','Application approved. Confirm consent and tap Join beta.');
+   return
+  }
+  q('status').textContent=({
+   pending:T('Demande enregistrée. Revenez ici sur cet appareil et choisissez Voir ma demande.','Application received. Return here on this device and choose Check status.'),
+   declined:T('Candidature refusée. Vous pouvez continuer à jouer.','Application declined. You can keep playing.'),
+   expired:T('Invitation expirée. Demandez un nouveau code à l’équipe.','Invitation expired. Ask the team for a new code.'),
+   used:T('Invitation déjà utilisée.','Invitation already used.'),
+   none:T('Aucune candidature sur cet appareil.','No application on this device.')
+  })[r.status]||'—'
+ }
+ async function queue83(){
+  const {waiting,reports,holds}=await request83('queue83',null,true);
+  const number=id=>'Nº '+esc(id.slice(-6));
+  const decide=(k,r,l)=>button(k+':'+r.id,l);
+  const date=r=>new Date(r.at).toLocaleString();
+  const group=(title,list,draw)=>'<h3>'+title+' · '+list.length+'</h3>'+list.map(r=>'<article class="card83">'+draw(r)+'</article>').join('');
+  show(button('queue83',T('Actualiser','Refresh'))+button('admin',T('Statistiques','Statistics'))+
+   group(T('Signalements de la Cour','Court reports'),reports,r=>
+    '<b>'+number(r.target)+'</b> · '+esc(({pressure:T('Pression','Pressure'),spam:T('Abus','Abuse')})[r.kind]||T('Autre','Other'))+
+    '<p>'+date(r)+' · '+T('Par ','By ')+number(r.by)+'</p>'+
+    (r.evidence?'<blockquote>'+Court81.content83(r.evidence)+'</blockquote>':'')+
+    decide('review83',r,T('Examiner la suspension','Review suspension'))+decide('close83',r,T('Classer sans suite','Dismiss')))+
+   group(T('Candidatures','Applications'),waiting,r=>number(r.id)+' · '+date(r)+
+    decide('approve83',r,T('Accepter','Approve'))+decide('deny83',r,T('Décliner','Decline')))+
+   group(T('Suspensions de la Cour','Court suspensions'),holds,r=>number(r.id)+' · '+date(r)+decide('resume83',r,T('Réactiver','Reinstate'))),
+   T('Candidatures et modération','Applications and moderation'))
  }
  async function manage(k,code){
   const {user,db}=admin();if(user!==adminUser)return;
@@ -246,6 +294,10 @@ const Beta80=(()=>{
    if(k==='close')return modal.close();
    if(k==='menu')return menu();
    if(k==='admin')return await board();
+   if(['apply83','status83'].includes(k))return await applications83(k);
+   if(k==='review83')return show('<p>'+T('Suspendre les échanges de ce membre à la Cour jusqu’à réactivation ?','Suspend this member at Court until reinstatement?')+'</p>'+button('hold83:'+arg,T('Confirmer la suspension','Confirm suspension'))+button('queue83',T('Annuler','Cancel')));
+   if(k==='queue83')return await queue83();
+   if(['approve83','deny83','close83','hold83','resume83'].includes(k)){await request83(k,arg,true);return await queue83()}
    if(['issue','cancel','purge'].includes(k))return await manage(k,arg);
    if(k==='join')return await join();
    if(!local)return;

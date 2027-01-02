@@ -143,10 +143,36 @@ function play80(action){""")
     engine=(ROOT/'server/court81/engine.cjs').read_text().replace('module.exports=', 'return ')
     ui('const Beta80=(()=>{',"const engine81=(()=>{\n"+engine+"\n})();\n"+(source/'nobles81.js').read_text()+'\n'+(source/'court81.js').read_text()+'\nconst Beta80=(()=>{')
     ui("if(action.startsWith('beta80:'))","if(action.startsWith('salon81:'))return Court81.handle(...action.split(':').slice(1));\n if(action.startsWith('beta80:'))")
-    court("let h=head+'<div class=\"identity\">'","let h=head+Court81.banner(p)+'<div class=\"identity\">'")
+    court("let h=head+'<div class=\"identity\">'", """let h=head+Court81.banner(p)+'<section class="courtLegacy"><h2 translate="no">'+lang48('Ma Maison et mes protégés','My House and protégés')+'</h2><p translate="no">'+lang48('Le parrainage fait grandir votre influence. Votre rang à la Cour dépend du Prestige.','Sponsorship increases influence. Your Court rank depends on Prestige.')+'</p><div class="identity">'""")
+    court("Faites entrer vos proches à la Cour. Votre premier titre exige 200 points d’influence.","""<span translate="no">'+lang48('Six invitations vous attendent. Entrez sans parrain si vous le souhaitez. Vous pourrez choisir plus tard de publier votre profil de rencontre.','Six invitations await. You can enter without a sponsor and decide later whether to publish a social profile.')+'</span>""")
+    court("main('circle:open','Mon cercle privé · Salon et missives')","small('circle:open',lang48('Salon de mon cercle privé','My private circle'))")
+    court("small('soc:refresh','Actualiser la Cour')","small('soc:refresh',lang48('Actualiser ma Maison','Refresh my House'))")
+    court("return '<section class=\"inner narrow\">'+h+'</section>';", "return '<section class=\"inner narrow\">'+h+'</section></section>';")
     ui("chips('tab',tabs,storeTab)","Court81.banner(p,true)+chips('tab',tabs,storeTab)")
     with (dest/'style.css').open('a') as f:
-        f.write('\n'+(source/'court81.css').read_text().replace('SPRITE81',(source/'court81.b64').read_text().strip()))
+        f.write('\n'+(source/'court81.css').read_text().replace('SPRITE82',(source/'court82.b64').read_text().strip()).replace('SPRITE81',(source/'court81.b64').read_text().strip()))
+
+    ui("const note=first==='all'?", "const note=target82(p)!=='all'?lang48('Rencontres limitées au sexe opposé.','Only opposite-sex encounters.'):first==='all'?")
+    # The private choice overrides temporary filters, including after resetting the catalogue.
+    ui("gender:valid(genres29,saved.gender)", "gender:target82()==='all'?valid(genres29,saved.gender):target82()")
+    ui("function genderBar29(p,selection){","function genderBar29(p,selection){if(target82()!=='all')return small('settings',lang48('Sexe opposé uniquement · Modifier','Opposite sex only · Edit'));")
+    ui("characterGender38(d)+Referral47.field()", "characterGender38(d)+preference82(d)+Referral47.field()")
+    ui("pop('Préférences',", "pop('Préférences',preference82(data.p,true)+")
+    ui("case 'characterGender':", """case 'choice82':{
+   if(!p&&!d)return;
+   if(p&&(k==='woman'||k==='man')){p.gender=k==='woman'?'women':'men';data.opposite82=true}
+   else if(firstGender38(p||d)!=='all')data.opposite82=!data.opposite82;
+   data.discovery={...preferences29(),gender:'all'};
+   persist();render(true);if(k!=='creation')settings();return
+  }
+  case 'characterGender':
+   if(k==='none')data.opposite82=false;""")
+    ui("if(pending28(p.runs[data.story]))","if((target82()==='all'||stories[data.story]?.gender===target82())&&pending28(p.runs[data.story]))")
+    ui("find(id=>pending28(p.runs[id]))","find(id=>(target82()==='all'||stories[id]?.gender===target82())&&pending28(p.runs[id]))")
+    ui("function invitation(id){","function invitation(id){if(data.p&&target82()!=='all'&&stories[id]?.gender!==target82())return settings();")
+    ui("function act(action){","""function act(action){
+ const [op82,id82]=action.split(':');
+ if(data.p&&target82()!=='all'&&['invite','start','resume','restart','read69'].includes(op82)&&stories[id82]&&stories[id82].gender!==target82())return settings();""")
 
 def web(site):
     apply_shared(site)
