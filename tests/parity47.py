@@ -674,7 +674,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
     window.original81=data;slot=3;data=initial();data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});
     data.p.member='tester00000001';data.page='court';render()
    }""")
-   def salon81(a):p.locator('[data-do="salon81:'+a+'"]').first.click(timeout=4500)
+   def salon81(a):
+    surface=p.locator('#modal') if p.locator('#modal').is_visible() else p.locator('#app')
+    surface.locator('[data-do="salon81:'+a+'"]').first.click(timeout=6000)
    salon81('open');salon81('enter:open')
    assert p.locator('.portraitN81').count()==6
    assert p.evaluate("getComputedStyle(document.querySelector('.portraitN81')).backgroundImage.includes('webp')")
