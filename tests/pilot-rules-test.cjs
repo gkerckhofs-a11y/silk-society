@@ -51,6 +51,7 @@ async function main(){
   assert.ok(setup.active && setup.readerKey && setup.invite && setup.readerKey!==setup.invite,'Configuration de test absente ou fermée');
   const users = await Promise.all([account(),account(),account(),account(true)]);
   const [a,b,organizer,password] = users;
+  await beta80(a,b,password);
   const esm='silkResults/'+hex(16),drac='silkResults/'+hex(16),result = 'silkResults/'+hex(16), other = 'silkResults/'+hex(16);
   const grant = 'silkReaders/'+organizer.uid, reader = {key:setup.readerKey};
   // Conserver toutes les références créées, y compris les parcours ajoutés.
@@ -134,3 +135,44 @@ async function main(){
   }
 }
 main().catch(e=>{ console.error(e.message); process.exitCode=1; });
+async function beta80(a,b,password){
+ const path='beta80/'+hex(16), role='betaAdmins80/';
+ const issue=token=>write(token,{owner:''},['created']);
+ function write(token,data,times){
+  return request(api+':commit',token,'POST',{writes:[{
+   update:{name:database+'/documents/'+path,fields:fields(data)},
+   updateMask:{fieldPaths:Object.keys(data)},
+   updateTransforms:times.map(fieldPath=>({fieldPath,setToServerValue:'REQUEST_TIME'}))
+  }]})
+ }
+ const accept=u=>write(u.token,{owner:u.uid,consent:'80.1',seq:1,state:'{}'},['since','at']);
+ const update=(u,seq,extra={})=>write(u.token,{seq,state:'{}',...extra},['at']);
+ expect(await put(role+a.uid,a.token,{admin:true}),403,'Auto-attribution refusée');
+ expect(await issue(a.token),403,'Invitation anonyme refusée');
+ expect(await issue(password.token),403,'Compte non habilité');
+ const mail=hex(6)+'@example.test',pass=hex(15);
+ const make=async op=>expect(await request(auth+op+'?key=demo-key',null,'POST',{email:mail,password:pass,returnSecureToken:true}),200,'Compte de recette');
+ const u=await make('signUp');
+ expect(await put(role+u.localId,'owner',{active:true}),200,'Désignation hors client');
+ expect(await issue(u.idToken),403,'Adresse non vérifiée');
+ expect(await request(auth+'update?key=demo-key','owner','POST',{localId:u.localId,emailVerified:true}),200,'Vérification locale');
+ const admin=(await make('signInWithPassword')).idToken;
+ expect(await issue(admin),200,'Invitation habilitée');
+ expect(await get(path,a.token),403,'Code sans lecture préalable');
+ expect(await accept(a),200,'Première participation');
+ expect(await accept(b),403,'Code déjà utilisé');
+ expect(await get(path,b.token),403,'Autre participante');
+ expect(await get(path,a.token),200,'Propriétaire');
+ expect(await request(api+'/beta80',a.token),403,'Tableau privé');
+ expect(await request(api+'/beta80',admin),200,'Tableau habilité');
+ expect(await update(a,2),200,'Envoi');
+ expect(await update(a,2),403,'Régression');
+ expect(await update(a,3,{name:'x'}),403,'Champ imprévu');
+ expect(await update(b,3),403,'Écriture tierce');
+ expect(await remove(path,b.token),403,'Effacement tiers');
+ expect(await remove(path,a.token),200,'Retrait');
+ expect(await accept(a),403,'Réutilisation après retrait');
+ expect(await put(role+u.localId,'owner',{active:false}),200,'Suspension du rôle');
+ expect(await request(api+'/beta80',admin),403,'Accès retiré immédiatement');
+ await remove(role+u.localId,'owner')
+}

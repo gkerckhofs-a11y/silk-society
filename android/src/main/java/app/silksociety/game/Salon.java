@@ -84,7 +84,7 @@ public final class Salon extends Activity {
                     }
                 }
                 if(!r.isForMainFrame() && "https".equals(u.getScheme()) && u.getHost()!=null &&
-                    (u.getHost().endsWith(".googleapis.com") || (BuildConfig.LICENSE_LAB &&
+                    (u.getHost().endsWith(".googleapis.com") || ("europe-west1-silk-society.cloudfunctions.net".equals(u.getEncodedAuthority()) && "/court81".equals(path)) || (BuildConfig.LICENSE_LAB &&
                      "europe-west1-silk-society.cloudfunctions.net".equals(u.getHost()) && "/wallet43".equals(path))))return null;
                 return new WebResourceResponse("text/plain","UTF-8",403,"Forbidden",null,new ByteArrayInputStream(new byte[0]));
             }

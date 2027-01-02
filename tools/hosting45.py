@@ -162,6 +162,26 @@ SPEC=importlib.util.spec_from_file_location('hosting',ROOT/'tools/deploy-hosting
 hosting=importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(hosting)
 
+PREVIOUS_79={
+    "cloud.js": "8e8e7bdae5d8aa1ee08436f51d74004c5434b4efa935821a811e64c765ef780d",
+    "game.js": "5eee8d20ba0d043bc4841b595152df2745a9dba6d24cc998e496fba07f2e6fe3",
+    "index.html": "726d54c0d57d1efb3892c45701b2e35abbad0e02103deae559adae2567393ef1",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "style.css": "fc774e2c5d4230923e27d31c33d0cb4d797e9f100f0171013ea8c7418e0eebae",
+    "ui.js": "5d4f336d0fb702c40c23a1adee1983bcbf37b93344037b2aed3e15de399f05d5"
+}
+
+PREVIOUS_80={
+    "cloud.js": "8e8e7bdae5d8aa1ee08436f51d74004c5434b4efa935821a811e64c765ef780d",
+    "game.js": "5a719f4ee0ed368e9386b17d59b50f33022a8a40ae28b30dc8b22e5b270ee9f8",
+    "index.html": "b9f0e3632a4ffa2a67e8e3d2a2eda02663e87bdb9ad7284203975f9188f560d0",
+    "season.js": "0b20af3b5baddac1794dce5ebb9f51bdf50a9bfb8215e5a6afc88814ae430394",
+    "society.js": "f6af3f70804623b8780a2bc019847c45cd7bfaaa37a7098d0a614d4750f04cfb",
+    "style.css": "8a858d4a79702ed243fd23762c68208241afbffc19ad5f618374f0de22e637fa",
+    "ui.js": "484c8bd42d17c6129a393610b1d40966bf4931f5de060e15e4994118d0b86310"
+}
+
 def package(out):
     m=build('pilot',out)
     assert digest(out/'manifest.json')==PILOT,'Version web différente du pilote vérifié'
@@ -282,7 +302,7 @@ def publish(out,r,token):
     ready=all(current[n]==(site/n).read_bytes() for n in WEB_FILES)
     if not ready:
         fingerprints={n:hashlib.sha256(current[n]).hexdigest() for n in WEB_FILES}
-        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54,PREVIOUS_55,PREVIOUS_56,PREVIOUS_58,PREVIOUS_59,PREVIOUS_69,PREVIOUS_70,PREVIOUS_72,PREVIOUS_73,PREVIOUS_74,PREVIOUS_75,PREVIOUS_76,PREVIOUS_77),'Interface concurrente'
+        assert fingerprints in (PREVIOUS_51,PREVIOUS_52,PREVIOUS_53,PREVIOUS_54,PREVIOUS_55,PREVIOUS_56,PREVIOUS_58,PREVIOUS_59,PREVIOUS_69,PREVIOUS_70,PREVIOUS_72,PREVIOUS_73,PREVIOUS_74,PREVIOUS_75,PREVIOUS_76,PREVIOUS_77,PREVIOUS_79,PREVIOUS_80),'Interface concurrente'
         with tempfile.TemporaryDirectory() as td:
             build('pilot',Path(td)/'baseline')
             for name,body in current.items():

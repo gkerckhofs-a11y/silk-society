@@ -253,6 +253,33 @@ service cloud.firestore {
         && request.resource.data.path is string && request.resource.data.path.size()<=600
         && request.resource.data.at==request.time && report40(request.resource.data);
     }
-
+    // Invitations privées. Le rôle ne peut être attribué que hors du client.
+    function admin80() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && get(/databases/$(database)/documents/betaAdmins80/$(request.auth.uid)).data.active == true;
+    }
+    match /beta80/{code} {
+      function own() { return pilotOwner(resource.data.owner); }
+      function payload(d) {
+        return d.at == request.time && d.state is string && d.state.size() <= 32000
+          && d.seq is int && d.seq >= 1 && d.seq <= 1000000;
+      }
+      function join(d) {
+        return pilotOwner(d.owner) && resource.data.owner == ''
+          && request.time < resource.data.created + duration.value(14,'d')
+          && d.keys().hasOnly(['created','owner','since','at','state','seq','consent'])
+          && d.created == resource.data.created && d.consent == '80.1'
+          && d.since == request.time && d.seq == 1;
+      }
+      allow create: if admin80() && code.matches('[0-9a-f]{32}')
+        && request.resource.data.keys().hasOnly(['owner','created'])
+        && request.resource.data.owner == '' && request.resource.data.created == request.time;
+      allow list: if admin80();
+      allow get, delete: if own() || admin80();
+      allow update: if payload(request.resource.data) && (join(request.resource.data)
+        || (own() && request.time < resource.data.since + duration.value(30,'d')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','at','seq'])
+          && request.resource.data.seq > resource.data.seq));
+    }
   }
 }

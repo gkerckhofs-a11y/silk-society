@@ -32,6 +32,13 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.add_init_script('window.localCourt=true')
    p.goto('https://'+host+'/index.html')
    assert 'V'+request['webVersion'] in p.inner_text('.fine')
+   entry=p.locator('[data-do="beta80:menu"]')
+   assert entry.inner_text().lower()==('bêta privée' if lang=='fr-BE' else 'private beta')
+   entry.click()
+   assert not p.locator('#b80ok').is_checked()
+   assert p.evaluate("!localStorage.getItem('silk.beta80')")
+   p.locator('[data-do="beta80:close"]').click()
+   assert not p.locator('#modal').is_visible()
    if lang=='fr-BE':
     p.evaluate("""async paths=>{
      for(const src of paths){
@@ -662,6 +669,41 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.reload()
    assert p.evaluate("data.p.books69.D.origin===4&&data.p.books69.D.locks[0]===1")
    assert p.evaluate('data.p.coins')==before-150
+   assert not errors,errors
+   p.evaluate("""()=>{
+    window.original81=data;slot=3;data=initial();data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});
+    data.p.member='tester00000001';data.page='court';render()
+   }""")
+   def salon81(a):
+    surface=p.locator('#modal') if p.locator('#modal').is_visible() else p.locator('#app')
+    surface.locator('[data-do="salon81:'+a+'"]').first.click(timeout=6000)
+   salon81('open');salon81('enter:open')
+   assert p.locator('.portraitN81').count()==6
+   assert p.evaluate("getComputedStyle(document.querySelector('.portraitN81')).backgroundImage.includes('webp')")
+   salon81('noble:0')
+   salon81('story:0:0:1')
+   for i,x in enumerate('010'):salon81('story:0:'+str(i)+':'+x)
+   assert '80 pts' in p.inner_text('#modal')
+   salon81('home');salon81('edit')
+   p.locator('#court81available').select_option('on')
+   salon81('publish')
+   assert p.locator('.tiers81 button').count()==7
+   p.evaluate('''()=>{
+    const list=JSON.parse(localStorage.getItem('court81-demo'));
+    const id='tester00000002';
+    list.push({...engine81.fresh(id,'Valrose',id,''),visible:true,available:true,taste:0,face:2,style:'f'});
+    localStorage.setItem('court81-demo',JSON.stringify(list))
+   }''')
+   salon81('open')
+   before81=p.evaluate('data.p.coins')
+   for step81 in ['person:tester00000002','gifts:tester00000002','confirm:tester00000002:gift:0','send:tester00000002:gift:0']:
+    salon81(step81)
+   assert p.evaluate('data.p.coins')==before81-3
+   assert p.evaluate("JSON.parse(localStorage.getItem('court81-demo'))[0].links.tester00000002.score===0")
+   p.evaluate("()=>{modal.close();data.p.member='tester00000002';render()}")
+   salon81('open');salon81('person:tester00000001');salon81('reply:tester00000001:1:like')
+   assert p.evaluate("JSON.parse(localStorage.getItem('court81-demo'))[0].links.tester00000002.score===12")
+   assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
    assert not errors,errors
    samples.append(result)
    p.close()

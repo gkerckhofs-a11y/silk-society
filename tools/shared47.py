@@ -123,6 +123,31 @@ function shop(p){""")
     ui("const s=stories[id],guide52=Mobile43.difficultyGuide(s);","const s=stories[id];let guide52=Mobile43.difficultyGuide(s);")
     change('style.css','.reader .stage{justify-content:center}',(source/'hearts72.css').read_text()+'\n.reader .stage{justify-content:center}')
 
+    # All debits pass here, including purchases confirmed outside act().
+    change('game.js','p.coins+=n;p.ledger.unshift', 'p.coins+=n;if(n<0&&typeof Beta80!=="undefined")Beta80.debit(p,-n);p.ledger.unshift')
+    # Session privée commune, indépendante des études historiques.
+    ui("function act(action){", (source/'beta80.js').read_text()+"""
+function act(action){
+ if(action.startsWith('beta80:'))return Beta80.handle(...action.split(':').slice(1));
+ return Beta80.action(action,()=>play80(action))
+}
+function play80(action){""")
+    ui("legalLink38()+'</div>'","Beta80.bar()+legalLink38()+'</div>'")
+    ui("pop('Préférences',","pop('Préférences',(study?'':Beta80.button('menu',lang48('Bêta privée','Private beta')))+")
+    ui("app.innerHTML=(unavailable?", "Beta80.tick();app.innerHTML=(page==='intro'?'':Beta80.bar())+(unavailable?")
+    ui("libraryTab=data.shelf||'books';if(data.p&&window.Season)", "Beta80.init();libraryTab=data.shelf||'books';if(data.p&&window.Season)")
+    with (dest/'style.css').open('a') as f:
+        f.write('\n'+(source/'beta80.css').read_text())
+
+    # Reuse the same transition rules in the isolated browser test harness.
+    engine=(ROOT/'server/court81/engine.cjs').read_text().replace('module.exports=', 'return ')
+    ui('const Beta80=(()=>{',"const engine81=(()=>{\n"+engine+"\n})();\n"+(source/'nobles81.js').read_text()+'\n'+(source/'court81.js').read_text()+'\nconst Beta80=(()=>{')
+    ui("if(action.startsWith('beta80:'))","if(action.startsWith('salon81:'))return Court81.handle(...action.split(':').slice(1));\n if(action.startsWith('beta80:'))")
+    court("let h=head+'<div class=\"identity\">'","let h=head+Court81.banner(p)+'<div class=\"identity\">'")
+    ui("chips('tab',tabs,storeTab)","Court81.banner(p,true)+chips('tab',tabs,storeTab)")
+    with (dest/'style.css').open('a') as f:
+        f.write('\n'+(source/'court81.css').read_text().replace('SPRITE81',(source/'court81.b64').read_text().strip()))
+
 def web(site):
     apply_shared(site)
     mobile=ROOT/'android/web'

@@ -29,7 +29,7 @@ with sync_playwright() as pw:
   p.add_init_script('window.SilkDevice={laboratory:()=>false,reminders:l=>window.reminded=l}')
   p.goto(origin+'/index.html')
   assert not errors,errors
-  assert 'V0.79' in p.inner_text('.fine')
+  assert 'V0.81' in p.inner_text('.fine')
   assert p.evaluate("""()=>{
    if(storyIds.length!==22||!Schema44.classic('W')||Shelf44.list().filter(k=>k==='W').length!==1)return false;
    if(Shelf44.list().includes('6')||stories['6'].series!=='blackwood'||stories['6'].episode!==2||Shelf44.list().filter(k=>k==='B').length!==1)return false;
@@ -62,6 +62,57 @@ with sync_playwright() as pw:
   assert p.evaluate("!SilkEnvironment.study && !window.SilkStudy && SilkNotices.html(SilkLanguage.current(),'firebase').includes('https://silksociety.app/suppression.html')")
   assert p.evaluate("!window.Wallet41 && SilkEnvironment.enabled && !Mobile43.backPress()")
   def pick(action):p.locator('[data-do="'+action+'"]').first.click()
+  # No real network. Exercise consent and withdrawal through the installed UI.
+  p.evaluate("""()=>{
+   window.original80=window.SilkSession;
+   window.events80=[];
+   window.SilkSession=async()=>({uid:'test',ts:()=>0,db:{collection:name=>({doc:id=>({
+    update:async v=>events80.push(v), delete:async()=>events80.push('delete')
+   })})}})
+  }""")
+  pick('beta80:menu')
+  p.locator('#b80code').fill('d'*32)
+  pick('beta80:join')
+  assert p.evaluate("!events80.length && !localStorage.getItem('silk.beta80')")
+  p.locator('#b80ok').check()
+  pick('beta80:join')
+  assert p.evaluate('''()=>{
+   const before=data.p;
+   try{
+    const p=data.p={coins:80,ledger:[]};
+    pay(p,-15,'test');pay(p,3,'bonus');
+    return JSON.parse(localStorage.getItem('silk.beta80')).s.spent===15
+   }finally{data.p=before}
+  }''')
+  pick('beta80:note')
+  p.locator('#b80text').fill('<img src=x onerror=alert(1)>')
+  pick('beta80:send')
+  assert p.evaluate("""()=>{
+   const state=JSON.parse(events80.at(-1).state);
+   return state.notes.length===1 && !Beta80.report(Beta80.aggregate([state],Date.now())).includes('<img') && !state.profile
+  }""")
+  pick('beta80:menu')
+  pick('beta80:leave')
+  pick('beta80:delete')
+  assert p.evaluate("events80.at(-1)==='delete' && !localStorage.getItem('silk.beta80')")
+  p.evaluate("""()=>{
+   window.SilkSession=original80;
+   window.previousFirebase80=window.firebase;
+   const user={emailVerified:true,isAnonymous:false};
+   const records=new Map();
+   const collection={get:async()=>({forEach:fn=>records.forEach((v,id)=>fn({data:()=>v,id}))}),
+    doc:id=>({set:async d=>records.set(id,d)})};
+   window.firebase={apps:[{name:'vault21',auth:()=>({currentUser:user}),firestore:()=>({collection:()=>collection})}],
+    firestore:{FieldValue:{serverTimestamp:()=>({toMillis:()=>Date.now()})}}};
+  }""")
+  pick('beta80:menu')
+  pick('beta80:admin')
+  pick('beta80:issue')
+  assert len(p.locator('#modal .b80 code').inner_text())==32
+  assert p.locator('#modal .b80 table').count()>=5
+  assert p.evaluate('modal.scrollWidth<=modal.clientWidth+1')
+  p.locator('#modal [data-do="close"]').click()
+  p.evaluate("()=>{window.firebase=previousFirebase80}")
   pick('browse')
   assert p.locator('#modal').is_visible()
   pick('browse:F')
