@@ -148,6 +148,7 @@ function play80(action){""")
     with (dest/'style.css').open('a') as f:
         f.write('\n'+(source/'court81.css').read_text().replace('SPRITE82',(source/'court82.b64').read_text().strip()).replace('SPRITE81',(source/'court81.b64').read_text().strip()))
 
+    ui("const note=first==='all'?", "const note=target82(p)!=='all'?lang48('Rencontres limitées au sexe opposé.','Only opposite-sex encounters.'):first==='all'?")
     # The private choice overrides temporary filters, including after resetting the catalogue.
     ui("gender:valid(genres29,saved.gender)", "gender:target82()==='all'?valid(genres29,saved.gender):target82()")
     ui("function genderBar29(p,selection){","function genderBar29(p,selection){if(target82()!=='all')return small('settings',lang48('Sexe opposé uniquement · Modifier','Opposite sex only · Edit'));")
@@ -164,7 +165,6 @@ function play80(action){""")
    if(k==='none')data.opposite82=false;""")
     ui("if(pending28(p.runs[data.story]))","if((target82()==='all'||stories[data.story]?.gender===target82())&&pending28(p.runs[data.story]))")
     ui("find(id=>pending28(p.runs[id]))","find(id=>(target82()==='all'||stories[id]?.gender===target82())&&pending28(p.runs[id]))")
-    ui("if(storyIds.includes(first))invitation(first)", "if(storyIds.includes(first)&&(target82()==='all'||stories[first].gender===target82()))invitation(first)")
     ui("function invitation(id){","function invitation(id){if(data.p&&target82()!=='all'&&stories[id]?.gender!==target82())return settings();")
     ui("function act(action){","""function act(action){
  const [op82,id82]=action.split(':');

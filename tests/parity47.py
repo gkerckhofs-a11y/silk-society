@@ -331,6 +331,17 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.locator('.legend73 li').count()==5
    assert p.evaluate("data.p.coins===55&&modal.scrollWidth<=modal.clientWidth+1")
    p.evaluate('modal.close()')
+   p.evaluate("window.originalGender82=data.p.gender;data.p.gender='women';act('settings')")
+   p.locator('#modal [data-do="choice82:settings"]').click()
+   p.evaluate("modal.close()")
+   assert p.locator('.heart72').count()==13
+   p.evaluate("data.p.gender='men';render(true)")
+   assert p.locator('.heart72').count()==9
+   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+   p.evaluate("act('settings')")
+   p.locator('#modal [data-do="choice82:settings"]').click()
+   p.evaluate("modal.close();data.p.gender=window.originalGender82;render(true)")
+   assert p.locator('.heart72').count()==22
    click('gender:men')
    assert p.locator('.cameo73').count()==1
    assert p.locator('.heart72').count()==13
@@ -680,6 +691,13 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    salon81('open');salon81('enter:open')
    assert p.locator('.portraitN81').count()==6
    assert p.evaluate("getComputedStyle(document.querySelector('.portraitN81')).backgroundImage.includes('webp')")
+   assert all(h in p.inner_text('#modal') for h in ('Bellamy','Clairval','Vesper','Montclair','Ravenshade','Valrose'))
+   p.evaluate("data.p.gender='men';data.opposite82=true;act('salon81:home')")
+   assert p.locator('.portraitN81.other82').count()==3
+   assert 'Garance' in p.inner_text('#modal') and 'Tristan' not in p.inner_text('#modal')
+   p.evaluate("data.p.gender='women';act('salon81:home')")
+   assert 'Amaury' in p.inner_text('#modal') and 'Héloïse' not in p.inner_text('#modal')
+   p.evaluate("delete data.p.gender;data.opposite82=false;act('salon81:home')")
    salon81('noble:0')
    salon81('story:0:0:1')
    for i,x in enumerate('010'):salon81('story:0:'+str(i)+':'+x)
