@@ -54,7 +54,7 @@ function state(r,now){
  if(!r)return {value:0,status:'open'};
  const lost=Math.max(0,Math.floor((now-r.touch)/DAY)-7)*2;
  return {value:r.won||r.status==="ask"?100:Math.min(100,Math.floor(Math.max(0,r.score-lost)*100/r.need)),
- needed:r.need,status:r.status,won:!!r.won,cool:r.won&&lost>0,offer:r.offer||null,seq:r.seq}
+ history:r.history||[],needed:r.need,status:r.status,won:!!r.won,cool:r.won&&lost>0,offer:r.offer||null,seq:r.seq}
 }
 function change(m,b,x,now){
  const k=x.action;
@@ -74,7 +74,7 @@ function change(m,b,x,now){
  }
  if(k==='profile'){
   check(Number.isInteger(x.face)&&x.face>=0&&x.face<24&&['f','m','x'].includes(x.style)&&Number.isInteger(x.taste)&&x.taste>=0&&x.taste<7);
-  Object.assign(m,{visible:true,available:!!x.available,face:x.face,style:x.style,taste:x.taste});return
+  Object.assign(m,{visible:true,personal:x.personal===true,available:x.available===true,face:x.face,style:x.style,taste:x.taste});return
  }
  if(k==='hide'){m.visible=false;m.available=false;return}
  if(k==='view')return;
@@ -88,6 +88,10 @@ function change(m,b,x,now){
  check(m.visible&&b.visible&&m.root!==b.root&&!m.blocked.includes(b.id)&&!b.blocked.includes(m.id),'private');
  if(k==='send'){
   check(b.available&&m.available,'private');
+  check(b.links[m.id]?.status!=='closed','closed');
+  const text=x.text??'';
+  check(typeof text==='string'&&text.length<=240&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(text),'invalid');
+  if(text)check(text.trim()&&m.personal&&b.personal,'private');
   const r=m.links[b.id]||{score:0,seq:0,status:'open',touch:now,need:need[b.tier]};
   check(!r.offer&&r.status==='open'&&!r.won,'closed');
   check(Number.isInteger(x.item)&&x.item>=0&&x.item<(x.gift?7:4)&&typeof x.gift==='boolean');
@@ -95,13 +99,18 @@ function change(m,b,x,now){
   if(m.day!==today){m.day=today;m.count=0}
   if(r.day!==today){r.day=today;r.count=0}
   check(r.count<3&&m.count<12,'limit');r.count++;m.count++;
-  m.links[b.id]=r;r.offer={gift:x.gift,item:x.item,at:now,seq:++r.seq};return
+  m.links[b.id]=r;r.offer={gift:x.gift,item:x.item,at:now,seq:++r.seq,text:text.trim()};return
  }
  const r=b.links[m.id];check(r&&r.seq===x.seq,'stale');
  if(k==='respond'){
   const o=r.offer;check(o&&['no','stop','like','charm','love'].includes(x.reply),'stale');
+  r.history=[{...o,reply:x.reply},...(r.history||[])].slice(0,6);
   r.offer=null;r.seq++;
-  if(x.reply==='stop'){r.status='closed';return}
+  if(x.reply==='stop'){
+   r.status='closed';
+   if(m.links[b.id]){m.links[b.id].offer=null;m.links[b.id].status='closed'}
+   return
+  }
   if(x.reply==='no')return;
   check(m.available&&b.available,'private');
   const points=o.gift?Math.round(boosts[o.item]*(m.taste===o.item?1.5:1)):
@@ -122,8 +131,8 @@ function change(m,b,x,now){
 function view(m,list,now){
  const people=list.filter(b=>b.visible&&b!==m&&!m.blocked.includes(b.id)&&!b.blocked.includes(m.id));
  const card=({id,house,face,style,taste,total,tier,available,sovereign,hearts})=>({id,house,face,style,taste,total,tier,available,sovereign,hearts});
- return {me:{...card(m),visible:m.visible,tales:m.tales,laurels:m.laurels,bonus:m.bonus,points:m.points,fiction:m.fiction,highest:m.highest,gifts:m.gifts.map(g=>g.item),blocked:m.blocked},
- people:m.visible?people.map(b=>({...card(b),branch:m.root===b.root,direct:b.parent===m.id,
+ return {me:{...card(m),personal:!!m.personal,visible:m.visible,tales:m.tales,laurels:m.laurels,bonus:m.bonus,points:m.points,fiction:m.fiction,highest:m.highest,gifts:m.gifts.map(g=>g.item),blocked:m.blocked},
+ people:m.visible?people.map(b=>({...card(b),personal:!!(m.personal&&b.personal),branch:m.root===b.root,direct:b.parent===m.id,
  out:state(m.links[b.id],now),incoming:state(b.links[m.id],now)})):[]}
 }
 module.exports={fresh,ranks,refresh,change,view,state,check,prices,need,DAY};

@@ -704,12 +704,13 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert '80 pts' in p.inner_text('#modal')
    salon81('home');salon81('edit')
    p.locator('#court81available').select_option('on')
+   p.locator('#court81personal').select_option('on')
    salon81('publish')
    assert p.locator('.tiers81 button').count()==7
    p.evaluate('''()=>{
     const list=JSON.parse(localStorage.getItem('court81-demo'));
     const id='tester00000002';
-    list.push({...engine81.fresh(id,'Valrose',id,''),visible:true,available:true,taste:0,face:2,style:'f'});
+    list.push({...engine81.fresh(id,'Valrose',id,''),visible:true,available:true,personal:true,taste:0,face:2,style:'f'});
     localStorage.setItem('court81-demo',JSON.stringify(list))
    }''')
    salon81('open')
@@ -721,6 +722,15 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    p.evaluate("()=>{modal.close();data.p.member='tester00000002';render()}")
    salon81('open');salon81('person:tester00000001');salon81('reply:tester00000001:1:like')
    assert p.evaluate("JSON.parse(localStorage.getItem('court81-demo'))[0].links.tester00000002.score===12")
+   salon81('box:gifts')
+   assert 'Nº 00001' in p.inner_text('#modal')
+   salon81('person:tester00000001');salon81('letters:tester00000001');salon81('write:tester00000001:letter:0')
+   p.locator('#court81note').fill('Au bal <b>demain</b> ?')
+   salon81('preview:tester00000001:letter:0')
+   assert '<b>demain</b>' in p.inner_text('#modal')
+   salon81('send:tester00000001:letter:0')
+   salon81('box:sent')
+   assert '<b>demain</b>' in p.inner_text('#modal')
    assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
    assert not errors,errors
    samples.append(result)

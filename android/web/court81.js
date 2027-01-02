@@ -42,6 +42,7 @@ const Court81=(()=>{
    line(T('Facultatif · 18 ans et plus. Les membres inscrits verront votre numéro, votre portrait, votre Maison, votre titre, vos points, le nombre de cœurs et votre goût préféré. Votre nom de jeu reste privé.','Optional · Adults only. Members see your number, portrait, House, title, points, heart count and favourite gift. Your character name stays private.'))+
    select('style',T('Présentation','Style'),styles(),m.style||'x')+select('taste',T('Présent préféré','Favourite gift'),gifts(),m.taste||0)+
    select('available',T('Correspondance','Courtship'),{off:T('En pause','Paused'),on:T('Ouverte','Open')},m.available?'on':'off')+
+   select('personal',T('Mots personnels · six derniers envois conservés par sens et par membre','Personal notes · last six completed gestures kept each way per member'),{off:T('Missives proposées uniquement','Preset letters only'),on:T('Autoriser aussi le texte libre','Allow custom notes too')},m.personal?'on':'off')+
    big('publish',m.visible?T('Mettre à jour','Update'):T('Publier mon profil à la Cour','Publish my profile at Court'))+
    (m.visible?cmd('hide',T('Masquer mon profil et suspendre les échanges','Hide profile and pause exchanges'))+back81():''))
  }
@@ -82,6 +83,7 @@ const Court81=(()=>{
    '<details><summary>'+T('Comment progresser ?','How to progress?')+'</summary>'+progress(m)+
    line(T('Chaque épisode terminé vaut 5 points. Un cœur de roman vaut 20 points, 40 pour un amour exceptionnel. Un cœur offert vaut 15, 30, 80 ou 150 selon l’écart de rang. Une recrue directe active dans cette pyramide rapporte 30 points après une aventure, puis 20 au rang de baron.','Each completed episode earns 5 points. Story hearts earn 20 or 40 for exceptional love. A freely given heart earns 15, 30, 80 or 150 according to rank. Direct recruits in this pyramid earn you 30 after a story and 20 more at baron rank.'))+
    line(T('Invitez depuis Mon arbre. Les membres issus de la même branche ne peuvent pas se courtiser. La couronne générale revient au souverain ayant gagné le plus de Prestige ce mois-ci.','Invite via My tree. Members of the same branch cannot court each other. The House ruler with the most Prestige earned this month holds the overall crown.'))+'</details>'+
+   big('box:in',T('Mes missives et cadeaux','My letters and gifts'))+
    head(T('Votre courrier','Your mail')+' · '+inbox.length)+inbox.map(z=>cmd('person:'+z.id,(z.incoming.offer?T('Ouvrir · ','Open · '):T('Votre décision · ','Your decision · '))+name(z))).join('')+
    '<details><summary>'+T('Mes souvenirs et mes cœurs','Keepsakes and hearts')+'</summary>'+line(m.gifts.map(i=>gifts()[i]).join(' · ')||'—')+
    a.filter(z=>z.out.won).map(z=>cmd('person:'+z.id,'♥ '+name(z))).join('')+'</details>'+
@@ -92,13 +94,31 @@ const Court81=(()=>{
    (choosing?'':gallery(m))+head(T('Membres de la Cour','Court members'))+(rooms.length?rooms.sort((a,b)=>b.total-a.total).map(z=>cmd('person:'+z.id,badge(z)+(z.direct?T('Votre protégé','Your recruit'):z.branch?T('Même branche','Same branch'):z.available?'♡ '+z.out.value+' %':T('En pause','Paused')))).join(''):line(T('Aucun autre profil ne correspond.','No other matching profiles.')))+
    m.blocked.map(id=>cmd('unblock:'+id,T('Débloquer nº ','Unblock #')+esc(id.slice(-5)))).join(''))
  }
+ const status83=v=>({like:T('Accepté','Accepted'),charm:T('Sous le charme','Charmed'),love:T('Coup de cœur','Delighted'),no:T('Décliné','Declined'),stop:T('Cour terminée','Closed')})[v]||T('En attente','Pending');
+ const content83=o=>esc(o.gift?gifts()[o.item]:o.text||letters()[o.item])+(o.gift&&o.text?'<br>« '+esc(o.text)+' »':'');
+ function thread83(z){
+  return [z.out,z.incoming].flatMap((r,i)=>[...(r.history||[]),...(r.offer?[r.offer]:[])].map(o=>({...o,received:!!i}))).sort((a,b)=>b.at-a.at)
+ }
+ function box83(tab){
+  const tabs={in:T('Reçus','Received'),sent:T('Envoyés','Sent'),gifts:T('Cadeaux reçus','Gifts received')};
+  const cards=members82().flatMap(z=>thread83(z).filter(o=>tab==='sent'?!o.received:o.received&&(tab!=='gifts'||o.gift)).map(o=>({o,z}))).sort((a,b)=>b.o.at-a.o.at);
+  popup(head(T('Mes missives','My letters'))+Object.keys(tabs).map(k=>cmd('box:'+k,(tab===k?'♥ ':'')+tabs[k])).join('')+
+   (cards.length?cards.map(({o,z})=>'<article class="card83"><small>'+name(z)+' · '+new Date(o.at).toLocaleString()+'</small><p>'+content83(o)+'</p><b>'+status83(o.reply)+'</b>'+cmd('person:'+z.id,T('Ouvrir la conversation','Open conversation'))+'</article>').join(''):line(T('Aucun envoi dans cette rubrique.','No mail in this folder.')))+back81())
+ }
+ let draft83;
+ function writing83(z,gift,i){
+  popup(badge(z)+head(gift?gifts()[i]:T('Votre missive','Your letter'))+
+   '<label>'+T('Votre mot · 240 caractères, sans coordonnées personnelles','Your note · 240 characters, no contact details')+'<textarea id="court81note" rows="4" maxlength="240"></textarea></label>'+
+   line(T('En cas de signalement, la dernière attention reçue est transmise à la modération.','If reported, the last received gesture is shared with moderators.'))+
+   cmd('preview:'+z.id+':'+(gift?'gift':'letter')+':'+i,T('Relire avant envoi','Preview before sending'))+cmd('person:'+z.id,T('Annuler','Cancel')))
+ }
  function person(z){
   const r=z.out,i=z.incoming,id=z.id,offer=i.offer,reply=(a,v)=>cmd('reply:'+id+':'+i.seq+':'+a,v);
   let h=badge(z)+line(z.hearts+T(' cœurs de récit · Aime ',' story hearts · Likes ')+gifts()[z.taste]);
   if(z.branch)h+=line(T('Votre branche · correspondance amoureuse indisponible.','Same branch · courtship unavailable.'));
   else {
-   const open=z.available&&current().available;
-   if(offer)h+=head(T('Reçu','Received'))+line(offer.gift?gifts()[offer.item]:letters()[offer.item])+
+   const open=z.available&&current().available&&i.status!=='closed';
+   if(offer)h+=head(T('Reçu','Received'))+line(content83(offer))+
     (open?(offer.gift?reply('like',T('Accepter le présent','Accept gift')):reply('like',T('Apprécier','Like'))+reply('charm',T('Sous le charme','Charmed'))+reply('love',T('Bouleversée','Deeply moved'))):'')+
     reply('no',T('Décliner','Decline'))+reply('stop',T('Mettre fin à cette cour','Stop this courtship'));
    if(i.status==='ask')h+=head(T('Souhaitez-vous offrir votre cœur ?','Would you like to give your heart?'))+
@@ -109,16 +129,20 @@ const Court81=(()=>{
    if(open&&!r.offer&&r.status==='open'&&!r.won)h+=cmd('letters:'+id,T('Écrire une missive','Write a letter'))+cmd('gifts:'+id,T('Offrir un présent','Give a gift'))+
     line(T('3 envois par jour et par cœur, 12 au total (UTC). Après sept jours sans réponse favorable, la jauge baisse. Le dernier mot appartient toujours au destinataire.','3 gestures per heart daily, 12 total (UTC). After seven days without a positive response, interest cools. The recipient always has the final say.'))
   }
+  const past=thread83(z).filter(o=>o.reply);
+  if(past.length)h+='<details><summary>'+T('Notre correspondance','Our correspondence')+'</summary>'+past.map(o=>'<article class="card83"><small>'+(o.received?T('Reçu','Received'):T('Envoyé','Sent'))+' · '+new Date(o.at).toLocaleString()+'</small><p>'+content83(o)+'</p>'+status83(o.reply)+'</article>').join('')+'</details>';
   popup(h+cmd('safety:'+id,T('Bloquer ou signaler','Block or report'))+back81())
  }
  function compose(z,gift){
   popup(badge(z)+head(gift?T('Présents de Bond Street','Bond Street gifts'):T('Choisissez votre missive','Choose your letter'))+
    (gift?line(T('Solde · ','Balance · ')+coin(data.p.coins)):'')+
-   (gift?gifts():letters()).map((v,i)=>cmd('confirm:'+z.id+':'+(gift?'gift':'letter')+':'+i,esc(v)+(gift?' · '+coin(costs[i]):''))).join('')+back81())
+   (!gift&&z.personal?big('write:'+z.id+':letter:0',T('Écrire mes propres mots','Write my own letter')):'')+
+   (gift?gifts():letters()).map((v,i)=>cmd('confirm:'+z.id+':'+(gift?'gift':'letter')+':'+i,esc(v)+(gift?' · '+coin(costs[i])+(z.taste===i?T(' · Favori ♥',' · Favourite ♥'):''):''))).join('')+back81())
  }
- function confirm(z,gift,i){
+ function confirm(z,gift,i,text=''){
+  draft83={id:z.id,gift,i,text};
   const price=gift?costs[i]:0;
-  popup(badge(z)+line((gift?gifts():letters())[i])+(gift?line(coin(price)+T(' perles fictives. Dépense définitive à l’envoi, même en cas de refus. Présent non revendable, sans obligation de réponse.',' test pearls. Spent on sending even if declined. No resale or obligation to respond.')):'')+
+  popup(badge(z)+line(content83({gift,item:i,text}))+(gift&&z.personal?cmd('write:'+z.id+':gift:'+i,T('Joindre un mot','Add a note')):'')+(gift?line(coin(price)+T(' perles fictives. Dépense définitive à l’envoi, même en cas de refus. Présent non revendable, sans obligation de réponse.',' test pearls. Spent on sending even if declined. No resale or obligation to respond.')):'')+
    (data.p.coins>=price?big('send:'+z.id+':'+(gift?'gift':'letter')+':'+i,T('Confirmer l’envoi','Confirm and send')):line(T('Solde insuffisant','Not enough pearls')))+back81())
  }
  function offline(p,x){
@@ -200,26 +224,35 @@ const Court81=(()=>{
   if(action==='enter'){data.social81=true;persist();action=id}
   if(action==='noble')return noble(+id);
   if(action==='home')return home();
+  if(action==='box'&&current()?.visible)return box83(id);
+  if(action==='write'&&z?.personal&&matches82(z))return writing83(z,v==='gift',+j);
+  if(action==='preview'&&z?.personal&&matches82(z)){
+   const text=value('note').replace(/[\r\n\t]+/g,' ').trim();
+   if(!text)return toast(T('Écrivez un mot pour continuer.','Please write something.'));
+   return confirm(z,v==='gift',+j,text)
+  }
   if(action==='edit')return profile(current());
   if(action==='reset'){filters={};choosing=false;return home()}
   if(action==='filter'){Object.assign(filters,{house:value('house'),style:wanted82()?'':value('gender'),free:value('free')});return home()}
   if(action==='tier'){filters.tier=filters.tier===+id?null:+id;return home()}
   if(action==='person'&&z)return person(z);
-  if(action==='safety'&&z)return popup(badge(z)+line(T('Un signalement bloque aussi les deux sens de la relation.','Reporting also blocks contact both ways.'))+cmd('block:'+id,T('Bloquer','Block'))+
+  if(action==='safety'&&z)return popup(badge(z)+line(T('Un signalement transmet la dernière attention reçue à la modération et bloque les deux sens de la relation.','Reporting shares the last received gesture with moderators and blocks contact both ways.'))+cmd('block:'+id,T('Bloquer','Block'))+
     cmd('report:'+id+':pressure',T('Signaler une pression','Report pressure'))+cmd('report:'+id+':spam',T('Signaler un abus','Report spam'))+back81());
   if(['letters','gifts'].includes(action)&&z)return compose(z,action==='gifts');
   if(action==='confirm'&&z)return confirm(z,v==='gift',+j);
   let x={action:'view'};
   if(action==='story')x={action,npc:+id,step:+v,pick:+j};
   if(action==='open'||action==='shop'){choosing=action==='shop';filters={}}
-  if(action==='publish')x={action:'profile',face:p.face,style:value('style'),taste:+value('taste'),available:value('available')==='on'};
+  if(action==='publish')x={action:'profile',face:p.face,style:value('style'),taste:+value('taste'),available:value('available')==='on',personal:value('personal')==='on'};
   if(action==='hide'){filters={};x={action}}
   if(['report','block','unblock'].includes(action))x={action,target:id,kind:v};
   if(action==='reply'&&z)x={action:['yes','friend','wait'].includes(j)||z.incoming.status==='ask'?'heart':'respond',target:id,seq:+v,reply:j};
   if(action==='send'&&z){
    const gift=v==='gift',cost=gift?costs[+j]:0;
+   if(!draft83||draft83.id!==id||draft83.gift!==gift||draft83.i!==+j)return;
+   const text=draft83.text;draft83=null;
    if(cost>p.coins)return;
-   x={action:'send',gift,item:+j,target:id,order:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')};
+   x={action:'send',gift,text,item:+j,target:id,order:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')};
    if(!data.order81){
     if(cost)pay(p,-cost,T('Présent de la Cour','Court gift'));
     data.order81={member:p.member,cost,x};persist()
@@ -247,5 +280,5 @@ const Court81=(()=>{
    if(data===d&&modal.open)popup(line(pending?T('Envoi à vérifier. Les éventuelles perles restent réservées jusqu’à la vérification.','Pending delivery. Any pearls are reserved until verification.'):T('Cour indisponible. Vérifiez la connexion et réessayez.','Court unavailable. Check your connection and retry.'))+cmd('open',T('Réessayer','Retry')))
   }finally{working=false}
  }
- return {handle,banner,books,solo}
+ return {handle,banner,books,solo,content83}
 })();

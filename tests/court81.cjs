@@ -69,3 +69,18 @@ for(const english of [false,true]){
  }
 }
 console.log('Choix privé, six Maisons et variantes FR/EN OK');
+const left=member('left'),right=member('right');
+left.personal=right.personal=true;
+const msg={...send,text:'Bonjour'};
+assert.throws(()=>e.change(left,right,{...msg,text:'x'.repeat(241)},0));
+for(let day=0;day<8;day++){
+ e.change(left,right,msg,day*e.DAY);
+ e.change(right,left,{action:'respond',seq:left.links.right.seq,reply:'no'},day*e.DAY)
+}
+assert.equal(left.links.right.history.length,6);
+assert.equal(left.links.right.score,0);
+e.change(left,right,{...msg,gift:true},9*e.DAY);
+assert.equal(left.links.right.offer.text,'Bonjour');
+e.change(right,left,{action:'respond',seq:left.links.right.seq,reply:'stop'},9*e.DAY);
+assert.throws(()=>e.change(right,left,msg,10*e.DAY));
+console.log('Missives, dédicaces, historique, refus et arrêt réciproque OK');

@@ -4,10 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")/../server/court81"
 project=silk-society
 region=europe-west1
-source_id=c5b7bcd6e85a72d753493ae2a263914c2288e43e
+source_id=0.83.0
 sha256sum --check <<'HASHES'
-5a1220bc5dc2c7813f22a880c1c70ecf95ee53f358f94e7cabe791dd39fae4a3  engine.cjs
-a247dcf02daec30936cea7ef398ba6501cb83b2f05be4d5af811a2df47d8988c  index.js
+4d2466f8f49cf95087358418d4eb6ad5c1a4c95e305fc303417f6c25ecac4562  engine.cjs
+50439d9da1d381b789afc6ba3e1ce77bd7bae20b2bb9b857b18283e3295a0f28  index.js
 1e0fb2aea9a2ed915c314d71682ee2bab1daacd57f0c1487f002ea25bdeaee55  package.json
 HASHES
 test "$(gcloud projects describe "$project" --format='value(projectNumber)')" = 563266151591
