@@ -670,6 +670,24 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
    assert p.evaluate("data.p.books69.D.origin===4&&data.p.books69.D.locks[0]===1")
    assert p.evaluate('data.p.coins')==before-150
    assert not errors,errors
+   p.evaluate("""()=>{
+    window.original81=data;slot=3;data=initial();data.p=profile({house:'Clairval',points:{cha:3,int:3},name:'Rose',face:0});
+    data.p.member='tester00000001';data.page='court';render()
+   }""")
+   def salon81(a):p.locator('[data-do="salon81:'+a+'"]').first.click(timeout=4500)
+   salon81('open')
+   assert p.locator('.portraitN81').count()==6
+   assert p.evaluate("getComputedStyle(document.querySelector('.portraitN81')).backgroundImage.includes('webp')")
+   salon81('noble:0')
+   salon81('story:0:0:1')
+   for i,x in enumerate('010'):salon81('story:0:'+str(i)+':'+x)
+   assert '80 pts' in p.inner_text('#modal')
+   salon81('home');salon81('edit')
+   p.locator('#court81available').select_option('on')
+   salon81('publish')
+   assert p.locator('.tiers81 button').count()==7
+   assert p.evaluate("modal.scrollWidth<=modal.clientWidth+1")
+   assert not errors,errors
    samples.append(result)
    p.close()
   assert samples[0]==samples[1],lang
